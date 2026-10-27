@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-10-26",
+  "updated_at": "2026-10-27",
   "concepts": {
     "abac": {
       "name": "ABAC",
@@ -423,14 +423,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 5,
+      "times_seen": 6,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-10-26",
+      "last_seen": "2026-10-27",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://blog.cloudflare.com/argo-tunnels-that-live-forever/",
+      "last_article": "https://tailscale.com/blog/peer-relays-international-networks",
       "learn_request": true
     },
     "context-resets": {
@@ -544,14 +544,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-24",
-      "last_seen": "2026-10-24",
-      "channels": [],
+      "last_seen": "2026-10-27",
+      "channels": [
+        "#team-nexus"
+      ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.cerbos.dev/blog/delegated-authorization"
+      "last_article": "https://blog.christianposta.com/explaining-on-behalf-of-for-ai-agents/"
     },
     "dns-tunnelling": {
       "name": "DNS tunnelling",
@@ -629,16 +631,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-23",
-      "last_seen": "2026-10-23",
+      "last_seen": "2026-10-27",
       "channels": [
-        "#team-reliability"
+        "#team-reliability",
+        "#engineering"
       ],
       "origins": [
         "slack"
       ],
-      "last_article": "https://jack-vanlightly.com/blog/2025/11/24/demystifying-determinism-in-durable-execution"
+      "last_article": "https://nejckorasa.github.io/posts/temporal-in-production/"
     },
     "elastic-inference-capacity": {
       "name": "Elastic inference capacity",
@@ -755,14 +758,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 4,
+      "times_seen": 5,
       "first_seen": "2026-10-23",
-      "last_seen": "2026-10-26",
+      "last_seen": "2026-10-27",
       "channels": [],
       "origins": [
         "blogs"
       ],
-      "last_article": "https://reasonable.io/blog/tla-tutorial/"
+      "last_article": "https://jack-vanlightly.com/analyses/2024/12/3/verifying-kafka-transactions-diary-entry-2-writing-an-initial-tla-spec"
     },
     "gitops": {
       "name": "GitOps",
@@ -1174,14 +1177,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-23",
-      "last_seen": "2026-10-23",
+      "last_seen": "2026-10-27",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://tailscale.com/blog/how-nat-traversal-works"
+      "last_article": "https://tailscale.com/blog/peer-relays-international-networks"
     },
     "nats": {
       "name": "NATS",
@@ -1552,16 +1555,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 8,
+      "times_seen": 9,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-10-26",
+      "last_seen": "2026-10-27",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://samcurry.net/hacking-kia",
+      "last_article": "https://www.thenile.dev/blog/multi-tenant-rls",
       "learn_request": true
     },
     "react-compiler": {
@@ -1702,14 +1705,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-24",
-      "last_seen": "2026-10-24",
+      "last_seen": "2026-10-27",
       "channels": [],
       "origins": [
         "blogs"
       ],
-      "last_article": "https://openai.com/index/securing-our-frontier-model-training-environment/"
+      "last_article": "https://www.explainx.ai/blog/cohere-qwen3-8-flash-next-beijing-bucket-upload-attempt-open-weight-agent-sandbox-2026"
     },
     "search-based-testing": {
       "name": "Search-based testing",
@@ -2079,9 +2082,9 @@
       "familiarity": 2,
       "status": "gap",
       "rated_at": "2026-09-28",
-      "times_seen": 15,
+      "times_seen": 16,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-10-26",
+      "last_seen": "2026-10-27",
       "channels": [
         "#engineering"
       ],
@@ -2089,7 +2092,7 @@
         "slack",
         "foundations"
       ],
-      "last_article": "https://reasonable.io/blog/tla-tutorial/"
+      "last_article": "https://jack-vanlightly.com/analyses/2024/12/3/verifying-kafka-transactions-diary-entry-2-writing-an-initial-tla-spec"
     },
     "tracer-bullet": {
       "name": "Tracer bullets",
@@ -2373,6 +2376,150 @@
         "alphasignal"
       ],
       "last_article": "https://dev.to/frankchu/i-measured-softmaxs-precision-cliff-in-fp32-cross-entropy-returns-exactly-zero-at-margin-16-47k3"
+    },
+    "row-level-security": {
+      "name": "Row-level security",
+      "what": "Database-enforced access rules attached to tables, so every query is filtered by policy rather than by a WHERE clause the app must remember.",
+      "aliases": [
+        "RLS",
+        "Postgres RLS"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-10-27",
+      "last_seen": "2026-10-27",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.thenile.dev/blog/multi-tenant-rls"
+    },
+    "idempotent-consumer": {
+      "name": "Idempotent consumer",
+      "what": "Making a message handler safe to run more than once, usually by recording processed message IDs in the same transaction as the work.",
+      "aliases": [
+        "inbox pattern",
+        "exactly-once effect",
+        "deduplication"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-10-27",
+      "last_seen": "2026-10-27",
+      "channels": [
+        "#ai-chat",
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://nejckorasa.github.io/posts/temporal-in-production/"
+    },
+    "identity-propagation": {
+      "name": "Identity propagation",
+      "what": "Carrying the original user's identity across service-to-service calls, typically by exchanging tokens for narrower ones that keep the user and record the caller.",
+      "aliases": [
+        "identity forwarding",
+        "on-behalf-of",
+        "token exchange",
+        "OBO"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-10-27",
+      "last_seen": "2026-10-27",
+      "channels": [
+        "#team-nexus"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://blog.christianposta.com/explaining-on-behalf-of-for-ai-agents/"
+    },
+    "merge-queues": {
+      "name": "Merge queues",
+      "what": "A system that tests and merges PRs in order against the latest main, using speculation, batching and bisection to keep throughput up.",
+      "aliases": [
+        "merge queue",
+        "submit queue"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-10-27",
+      "last_seen": "2026-10-27",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://julien.danjou.info/blog/merge-queues-built-for-humans/"
+    },
+    "boundary-objects": {
+      "name": "Boundary objects",
+      "what": "Shared artefacts that different groups read differently but can all work around; used here for plans that serve both humans and agents.",
+      "aliases": [
+        "thick interfaces"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-10-27",
+      "last_seen": "2026-10-27",
+      "channels": [
+        "#ai-chat"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://maggieappleton.com/planning-agents"
+    },
+    "cot-faithfulness": {
+      "name": "Chain-of-thought faithfulness",
+      "what": "Whether a model's visible reasoning matches what it then does; unfaithful traces make reasoning-only guardrails unreliable.",
+      "aliases": [
+        "CoT faithfulness",
+        "reasoning trace mismatch"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-10-27",
+      "last_seen": "2026-10-27",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://www.explainx.ai/blog/cohere-qwen3-8-flash-next-beijing-bucket-upload-attempt-open-weight-agent-sandbox-2026"
+    },
+    "computer-use-agents": {
+      "name": "Computer-use models",
+      "what": "Models that read screens and drive apps with clicks and typing, measured on benchmarks such as OSWorld.",
+      "aliases": [
+        "computer use",
+        "OSWorld"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-10-27",
+      "last_seen": "2026-10-27",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://www.infoworld.com/article/4241006/openai-bets-on-ai-economics-with-lower-cost-gpt-6-1-terra.html"
     }
   }
 }
