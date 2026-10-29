@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-10-27",
+  "updated_at": "2026-10-29",
   "concepts": {
     "abac": {
       "name": "ABAC",
@@ -12,9 +12,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-10-19",
-      "last_seen": "2026-10-22",
+      "last_seen": "2026-10-28",
       "channels": [],
       "origins": [
         "learn"
@@ -195,14 +195,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-10-09",
-      "last_seen": "2026-10-23",
+      "last_seen": "2026-10-28",
       "channels": [],
       "origins": [
         "blogs"
       ],
-      "last_article": "https://claude.com/resources/articles/claude-security-now-scans-continuously-and-tracks-fixes"
+      "last_article": "https://anthropic.com/research/discovering-vulnerabilities-with-claude"
     },
     "asr-vocabulary-biasing": {
       "name": "ASR vocabulary biasing",
@@ -423,14 +423,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 6,
+      "times_seen": 8,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-10-27",
+      "last_seen": "2026-10-29",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://tailscale.com/blog/peer-relays-international-networks",
+      "last_article": "https://tailscale.com/blog/how-tailscale-works",
       "learn_request": true
     },
     "context-resets": {
@@ -674,9 +674,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-09-28",
-      "last_seen": "2026-09-28",
+      "last_seen": "2026-10-29",
       "channels": [
         "#team-ai",
         "#engineering"
@@ -758,9 +758,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 5,
+      "times_seen": 6,
       "first_seen": "2026-10-23",
-      "last_seen": "2026-10-27",
+      "last_seen": "2026-10-28",
       "channels": [],
       "origins": [
         "blogs"
@@ -820,9 +820,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-13",
-      "last_seen": "2026-10-13",
+      "last_seen": "2026-10-28",
       "channels": [
         "#team-nexus"
       ],
@@ -1025,9 +1025,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 5,
       "first_seen": "2026-10-14",
-      "last_seen": "2026-10-22",
+      "last_seen": "2026-10-29",
       "channels": [],
       "origins": [
         "alphasignal"
@@ -1177,9 +1177,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-10-23",
-      "last_seen": "2026-10-27",
+      "last_seen": "2026-10-29",
       "channels": [],
       "origins": [
         "learn"
@@ -1449,16 +1449,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-14",
-      "last_seen": "2026-10-14",
+      "last_seen": "2026-10-28",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "slack"
       ],
-      "last_article": "https://xata.io/blog/migrations-and-exclusive-locks"
+      "last_article": "https://dev.to/ahmed_mahmoud360/zero-downtime-postgres-migrations-field-notes-on-expandcontract-locktimeout-and-the-alter-3d3m"
     },
     "postgres-toast": {
       "name": "Postgres TOAST",
@@ -1555,16 +1555,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 9,
+      "times_seen": 11,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-10-27",
+      "last_seen": "2026-10-29",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.thenile.dev/blog/multi-tenant-rls",
+      "last_article": "https://medium.com/airbnb-engineering/himeji-a-scalable-centralized-system-for-authorization-at-airbnb-341664924574",
       "learn_request": true
     },
     "react-compiler": {
@@ -1621,9 +1621,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-10-23",
+      "last_seen": "2026-10-29",
       "channels": [],
       "origins": [
         "learn"
@@ -1705,14 +1705,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-10-24",
-      "last_seen": "2026-10-27",
-      "channels": [],
-      "origins": [
-        "blogs"
+      "last_seen": "2026-10-29",
+      "channels": [
+        "#team-nexus"
       ],
-      "last_article": "https://www.explainx.ai/blog/cohere-qwen3-8-flash-next-beijing-bucket-upload-attempt-open-weight-agent-sandbox-2026"
+      "origins": [
+        "blogs",
+        "slack"
+      ],
+      "last_article": "https://dev.to/toxsec/how-to-run-untrusted-ai-agent-code-without-docker-37k5"
     },
     "search-based-testing": {
       "name": "Search-based testing",
@@ -2082,17 +2085,18 @@
       "familiarity": 2,
       "status": "gap",
       "rated_at": "2026-09-28",
-      "times_seen": 16,
+      "times_seen": 18,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-10-27",
+      "last_seen": "2026-10-29",
       "channels": [
-        "#engineering"
+        "#engineering",
+        "#team-reliability"
       ],
       "origins": [
         "slack",
         "foundations"
       ],
-      "last_article": "https://jack-vanlightly.com/analyses/2024/12/3/verifying-kafka-transactions-diary-entry-2-writing-an-initial-tla-spec"
+      "last_article": "https://hillelwayne.com/post/tla-messages/"
     },
     "tracer-bullet": {
       "name": "Tracer bullets",
@@ -2202,14 +2206,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-10-22",
+      "last_seen": "2026-10-28",
       "channels": [],
       "origins": [
         "alphasignal"
       ],
-      "last_article": null
+      "last_article": "https://anthropic.com/research/discovering-vulnerabilities-with-claude"
     },
     "validation-bottleneck": {
       "name": "Validation bottleneck",
@@ -2260,9 +2264,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-26",
-      "last_seen": "2026-10-26",
+      "last_seen": "2026-10-29",
       "channels": [],
       "origins": [
         "learn"
@@ -2407,9 +2411,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-27",
-      "last_seen": "2026-10-27",
+      "last_seen": "2026-10-29",
       "channels": [
         "#ai-chat",
         "#engineering"
@@ -2520,6 +2524,301 @@
         "alphasignal"
       ],
       "last_article": "https://www.infoworld.com/article/4241006/openai-bets-on-ai-economics-with-lower-cost-gpt-6-1-terra.html"
+    },
+    "graceful-shutdown": {
+      "name": "Graceful shutdown",
+      "what": "On SIGTERM a process stops taking new work, finishes or hands off what's in flight, and exits before the kill deadline, so deploys and scale-downs don't drop requests.",
+      "aliases": [
+        "SIGTERM handling",
+        "connection draining",
+        "pod draining",
+        "preStop hook",
+        "terminationGracePeriodSeconds"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-10-28",
+      "last_seen": "2026-10-28",
+      "channels": [
+        "#team-reliability",
+        "#team-nexus"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://hackernoon.com/your-pods-are-not-draining-i-checked"
+    },
+    "expand-contract-migrations": {
+      "name": "Expand/contract migrations",
+      "what": "Changing a schema in separate deploys (add the new shape, backfill and dual-write, then remove the old) so old and new app versions both work against the database during a rollout.",
+      "aliases": [
+        "parallel change",
+        "zero-downtime migrations",
+        "NOT VALID constraints"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-10-28",
+      "last_seen": "2026-10-28",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://dev.to/ahmed_mahmoud360/zero-downtime-postgres-migrations-field-notes-on-expandcontract-locktimeout-and-the-alter-3d3m"
+    },
+    "flaky-test-quarantine": {
+      "name": "Flaky test quarantine",
+      "what": "Automatically pulling tests that fail non-deterministically out of the blocking CI gate, while still running and tracking them, so main stays green and the test gets fixed by its owner.",
+      "aliases": [
+        "flaky tests",
+        "test suppression",
+        "test quarantine"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-10-28",
+      "last_seen": "2026-10-28",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://slack.engineering/handling-flaky-tests-at-scale-auto-detection-suppression/"
+    },
+    "exponential-time-hypothesis": {
+      "name": "Exponential Time Hypothesis",
+      "what": "The conjecture that 3-SAT cannot be solved in subexponential time; many 'this problem is hard' results in complexity theory assume it.",
+      "aliases": [
+        "ETH",
+        "SETH",
+        "3-SAT lower bound"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-10-28",
+      "last_seen": "2026-10-28",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://news.ycombinator.com/item?id=50251661"
+    },
+    "automation-bias": {
+      "name": "Automation bias",
+      "what": "The tendency to accept an automated system's suggestion over your own judgment, often without noticing that you deferred.",
+      "aliases": [
+        "AI deferral",
+        "over-reliance",
+        "disempowerment"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-10-28",
+      "last_seen": "2026-10-28",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://anthropic.com/research/agents-judgment-calls"
+    },
+    "catastrophic-forgetting": {
+      "name": "Catastrophic forgetting",
+      "what": "When a neural network trained on new data loses skills or facts it learned earlier, which is the core obstacle to models that keep learning after deployment.",
+      "aliases": [
+        "catastrophic interference",
+        "continual learning",
+        "lifelong learning"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-10-28",
+      "last_seen": "2026-10-28",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://research.google/blog/the-sleep-framework-a-new-way-for-llms-to-retain-knowledge-in-continual-learning/"
+    },
+    "oauth-2": {
+      "name": "OAuth 2.0",
+      "what": "A protocol that lets an app get a limited, expiring access token for a user's account on another service, via a redirect and a code exchange, without ever seeing the user's password.",
+      "aliases": [
+        "OAuth2",
+        "authorization code flow",
+        "access token"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-10-29",
+      "last_seen": "2026-10-29",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://aaronparecki.com/oauth-2-simplified/",
+      "learn_request": true
+    },
+    "oauth-refresh-tokens": {
+      "name": "OAuth refresh tokens",
+      "what": "A long-lived credential an app trades at the token endpoint for a fresh short-lived access token; providers often rotate it on each use and treat reuse of an old one as theft.",
+      "aliases": [
+        "refresh token rotation",
+        "refresh_token grant",
+        "token family"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-10-29",
+      "last_seen": "2026-10-29",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://workos.com/blog/oauth-refresh-token-race-condition",
+      "learn_request": true
+    },
+    "pkce": {
+      "name": "PKCE",
+      "what": "Proof Key for Code Exchange: the client sends a hash of a random secret with the login request and the secret itself with the code exchange, so a stolen authorization code is useless without it.",
+      "aliases": [
+        "code_verifier",
+        "code_challenge",
+        "S256"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-10-29",
+      "last_seen": "2026-10-29",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://aaronparecki.com/oauth-2-simplified/",
+      "learn_request": false
+    },
+    "client-id-metadata-documents": {
+      "name": "Client ID Metadata Documents",
+      "what": "An OAuth client identifies itself with an HTTPS URL to a JSON document it hosts, which the authorization server fetches, replacing per-client dynamic registration.",
+      "aliases": [
+        "CIMD",
+        "dynamic client registration",
+        "DCR",
+        "RFC 7591"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-10-29",
+      "last_seen": "2026-10-29",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://den.dev/blog/cimd-vs-code-mcp/"
+    },
+    "webhook-signatures": {
+      "name": "Webhook signatures",
+      "what": "The sender HMACs the raw request body, plus a timestamp and nonce, with a shared secret, so the receiver can check that the request is authentic and not a replay.",
+      "aliases": [
+        "HMAC webhook verification",
+        "signing secret",
+        "replay protection"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-10-29",
+      "last_seen": "2026-10-29",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://dev.to/yusufhansck/most-webhook-signatures-are-broken-2963"
+    },
+    "benchmark-contamination": {
+      "name": "Benchmark contamination",
+      "what": "When test questions leak into a model's training data, scores go up without capability going up; private or held-out test sets are the usual defence.",
+      "aliases": [
+        "test set leakage",
+        "held-out evals",
+        "private benchmarks"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-10-29",
+      "last_seen": "2026-10-29",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5"
+    },
+    "kernel-fusion": {
+      "name": "Kernel fusion",
+      "what": "Combining several GPU operations into one kernel so intermediate results stay in registers or shared memory instead of round-tripping through GPU main memory.",
+      "aliases": [
+        "fused kernel",
+        "operator fusion"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-10-29",
+      "last_seen": "2026-10-29",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://engineering.fb.com/2026/10/28/ml-applications/meta-andromeda-next-gen-ads-retrieval-gpu-co-design/"
+    },
+    "memory-bandwidth-bound": {
+      "name": "Memory-bandwidth bound",
+      "what": "A workload whose speed is limited by how fast data moves to and from memory rather than by arithmetic, so cutting data movement matters more than cutting FLOPs.",
+      "aliases": [
+        "roofline",
+        "HBM bandwidth"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-10-29",
+      "last_seen": "2026-10-29",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://engineering.fb.com/2026/10/28/ml-applications/meta-andromeda-next-gen-ads-retrieval-gpu-co-design/"
     }
   }
 }

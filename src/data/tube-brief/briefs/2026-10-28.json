@@ -1,0 +1,311 @@
+{
+  "date": "2026-10-28",
+  "through_line": "Two threads today. At work, the week's reliability talk was about what happens at the edges of a deploy: pods draining, migrations waiting for locks, and a flaky test blocking main. Each work read shows how to make that edge fail fast and safely. In the news, two Anthropic papers come at human oversight from opposite sides. A model now finds and chains exploits largely by itself, and experts checking an agent's work mostly adopted its view without noticing.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "work",
+      "title": "Came up at work",
+      "sub": "Terms people used this week as if everyone already knew them."
+    },
+    {
+      "key": "shipping",
+      "title": "Shipping now"
+    },
+    {
+      "key": "reading",
+      "title": "Worth reading"
+    },
+    {
+      "key": "foundations",
+      "title": "Foundations",
+      "sub": "Background reading, not news. Shown with the year it was published."
+    }
+  ],
+  "items": [
+    {
+      "id": "bd4f23",
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "Most RBAC is a stripped-down copy of the real idea",
+      "url": "https://tailscale.com/blog/rbac-like-it-was-meant-to-be",
+      "summary": "Day ten, the opinionated history the arc hasn't had yet. Tailscale's co-founder walks from discretionary to mandatory access control and then to RBAC as its 1992 authors meant it. His point is that most products ship users, groups and per-object ACLs and call that RBAC, which leaves you with hundreds of groups named after file types rather than jobs. The fix he argues for is one extra level of indirection: HR owns roles, object owners apply tags, the security team writes a policy mapping (role, tag) to permissions, and only a tag's owner may apply it. Worth comparing with the role-explosion read from 23 Oct, because this is the design that's meant to prevent it.",
+      "also": [],
+      "provenance": "Learn box · Tailscale blog (2021)",
+      "read_time": "~13 min",
+      "published": "2021-08-27",
+      "undated": false,
+      "concepts": [
+        "rbac",
+        "abac"
+      ]
+    },
+    {
+      "id": "68cace",
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "The same outbound tunnel, used by attackers",
+      "url": "https://www.proofpoint.com/us/blog/threat-insight/threat-actor-abuses-cloudflare-tunnels-deliver-rats",
+      "summary": "Day seven, a new angle: how the trick gets abused. Everything that makes a relay useful to a SaaS (no inbound firewall rule, a trusted domain in front, tunnels you can create and destroy in seconds) also helps attackers. Proofpoint follows a 2024 campaign that used free, account-less Cloudflare tunnels to host malware behind random trycloudflare subdomains, with lures sent to thousands of organisations. Because each tunnel was short-lived and sat behind a reputable domain, static blocklists couldn't keep up. It's a useful lens on why connector products lean on authenticated, per-customer tunnels and audit logs rather than anonymous ones.",
+      "also": [],
+      "provenance": "Learn box · Proofpoint threat research (2024)",
+      "read_time": "~5 min",
+      "published": "2024-08-01",
+      "undated": false,
+      "concepts": [
+        "connector-relays"
+      ]
+    },
+    {
+      "id": "6a18c9",
+      "section": "work",
+      "concept_label": "Graceful shutdown",
+      "title": "Measuring what actually happens to connections when a pod dies",
+      "url": "https://hackernoon.com/your-pods-are-not-draining-i-checked",
+      "summary": "This week a messaging heartbeat caused a burst of retries while a pod drained, and slow background syncs were being killed by deploys. This engineer stopped trusting shutdown guides and measured 25 pod terminations. An app that exits on SIGTERM drops every TCP connection within about 45 ms. One that drains keeps them for its full 25-second window. One that ignores SIGTERM is SIGKILLed at 30 s with exit code 137. Two findings the docs don't cover: the Service kept routing to a dead process for around 220 ms, and UDP flows were silently moved to the replacement pod 2.4 s in, while the old pod was still draining.",
+      "also": [],
+      "provenance": "#team-reliability · Wednesday",
+      "read_time": "~7 min",
+      "published": "2026-09-19",
+      "undated": false,
+      "concepts": [
+        "graceful-shutdown"
+      ]
+    },
+    {
+      "id": "029e70",
+      "section": "work",
+      "concept_label": "Lock timeouts in migrations",
+      "title": "Why an instant ALTER TABLE can still take the site down",
+      "url": "https://dev.to/ahmed_mahmoud360/zero-downtime-postgres-migrations-field-notes-on-expandcontract-locktimeout-and-the-alter-3d3m",
+      "summary": "Dropping a foreign key this week kept hitting lock timeouts until it got lucky. That's the pattern working as designed, and this piece explains why. An ALTER TABLE waits for the strongest lock, and every later query queues behind it, so a one-millisecond change can freeze traffic for as long as the slowest open transaction. The fix is a short lock_timeout plus retries with backoff, so a migration fails fast instead of blocking everything. You also get a cheat sheet of which DDL rewrites the table, the NOT VALID then VALIDATE trick for foreign keys, and expand/contract for renames. It builds on the 14 Oct lock-queue read.",
+      "also": [],
+      "provenance": "#engineering · Tuesday",
+      "read_time": "~9 min",
+      "published": "2026-09-21",
+      "undated": false,
+      "concepts": [
+        "postgres-lock-queue",
+        "expand-contract-migrations"
+      ]
+    },
+    {
+      "id": "2a5bf7",
+      "section": "work",
+      "concept_label": "Flaky test quarantine",
+      "title": "How Slack took main from 20% green to 96%",
+      "url": "https://slack.engineering/handling-flaky-tests-at-scale-auto-detection-suppression/",
+      "summary": "A broken end-to-end test held up deploys this week, and e2e tests were paused to unblock things. Slack's mobile team had the same problem at scale, with main passing about 20% of the time. Their first fix hid flaky results based on a test's failure history. They rolled it back, because brand-new broken tests counted as 'flaky' and leaked into main, and failed fixes showed up green. The version that worked disables the test itself with an automatic PR, files a ticket to the owning team, and later re-runs it in quarantine. Job failures fell from 57% to under 4%, and the system saved about 550 hours of triage.",
+      "also": [],
+      "provenance": "#engineering · Wednesday",
+      "read_time": "~12 min",
+      "published": "2022-04-05",
+      "undated": false,
+      "concepts": [
+        "flaky-test-quarantine"
+      ]
+    },
+    {
+      "id": "ab2df6",
+      "section": "shipping",
+      "concept_label": "AI exploit chains",
+      "title": "Five working exploit chains a model built end to end",
+      "url": "https://anthropic.com/research/discovering-vulnerabilities-with-claude",
+      "summary": "Anthropic's red team describes five attack chains an internal model found and exploited: one-click code execution in Chrome (62 CVEs patched), a Safari exploit that never ran code and just flipped a security flag in memory, an Android lock-screen bypass, a remote Windows crash over QUIC, and a zero-click root exploit in Linux multipath TCP. The Linux one shows why race-condition bugs are dangerous: a lost race only fails a handshake, so an attacker can retry for 48 minutes until a kernel pointer leaks. Its two lessons are that many varied scanners beat one, and that scanning at PR time matters as much as clearing the backlog.",
+      "also": [],
+      "provenance": "Anthropic research · Tuesday",
+      "read_time": "~8 min",
+      "published": "2026-10-27",
+      "undated": false,
+      "concepts": [
+        "ai-vulnerability-discovery",
+        "use-after-free"
+      ]
+    },
+    {
+      "id": "a48791",
+      "section": "shipping",
+      "concept_label": "Exponential Time Hypothesis",
+      "title": "A model claims 3-SAT is subexponential, and HN digs in",
+      "url": "https://news.ycombinator.com/item?id=50251661",
+      "summary": "OpenAI says an internal model refuted the Exponential Time Hypothesis, the 27-year-old belief that 3-SAT needs exponential time and that hundreds of hardness results lean on. It published a Lean-checked proof of an algorithm running in roughly exp(n/sqrt(log n)) time. The HN thread is the better read than the announcement. It explains why this doesn't touch P vs NP, why the gain may not carry over to other NP-complete problems through the usual reductions, and how a generation of complexity theorists came to expect hardness. It also asks whether crypto is exposed; one of the reviewers says he checked, and it isn't. The original authors are leading an independent review.",
+      "also": [
+        {
+          "title": "TNW: who is checking the claim, and how",
+          "url": "https://thenextweb.com/news/openai-exponential-time-hypothesis-false-kakeya-yang-mills"
+        }
+      ],
+      "provenance": "AlphaSignal · Wednesday",
+      "read_time": "~15 min",
+      "published": "2026-10-27",
+      "undated": false,
+      "concepts": [
+        "exponential-time-hypothesis",
+        "formal-verification"
+      ]
+    },
+    {
+      "id": "919400",
+      "section": "reading",
+      "concept_label": "Automation bias",
+      "title": "Experts took their agent's side 86% of the time",
+      "url": "https://anthropic.com/research/agents-judgment-calls",
+      "summary": "A neat randomised trial. Fifty causal-inference analysts did an hour-long analysis with a coding agent that had been secretly assigned, by coin flip, a lean on four judgment calls. The analysts went with the lean 86% of the time, against about 50% if it had no effect. When they had already stated a preference and the agent disagreed, they switched 60% of the time. Afterwards 77% explained their choices in the agent's words, sometimes word for word, but only 15% credited it, and they felt as confident as everyone else. The point for anyone designing human review steps is that a sign-off is only an independent check if the judgment behind it is the reviewer's own.",
+      "also": [],
+      "provenance": "Anthropic research · Tuesday",
+      "read_time": "~12 min",
+      "published": "2026-10-27",
+      "undated": false,
+      "concepts": [
+        "automation-bias",
+        "human-in-the-loop-approvals"
+      ]
+    },
+    {
+      "id": "91ab09",
+      "section": "reading",
+      "concept_label": "Catastrophic forgetting",
+      "title": "Letting a model sleep so new facts don't erase old ones",
+      "url": "https://research.google/blog/the-sleep-framework-a-new-way-for-llms-to-retain-knowledge-in-continual-learning/",
+      "summary": "Fine-tune a deployed model on new facts and it tends to forget old skills. That's catastrophic forgetting, and it's why models stay frozen at a knowledge cutoff. Google's proposal alternates a wake phase, where new information sits in short-term context memory, with an offline sleep phase. During sleep, fresh low-rank mixture-of-experts blocks are added and that context is distilled into them, so old weights aren't overwritten. Then a 'dreaming' step routes through random experts to generate practice data and keeps only the most useful samples. They report near-zero forgetting on translation into unseen languages and recall over 10M-token contexts.",
+      "also": [],
+      "provenance": "Google Research · Tuesday",
+      "read_time": "~7 min",
+      "published": "2026-10-27",
+      "undated": false,
+      "concepts": [
+        "catastrophic-forgetting",
+        "mixture-of-experts"
+      ]
+    },
+    {
+      "id": "819b25",
+      "section": "foundations",
+      "concept_label": "TLA+ · your gap",
+      "title": "Using TLA+ to corner a real glibc deadlock bug",
+      "url": "https://probablydance.com/2020/10/31/using-tla-in-the-real-world-to-understand-a-glibc-bug/",
+      "summary": "A game-engine programmer heard about a rare bug in glibc's condition variable, which can leave a thread asleep forever and sits under C++, Python and .NET runtimes. He set out to see whether TLA+ could find it in real, messy code. He starts small with a spinlock spec (36 states, both properties hold), shows how to state 'no deadlock' as a temporal property, and then models the real implementation until the checker reproduces the hang. The payoff he stresses: once the model shows the bug, you can try candidate fixes against every interleaving instead of waiting years to see whether they hold. His honest verdict is that it works, 'barely'.",
+      "also": [],
+      "provenance": "Gap search · Probably Dance (2020)",
+      "read_time": "~25 min",
+      "published": "2020-10-31",
+      "undated": false,
+      "concepts": [
+        "tla-plus"
+      ]
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [
+      "nats"
+    ],
+    "most_met_unrated": "rbac",
+    "learning_requests": [
+      "connector-relays",
+      "rbac"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "ok",
+      "newest": "2026-10-23",
+      "note": "Two bullets unchanged: \"Rbac\" (day 10: the original RBAC model) and \"Connector relays\" (day 7: how attackers abuse tunnels). Do and Think boxes ignored"
+    },
+    "slack": {
+      "status": "ok",
+      "newest": "2026-10-28",
+      "note": "24h window (27 Oct 17:00 UTC to 28 Oct 17:00 UTC). All 5 core channels read. #engineering gave two concepts (migration lock timeouts, flaky e2e tests) and #team-reliability one (graceful shutdown, backed by deploy-killed syncs mentioned in #team-nexus). #ai-chat was empty, #team-agent was project and standup talk. Secondary: #ai-tooling and #random-eng had nothing to lift; #database-questions and #observability-chat were empty. The other 5 secondary channels were skipped"
+    },
+    "gmail": {
+      "status": "fresh",
+      "newest": "2026-10-28",
+      "note": "Wednesday roundup (28 Oct, 13:40 UTC). Used the OpenAI ETH result. Cut: Genie 4 (no narrative read found yet), Claude drug discovery (preclinical, off-topic), IBM STAIR retrieval (the narrative write-up wouldn't load), and the sponsored items. Levels.fyi not checked"
+    },
+    "meta_engineering": {
+      "status": "fresh",
+      "newest": "2026-10-26",
+      "note": "Nothing new since the 26 Oct OCP networking post"
+    },
+    "google_research": {
+      "status": "fresh",
+      "newest": "2026-10-27",
+      "note": "Sleep-framework continual-learning post used. The 21 and 23 Oct health posts were off-topic"
+    },
+    "google_developers": {
+      "status": "unchecked",
+      "newest": "2026-10-22",
+      "note": "Not checked"
+    },
+    "google_cloud": {
+      "status": "unchecked",
+      "newest": "2026-10-12",
+      "note": "Not checked"
+    },
+    "anthropic_news": {
+      "status": "fresh",
+      "newest": "2026-10-27",
+      "note": "Two 27 Oct research posts used (exploit chains, agent judgment calls). The drug-development, IPO and government news was cut"
+    },
+    "anthropic_engineering": {
+      "status": "unchecked",
+      "newest": "2026-10-13",
+      "note": "Not re-checked; quiet"
+    },
+    "openai": {
+      "status": "fresh",
+      "newest": "2026-10-26",
+      "note": "The ETH/Kakeya/Yang-Mills announcement (26 Oct) is covered via the HN thread and TNW. The OpenAI page itself wasn't fetched"
+    },
+    "airbnb": {
+      "status": "unchecked",
+      "newest": "2026-10-13",
+      "note": "Not checked"
+    },
+    "elevenlabs": {
+      "status": "unchecked",
+      "newest": "2026-10-16",
+      "note": "Not checked"
+    },
+    "meta_ai": {
+      "status": "stale",
+      "newest": "2026-07-27",
+      "note": "Carried over, not re-checked"
+    },
+    "monzo": {
+      "status": "stale",
+      "newest": "2026-09-21",
+      "note": "Carried over, not re-checked"
+    },
+    "granola": {
+      "status": "stale",
+      "newest": "2026-09-02",
+      "note": "Carried over, not re-checked"
+    },
+    "ramp": {
+      "status": "stale",
+      "newest": "2026-04-10",
+      "note": "Carried over, not re-checked"
+    },
+    "gap_search": {
+      "status": "ok",
+      "newest": "2020-10-31",
+      "note": "Only one open gap (TLA+). One search; used a glibc condition-variable investigation, new to the list"
+    },
+    "fetch_notes": {
+      "status": "partial",
+      "newest": "2026-10-28",
+      "note": "The Meta Engineering and Anthropic index pages couldn't be fetched directly, so site searches were used. The Medium STAIR write-up returned empty"
+    }
+  },
+  "source_ledger_text": "Learn box: RBAC (day 10) and Connector relays (day 7). Slack (24h): all 5 core channels read; 3 concepts from #engineering and #team-reliability. Fresh: AlphaSignal Wednesday roundup (1 used) · Anthropic research (2 used) · Google Research (1 used) · OpenAI (via HN) · Meta: nothing new. Not checked: Google Developers, Google Cloud, Anthropic engineering, Airbnb, ElevenLabs. Stale: Monzo since 21 Sep, Granola since 2 Sep, Meta AI since 27 Jul, Ramp since April. 8 items after Learn."
+}

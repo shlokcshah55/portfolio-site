@@ -1,0 +1,312 @@
+{
+  "date": "2026-10-29",
+  "through_line": "Mostly OAuth today. Two new topics in the Learn box (OAuth 2.0 and refresh tokens) arrived the same week the team moved agent clients to a new way of registering with OAuth, so the basics, the refresh-token failure mode and the registration change go together. Elsewhere the theme is boundaries: where a permission check lives, what a relay is allowed to read, and which kernel untrusted code runs on.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "work",
+      "title": "Came up at work",
+      "sub": "Terms people used this week as if everyone already knew them."
+    },
+    {
+      "key": "shipping",
+      "title": "Shipping now"
+    },
+    {
+      "key": "reading",
+      "title": "Worth reading"
+    },
+    {
+      "key": "foundations",
+      "title": "Foundations",
+      "sub": "Background reading, not news. Shown with the year it was published."
+    }
+  ],
+  "items": [
+    {
+      "id": "92dfdd",
+      "section": "learn",
+      "concept_label": "OAuth 2.0",
+      "title": "OAuth 2.0 in one read: who holds what, and why",
+      "url": "https://aaronparecki.com/oauth-2-simplified/",
+      "summary": "Day one, the basics. Written by the person who maintains oauth.net, this walks the four roles (client, resource server, authorization server, user), then follows one login end to end: the redirect with a state value, the code coming back, and the server swapping that code plus its secret for an access token. The useful bit is why browser and mobile apps can't keep a secret, and how PKCE replaces it with a one-off hashed verifier so a stolen code is useless. It also says plainly that the implicit flow is dead. Read this before the refresh-token piece below.",
+      "also": [],
+      "provenance": "Learn box · Aaron Parecki (updated from 2012)",
+      "read_time": "~10 min",
+      "published": "2012-07-29",
+      "undated": false,
+      "concepts": [
+        "oauth-2",
+        "pkce"
+      ]
+    },
+    {
+      "id": "dce54e",
+      "section": "learn",
+      "concept_label": "OAuth refresh tokens",
+      "title": "Three workers refresh one token, and the user gets logged out",
+      "url": "https://workos.com/blog/oauth-refresh-token-race-condition",
+      "summary": "Day one, the basics told through how they break. A refresh is one POST, but providers that rotate refresh tokens treat the second use of an old one as theft and revoke the whole token family, including the new one your other worker just got. The piece separates that failure from the plain lost-update race, explains why a Redis lock is only a lease (Kleppmann's argument), and argues the real fix is a version-checked UPDATE. You also get refresh-ahead at 75% of lifetime with jitter, and a table of how Google, Slack, GitHub, Okta and Auth0 each rotate. The last third is a product pitch; stop there.",
+      "also": [],
+      "provenance": "Learn box · WorkOS engineering blog",
+      "read_time": "~9 min",
+      "published": "2026-08-31",
+      "undated": false,
+      "concepts": [
+        "oauth-refresh-tokens",
+        "oauth-2"
+      ]
+    },
+    {
+      "id": "534fb3",
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "Airbnb moved every permission check into one tuple store",
+      "url": "https://medium.com/airbnb-engineering/himeji-a-scalable-centralized-system-for-authorization-at-airbnb-341664924574",
+      "summary": "Day eleven, a real system at scale. When Airbnb split its monolith, permission checks got copied into many services and drifted apart. Their fix moved checks down to the data layer and into Himeji, a Zanzibar-style store of (entity, relation, principal) tuples, where OWNER implies WRITE implies READ through config rather than extra rows. The neat trick is reference tuples, so a guest gets read access to a listing's location through their reservation. They fan out on writes, not reads, and quote 99.999% availability with a 12 ms p99. It pairs well with the Gojek Zanzibar read from 22 Oct.",
+      "also": [],
+      "provenance": "Learn box · Airbnb Tech Blog (2021)",
+      "read_time": "~8 min",
+      "published": "2021-04-20",
+      "undated": false,
+      "concepts": [
+        "rbac",
+        "rebac"
+      ]
+    },
+    {
+      "id": "51eee7",
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "Tailscale end to end: tiny control plane, mesh data plane, dumb relays",
+      "url": "https://tailscale.com/blog/how-tailscale-works",
+      "summary": "Day eight, the whole architecture in one piece. Avery Pennarun builds the system bottom-up: WireGuard tunnels, a coordination server that only swaps public keys and policy, NAT traversal, and DERP relays for networks that block everything else. The point that matters for relays is that private keys never leave a node, so a relay forwards encrypted bytes it can't read. Policy is stored centrally and enforced on every node. That control-plane/data-plane split is the same design question behind any outbound connector. It's a 2020 piece, so read it as the design idea rather than today's feature list.",
+      "also": [],
+      "provenance": "Learn box · Tailscale blog (2020)",
+      "read_time": "~13 min",
+      "published": "2020-03-20",
+      "undated": false,
+      "concepts": [
+        "connector-relays",
+        "control-plane-data-plane-split",
+        "nat-traversal"
+      ]
+    },
+    {
+      "id": "b39001",
+      "section": "work",
+      "concept_label": "Client ID Metadata Documents",
+      "title": "Agent clients can stop registering and just point at a URL",
+      "url": "https://den.dev/blog/cimd-vs-code-mcp/",
+      "summary": "Moving agent clients off Dynamic Client Registration came up this week. One of the MCP spec maintainers explains the replacement: the client hosts a small JSON file on its own domain, and that URL is its client_id, so DNS becomes the proof of identity and there's no registration table that grows forever. He walks the real requests, from the protected-resource metadata through the authorization server's client_id_metadata_document_supported flag to a PKCE authorize call. Read it with today's OAuth basics. One cost the post doesn't dwell on: the server now fetches a URL a stranger chose, so it has to guard against SSRF.",
+      "also": [],
+      "provenance": "#engineering · Thursday",
+      "read_time": "~6 min",
+      "published": "2025-11-17",
+      "undated": false,
+      "concepts": [
+        "client-id-metadata-documents",
+        "oauth-2"
+      ]
+    },
+    {
+      "id": "164d37",
+      "section": "work",
+      "concept_label": "Webhook signatures",
+      "title": "HMAC signs bytes, so parse the webhook body after you verify",
+      "url": "https://dev.to/yusufhansck/most-webhook-signatures-are-broken-2963",
+      "summary": "How webhook signing secrets are handled came up this week. This short piece lists four ways signature checks quietly fail: re-serialising JSON before hashing it, no timestamp so a captured request replays forever, no nonce so it replays inside the window, and a plain string compare that leaks timing. The fix it describes is Stripe's model: sign version, timestamp, nonce and the raw body, allow five minutes, and use a constant-time compare. The piece also promotes the author's library. It doesn't cover how the secret is stored, which is its own question.",
+      "also": [],
+      "provenance": "#engineering · Thursday",
+      "read_time": "~4 min",
+      "published": "2026-02-02",
+      "undated": false,
+      "concepts": [
+        "webhook-signatures"
+      ]
+    },
+    {
+      "id": "9d68b6",
+      "section": "work",
+      "concept_label": "Sandbox isolation",
+      "title": "Docker shares the kernel, so agent code needs a different wall",
+      "url": "https://dev.to/toxsec/how-to-run-untrusted-ai-agent-code-without-docker-37k5",
+      "summary": "Running sandboxed code without Docker came up this week. The argument: a container shares one kernel with everything else on the host, and recent runC escapes plus a benchmark of frontier models escaping containers for about a dollar a try make that a poor wall for model-written code. It lays out the choices: Firecracker microVMs (own kernel, about 125 ms boot), Kata for OCI images, and gVisor's userspace kernel for trusted-ish compute. Then default-deny egress, patched runC with user namespaces, and Falco rules as a tripwire. Opinionated and short, and a useful map before reading any vendor comparison.",
+      "also": [],
+      "provenance": "#team-nexus · Thursday",
+      "read_time": "~5 min",
+      "published": "2026-05-29",
+      "undated": false,
+      "concepts": [
+        "sandbox-isolation"
+      ]
+    },
+    {
+      "id": "34fa11",
+      "section": "shipping",
+      "concept_label": "Benchmark contamination",
+      "title": "The main model leaderboard now hides most of its test questions",
+      "url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5",
+      "summary": "Artificial Analysis rebuilt its index so 60% of the score comes from private test sets or held-out answers, because public benchmarks leak into training data. Its new coding test is graded on whether a maintainer would merge the change, with zero for any blocking failure. Two numbers worth keeping: the best open-weights model is now 12 points behind the leader (it was 3), and moving one model from low to max effort swings it from 35 to 58 at ten times the cost. The trade-off is that outsiders can no longer check the private sets themselves.",
+      "also": [],
+      "provenance": "AlphaSignal · Thursday",
+      "read_time": "~6 min",
+      "published": "2026-10-27",
+      "undated": false,
+      "concepts": [
+        "benchmark-contamination",
+        "evaluation-benchmarks"
+      ]
+    },
+    {
+      "id": "41bdee",
+      "section": "reading",
+      "concept_label": "Kernel fusion",
+      "title": "Meta's ad retrieval was bound by memory, not by maths",
+      "url": "https://engineering.fb.com/2026/10/28/ml-applications/meta-andromeda-next-gen-ads-retrieval-gpu-co-design/",
+      "summary": "At billions of ads a second, the slow part wasn't arithmetic. It was intermediate tensors going back and forth to GPU memory, and candidate lists crossing the network. Meta fused embedding lookup, a mixture-of-experts scorer and scoring into one GPU kernel, so intermediates stay in registers, and moved targeting and top-K onto the same box, which cut network traffic about 100x. The scorer runs at roughly 85% of peak memory bandwidth, and its gating is as cheap as a plain dot product. A good case study of finding the real bottleneck before optimising.",
+      "also": [],
+      "provenance": "Meta Engineering · Wednesday",
+      "read_time": "~13 min",
+      "published": "2026-10-28",
+      "undated": false,
+      "concepts": [
+        "kernel-fusion",
+        "mixture-of-experts",
+        "memory-bandwidth-bound"
+      ]
+    },
+    {
+      "id": "7779eb",
+      "section": "foundations",
+      "concept_label": "TLA+",
+      "title": "Specifying a message queue in TLA+, duplicates and all",
+      "url": "https://hillelwayne.com/post/tla-messages/",
+      "summary": "A TLA+ model of a message consumer came up at work again this week, so here is the everyday version. Hillel Wayne specs an SQS-style queue and pub/sub in PlusCal. He shows three different meanings of at-least-once, how to model a reader that fails to ack so the message comes back, and how one added constraint breaks a bounded queue. It's the closest public example to modelling a real consumer instead of Paxos. It assumes a little TLA+ syntax, which the earlier foundations reads covered.",
+      "also": [],
+      "provenance": "Gap · Hillel Wayne (2018)",
+      "read_time": "~9 min",
+      "published": "2018-10-31",
+      "undated": false,
+      "concepts": [
+        "tla-plus",
+        "idempotent-consumer"
+      ]
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [
+      "nats"
+    ],
+    "most_met_unrated": "rbac",
+    "learning_requests": [
+      "connector-relays",
+      "oauth-2",
+      "oauth-refresh-tokens",
+      "rbac"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "ok",
+      "newest": "2026-10-29",
+      "note": "Four bullets: \"Rbac\" (day 11), \"Connector relays\" (day 8), and two new ones, \"Oauth refresh tokens\" and \"oauth 2.0\" (day 1 each). Do and Think boxes ignored"
+    },
+    "slack": {
+      "status": "ok",
+      "newest": "2026-10-29",
+      "note": "24h window (28 Oct 17:00 UTC to 29 Oct 17:00 UTC). All 5 core channels read. #engineering gave two concepts (OAuth client registration, webhook signing), #team-nexus one (sandboxing without Docker), and #team-reliability one (a TLA+ consumer model, which feeds Foundations). #ai-chat had one off-topic link and #team-agent was project talk. Secondary channels were not read this run"
+    },
+    "gmail": {
+      "status": "fresh",
+      "newest": "2026-10-29",
+      "note": "Thursday roundup (29 Oct, 14:40 UTC). Used the Intelligence Index v5 item. Cut: Claude for Legal (product launch), Liquid LFM3 small models (no narrative read found yet), BabelArena multilingual agent costs and the sponsored items. Levels.fyi not checked"
+    },
+    "meta_engineering": {
+      "status": "fresh",
+      "newest": "2026-10-28",
+      "note": "Andromeda retrieval co-design post used"
+    },
+    "google_research": {
+      "status": "fresh",
+      "newest": "2026-10-27",
+      "note": "Nothing new since the sleep-framework post, which was used yesterday"
+    },
+    "google_developers": {
+      "status": "unchecked",
+      "newest": "2026-10-22",
+      "note": "Not checked"
+    },
+    "google_cloud": {
+      "status": "unchecked",
+      "newest": "2026-10-12",
+      "note": "Not checked"
+    },
+    "anthropic_news": {
+      "status": "fresh",
+      "newest": "2026-10-28",
+      "note": "The AI for Science expansion (28 Oct) and the drug-development, GSA and IPO news were cut as off-topic"
+    },
+    "anthropic_engineering": {
+      "status": "unchecked",
+      "newest": "2026-10-13",
+      "note": "Not re-checked; quiet"
+    },
+    "openai": {
+      "status": "fresh",
+      "newest": "2026-10-28",
+      "note": "The ServiceNow partnership, a texting beta and API credits were all cut as product or business news. \"The future of the firm\" essay wasn't opened"
+    },
+    "airbnb": {
+      "status": "unchecked",
+      "newest": "2026-10-13",
+      "note": "Not checked for new posts. A 2021 Airbnb post is used in Learn"
+    },
+    "elevenlabs": {
+      "status": "unchecked",
+      "newest": "2026-10-16",
+      "note": "Not checked"
+    },
+    "meta_ai": {
+      "status": "stale",
+      "newest": "2026-07-27",
+      "note": "Carried over, not re-checked"
+    },
+    "monzo": {
+      "status": "stale",
+      "newest": "2026-09-21",
+      "note": "Carried over, not re-checked"
+    },
+    "granola": {
+      "status": "stale",
+      "newest": "2026-09-02",
+      "note": "Carried over, not re-checked"
+    },
+    "ramp": {
+      "status": "stale",
+      "newest": "2026-04-10",
+      "note": "Carried over, not re-checked"
+    },
+    "gap_search": {
+      "status": "ok",
+      "newest": "2018-10-31",
+      "note": "Only one open gap (TLA+). One search; used Hillel Wayne's message-queue spec, new to the list"
+    },
+    "fetch_notes": {
+      "status": "partial",
+      "newest": "2026-10-29",
+      "note": "The Anthropic, Meta and Google Research index pages couldn't be fetched directly, so site searches were used instead. Yesterday's brief and bank update had not been committed, so they go into today's commit"
+    }
+  },
+  "source_ledger_text": "Learn box: RBAC (day 11), Connector relays (day 8), and two new requests, OAuth 2.0 and OAuth refresh tokens (day 1). Slack (24h): all 5 core channels read; 4 concepts from #engineering, #team-nexus and #team-reliability; secondary channels not read. Fresh: AlphaSignal Thursday roundup (1 used) · Meta (Andromeda, used) · Anthropic, OpenAI and Google Research: nothing new on-topic. Not checked: Google Developers, Google Cloud, Anthropic engineering, Airbnb, ElevenLabs. Stale: Monzo since 21 Sep, Granola since 2 Sep, Meta AI since 27 Jul, Ramp since April. 6 items after Learn, below the usual 8-12. Nothing else cleared the bar, so none were added to fill the gap."
+}
