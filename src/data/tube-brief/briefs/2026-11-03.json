@@ -1,0 +1,328 @@
+{
+  "date": "2026-11-03",
+  "through_line": "Checks that pass when they shouldn't. A read-only Kubernetes role can run commands, a device-code prompt hands over a token without a password, and two TLA+ invariants passed while checking nothing. Backtesting, new on your list today, is the habit of rerunning real history to catch this kind of gap before it ships.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "work",
+      "title": "Came up at work",
+      "sub": "Terms people used this week as if everyone already knew them."
+    },
+    {
+      "key": "shipping",
+      "title": "Shipping now"
+    },
+    {
+      "key": "reading",
+      "title": "Worth reading"
+    },
+    {
+      "key": "foundations",
+      "title": "Foundations",
+      "sub": "Background reading, not news. Shown with the year it was published."
+    }
+  ],
+  "items": [
+    {
+      "id": "ba6d98",
+      "section": "learn",
+      "concept_label": "Backtest",
+      "title": "Replay last week's real agent runs before you ship a change",
+      "url": "https://dikrana.netlify.app/blog/backtesting-ai-agents",
+      "summary": "Day one, the basics. Backtesting borrows quant finance's idea of testing a strategy against known history: record a real agent session, replay it under a new prompt, model or config, diff the outputs, then have an LLM judge score the difference. The worked example is the useful part. Two replays both scored as major regressions, but one was a real loss of context and the other was only a sandbox that couldn't write files, so a verdict means nothing without the replay environment next to it.",
+      "also": [
+        {
+          "title": "A short companion: turn every production incident into a permanent eval case",
+          "url": "https://dev.to/ethanwritesai/we-stopped-writing-eval-cases-by-hand-now-every-prod-incident-becomes-one-2lek"
+        }
+      ],
+      "provenance": "Learn box · Dik Rana (2026)",
+      "read_time": "~17 min",
+      "published": "2026-04-25",
+      "undated": false,
+      "concepts": [
+        "backtesting",
+        "replay-testing",
+        "llm-as-judge",
+        "agent-evaluation"
+      ]
+    },
+    {
+      "id": "5d5847",
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "The read-only permission that runs commands in every pod",
+      "url": "https://horizon3.ai/attack-research/when-read-only-isnt-k8s-nodes-proxy-get-to-rce/",
+      "summary": "Day sixteen, how it fails. Kubernetes maps HTTP methods to RBAC verbs, and a WebSocket upgrade always starts as a GET. So a monitoring agent granted only get on nodes/proxy can open an exec session on the kubelet and run commands in any pod on the node. At least 69 popular Helm charts grant that permission. The maintainers called it working as intended, so the fix is finer-grained roles, not a patch: a role's name tells you nothing until you know exactly what each verb is mapped to.",
+      "also": [],
+      "provenance": "Learn box · Horizon3 (2026)",
+      "read_time": "~9 min",
+      "published": "2026-02-27",
+      "undated": false,
+      "concepts": [
+        "rbac",
+        "privilege-escalation",
+        "verb-mapping-bypass"
+      ]
+    },
+    {
+      "id": "fba173",
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "One ssh flag turns your laptop into a relay for a server",
+      "url": "https://www.jorgensen.org.uk/reverse-tunneling-with-ssh.html",
+      "summary": "Day thirteen, the hands-on one. Running ssh -R with only a port number opens a SOCKS proxy on the remote server, and every connection through it leaves from your side of the network. That is the whole connector pattern in one command: the inside machine dials out and the outside one gets a way back in. Grafana's private data source agent is built on the same SSH mechanism. Read the closing warning: while the tunnel is up, anyone on that server can reach whatever your machine can, which is why real connectors limit which destinations they will open.",
+      "also": [],
+      "provenance": "Learn box · Karl Jørgensen (2023)",
+      "read_time": "~3 min",
+      "published": "2023-03-08",
+      "undated": false,
+      "concepts": [
+        "connector-relays",
+        "reverse-tunnels",
+        "socks-proxy"
+      ]
+    },
+    {
+      "id": "dfdfc4",
+      "section": "learn",
+      "concept_label": "OAuth 2.0",
+      "title": "Phishing that steals no password: device code abuse",
+      "url": "https://www.okta.com/blog/threat-intelligence/device-code-phishing--it-s-phishing-with-dynamite/",
+      "summary": "Day seven, a real-world failure. The device code grant (the 'enter this code on your phone' flow for TVs) doesn't require the client to authenticate. An attacker starts the flow with a well-known client ID and sends the victim the code. The victim signs in on the real login page, and the attacker's polling client receives the token. Reports put the rise at 15x this year against Microsoft 365, where one shared endpoint and public first-party client IDs make the attack work against almost any tenant.",
+      "also": [],
+      "provenance": "Learn box · Okta Threat Intelligence (2026)",
+      "read_time": "~5 min",
+      "published": "2026-05-11",
+      "undated": false,
+      "concepts": [
+        "oauth-2",
+        "device-authorization-grant",
+        "consent-phishing"
+      ]
+    },
+    {
+      "id": "067fea",
+      "section": "learn",
+      "concept_label": "OAuth refresh tokens",
+      "title": "Every way a refresh token dies, provider by provider",
+      "url": "https://truto.one/blog/handling-oauth-token-refresh-failures-in-production-for-third-party-integrations/",
+      "summary": "Day seven, the hands-on one. Most useful is a table of what actually causes invalid_grant at Google, Microsoft, Salesforce and Linear. Google drops a token after six months unused, keeps only 100 per account per client, and expires every token in 7 days if the app is still in Testing mode. A password reset can revoke everything, and a Salesforce admin can override your app's policy. After that come the fixes: refresh before expiry, allow one refresh per account at a time, keep the old refresh token when the response omits a new one, and treat invalid_grant as final. It ends with a sales pitch for the author's company.",
+      "also": [],
+      "provenance": "Learn box · Truto (2026)",
+      "read_time": "~20 min",
+      "published": "2026-03-20",
+      "undated": false,
+      "concepts": [
+        "oauth-refresh-tokens",
+        "invalid-grant",
+        "single-flight-refresh",
+        "refresh-token-reuse-detection"
+      ]
+    },
+    {
+      "id": "6df31f",
+      "section": "work",
+      "concept_label": "Transaction-mode pooling",
+      "title": "What breaks when a pooler hands your session to someone else",
+      "url": "https://jpcamara.com/2023/04/12/pgbouncer-is-useful.html",
+      "summary": "A connection pooler in transaction mode gives your connection back to the pool after every transaction, so anything tied to a session quietly stops working: SET and statement_timeout, session advisory locks, LISTEN/NOTIFY and named prepared statements. The pooler often accepts these statements anyway, so nothing errors. The post goes through each one with a workaround. That's the list to have in mind as more of a service's writes move behind a pooler.",
+      "also": [],
+      "provenance": "#engineering · Tuesday",
+      "read_time": "~20 min",
+      "published": "2023-04-12",
+      "undated": false,
+      "concepts": [
+        "postgres-connection-pooling",
+        "transaction-mode-pooling"
+      ]
+    },
+    {
+      "id": "8b2a7a",
+      "section": "shipping",
+      "concept_label": "Server-side conversation state",
+      "title": "Claude's API can now keep the conversation between turns",
+      "url": "https://aiweekly.co/alerts/anthropic-opens-message-threads-beta-35-faster-first-token",
+      "summary": "Message Threads lets an agent send only its new message plus the previous response ID, instead of resending the whole history. One example request drops from about 800 KB to 1.8 KB. Median time to first token falls about 35% on 500K to 1M token requests. Token usage and price don't change, because the model still reads everything. The design trade-off is that threads live only in memory and expire after five minutes idle, so clients still keep their own transcript as the source of truth.",
+      "also": [],
+      "provenance": "#ai-chat · Tuesday, also AlphaSignal",
+      "read_time": "~2 min",
+      "published": "2026-11-03",
+      "undated": false,
+      "concepts": [
+        "server-side-conversation-state",
+        "time-to-first-token",
+        "prompt-caching"
+      ]
+    },
+    {
+      "id": "d94c9f",
+      "section": "reading",
+      "concept_label": "Provable inference",
+      "title": "Proving which model wrote a reply, without revealing its weights",
+      "url": "https://www.anthropic.com/research/provable-inference",
+      "summary": "FlashProve attaches a zkSNARK to a response. It's a ~19 MB proof that the committed weights, run on this prompt, produce these tokens, and a CPU checks it in about 17 seconds without seeing the weights. On a 400B mixture-of-experts model it proves about 110 tokens a second on one H100, roughly 70-95x the cost of plain inference, where earlier open systems managed fractions of a token per second. The Lean-verified verifier and the limitations section (greedy decoding only, 1,024-token contexts) are worth the time.",
+      "also": [],
+      "provenance": "Anthropic research · 2 Nov",
+      "read_time": "~15 min",
+      "published": "2026-11-02",
+      "undated": false,
+      "concepts": [
+        "provable-inference",
+        "zksnark",
+        "formal-verification"
+      ]
+    },
+    {
+      "id": "de09b0",
+      "section": "reading",
+      "concept_label": "Git at monorepo scale",
+      "title": "OpenAI rebuilt its Git backend; median pushes ~80% faster",
+      "url": "https://openai.com/index/scaling-git-at-openai/",
+      "summary": "How OpenAI replaced the backend behind its monorepo with Pando, a Git-compatible store designed so concurrent pushes to many branches scale horizontally. Before the change, merge reliability sometimes fell below 90%. The post reports median push latency down nearly 80% and close to a petabyte of Git data served a day. The page body didn't load for checking here, so these figures come from the newsletter and search summaries.",
+      "also": [],
+      "provenance": "AlphaSignal · Tuesday",
+      "read_time": "~10 min",
+      "published": "2026-11-02",
+      "undated": false,
+      "concepts": [
+        "git-monorepo-scaling",
+        "horizontal-write-scaling"
+      ]
+    },
+    {
+      "id": "350c1c",
+      "section": "foundations",
+      "concept_label": "TLA+ · your gap",
+      "title": "Model checking found a merge-queue race that years of traffic missed",
+      "url": "https://mergify.com/blog/how-we-formally-verified-our-merge-queue-with-tla-plus",
+      "summary": "A first-timer's TLA+ spec of a merge queue state machine: TLC explored 468,000 states in under a minute and found a freeze that could fire after CI passed but before the merge, so the merge went ahead anyway. It also shows how to choose what to leave out of a model. The closing lesson is the one to keep: two of their invariants were vacuously true and checked nothing, so a green run only counts if you've seen the checker fail it on purpose.",
+      "also": [],
+      "provenance": "Gap search · Mergify (2026)",
+      "read_time": "~8 min",
+      "published": "2026-04-13",
+      "undated": false,
+      "concepts": [
+        "tla-plus",
+        "model-checking",
+        "formal-verification"
+      ]
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [
+      "nats"
+    ],
+    "most_met_unrated": "rbac",
+    "learning_requests": [
+      "backtesting",
+      "connector-relays",
+      "oauth-2",
+      "oauth-refresh-tokens",
+      "rbac"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "ok",
+      "newest": "2026-11-02",
+      "note": "Five bullets: Rbac (day 16), Connector relays (day 13), Oauth refresh tokens and oauth 2.0 (day 7 each), and Backtest, new today. Do and Think boxes ignored"
+    },
+    "slack": {
+      "status": "ok",
+      "newest": "2026-11-03",
+      "note": "24h window (Mon 2 Nov 17:03 to Tue 3 Nov 17:03 UTC). All 5 core channels read: #engineering gave the pooling item and #ai-chat the message-threads item. #team-agent, #team-nexus and #team-reliability were logistics only. A link shared in #ai-chat couldn't be opened (not reachable through search) and was skipped. Secondary channels: #ai-tooling, #observability-chat and #database-questions were empty and #random-eng had nothing to lift. The rest weren't skimmed"
+    },
+    "gmail": {
+      "status": "fresh",
+      "newest": "2026-11-03",
+      "note": "AlphaSignal Tuesday issue (3 Nov, 15:32 UTC). Used the message-threads item and the OpenAI Git backend signal. Skipped the residency story (hiring), the HTML anime demo and the sponsored items. The sparse-attention signal had no source that could be found. Levels.fyi not checked"
+    },
+    "meta_engineering": {
+      "status": "ok",
+      "newest": "2026-10-29",
+      "note": "Nothing after JiTTesting (29 Oct), which has already been covered"
+    },
+    "google_research": {
+      "status": "unchecked",
+      "newest": "2026-10-27",
+      "note": "Not re-checked"
+    },
+    "google_developers": {
+      "status": "unchecked",
+      "newest": "2026-10-22",
+      "note": "Not checked"
+    },
+    "google_cloud": {
+      "status": "unchecked",
+      "newest": "2026-10-12",
+      "note": "Not checked"
+    },
+    "anthropic_news": {
+      "status": "ok",
+      "newest": "2026-11-03",
+      "note": "Provable-inference research post (2 Nov) used. Other newsroom items were corporate or policy"
+    },
+    "anthropic_engineering": {
+      "status": "unchecked",
+      "newest": "2026-10-13",
+      "note": "Not re-checked"
+    },
+    "openai": {
+      "status": "partial",
+      "newest": "2026-11-02",
+      "note": "Found 'Scaling Git at OpenAI' through search. The page is rendered by JavaScript and came back empty, so its summary relies on the newsletter and search snippets"
+    },
+    "airbnb": {
+      "status": "unchecked",
+      "newest": "2026-10-13",
+      "note": "Not checked"
+    },
+    "elevenlabs": {
+      "status": "unchecked",
+      "newest": "2026-10-16",
+      "note": "Not checked"
+    },
+    "meta_ai": {
+      "status": "stale",
+      "newest": "2026-07-27",
+      "note": "Carried over, not re-checked"
+    },
+    "monzo": {
+      "status": "stale",
+      "newest": "2026-09-21",
+      "note": "Carried over, not re-checked"
+    },
+    "granola": {
+      "status": "stale",
+      "newest": "2026-09-02",
+      "note": "Carried over, not re-checked"
+    },
+    "ramp": {
+      "status": "stale",
+      "newest": "2026-04-10",
+      "note": "Carried over, not re-checked"
+    },
+    "gap_search": {
+      "status": "ok",
+      "newest": "2026-04-13",
+      "note": "Only one open gap (TLA+). One search found the Mergify merge-queue write-up, not used before"
+    },
+    "fetch_notes": {
+      "status": "partial",
+      "newest": "2026-11-03",
+      "note": "Every linked piece except the OpenAI post was opened and checked. The message-threads item links a news write-up because the launch article itself couldn't be fetched. The refresh-token piece is long and ends in a vendor pitch, which its summary says"
+    }
+  },
+  "source_ledger_text": "Learn box: Backtest is new today; RBAC is on day 16, Connector relays day 13, and both OAuth topics day 7. Slack (24h): all 5 core channels read, with 1 item each from #engineering and #ai-chat. Secondary channels added nothing. AlphaSignal: today's issue, 2 items used. Anthropic: provable-inference post used. OpenAI: Git post found, but its page didn't load for checking. Meta: nothing new. Not checked: Google Research, Developers and Cloud, Airbnb, ElevenLabs, Anthropic engineering. Stale: Monzo since 21 Sep, Granola since 2 Sep, Meta AI since 27 Jul, Ramp since April. 5 items after Learn, under the usual 8 to 12, and nothing was added to fill the gap."
+}

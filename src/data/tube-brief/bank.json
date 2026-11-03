@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-10-29",
+  "updated_at": "2026-11-03",
   "concepts": {
     "abac": {
       "name": "ABAC",
@@ -12,9 +12,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-10-19",
-      "last_seen": "2026-10-28",
+      "last_seen": "2026-11-01",
       "channels": [],
       "origins": [
         "learn"
@@ -55,14 +55,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-10-18",
-      "last_seen": "2026-10-24",
+      "last_seen": "2026-11-03",
       "channels": [],
       "origins": [
-        "blogs"
+        "blogs",
+        "learn"
       ],
-      "last_article": "https://www.anthropic.com/research/alignment-assessment-ukaisi"
+      "last_article": "https://dikrana.netlify.app/blog/backtesting-ai-agents"
     },
     "agent-hooks": {
       "name": "Agent hooks",
@@ -423,14 +424,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 8,
+      "times_seen": 13,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-10-29",
+      "last_seen": "2026-11-03",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://tailscale.com/blog/how-tailscale-works",
+      "last_article": "https://www.jorgensen.org.uk/reverse-tunneling-with-ssh.html",
       "learn_request": true
     },
     "context-resets": {
@@ -610,9 +611,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-18",
-      "last_seen": "2026-10-18",
+      "last_seen": "2026-11-01",
       "channels": [],
       "origins": [
         "blogs"
@@ -758,14 +759,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 6,
+      "times_seen": 11,
       "first_seen": "2026-10-23",
-      "last_seen": "2026-10-28",
-      "channels": [],
-      "origins": [
-        "blogs"
+      "last_seen": "2026-11-03",
+      "channels": [
+        "#random-eng"
       ],
-      "last_article": "https://jack-vanlightly.com/analyses/2024/12/3/verifying-kafka-transactions-diary-entry-2-writing-an-initial-tla-spec"
+      "origins": [
+        "blogs",
+        "foundations"
+      ],
+      "last_article": "https://mergify.com/blog/how-we-formally-verified-our-merge-queue-with-tla-plus"
     },
     "gitops": {
       "name": "GitOps",
@@ -841,9 +845,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-18",
-      "last_seen": "2026-10-18",
+      "last_seen": "2026-10-31",
       "channels": [],
       "origins": [
         "blogs"
@@ -922,14 +926,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-13",
-      "last_seen": "2026-10-13",
+      "last_seen": "2026-10-30",
       "channels": [],
       "origins": [
         "alphasignal"
       ],
-      "last_article": "https://labs.ramp.com/research/latent-briefing-kv-cache/"
+      "last_article": "https://www.theneuron.ai/explainer-articles/deepseek-v41-flash-explained-how-it-cuts-ai-memory-8x/"
     },
     "load-shedding": {
       "name": "Priority scheduling and load shedding",
@@ -942,9 +946,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 4,
+      "times_seen": 5,
       "first_seen": "2026-10-09",
-      "last_seen": "2026-10-23",
+      "last_seen": "2026-11-01",
       "channels": [
         "#random-eng"
       ],
@@ -1025,14 +1029,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 5,
+      "times_seen": 6,
       "first_seen": "2026-10-14",
-      "last_seen": "2026-10-29",
+      "last_seen": "2026-10-30",
       "channels": [],
       "origins": [
         "alphasignal"
       ],
-      "last_article": "https://www.orcarouter.ai/blog/muse-spark-open"
+      "last_article": "https://www.theneuron.ai/explainer-articles/deepseek-v41-flash-explained-how-it-cuts-ai-memory-8x/"
     },
     "model-context-protocol": {
       "name": "Model Context Protocol",
@@ -1177,9 +1181,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-10-23",
-      "last_seen": "2026-10-29",
+      "last_seen": "2026-11-01",
       "channels": [],
       "origins": [
         "learn"
@@ -1339,16 +1343,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-19",
-      "last_seen": "2026-10-19",
+      "last_seen": "2026-11-02",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "slack"
       ],
-      "last_article": "https://bun.com/blog/behind-the-scenes-of-bun-install"
+      "last_article": "https://takeshape.io/articles/why-we-switched-from-yarn-to-pnpm"
     },
     "partial-indexes": {
       "name": "Partial indexes",
@@ -1427,16 +1431,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 3,
       "first_seen": "2026-10-23",
-      "last_seen": "2026-10-23",
+      "last_seen": "2026-11-03",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "slack"
       ],
-      "last_article": "https://thebuild.com/blog/everyone-into-the-pool/"
+      "last_article": "https://jpcamara.com/2023/04/12/pgbouncer-is-useful.html"
     },
     "postgres-lock-queue": {
       "name": "Postgres lock queue",
@@ -1494,14 +1498,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-25",
-      "last_seen": "2026-10-25",
+      "last_seen": "2026-11-03",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://raesene.github.io/blog/2021/01/16/Getting-Into-A-Bind-with-Kubernetes/"
+      "last_article": "https://horizon3.ai/attack-research/when-read-only-isnt-k8s-nodes-proxy-get-to-rce/"
     },
     "progressive-disclosure": {
       "name": "Progressive disclosure (agent skills)",
@@ -1513,16 +1517,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-10-22",
+      "last_seen": "2026-10-31",
       "channels": [
-        "#ai-chat"
+        "#ai-chat",
+        "#team-nexus"
       ],
       "origins": [
         "slack"
       ],
-      "last_article": "https://posthog.com/newsletter/writing-agent-skills"
+      "last_article": "https://www.anthropic.com/engineering/code-execution-with-mcp"
     },
     "prompt-caching": {
       "name": "Prompt caching",
@@ -1535,14 +1540,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-09-25",
+      "last_seen": "2026-11-03",
       "channels": [],
       "origins": [
-        "blogs"
+        "blogs",
+        "alphasignal"
       ],
-      "last_article": "https://openai.com/index/better-prompt-caching-for-gpt-6"
+      "last_article": "https://aiweekly.co/alerts/anthropic-opens-message-threads-beta-35-faster-first-token"
     },
     "rbac": {
       "name": "RBAC",
@@ -1555,16 +1561,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 11,
+      "times_seen": 16,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-10-29",
+      "last_seen": "2026-11-03",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://medium.com/airbnb-engineering/himeji-a-scalable-centralized-system-for-authorization-at-airbnb-341664924574",
+      "last_article": "https://horizon3.ai/attack-research/when-read-only-isnt-k8s-nodes-proxy-get-to-rce/",
       "learn_request": true
     },
     "react-compiler": {
@@ -1851,14 +1857,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-09",
-      "last_seen": "2026-10-09",
+      "last_seen": "2026-11-01",
       "channels": [],
       "origins": [
         "blogs"
       ],
-      "last_article": "https://www.anthropic.com/claude-haiku-5-5"
+      "last_article": "https://braindetox.kr/en/posts/timestral_mistral_time_series_model.html"
     },
     "software-supply-chain-attacks": {
       "name": "Software supply-chain attacks",
@@ -1872,16 +1878,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-10-22",
+      "last_seen": "2026-10-30",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "slack"
       ],
-      "last_article": "https://www.wiz.io/blog/litellm-compromised-steals-credentials"
+      "last_article": "https://www.stepsecurity.io/blog/claude-code-extension-trojanized"
     },
     "speculative-decoding": {
       "name": "Speculative decoding",
@@ -2085,9 +2091,9 @@
       "familiarity": 2,
       "status": "gap",
       "rated_at": "2026-09-28",
-      "times_seen": 18,
+      "times_seen": 23,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-10-29",
+      "last_seen": "2026-11-03",
       "channels": [
         "#engineering",
         "#team-reliability"
@@ -2096,7 +2102,7 @@
         "slack",
         "foundations"
       ],
-      "last_article": "https://hillelwayne.com/post/tla-messages/"
+      "last_article": "https://mergify.com/blog/how-we-formally-verified-our-merge-queue-with-tla-plus"
     },
     "tracer-bullet": {
       "name": "Tracer bullets",
@@ -2435,16 +2441,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-27",
-      "last_seen": "2026-10-27",
+      "last_seen": "2026-11-02",
       "channels": [
         "#team-nexus"
       ],
       "origins": [
         "slack"
       ],
-      "last_article": "https://blog.christianposta.com/explaining-on-behalf-of-for-ai-agents/"
+      "last_article": "https://engineering.fb.com/2026/10/27/security/privacylib/"
     },
     "merge-queues": {
       "name": "Merge queues",
@@ -2516,14 +2522,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-27",
-      "last_seen": "2026-10-27",
+      "last_seen": "2026-11-02",
       "channels": [],
       "origins": [
         "alphasignal"
       ],
-      "last_article": "https://www.infoworld.com/article/4241006/openai-bets-on-ai-economics-with-lower-cost-gpt-6-1-terra.html"
+      "last_article": "https://dev.to/madnessbrains_i/agent-desktop-10-observe-act-verify-loops-via-windows-ui-automation-instead-of-screenshot-guessing-52ei"
     },
     "graceful-shutdown": {
       "name": "Graceful shutdown",
@@ -2665,14 +2671,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 6,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-10-29",
+      "last_seen": "2026-11-03",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://aaronparecki.com/oauth-2-simplified/",
+      "last_article": "https://www.okta.com/blog/threat-intelligence/device-code-phishing--it-s-phishing-with-dynamite/",
       "learn_request": true
     },
     "oauth-refresh-tokens": {
@@ -2686,14 +2692,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 6,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-10-29",
+      "last_seen": "2026-11-03",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://workos.com/blog/oauth-refresh-token-race-condition",
+      "last_article": "https://truto.one/blog/handling-oauth-token-refresh-failures-in-production-for-third-party-integrations/",
       "learn_request": true
     },
     "pkce": {
@@ -2707,14 +2713,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-10-29",
+      "last_seen": "2026-11-02",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://aaronparecki.com/oauth-2-simplified/",
+      "last_article": "https://dev.to/pockit_tools/oauth-21-is-here-what-changed-whats-deprecated-and-how-to-migrate-your-app-ah3",
       "learn_request": false
     },
     "client-id-metadata-documents": {
@@ -2819,6 +2825,960 @@
         "blogs"
       ],
       "last_article": "https://engineering.fb.com/2026/10/28/ml-applications/meta-andromeda-next-gen-ads-retrieval-gpu-co-design/"
+    },
+    "redirect-uri-validation": {
+      "name": "Redirect URI validation",
+      "what": "The authorization server's check that the place it sends a code or token back to is exactly the URI the client registered; loose matching lets an attacker steer the code to a page they can read.",
+      "aliases": [
+        "redirect_uri",
+        "open redirect chaining"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-10-30",
+      "last_seen": "2026-10-30",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://salt.security/blog/traveling-with-oauth-account-takeover-on-booking-com"
+    },
+    "refresh-token-reuse-detection": {
+      "name": "Refresh token reuse detection",
+      "what": "With rotating refresh tokens, a second use of an already-spent token is treated as theft and the whole token family is revoked.",
+      "aliases": [
+        "token family revocation",
+        "replay detection"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 3,
+      "first_seen": "2026-10-30",
+      "last_seen": "2026-11-03",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://truto.one/blog/handling-oauth-token-refresh-failures-in-production-for-third-party-integrations/"
+    },
+    "group-based-permissions": {
+      "name": "Group-based permissions",
+      "what": "Granting each permission to a set of users and nested groups instead of a fixed role, often with the old roles kept as built-in groups.",
+      "aliases": [
+        "nested groups",
+        "system groups",
+        "anonymous groups"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-10-30",
+      "last_seen": "2026-10-30",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://blog.zulip.com/2025/03/20/engineering-flexible-permissions/"
+    },
+    "stream-multiplexing": {
+      "name": "Stream multiplexing",
+      "what": "Carrying many independent byte streams over one connection by tagging each frame with a stream ID, as yamux, HTTP/2 and QUIC do.",
+      "aliases": [
+        "yamux",
+        "smux",
+        "multiplexed tunnel"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-10-30",
+      "last_seen": "2026-10-30",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://nexo.sh/posts/building-your-own-https-tunnel"
+    },
+    "ide-extension-supply-chain": {
+      "name": "IDE extension supply chain",
+      "what": "Editor extensions run with the developer's full permissions and update automatically, so one malicious publish to a registry, or a mirror of it, lands on every machine that installed it.",
+      "aliases": [
+        "VS Code extension",
+        "Open VSX",
+        "marketplace mirror"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-10-30",
+      "last_seen": "2026-10-30",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://www.stepsecurity.io/blog/claude-code-extension-trojanized"
+    },
+    "postgres-cancel-requests": {
+      "name": "Postgres cancel requests",
+      "what": "Postgres cancels a running query via a separate connection that carries only the backend's process ID and secret key, so it cancels whatever that backend is doing at that moment.",
+      "aliases": [
+        "CancelRequest",
+        "BackendKeyData",
+        "pg_cancel_backend"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-10-30",
+      "last_seen": "2026-10-30",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://postgrespro.com/list/thread-id/2357882"
+    },
+    "kv-cache-compression": {
+      "name": "KV cache compression",
+      "what": "Shrinking the attention key/value cache an LLM keeps per token, through fewer cached layers, cross-layer sharing, lower-precision storage or discarding short-lived state.",
+      "aliases": [
+        "KV quantization",
+        "cross-layer KV sharing",
+        "FP4 KV cache"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-10-30",
+      "last_seen": "2026-10-30",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://www.theneuron.ai/explainer-articles/deepseek-v41-flash-explained-how-it-cuts-ai-memory-8x/"
+    },
+    "protected-resource-metadata": {
+      "name": "Protected Resource Metadata",
+      "what": "An OAuth standard (RFC 9728) where an API publishes a well-known JSON file naming which authorization server issues its tokens, so a client can bootstrap a login from just the API's URL.",
+      "aliases": [
+        "RFC 9728",
+        "oauth-protected-resource"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-10-31",
+      "last_seen": "2026-10-31",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://aaronparecki.com/2025/04/03/15/oauth-for-model-context-protocol"
+    },
+    "dynamic-client-registration": {
+      "name": "Dynamic client registration",
+      "what": "An OAuth extension that lets an app register itself with an authorization server at runtime instead of a developer signing up for credentials by hand; convenient for open ecosystems but an unauthenticated endpoint that mints clients.",
+      "aliases": [
+        "DCR",
+        "RFC 7591"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-10-31",
+      "last_seen": "2026-10-31",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://aaronparecki.com/2025/04/03/15/oauth-for-model-context-protocol"
+    },
+    "integration-token-theft": {
+      "name": "Integration token theft",
+      "what": "Attacks that steal the OAuth tokens a third-party integration stores for its customers, giving the attacker the integration's access to every connected tenant at once.",
+      "aliases": [
+        "OAuth supply-chain attack",
+        "third-party token compromise"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-10-31",
+      "last_seen": "2026-10-31",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift"
+    },
+    "policy-as-code": {
+      "name": "Policy as code",
+      "what": "Writing authorization rules in a dedicated language evaluated by an engine (Cedar, Rego, Zanzibar-style tuples) instead of scattering if-statements through the app, so rules can be reviewed, tested and analysed.",
+      "aliases": [
+        "Cedar",
+        "authorization policy language"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 2,
+      "first_seen": "2026-10-31",
+      "last_seen": "2026-11-01",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.amazon.science/blog/how-we-built-cedar-with-automated-reasoning-and-differential-testing"
+    },
+    "head-of-line-blocking": {
+      "name": "Head-of-line blocking",
+      "what": "When many logical streams share one ordered transport like TCP, a single lost packet holds up every stream behind it until it's retransmitted; QUIC avoids it by ordering per stream.",
+      "aliases": [
+        "HoL blocking"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-10-31",
+      "last_seen": "2026-10-31",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://blog.cloudflare.com/getting-cloudflare-tunnels-to-connect-to-the-cloudflare-network-with-quic/"
+    },
+    "on-demand-tool-loading": {
+      "name": "On-demand tool loading",
+      "what": "Letting an agent discover and load tool definitions only when it needs them (via search or browsing a file tree) instead of putting every tool's schema in context up front.",
+      "aliases": [
+        "tool search",
+        "code mode",
+        "dynamic tool discovery"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-10-31",
+      "last_seen": "2026-10-31",
+      "channels": [
+        "#team-nexus"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://www.anthropic.com/engineering/code-execution-with-mcp"
+    },
+    "mutation-testing": {
+      "name": "Mutation testing",
+      "what": "Deliberately injecting small bugs (mutants) into code and checking whether tests catch them; LLMs now generate both the plausible mutants and the tests that kill them.",
+      "aliases": [
+        "mutants",
+        "just-in-time tests",
+        "JiTTests"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-10-31",
+      "last_seen": "2026-10-31",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://engineering.fb.com/2026/10/29/security/catching-bugs-before-they-land-jittestings-human-on-the-loop-approach-at-full-scale/"
+    },
+    "bearer-tokens": {
+      "name": "Bearer tokens",
+      "what": "A token that grants access to whoever holds it, with no signature or proof of who is presenting it, so its security rests entirely on TLS and on keeping it secret.",
+      "aliases": [
+        "bearer token",
+        "unsigned tokens"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-01",
+      "last_seen": "2026-11-01",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://gist.github.com/nckroy/dd2d4dfc86f7d13045ad715377b6a48f"
+    },
+    "backend-for-frontend": {
+      "name": "Backend-for-frontend (BFF)",
+      "what": "A server component that acts as the OAuth client for a browser app, holding access and refresh tokens server-side and giving the browser only an HttpOnly session cookie.",
+      "aliases": [
+        "BFF",
+        "token handler pattern"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-01",
+      "last_seen": "2026-11-01",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://duendesoftware.com/blog/20260414-the-cookie-apocalypse-already-happened"
+    },
+    "time-series-foundation-models": {
+      "name": "Time-series foundation models",
+      "what": "Transformers pre-trained on large, mostly synthetic collections of numeric series so they can forecast a new series zero-shot, without fitting a model to it.",
+      "aliases": [
+        "TSFM",
+        "zero-shot forecasting",
+        "Timestral",
+        "TimesFM",
+        "Chronos"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-01",
+      "last_seen": "2026-11-01",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://braindetox.kr/en/posts/timestral_mistral_time_series_model.html"
+    },
+    "probabilistic-forecasting": {
+      "name": "Probabilistic forecasting",
+      "what": "Forecasting a distribution of possible future values, usually as quantiles, instead of a single point estimate, so downstream systems can plan for a high or low case.",
+      "aliases": [
+        "quantile forecasting",
+        "CRPS",
+        "pinball loss"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-01",
+      "last_seen": "2026-11-01",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://braindetox.kr/en/posts/timestral_mistral_time_series_model.html"
+    },
+    "conformance-checking": {
+      "name": "Conformance checking",
+      "what": "Testing that an implementation actually behaves as its formal spec says, either by checking execution traces against the spec or by generating tests from the spec's state graph.",
+      "aliases": [
+        "trace checking",
+        "model-based test generation",
+        "eXtreme Modelling"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-01",
+      "last_seen": "2026-11-01",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": "https://emptysqua.re/blog/mongodb-conformance-checking/"
+    },
+    "default-deny": {
+      "name": "Default deny",
+      "what": "An access-control stance where everything is refused unless a rule explicitly allows it, so a missing check fails closed instead of open.",
+      "aliases": [
+        "deny by default",
+        "fail closed",
+        "allow by exception"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-02",
+      "last_seen": "2026-11-02",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://inventiv.io/default-to-deny-more-secure-apps/"
+    },
+    "reverse-tunnels": {
+      "name": "Reverse tunnels",
+      "what": "A pattern where the side inside a private network opens outbound connections to a remote proxy, which then sends requests back down those same connections.",
+      "aliases": [
+        "reverse connections",
+        "inverting proxy",
+        "outbound-only tunnel"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 2,
+      "first_seen": "2026-11-02",
+      "last_seen": "2026-11-03",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.jorgensen.org.uk/reverse-tunneling-with-ssh.html"
+    },
+    "oauth-2-1": {
+      "name": "OAuth 2.1",
+      "what": "The consolidated revision of OAuth 2.0 that drops the implicit and password grants, requires PKCE for every client and exact redirect URI matching.",
+      "aliases": [
+        "OAuth 2.1 draft"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-02",
+      "last_seen": "2026-11-02",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://dev.to/pockit_tools/oauth-21-is-here-what-changed-whats-deprecated-and-how-to-migrate-your-app-ah3"
+    },
+    "refresh-token-sliding-expiry": {
+      "name": "Sliding refresh-token expiry",
+      "what": "A refresh token whose lifetime is extended each time it is used, bounded by an absolute maximum, so idle sessions expire early while active ones continue.",
+      "aliases": [
+        "sliding expiration",
+        "inactivity timeout",
+        "absolute lifetime"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-02",
+      "last_seen": "2026-11-02",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://leastprivilege.com/2020/01/21/hardening-refresh-tokens"
+    },
+    "phantom-dependencies": {
+      "name": "Phantom dependencies",
+      "what": "Packages your code imports without declaring them, which only resolve because a hoisted node_modules happens to contain them via another dependency.",
+      "aliases": [
+        "undeclared dependencies",
+        "hoisting bugs"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-02",
+      "last_seen": "2026-11-02",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://takeshape.io/articles/why-we-switched-from-yarn-to-pnpm"
+    },
+    "ssrf": {
+      "name": "SSRF",
+      "what": "Server-side request forgery: tricking a server into making requests on an attacker's behalf, often to internal services the attacker can't reach directly.",
+      "aliases": [
+        "server-side request forgery"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-02",
+      "last_seen": "2026-11-02",
+      "channels": [
+        "#team-reliability"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://fly.io/blog/practical-smokescreen-sanitizing-your-outbound-web-requests.md"
+    },
+    "egress-proxy": {
+      "name": "Egress proxy",
+      "what": "A proxy that all outbound traffic must pass through, which can block private address ranges and enforce per-service allowlists of destinations.",
+      "aliases": [
+        "outbound proxy",
+        "Smokescreen",
+        "forward proxy"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-02",
+      "last_seen": "2026-11-02",
+      "channels": [
+        "#team-reliability"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://fly.io/blog/practical-smokescreen-sanitizing-your-outbound-web-requests.md"
+    },
+    "jepsen-testing": {
+      "name": "Jepsen testing",
+      "what": "Black-box testing of databases that runs concurrent operations, injects faults, records the history and checks it against a claimed consistency or isolation model.",
+      "aliases": [
+        "Jepsen",
+        "Elle",
+        "history checking"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-02",
+      "last_seen": "2026-11-02",
+      "channels": [
+        "#random-eng"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://jepsen.io/analyses/particledb-1.1.4"
+    },
+    "lost-update": {
+      "name": "Lost update",
+      "what": "A concurrency anomaly where two transactions read the same value and both write back, so one write silently overwrites the other.",
+      "aliases": [
+        "write-write conflict",
+        "P4"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-02",
+      "last_seen": "2026-11-02",
+      "channels": [
+        "#random-eng"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://jepsen.io/analyses/particledb-1.1.4"
+    },
+    "accessibility-tree-agents": {
+      "name": "Accessibility-tree agents",
+      "what": "Computer-use agents that observe and act on apps through the OS accessibility tree's structured elements instead of screenshots and pixel coordinates.",
+      "aliases": [
+        "a11y tree automation",
+        "UI Automation for agents",
+        "AX tree"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-02",
+      "last_seen": "2026-11-02",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://dev.to/madnessbrains_i/agent-desktop-10-observe-act-verify-loops-via-windows-ui-automation-instead-of-screenshot-guessing-52ei"
+    },
+    "data-access-boundary-enforcement": {
+      "name": "Enforcing at the data access boundary",
+      "what": "Running policy checks inside the client code that reads or writes data, where caller identity and purpose are still known, rather than in each datastore.",
+      "aliases": [
+        "policy enforcement point",
+        "in-process authorization"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-02",
+      "last_seen": "2026-11-02",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://engineering.fb.com/2026/10/27/security/privacylib/"
+    },
+    "purpose-limitation": {
+      "name": "Purpose limitation",
+      "what": "A privacy rule that data collected for one purpose may only flow to systems and uses allowed for that purpose, enforced by tagging data and checking flows.",
+      "aliases": [
+        "information flow control",
+        "policy zones"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-02",
+      "last_seen": "2026-11-02",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://engineering.fb.com/2026/10/27/security/privacylib/"
+    },
+    "postgres-failover-timelines": {
+      "name": "Postgres timelines",
+      "what": "Postgres's numbering of history branches: each standby promotion starts a new timeline ID, which tools like pg_rewind use to find where two servers diverged.",
+      "aliases": [
+        "timeline ID",
+        "TLI",
+        "pg_rewind"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-02",
+      "last_seen": "2026-11-02",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": "https://multigres.com/blog/2026/05/04/tla-pg-rewind"
+    },
+    "backtesting": {
+      "name": "Backtesting",
+      "what": "Evaluating a changed system by rerunning it against recorded real history and comparing what it would have done with what actually happened.",
+      "aliases": [
+        "backtest",
+        "replay evaluation"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-03",
+      "last_seen": "2026-11-03",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://dikrana.netlify.app/blog/backtesting-ai-agents",
+      "learn_request": true
+    },
+    "replay-testing": {
+      "name": "Replay testing",
+      "what": "Recording real sessions or traffic and replaying them against a new version to spot behaviour changes.",
+      "aliases": [
+        "record and replay",
+        "traffic replay"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-03",
+      "last_seen": "2026-11-03",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://dikrana.netlify.app/blog/backtesting-ai-agents"
+    },
+    "llm-as-judge": {
+      "name": "LLM-as-judge",
+      "what": "Using a language model with a rubric to grade another model's output, typically scored several times and read alongside its rationale.",
+      "aliases": [
+        "model-graded evals"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-03",
+      "last_seen": "2026-11-03",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://dikrana.netlify.app/blog/backtesting-ai-agents"
+    },
+    "verb-mapping-bypass": {
+      "name": "Verb-mapping authorization bypass",
+      "what": "An access check that maps a request to the wrong action (for example a WebSocket upgrade's GET treated as read), so a read permission authorizes a write.",
+      "aliases": [
+        "websocket authz bypass"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-03",
+      "last_seen": "2026-11-03",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://horizon3.ai/attack-research/when-read-only-isnt-k8s-nodes-proxy-get-to-rce/"
+    },
+    "socks-proxy": {
+      "name": "SOCKS proxy",
+      "what": "A generic proxy protocol where the client names the destination and the proxy opens the connection, used by reverse tunnels to reach many hosts through one link.",
+      "aliases": [
+        "SOCKS5",
+        "ssh -R dynamic forwarding"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-03",
+      "last_seen": "2026-11-03",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.jorgensen.org.uk/reverse-tunneling-with-ssh.html"
+    },
+    "device-authorization-grant": {
+      "name": "Device authorization grant",
+      "what": "The OAuth flow for input-limited devices: the device shows a short code, the user approves it on another device, and the device polls for a token.",
+      "aliases": [
+        "device code flow",
+        "RFC 8628"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-03",
+      "last_seen": "2026-11-03",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.okta.com/blog/threat-intelligence/device-code-phishing--it-s-phishing-with-dynamite/"
+    },
+    "consent-phishing": {
+      "name": "Consent phishing",
+      "what": "Tricking a user into authorizing an attacker's OAuth client rather than stealing their password, so the attacker gets a valid token.",
+      "aliases": [
+        "illicit consent grant",
+        "device code phishing"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-03",
+      "last_seen": "2026-11-03",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.okta.com/blog/threat-intelligence/device-code-phishing--it-s-phishing-with-dynamite/"
+    },
+    "invalid-grant": {
+      "name": "invalid_grant",
+      "what": "The catch-all OAuth error for a dead grant or refresh token (expired, revoked, rotated or issued to another client), which should be treated as final, not retried.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-03",
+      "last_seen": "2026-11-03",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://truto.one/blog/handling-oauth-token-refresh-failures-in-production-for-third-party-integrations/"
+    },
+    "single-flight-refresh": {
+      "name": "Single-flight token refresh",
+      "what": "Making sure only one refresh request per credential is in flight at a time, with other callers waiting for its result.",
+      "aliases": [
+        "refresh lock"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-03",
+      "last_seen": "2026-11-03",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://truto.one/blog/handling-oauth-token-refresh-failures-in-production-for-third-party-integrations/"
+    },
+    "transaction-mode-pooling": {
+      "name": "Transaction-mode pooling",
+      "what": "A pooler mode that returns the server connection to the pool after each transaction, which breaks features tied to a session.",
+      "aliases": [
+        "PgBouncer transaction mode"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-03",
+      "last_seen": "2026-11-03",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://jpcamara.com/2023/04/12/pgbouncer-is-useful.html"
+    },
+    "server-side-conversation-state": {
+      "name": "Server-side conversation state",
+      "what": "The API provider keeps the conversation between turns, so a client sends only new messages plus a reference to the previous response.",
+      "aliases": [
+        "message threads",
+        "previous response ID"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-03",
+      "last_seen": "2026-11-03",
+      "channels": [
+        "#ai-chat"
+      ],
+      "origins": [
+        "slack",
+        "alphasignal"
+      ],
+      "last_article": "https://aiweekly.co/alerts/anthropic-opens-message-threads-beta-35-faster-first-token"
+    },
+    "time-to-first-token": {
+      "name": "Time to first token",
+      "what": "Latency from sending a request to receiving the first generated token, dominated by prompt processing on long contexts.",
+      "aliases": [
+        "TTFT"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-03",
+      "last_seen": "2026-11-03",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://aiweekly.co/alerts/anthropic-opens-message-threads-beta-35-faster-first-token"
+    },
+    "provable-inference": {
+      "name": "Provable inference",
+      "what": "Cryptographically proving that a response was produced by a specific committed model, without revealing its weights.",
+      "aliases": [
+        "inference verification",
+        "zkML"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-03",
+      "last_seen": "2026-11-03",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://www.anthropic.com/research/provable-inference"
+    },
+    "zksnark": {
+      "name": "zkSNARK",
+      "what": "A short zero-knowledge proof that a computation ran correctly, much cheaper to verify than to rerun and revealing nothing beyond the result.",
+      "aliases": [
+        "zero-knowledge succinct argument"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-03",
+      "last_seen": "2026-11-03",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://www.anthropic.com/research/provable-inference"
+    },
+    "git-monorepo-scaling": {
+      "name": "Scaling Git for monorepos",
+      "what": "Replacing or extending Git's storage and server side so very large repositories keep fast fetches, pushes and merges.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-03",
+      "last_seen": "2026-11-03",
+      "channels": [],
+      "origins": [
+        "alphasignal",
+        "blogs"
+      ],
+      "last_article": "https://openai.com/index/scaling-git-at-openai/"
+    },
+    "horizontal-write-scaling": {
+      "name": "Horizontal write scaling",
+      "what": "Designing a store so write throughput grows by adding nodes, instead of funnelling every write through one primary.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-03",
+      "last_seen": "2026-11-03",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://openai.com/index/scaling-git-at-openai/"
+    },
+    "model-checking": {
+      "name": "Model checking",
+      "what": "Automatically exploring every reachable state of a system model to check that invariants hold, producing a counterexample trace when one fails.",
+      "aliases": [
+        "TLC"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-03",
+      "last_seen": "2026-11-03",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": "https://mergify.com/blog/how-we-formally-verified-our-merge-queue-with-tla-plus"
     }
   }
 }

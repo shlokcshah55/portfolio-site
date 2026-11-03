@@ -1,0 +1,263 @@
+{
+ "date": "2026-10-31",
+ "through_line": "Day three for both OAuth requests, so they move from how it works to where it bites: one piece on how an MCP server should split token minting from token checking, the other on what happens when an integration vendor loses every customer's refresh tokens at once. RBAC meets your one open gap today, in a permission language whose core rules were proved with a verifier, and Foundations stays on formal methods with why an AWS engineer took up TLA+ in the first place.",
+ "sections": [
+  {
+   "key": "learn",
+   "title": "You asked to learn",
+   "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+  },
+  {
+   "key": "work",
+   "title": "Came up at work",
+   "sub": "Terms people used this week as if everyone already knew them."
+  },
+  {
+   "key": "reading",
+   "title": "Worth reading"
+  },
+  {
+   "key": "foundations",
+   "title": "Foundations",
+   "sub": "Background reading, not news. Shown with the year it was published."
+  }
+ ],
+ "items": [
+  {
+   "id": "b8fd61",
+   "section": "learn",
+   "concept_label": "OAuth 2.0",
+   "title": "Why an MCP server needs its own little token factory",
+   "url": "https://aaronparecki.com/2025/04/03/15/oauth-for-model-context-protocol",
+   "summary": "Day three, opinionated and close to home if you work on agent connectors. One of the OAuth spec editors argues the early MCP auth design muddled two roles, the authorization server that mints tokens and the resource server that checks them, and shows how splitting them fixes discovery: the client reads /.well-known/oauth-protected-resource, finds the auth server, then runs a normal flow. Along the way: why tokens should be audience-restricted to one server, why big APIs won't allow open dynamic client registration, and how PayPal's MCP auth server has no login UI and just redirects to the real one.",
+   "also": [],
+   "provenance": "Learn box · Aaron Parecki (2025)",
+   "read_time": "~11 min",
+   "published": "2025-04-03",
+   "undated": false,
+   "concepts": [
+    "oauth-2",
+    "protected-resource-metadata",
+    "dynamic-client-registration"
+   ]
+  },
+  {
+   "id": "c93c34",
+   "section": "learn",
+   "concept_label": "OAuth refresh tokens",
+   "title": "One breached integration, and every customer's refresh tokens leak",
+   "url": "https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift",
+   "summary": "Day three, how it fails in the wild. Rotation and reuse detection protect against a token copied off a client; they do nothing when the integration vendor itself is breached and every customer's live tokens walk out at once. Google's threat team traces ten days of attackers using a chat app's stored OAuth tokens to bulk-export CRM records and then grep them for AWS keys and passwords. The fix was revoking every access and refresh token for the app, and the hardening list (narrow scopes, IP-restricting the connected app) is a good checklist for any integration you run.",
+   "also": [],
+   "provenance": "Learn box · Google Threat Intelligence (2025)",
+   "read_time": "~6 min",
+   "published": "2025-08-26",
+   "undated": false,
+   "concepts": [
+    "oauth-refresh-tokens",
+    "integration-token-theft"
+   ]
+  },
+  {
+   "id": "b611dc",
+   "section": "learn",
+   "concept_label": "RBAC",
+   "title": "AWS proved its permission language can't grant access by accident",
+   "url": "https://www.amazon.science/blog/how-we-built-cedar-with-automated-reasoning-and-differential-testing",
+   "summary": "Day thirteen, roles as policy code. Cedar is the language behind AWS Verified Permissions, and the post shows real permit and forbid policies, then the two rules every policy set must obey: access only comes from an explicit permit, and any matching forbid beats every permit. The team wrote the engine in Dafny, proved those rules hold, and found real validator bugs during the proofs, then fired millions of random inputs at both the proved model and the Rust code to check they agree. It also links back to your formal-methods gap.",
+   "also": [],
+   "provenance": "Learn box · Amazon Science (2023)",
+   "read_time": "~9 min",
+   "published": "2023-05-10",
+   "undated": false,
+   "concepts": [
+    "rbac",
+    "policy-as-code",
+    "formal-verification"
+   ]
+  },
+  {
+   "id": "81d5fc",
+   "section": "learn",
+   "concept_label": "Connector relays",
+   "title": "Moving a tunnel connector to QUIC, and the UDP bug in the way",
+   "url": "https://blog.cloudflare.com/getting-cloudflare-tunnels-to-connect-to-the-cloudflare-network-with-quic/",
+   "summary": "Day ten, a story from inside a real relay. Yesterday's toy multiplexed every request down one connection; this is why that hurts at scale. Cloudflare's connector carried traffic as HTTP/2 streams over long-lived TCP, so one lost packet stalled every stream (head-of-line blocking), and the relay had no clean way to start a conversation with the connector. QUIC fixes both, but the first try timed out, and tcpdump plus strace traced it to replies leaving from the wrong source IP on a multi-address server, down to a one-constant bug in a Go QUIC library.",
+   "also": [],
+   "provenance": "Learn box · Cloudflare blog (2021)",
+   "read_time": "~6 min",
+   "published": "2021-10-20",
+   "undated": false,
+   "concepts": [
+    "connector-relays",
+    "head-of-line-blocking"
+   ]
+  },
+  {
+   "id": "4dd237",
+   "section": "work",
+   "concept_label": "On-demand tool loading",
+   "title": "An agent with thousands of tools should read them like files",
+   "url": "https://www.anthropic.com/engineering/code-execution-with-mcp",
+   "summary": "A connector exposing thousands of tools came up this week. This post covers the two costs: every tool definition gets loaded into context before the agent reads your request, and every intermediate result passes back through the model. The fix shown is to present MCP servers as a folder of typed functions, so the agent lists what exists, reads only the tools it needs and filters data in code. One example drops from 150,000 tokens to 2,000. It is clear about the cost too: you now need a real sandbox.",
+   "also": [],
+   "provenance": "#team-nexus · Friday · Anthropic Engineering (2025)",
+   "read_time": "~8 min",
+   "published": "2025-11-04",
+   "undated": false,
+   "concepts": [
+    "on-demand-tool-loading",
+    "progressive-disclosure"
+   ]
+  },
+  {
+   "id": "e532f6",
+   "section": "reading",
+   "concept_label": "Mutation testing",
+   "title": "Meta's LLMs write tests designed to fail on your diff",
+   "url": "https://engineering.fb.com/2026/10/29/security/catching-bugs-before-they-land-jittestings-human-on-the-loop-approach-at-full-scale/",
+   "summary": "This is a different idea from AI code review. For each risky diff, one workflow treats the change itself as a suspected bug and generates tests that tell it apart from the parent commit. Another guesses what the change was meant to do, invents the ways it could go wrong, and writes tests to catch each one. Failing tests then pass through a group of LLM judges and a rule-based filter before an engineer sees anything. The results: 60% true positives and 74 serious privacy bugs caught before landing in six months.",
+   "also": [],
+   "provenance": "Meta Engineering · 29 Oct",
+   "read_time": "~6 min",
+   "published": "2026-10-29",
+   "undated": false,
+   "concepts": [
+    "mutation-testing",
+    "human-on-the-loop"
+   ]
+  },
+  {
+   "id": "29e5bc",
+   "section": "foundations",
+   "concept_label": "TLA+ · your gap",
+   "title": "How one AWS engineer got into TLA+, and got his team in too",
+   "url": "https://brooker.co.za/blog/2022/07/29/getting-into-tla/",
+   "summary": "Not another worked spec. This one covers why and when to reach for TLA+. Brooker starts with code that tried to reconcile four sources of state and broke in bursts after every network partition. A whiteboard state table helped, but it couldn't show the states always converge. That gap led him through Alloy and Spin to TLA+. He then explains who to recruit (people with 'hubris, humility and laziness') and how much maths it really takes: logic and basic set theory.",
+   "also": [
+    {
+     "title": "Formal methods only solve half my problems (Brooker, 2022)",
+     "url": "https://brooker.co.za/blog/2022/06/02/formal/"
+    }
+   ],
+   "provenance": "Marc Brooker's blog (2022)",
+   "read_time": "~6 min",
+   "published": "2022-07-29",
+   "undated": false,
+   "concepts": [
+    "tla-plus"
+   ]
+  }
+ ],
+ "bank_summary": {
+  "open_gaps": [
+   "tla-plus"
+  ],
+  "learning": [
+   "partial-indexes"
+  ],
+  "recently_closed": [
+   "nats"
+  ],
+  "most_met_unrated": "rbac",
+  "learning_requests": [
+   "connector-relays",
+   "oauth-2",
+   "oauth-refresh-tokens",
+   "rbac"
+  ]
+ },
+ "source_ledger": {
+  "notion_learn_box": {
+   "status": "ok",
+   "newest": "2026-10-30",
+   "note": "Same four bullets: \"Rbac\" (day 13), \"Connector relays\" (day 10), \"Oauth refresh tokens\" and \"oauth 2.0\" (day 3 each). Do and Think boxes ignored"
+  },
+  "slack": {
+   "status": "ok",
+   "newest": "2026-10-31",
+   "note": "24h window (30 Oct 17:00 to 31 Oct 17:00 UTC), Friday evening into Saturday so very quiet. All 5 core channels read: #ai-chat and #team-reliability empty; #engineering and #team-agent were logistics and deprecation notices; #team-nexus gave one concept (a connector with thousands of tools). Secondary channels skimmed (#ai-tooling, #random-eng, #observability-chat, #database-questions, #pointless-debates-and-hot-takes): nothing usable"
+  },
+  "gmail": {
+   "status": "stale",
+   "newest": "2026-10-30",
+   "note": "No new AlphaSignal issue since Friday's roundup, which was already used yesterday; Saturday's deep dive hadn't arrived by 17:00 UTC. Levels.fyi not checked"
+  },
+  "meta_engineering": {
+   "status": "fresh",
+   "newest": "2026-10-29",
+   "note": "Found via site search: JiTTesting at scale (29 Oct, used). Python typing survey and PrivacyLib (27 Oct) and OCP networking talks (26 Oct) not used"
+  },
+  "google_research": {
+   "status": "ok",
+   "newest": "2026-10-27",
+   "note": "Nothing after the 27 Oct sleep-framework post, which was used on 28 Oct"
+  },
+  "google_developers": {
+   "status": "unchecked",
+   "newest": "2026-10-22",
+   "note": "Not checked"
+  },
+  "google_cloud": {
+   "status": "unchecked",
+   "newest": "2026-10-12",
+   "note": "Not checked"
+  },
+  "anthropic_news": {
+   "status": "ok",
+   "newest": "2026-10-28",
+   "note": "Search snippets claimed a model launch and an IPO filing dated 30 Oct; the model launch is actually from September and the filing is financial news, so both were cut. Nothing else new"
+  },
+  "anthropic_engineering": {
+   "status": "unchecked",
+   "newest": "2026-10-13",
+   "note": "Not re-checked; a Nov 2025 post was used as the read for the work item"
+  },
+  "openai": {
+   "status": "ok",
+   "newest": "2026-10-30",
+   "note": "30 Oct posts were policy (teen safety, fair use) and a gated life-sciences model; a post on AI-training opt-outs couldn't be opened to check. None used"
+  },
+  "airbnb": {
+   "status": "unchecked",
+   "newest": "2026-10-13",
+   "note": "Not checked"
+  },
+  "elevenlabs": {
+   "status": "unchecked",
+   "newest": "2026-10-16",
+   "note": "Not checked"
+  },
+  "meta_ai": {
+   "status": "stale",
+   "newest": "2026-07-27",
+   "note": "Carried over, not re-checked"
+  },
+  "monzo": {
+   "status": "stale",
+   "newest": "2026-09-21",
+   "note": "Carried over, not re-checked"
+  },
+  "granola": {
+   "status": "stale",
+   "newest": "2026-09-02",
+   "note": "Carried over, not re-checked"
+  },
+  "ramp": {
+   "status": "stale",
+   "newest": "2026-04-10",
+   "note": "Carried over, not re-checked"
+  },
+  "gap_search": {
+   "status": "ok",
+   "newest": "2022-07-29",
+   "note": "Only one open gap (TLA+). One search; picked two Marc Brooker essays not on the list before"
+  },
+  "fetch_notes": {
+   "status": "partial",
+   "newest": "2026-10-31",
+   "note": "The fetch tool only opens URLs a search has surfaced, so blog index pages were checked by site search. Every linked piece was opened and checked"
+  }
+ },
+ "source_ledger_text": "Learn box: RBAC (day 13), Connector relays (day 10), OAuth 2.0 and OAuth refresh tokens (day 3). Slack (24h, Friday evening into Saturday): all 5 core channels read; 1 concept from #team-nexus; secondary channels skimmed, nothing. Fresh: Meta Engineering (29 Oct, 1 used). Checked, nothing usable: Google Research, Anthropic, OpenAI. AlphaSignal: no new issue since Friday's, already used. Not checked: Google Developers/Cloud, Airbnb, ElevenLabs. Stale: Monzo since 21 Sep, Granola since 2 Sep, Meta AI since 27 Jul, Ramp since April. 3 items after Learn, well below the usual 8-12. It's a quiet Saturday and nothing was added to fill the gap."
+}

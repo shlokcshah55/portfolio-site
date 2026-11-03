@@ -1,0 +1,246 @@
+{
+ "date": "2026-11-01",
+ "through_line": "Sunday, so work was silent and the brief is mostly your Learn box. The two OAuth reads fit together. The spec's former editor explains why OAuth 2.0 tokens expire and need refreshing in the first place, and a 2026 piece argues the refresh token has to live on a server, never in the browser. RBAC moves to a real migration from fixed roles to custom ones, and connector relays to a relay network that failed without anyone noticing. Beyond that there's one forecasting-model read from today's AlphaSignal, and the TLA+ read stays on your gap with how MongoDB checks code against specs.",
+ "sections": [
+  {
+   "key": "learn",
+   "title": "You asked to learn",
+   "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+  },
+  {
+   "key": "reading",
+   "title": "Worth reading"
+  },
+  {
+   "key": "foundations",
+   "title": "Foundations",
+   "sub": "Background reading, not news. Shown with the year it was published."
+  }
+ ],
+ "items": [
+  {
+   "id": "cc5625",
+   "section": "learn",
+   "concept_label": "OAuth 2.0",
+   "title": "The spec editor who quit OAuth 2.0, and why",
+   "url": "https://gist.github.com/nckroy/dd2d4dfc86f7d13045ad715377b6a48f",
+   "summary": "Day four, the opinionated one. In 2012 the lead editor of OAuth 2.0 took his name off the spec and wrote this resignation essay. He sets out the four big changes from 1.0 (tokens no longer tied to a client, bearer tokens with no signatures, expiring tokens that clients must refresh, and pluggable grant types) and argues that a framework this loose lets almost anything call itself compliant. Read it for the why behind things you met earlier this week: why refresh tokens exist at all, and why sender-constrained tokens like DPoP came back later.",
+   "also": [
+    {
+     "title": "A 2012 reply from someone implementing the draft, agreeing on bearer tokens but not on complexity",
+     "url": "https://alexbilbie.github.io/2012/07/oauth-2-0-and-the-road-to-hell"
+    }
+   ],
+   "provenance": "Learn box · Eran Hammer (2012), archived copy",
+   "read_time": "~7 min",
+   "published": "2012-07-26",
+   "undated": false,
+   "concepts": [
+    "oauth-2",
+    "bearer-tokens",
+    "oauth-refresh-tokens"
+   ]
+  },
+  {
+   "id": "41ca1f",
+   "section": "learn",
+   "concept_label": "OAuth refresh tokens",
+   "title": "Where the refresh token should live: not in the browser",
+   "url": "https://duendesoftware.com/blog/20260414-the-cookie-apocalypse-already-happened",
+   "summary": "Day four, hands-on. Now that every major browser blocks third-party cookies, silent token renewal through hidden iframes no longer works, and this piece argues every single-page app needs a backend-for-frontend. The server becomes the OAuth client, keeps the access and refresh tokens in a session store, and gives the browser only an HttpOnly, SameSite cookie. It also explains why DPoP in the browser doesn't fix the problem (cross-site scripting can still use the key) and walks through a five-step migration. It's from a vendor and the code is .NET, but the argument works for any stack.",
+   "also": [],
+   "provenance": "Learn box · Duende Software (Apr 2026)",
+   "read_time": "~10 min",
+   "published": "2026-04-14",
+   "undated": false,
+   "concepts": [
+    "oauth-refresh-tokens",
+    "backend-for-frontend",
+    "dpop"
+   ]
+  },
+  {
+   "id": "ee6373",
+   "section": "learn",
+   "concept_label": "RBAC",
+   "title": "Moving from five fixed roles to custom ones, one permission at a time",
+   "url": "https://www.assembled.com/blog/building-customizable-roles-at-assembled",
+   "summary": "Day fourteen, a migration story. A support-software company started with five hard-coded roles, found 42 feature flags quietly changing what those roles could do, and replaced all of it with IAM-style policies (effect, action, resource, conditions) that mix RBAC with attribute checks. The useful parts are the rollout and the lessons. Each new role kept a field pointing at its old role so nothing broke while they moved permissions over one at a time. Loading policies once per request made each check take 7 microseconds instead of 150 ms. And the fully custom policies they built first were never used.",
+   "also": [],
+   "provenance": "Learn box · Assembled engineering (2024)",
+   "read_time": "~10 min",
+   "published": "2024-08-19",
+   "undated": false,
+   "concepts": [
+    "rbac",
+    "abac",
+    "policy-as-code"
+   ]
+  },
+  {
+   "id": "ad1725",
+   "section": "learn",
+   "concept_label": "Connector relays",
+   "title": "A relay network goes down and nobody notices for twelve hours",
+   "url": "https://iroh.computer/blog/relay-down-a-post-mortem",
+   "summary": "Day eleven, a failure story. A peer-to-peer networking project's public relays went down worldwide. Connections that were already open, or could connect directly, carried on fine, so only new connections that needed hole-punching failed, and that is partly why nobody noticed for almost 12 hours. Underneath was a cascade: a memory leak grew with connection count, failing connections logged too much, and the logs filled the disk, which stopped the relays recovering. The fixes are the usual ones for a relay tier: alerts, capacity, load shedding, and a load test that found two leaked async tasks.",
+   "also": [],
+   "provenance": "Learn box · iroh (2024)",
+   "read_time": "~4 min",
+   "published": "2024-11-19",
+   "undated": false,
+   "concepts": [
+    "connector-relays",
+    "load-shedding",
+    "nat-traversal"
+   ]
+  },
+  {
+   "id": "fe0679",
+   "section": "reading",
+   "concept_label": "Time-series foundation models",
+   "title": "A 209M model that forecasts any series without training on it",
+   "url": "https://braindetox.kr/en/posts/timestral_mistral_time_series_model.html",
+   "summary": "Today's AlphaSignal deep dive argues that small specialised foundation models will sit next to LLMs in agent stacks, and uses Mistral's Timestral forecasting models as its example. This careful write-up of the release covers how the models work: 32-step patches go into a transformer, the forecast comes out as 21 quantiles rather than one number, and the model takes covariates known in advance, such as planned shutdowns. It also gives the claims context. The lead on one benchmark is 0.003, the 5M model forecasts a day ahead in 10 ms on a CPU, and the licence has a $20M monthly revenue cap.",
+   "also": [],
+   "provenance": "AlphaSignal · Sunday deep dive (model released 15 Oct)",
+   "read_time": "~13 min",
+   "published": "2026-10-20",
+   "undated": false,
+   "concepts": [
+    "time-series-foundation-models",
+    "probabilistic-forecasting",
+    "small-language-models"
+   ]
+  },
+  {
+   "id": "358ce0",
+   "section": "foundations",
+   "concept_label": "TLA+ · your gap",
+   "title": "Does the code match the spec? MongoDB tried twice to check",
+   "url": "https://emptysqua.re/blog/mongodb-conformance-checking/",
+   "summary": "TLA+ is still your one open gap. This piece looks at what comes after you write a spec: checking that the real code behaves the way the spec says. MongoDB tried two ways. Checking logs from the replication code against the spec failed after 10 weeks, because a deliberate simplification in the spec never matched the real code. Generating 4,913 unit tests from the state graph of a sync algorithm reached 100% branch coverage, where hand-written tests reached 21% and fuzzing 92%, and the model checker crashing on an infinite recursion led them to a real bug. The 2025 update covers newer tools for both approaches.",
+   "also": [],
+   "provenance": "Foundations · A. Jesse Jiryu Davis (2025)",
+   "read_time": "~11 min",
+   "published": "2025-06-03",
+   "undated": false,
+   "concepts": [
+    "tla-plus",
+    "formal-verification",
+    "conformance-checking"
+   ]
+  }
+ ],
+ "bank_summary": {
+  "open_gaps": [
+   "tla-plus"
+  ],
+  "learning": [
+   "partial-indexes"
+  ],
+  "recently_closed": [
+   "nats"
+  ],
+  "most_met_unrated": "rbac",
+  "learning_requests": [
+   "connector-relays",
+   "oauth-2",
+   "oauth-refresh-tokens",
+   "rbac"
+  ]
+ },
+ "source_ledger": {
+  "notion_learn_box": {
+   "status": "ok",
+   "newest": "2026-10-30",
+   "note": "Same four bullets: \"Rbac\" (day 14), \"Connector relays\" (day 11), \"Oauth refresh tokens\" and \"oauth 2.0\" (day 4 each). Do and Think boxes ignored"
+  },
+  "slack": {
+   "status": "ok",
+   "newest": "2026-10-31",
+   "note": "24h window (31 Oct 20:09 to 1 Nov 20:09 UTC), Saturday evening into Sunday. All 5 core channels read and all empty. Secondary channels skimmed (#ai-tooling, #random-eng, #pointless-debates-and-hot-takes), also empty. No work items"
+  },
+  "gmail": {
+   "status": "fresh",
+   "newest": "2026-11-01",
+   "note": "AlphaSignal Sunday deep dive (1 Nov, 15:34 UTC) on specialised foundation models, used. Mistral released the model on 15 Oct, so it's under Worth reading, not Shipping now. Its TabPFN and relational-model examples weren't used: the one practitioner piece found wouldn't load. Levels.fyi not checked"
+  },
+  "meta_engineering": {
+   "status": "ok",
+   "newest": "2026-10-29",
+   "note": "Nothing after JiTTesting (29 Oct), already used"
+  },
+  "google_research": {
+   "status": "ok",
+   "newest": "2026-10-27",
+   "note": "Nothing after the 27 Oct sleep-framework post"
+  },
+  "google_developers": {
+   "status": "unchecked",
+   "newest": "2026-10-22",
+   "note": "Not checked"
+  },
+  "google_cloud": {
+   "status": "unchecked",
+   "newest": "2026-10-12",
+   "note": "Not checked"
+  },
+  "anthropic_news": {
+   "status": "ok",
+   "newest": "2026-10-28",
+   "note": "Site search showed nothing newer than late October posts already covered"
+  },
+  "anthropic_engineering": {
+   "status": "ok",
+   "newest": "2026-10-13",
+   "note": "Newest is still the 13 Oct source-control post"
+  },
+  "openai": {
+   "status": "ok",
+   "newest": "2026-10-30",
+   "note": "Engineering index newest is 23 Oct (storage part II, used earlier). Nothing in November"
+  },
+  "airbnb": {
+   "status": "unchecked",
+   "newest": "2026-10-13",
+   "note": "Not checked"
+  },
+  "elevenlabs": {
+   "status": "unchecked",
+   "newest": "2026-10-16",
+   "note": "Not checked"
+  },
+  "meta_ai": {
+   "status": "stale",
+   "newest": "2026-07-27",
+   "note": "Carried over, not re-checked"
+  },
+  "monzo": {
+   "status": "stale",
+   "newest": "2026-09-21",
+   "note": "Carried over, not re-checked"
+  },
+  "granola": {
+   "status": "stale",
+   "newest": "2026-09-02",
+   "note": "Carried over, not re-checked"
+  },
+  "ramp": {
+   "status": "stale",
+   "newest": "2026-04-10",
+   "note": "Carried over, not re-checked"
+  },
+  "gap_search": {
+   "status": "ok",
+   "newest": "2025-06-03",
+   "note": "Only one open gap (TLA+). One search found a MongoDB conformance-checking write-up that hadn't been used before"
+  },
+  "fetch_notes": {
+   "status": "partial",
+   "newest": "2026-11-01",
+   "note": "Every linked piece was opened and checked. The OAuth essay's original page is offline, so it links to an archived copy. A tabular-model article returned an empty page and was dropped"
+  }
+ },
+ "source_ledger_text": "Learn box: RBAC (day 14), Connector relays (day 11), OAuth 2.0 and OAuth refresh tokens (day 4). Slack (24h, Saturday evening into Sunday): all 5 core channels and 3 secondary channels were empty. AlphaSignal: today's Sunday deep dive, 1 item used. Checked, nothing new: Meta, Google Research, Anthropic, OpenAI. Not checked: Google Developers and Cloud, Airbnb, ElevenLabs. Stale: Monzo since 21 Sep, Granola since 2 Sep, Meta AI since 27 Jul, Ramp since April. 2 items after Learn, well under the usual 8 to 12. It's a quiet Sunday, and nothing was added to pad it."
+}

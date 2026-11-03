@@ -1,0 +1,322 @@
+{
+  "date": "2026-11-02",
+  "through_line": "Failing closed. Today's RBAC read is about denying by default, the egress proxy refuses any destination not on its list, Meta blocks a data access before anything is returned, and two pieces (Jepsen and the pg_rewind bug) show what happens when a system says yes when it should have said no.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "work",
+      "title": "Came up at work",
+      "sub": "Terms people used this week as if everyone already knew them."
+    },
+    {
+      "key": "shipping",
+      "title": "Shipping now"
+    },
+    {
+      "key": "reading",
+      "title": "Worth reading"
+    },
+    {
+      "key": "foundations",
+      "title": "Foundations",
+      "sub": "Background reading, not news. Shown with the year it was published."
+    }
+  ],
+  "items": [
+    {
+      "id": "9f72eb",
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "Start every role with nothing, then grant on purpose",
+      "url": "https://inventiv.io/default-to-deny-more-secure-apps/",
+      "summary": "Day fifteen, the hands-on one. A short, opinionated case for default-deny: every new endpoint and resource starts locked, and access is added one explicit rule at a time. It shows the whole pattern in a few lines of Rails: a base controller that fails any request that skipped its authorization check, and a base policy where every action returns false until a subclass says otherwise. The point to take away is that a forgotten check fails closed rather than open, which is the property you want any default access policy to have.",
+      "also": [],
+      "provenance": "Learn box · Twin Sun (2022)",
+      "read_time": "~3 min",
+      "published": "2022-12-19",
+      "undated": false,
+      "concepts": [
+        "rbac",
+        "default-deny"
+      ]
+    },
+    {
+      "id": "960e18",
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "Teaching Envoy to dial out, so the cloud can call back in",
+      "url": "https://www.nutanix.com/tech-center/blog/designing-secure-cross-cluster-communications-for-nutanix-part2-reverse-tunnel-initiation",
+      "summary": "Day twelve, how it works in a production proxy. Nutanix and Databricks built reverse tunnels into Envoy: the on-prem side opens a pool of outbound connections, introduces itself with a small HTTP handshake carrying node, cluster and tenant IDs, and the cloud side caches those sockets and reuses them to send requests back in. You'll see the tricks that make it fit Envoy (a listener that dials out instead of listening, a custom socket interface) and how a maintenance timer keeps the connection count topped up when tunnels drop.",
+      "also": [
+        {
+          "title": "Part 3 of the same series: how the cloud side accepts, validates and tracks the tunnels",
+          "url": "https://www.nutanix.com/tech-center/blog/designing-secure-cross-cluster-communications-for-nutanix-part3-reverse-tunnel-acceptance"
+        }
+      ],
+      "provenance": "Learn box · Nutanix tech blog (2026)",
+      "read_time": "~9 min",
+      "published": "2026-02-03",
+      "undated": false,
+      "concepts": [
+        "connector-relays",
+        "reverse-tunnels"
+      ]
+    },
+    {
+      "id": "d9cf1b",
+      "section": "learn",
+      "concept_label": "OAuth 2.0",
+      "title": "OAuth 2.1: the four things 2.0 let you do that you now cannot",
+      "url": "https://dev.to/pockit_tools/oauth-21-is-here-what-changed-whats-deprecated-and-how-to-migrate-your-app-ah3",
+      "summary": "Day five, hands-on. OAuth 2.1 folds a decade of security fixes into one spec, and this piece walks through what it removes and why: the implicit grant (tokens in the URL fragment), the password grant, loose redirect matching, and tokens in query strings, with PKCE now required for every client. Each change comes with before-and-after code, and it ties back to things you've already met this fortnight: redirect-URI bugs, refresh-token rotation races and DPoP.",
+      "also": [],
+      "provenance": "Learn box · Pockit blog (2026)",
+      "read_time": "~15 min",
+      "published": "2026-03-25",
+      "undated": false,
+      "concepts": [
+        "oauth-2",
+        "oauth-2-1",
+        "pkce"
+      ]
+    },
+    {
+      "id": "d82dd4",
+      "section": "learn",
+      "concept_label": "OAuth refresh tokens",
+      "title": "Five knobs for making a stolen refresh token less useful",
+      "url": "https://leastprivilege.com/2020/01/21/hardening-refresh-tokens",
+      "summary": "Day five, opinionated. One of the IdentityServer authors lists the levers an auth server has on refresh tokens: ask for consent when offline access is requested, add a sliding lifetime under the absolute one so idle tokens die early, rotate on every use, treat a reused token as theft and revoke the lot, and bind the token to a client key. He's candid that rotation and replay detection both create false positives when a refresh fails on a flaky network, which is the trade-off behind the race-condition piece from earlier.",
+      "also": [],
+      "provenance": "Learn box · Dominick Baier (2020)",
+      "read_time": "~3 min",
+      "published": "2020-01-21",
+      "undated": false,
+      "concepts": [
+        "oauth-refresh-tokens",
+        "refresh-token-sliding-expiry",
+        "refresh-token-reuse-detection"
+      ]
+    },
+    {
+      "id": "33f4b6",
+      "section": "work",
+      "concept_label": "Phantom dependencies",
+      "title": "Why pnpm breaks imports that only worked by accident",
+      "url": "https://takeshape.io/articles/why-we-switched-from-yarn-to-pnpm",
+      "summary": "A small team's write-up of moving a monorepo from Yarn to pnpm. The useful idea is phantom dependencies: with a flat, hoisted node_modules your code can import a package you never declared, because something else pulled it in. pnpm keeps one copy of each package in a shared store, hard-links it in, and only exposes what you declared, so those imports fail loudly. They found and fixed several, and their CI went from a tangle of jobs to one, roughly halving build minutes.",
+      "also": [],
+      "provenance": "#engineering · Monday",
+      "read_time": "~4 min",
+      "published": null,
+      "undated": true,
+      "concepts": [
+        "phantom-dependencies",
+        "package-manager-internals"
+      ]
+    },
+    {
+      "id": "a66c59",
+      "section": "work",
+      "concept_label": "SSRF and egress proxies",
+      "title": "Route every outbound request through a proxy that says no",
+      "url": "https://fly.io/blog/practical-smokescreen-sanitizing-your-outbound-web-requests.md",
+      "summary": "Fly.io explains server-side request forgery, where an attacker gets your server to make requests for them, and why any feature that calls a customer-supplied URL (webhooks, integrations) is the classic way in. The fix is an egress proxy: Stripe's Smokescreen resolves each destination, refuses private address ranges, and checks the caller against a per-role allowlist in report or enforce mode. There's a worked setup and client code in Go and Node.",
+      "also": [],
+      "provenance": "#team-reliability · Monday",
+      "read_time": "~6 min",
+      "published": null,
+      "undated": true,
+      "concepts": [
+        "ssrf",
+        "egress-proxy"
+      ]
+    },
+    {
+      "id": "810faf",
+      "section": "work",
+      "concept_label": "Jepsen testing",
+      "title": "A database claimed Full ACID; Jepsen found 96 bugs",
+      "url": "https://jepsen.io/analyses/particledb-1.1.4",
+      "summary": "The newest Jepsen report, on a Rust database pitched for AI workloads. Most of the 96 issues needed only one server, one client and no faults. Even after fixes, the default optimistic-concurrency mode still lost committed writes and the strictest mode allowed lost updates. It also shows how the analyst reads marketing against behaviour: a 'formally proven with TLA+' claim with no spec anyone could see, and isolation settings that were silently ignored. Long, so read the summary and the safety section first.",
+      "also": [],
+      "provenance": "#random-eng · Monday",
+      "read_time": "~65 min",
+      "published": "2026-10-31",
+      "undated": false,
+      "concepts": [
+        "jepsen-testing",
+        "lost-update",
+        "formal-verification"
+      ]
+    },
+    {
+      "id": "8106b5",
+      "section": "shipping",
+      "concept_label": "Accessibility-tree agents",
+      "title": "Desktop agents that read the UI tree instead of screenshots",
+      "url": "https://dev.to/madnessbrains_i/agent-desktop-10-observe-act-verify-loops-via-windows-ui-automation-instead-of-screenshot-guessing-52ei",
+      "summary": "Vercel Labs shipped agent-desktop, a CLI that lets any agent drive native apps by walking the operating system's accessibility tree. This walk-through covers the loop: snapshot to JSON with stable element refs, act on a ref, snapshot again to check, with a 'stale ref' error when the UI changed underneath. It also covers the token problem (a full Slack tree is huge, so you fetch a skeleton and drill in) and where it breaks: apps with thin or missing accessibility trees.",
+      "also": [],
+      "provenance": "AlphaSignal · Monday",
+      "read_time": "~5 min",
+      "published": "2026-11-01",
+      "undated": false,
+      "concepts": [
+        "accessibility-tree-agents",
+        "computer-use-agents"
+      ]
+    },
+    {
+      "id": "e32b80",
+      "section": "reading",
+      "concept_label": "Enforcing access at the data boundary",
+      "title": "Meta checks every data access in-process, billions per second",
+      "url": "https://engineering.fb.com/2026/10/27/security/privacylib/",
+      "summary": "Meta's PrivacyLib runs inside the client libraries of hundreds of data systems and checks every read, write and RPC against policy before data moves. The interesting engineering is how they keep it cheap (policies compiled at build time, checks served from in-process caches) and how they roll out a new rule safely: replay real traffic against it first, then ramp the percentage. Close to your RBAC thread: for AI agents, each tool call carries its session context down to the check, so access is blocked even when the agent picks a path nobody anticipated.",
+      "also": [],
+      "provenance": "Meta Engineering · 27 Oct",
+      "read_time": "~20 min",
+      "published": "2026-10-27",
+      "undated": false,
+      "concepts": [
+        "data-access-boundary-enforcement",
+        "purpose-limitation",
+        "identity-propagation"
+      ]
+    },
+    {
+      "id": "f35e15",
+      "section": "foundations",
+      "concept_label": "TLA+ · your gap",
+      "title": "Two crashes, two promotions, and Postgres keeps a phantom write",
+      "url": "https://multigres.com/blog/2026/05/04/tla-pg-rewind",
+      "summary": "The Multigres team at Supabase modelled Postgres failover in TLA+ and the model checker found, in about 7,000 states, a case where pg_rewind silently leaves data on a rejoining standby that the primary never had. You get the whole arc: the eleven-line invariant (a standby's data must be a subset of the primary's), the counterexample, why two independent promotions produce identical timeline files, and the fix, a UUID per promotion. A good one for TLA+ because the spec maps line by line onto real Postgres actions.",
+      "also": [],
+      "provenance": "Gap-filling search · Multigres (2026)",
+      "read_time": "~24 min",
+      "published": "2026-05-07",
+      "undated": false,
+      "concepts": [
+        "tla-plus",
+        "formal-verification",
+        "postgres-failover-timelines"
+      ]
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [
+      "nats"
+    ],
+    "most_met_unrated": "rbac",
+    "learning_requests": [
+      "connector-relays",
+      "oauth-2",
+      "oauth-refresh-tokens",
+      "rbac"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "ok",
+      "newest": "2026-10-30",
+      "note": "Same four bullets: \"Rbac\" (day 15), \"Connector relays\" (day 12), \"Oauth refresh tokens\" and \"oauth 2.0\" (day 5 each). Do and Think boxes ignored"
+    },
+    "slack": {
+      "status": "ok",
+      "newest": "2026-11-02",
+      "note": "Monday 72h window (Fri 30 Oct 17:03 to Mon 2 Nov 17:03 UTC). All 5 core channels read; #engineering and #team-reliability gave the two core work items, #ai-chat, #team-agent and #team-nexus were mostly logistics. Secondary: #random-eng gave the Jepsen item; #ai-tooling, #observability-chat and #database-questions were empty; the rest not skimmed"
+    },
+    "gmail": {
+      "status": "fresh",
+      "newest": "2026-11-02",
+      "note": "AlphaSignal Monday issue (2 Nov, 15:31 UTC). Used the agent-desktop item. Skipped the plan-rename story (product news), the trojanized-extension story (already covered 30 Oct) and the sponsored vector-index item. Levels.fyi not checked"
+    },
+    "meta_engineering": {
+      "status": "ok",
+      "newest": "2026-10-29",
+      "note": "PrivacyLib (27 Oct) hadn't been used yet and is used today. Nothing after JiTTesting (29 Oct)"
+    },
+    "google_research": {
+      "status": "ok",
+      "newest": "2026-10-27",
+      "note": "Nothing after the 27 Oct sleep-framework post"
+    },
+    "google_developers": {
+      "status": "unchecked",
+      "newest": "2026-10-22",
+      "note": "Not checked"
+    },
+    "google_cloud": {
+      "status": "unchecked",
+      "newest": "2026-10-12",
+      "note": "Not checked"
+    },
+    "anthropic_news": {
+      "status": "ok",
+      "newest": "2026-10-28",
+      "note": "Newest is the 28 Oct AI for Science post, nothing engineering-relevant"
+    },
+    "anthropic_engineering": {
+      "status": "unchecked",
+      "newest": "2026-10-13",
+      "note": "Not re-checked; newest known is the 13 Oct source-control post"
+    },
+    "openai": {
+      "status": "ok",
+      "newest": "2026-10-23",
+      "note": "Engineering index newest is still 23 Oct (storage part II, used earlier). Ad-stack post (21 Oct) is outside the 7-day window"
+    },
+    "airbnb": {
+      "status": "unchecked",
+      "newest": "2026-10-13",
+      "note": "Not checked"
+    },
+    "elevenlabs": {
+      "status": "unchecked",
+      "newest": "2026-10-16",
+      "note": "Not checked"
+    },
+    "meta_ai": {
+      "status": "stale",
+      "newest": "2026-07-27",
+      "note": "Carried over, not re-checked"
+    },
+    "monzo": {
+      "status": "stale",
+      "newest": "2026-09-21",
+      "note": "Carried over, not re-checked"
+    },
+    "granola": {
+      "status": "stale",
+      "newest": "2026-09-02",
+      "note": "Carried over, not re-checked"
+    },
+    "ramp": {
+      "status": "stale",
+      "newest": "2026-04-10",
+      "note": "Carried over, not re-checked"
+    },
+    "gap_search": {
+      "status": "ok",
+      "newest": "2026-05-07",
+      "note": "Only one open gap (TLA+). One search found the Multigres pg_rewind write-up, not used before"
+    },
+    "fetch_notes": {
+      "status": "partial",
+      "newest": "2026-11-02",
+      "note": "Every linked piece was opened and checked. The Multigres post was read through a reader mirror; the link points to the original. The pnpm and Smokescreen posts carry no visible date, so they're marked undated. An envelope-encryption item was dropped because only vendor explainers turned up"
+    }
+  },
+  "source_ledger_text": "Learn box: RBAC (day 15), Connector relays (day 12), OAuth 2.0 and OAuth refresh tokens (day 5). Slack (Monday, 72h): all 5 core channels read, with 2 work items from #engineering and #team-reliability, plus 1 from #random-eng. AlphaSignal: today's issue, 1 item used. Meta: PrivacyLib used. Checked, nothing new: Google Research, Anthropic, OpenAI. Not checked: Google Developers and Cloud, Airbnb, ElevenLabs, Anthropic engineering. Stale: Monzo since 21 Sep, Granola since 2 Sep, Meta AI since 27 Jul, Ramp since April. 6 items after Learn, under the usual 8 to 12, and nothing was added to fill the gap."
+}

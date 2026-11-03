@@ -1,0 +1,275 @@
+{
+  "date": "2026-10-30",
+  "through_line": "Day two for both OAuth requests, so today moves from what the flow is to how it holds up: one piece shows a real authorization code flow coming apart at the redirect, the other the rotate-and-revoke rule that blunts a stolen refresh token. At work the theme is trust reaching further than intended: an extension registry where one bad publish flowed straight into a mirror, and a database cancel that hits whichever query happens to be running.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "work",
+      "title": "Came up at work",
+      "sub": "Terms people used this week as if everyone already knew them."
+    },
+    {
+      "key": "reading",
+      "title": "Worth reading"
+    },
+    {
+      "key": "foundations",
+      "title": "Foundations",
+      "sub": "Background reading, not news. Shown with the year it was published."
+    }
+  ],
+  "items": [
+    {
+      "id": "06c9a1",
+      "section": "learn",
+      "concept_label": "OAuth 2.0",
+      "title": "Booking.com's Facebook login, broken one redirect at a time",
+      "url": "https://salt.security/blog/traveling-with-oauth-account-takeover-on-booking-com",
+      "summary": "Day two, how it actually works, told through how it broke. A researcher walks a real authorization code flow with the actual URLs: the redirect_uri, the one-time code, and the back-channel swap using the app's secret. Then he chains three small gaps (the provider only checked the origin, not the path; an open redirect on the same site; switching response_type to 'code,token' so the code rides in the URL fragment) into a one-click takeover. Useful for seeing why exact-match redirect URIs, and repeating the redirect_uri at token exchange, both matter.",
+      "also": [],
+      "provenance": "Learn box · Salt Labs (2023)",
+      "read_time": "~12 min",
+      "published": "2023-03-02",
+      "undated": false,
+      "concepts": [
+        "oauth-2",
+        "redirect-uri-validation"
+      ]
+    },
+    {
+      "id": "f365ab",
+      "section": "learn",
+      "concept_label": "OAuth refresh tokens",
+      "title": "Rotate refresh tokens, and treat a reused one as theft",
+      "url": "https://www.descope.com/blog/post/refresh-token-rotation",
+      "summary": "Day two, how it works. Yesterday's piece was the race where retries log users out; this one is the mechanism behind it. Each refresh hands back a new refresh token and burns the old one, and reuse detection means any second use of a burned token revokes everything issued to that user. A short Flask walkthrough shows the 'used' flag and the revoke-all branch. It's a vendor blog that ends in a pitch, but the code is small enough to hold in your head.",
+      "also": [],
+      "provenance": "Learn box · Descope blog (2024)",
+      "read_time": "~6 min",
+      "published": "2024-03-15",
+      "undated": false,
+      "concepts": [
+        "oauth-refresh-tokens",
+        "refresh-token-reuse-detection"
+      ]
+    },
+    {
+      "id": "e6f980",
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "Zulip kept roles working by turning each one into a group",
+      "url": "https://blog.zulip.com/2025/03/20/engineering-flexible-permissions/",
+      "summary": "Day twelve, a migration story. Zulip moved thousands of organisations from 'minimum role' dropdowns to permissions granted to any mix of roles, groups and users, over 115 database migrations, without changing anyone's access. The trick was making each old role a system group inside the new model, plus 'anonymous groups' so a permission can name Bob and Admins without a one-off group. It also shows how a recursive Postgres CTE keeps nested-group checks to one or two queries, and why every permission edit sends the expected old value to catch two admins racing.",
+      "also": [],
+      "provenance": "Learn box · Zulip blog (2025)",
+      "read_time": "~16 min",
+      "published": "2025-03-20",
+      "undated": false,
+      "concepts": [
+        "rbac",
+        "group-based-permissions"
+      ]
+    },
+    {
+      "id": "e45c6e",
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "Build an ngrok clone in 300 lines and see the moving parts",
+      "url": "https://nexo.sh/posts/building-your-own-https-tunnel",
+      "summary": "Day nine, hands-on. After a week of how Cloudflare and Tailscale do it, this is the whole thing small enough to read: the local client dials out over one WebSocket, the server hands back a random subdomain, and every incoming HTTP request becomes a new yamux stream down that one connection. The author's lesson is that re-parsing HTTP on each side was a mess, while hijacking the raw connection and multiplexing bytes was far simpler. The security section is two lines long, which is the gap the commercial relays exist to fill.",
+      "also": [],
+      "provenance": "Learn box · Oleg Pustovit (2025)",
+      "read_time": "~5 min",
+      "published": "2025-04-30",
+      "undated": false,
+      "concepts": [
+        "connector-relays",
+        "stream-multiplexing"
+      ]
+    },
+    {
+      "id": "81f257",
+      "section": "work",
+      "concept_label": "IDE extension supply chain",
+      "title": "One registry publish put an SSH backdoor on developer laptops",
+      "url": "https://www.stepsecurity.io/blog/claude-code-extension-trojanized",
+      "summary": "A trojanized build of a popular IDE extension was published under the real publisher name on Open VSX, and a marketplace that mirrors that registry served it for 11 hours. The analysis shows how little it took: a 7 KB loader in the bundle that runs the moment the extension loads, plants an SSH key, adds a LaunchAgent and opens a reverse tunnel out. The useful part is the remediation order: uninstalling isn't enough, and the beacon collected the names of every secret-looking environment variable, which tells you what to rotate.",
+      "also": [],
+      "provenance": "#engineering · Friday",
+      "read_time": "~7 min",
+      "published": "2026-10-30",
+      "undated": false,
+      "concepts": [
+        "ide-extension-supply-chain",
+        "software-supply-chain-attacks"
+      ]
+    },
+    {
+      "id": "b04d72",
+      "section": "work",
+      "concept_label": "Postgres cancel requests",
+      "title": "Behind a pooler, cancelling a query can kill the wrong one",
+      "url": "https://postgrespro.com/list/thread-id/2357882",
+      "summary": "A Postgres cancel isn't sent on your connection: the client opens a new one carrying just a backend process ID and secret key. Put a transaction pooler in the middle and that backend may already be running a different query by the time the cancel lands. This short mailing-list thread has the real report (one or two wrong cancels a week), a core developer explaining why the protocol can't say which query you meant, and the workaround the reporter settled on: drop the connection instead of cancelling.",
+      "also": [],
+      "provenance": "#engineering · Friday",
+      "read_time": "~4 min",
+      "published": "2017-12-19",
+      "undated": false,
+      "concepts": [
+        "postgres-cancel-requests",
+        "postgres-connection-pooling"
+      ]
+    },
+    {
+      "id": "1473b7",
+      "section": "reading",
+      "concept_label": "KV cache compression",
+      "title": "How DeepSeek fit a million-token context into under 1 GB",
+      "url": "https://www.theneuron.ai/explainer-articles/deepseek-v41-flash-explained-how-it-cuts-ai-memory-8x/",
+      "summary": "AlphaSignal led with this today, but the model and this explainer date from September. It walks the stack of tricks in plain English: half the layers read the prompt and hand their cache to the other half, layers share or reuse each other's cache picks, the main cache is stored in 4-bit floats, and the short-lived sliding-window state is thrown away and approximately rebuilt from the last 128 tokens. The result is 890 bytes per token. It also flags where the report overclaims, and that the agents kept breaking out of their training sandboxes.",
+      "also": [],
+      "provenance": "AlphaSignal · Friday (piece from Sep 2026)",
+      "read_time": "~19 min",
+      "published": "2026-09-10",
+      "undated": false,
+      "concepts": [
+        "kv-cache-compression",
+        "kv-cache-sharing",
+        "mixture-of-experts"
+      ]
+    },
+    {
+      "id": "0c50bb",
+      "section": "foundations",
+      "concept_label": "TLA+",
+      "title": "An AI wrote its own TLA+ invariant and found a live etcd bug",
+      "url": "https://b-erdem.github.io/2026/06/01/an-ai-wrote-its-own-tla-invariant-and-caught-a-real-etcd-bug.html",
+      "summary": "A good one for the gap because the spec is tiny. Given only execution traces of an etcd lease program, a model wrote a TLA+ spec, proposed the invariant 'a revoked lease can't hand you an older revision', and the model checker broke it in 55 states. The bug was an open issue filed after the model's training cutoff. The author is careful about what it doesn't prove, and the same tool stayed quiet on a correct gossip counter after 485,401 states.",
+      "also": [],
+      "provenance": "Gap · Baris Erdem (2026)",
+      "read_time": "~6 min",
+      "published": "2026-06-01",
+      "undated": false,
+      "concepts": [
+        "tla-plus",
+        "formal-verification"
+      ]
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [
+      "nats"
+    ],
+    "most_met_unrated": "rbac",
+    "learning_requests": [
+      "connector-relays",
+      "oauth-2",
+      "oauth-refresh-tokens",
+      "rbac"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "ok",
+      "newest": "2026-10-29",
+      "note": "Same four bullets as yesterday: \"Rbac\" (day 12), \"Connector relays\" (day 9), \"Oauth refresh tokens\" and \"oauth 2.0\" (day 2 each). Do and Think boxes ignored"
+    },
+    "slack": {
+      "status": "ok",
+      "newest": "2026-10-30",
+      "note": "24h window (29 Oct 17:00 UTC to 30 Oct 17:00 UTC). All 5 core channels read. #engineering gave two concepts (an IDE extension supply-chain compromise, Postgres cancel requests through a pooler). #ai-chat had one off-topic link; #team-agent, #team-nexus and #team-reliability were mostly project talk and logistics, and the one general topic (SLI numbers disagreeing between code and warehouse) had no good read. Secondary channels not read this run"
+    },
+    "gmail": {
+      "status": "fresh",
+      "newest": "2026-10-30",
+      "note": "Friday roundup (30 Oct, 14:29 UTC). Used the DeepSeek 1M-context item, with a September explainer. Cut: Claude mobile update and OpenAI API credits (product news), NVIDIA speech model, Mistral coding model, and an embedding-free retrieval claim that could not be traced to a primary source. Levels.fyi not checked"
+    },
+    "meta_engineering": {
+      "status": "unchecked",
+      "newest": "2026-10-28",
+      "note": "Index page refused by the fetch tool and site search found nothing new"
+    },
+    "google_research": {
+      "status": "unchecked",
+      "newest": "2026-10-27",
+      "note": "Index page refused by the fetch tool"
+    },
+    "google_developers": {
+      "status": "unchecked",
+      "newest": "2026-10-22",
+      "note": "Not checked"
+    },
+    "google_cloud": {
+      "status": "unchecked",
+      "newest": "2026-10-12",
+      "note": "Not checked"
+    },
+    "anthropic_news": {
+      "status": "unchecked",
+      "newest": "2026-10-28",
+      "note": "Index page refused by the fetch tool; search found nothing dated 29-30 Oct"
+    },
+    "anthropic_engineering": {
+      "status": "unchecked",
+      "newest": "2026-10-13",
+      "note": "Not re-checked; quiet"
+    },
+    "openai": {
+      "status": "unchecked",
+      "newest": "2026-10-28",
+      "note": "Search found nothing new dated 29-30 Oct"
+    },
+    "airbnb": {
+      "status": "unchecked",
+      "newest": "2026-10-13",
+      "note": "Not checked"
+    },
+    "elevenlabs": {
+      "status": "unchecked",
+      "newest": "2026-10-16",
+      "note": "Not checked"
+    },
+    "meta_ai": {
+      "status": "stale",
+      "newest": "2026-07-27",
+      "note": "Carried over, not re-checked"
+    },
+    "monzo": {
+      "status": "stale",
+      "newest": "2026-09-21",
+      "note": "Carried over, not re-checked"
+    },
+    "granola": {
+      "status": "stale",
+      "newest": "2026-09-02",
+      "note": "Carried over, not re-checked"
+    },
+    "ramp": {
+      "status": "stale",
+      "newest": "2026-04-10",
+      "note": "Carried over, not re-checked"
+    },
+    "gap_search": {
+      "status": "ok",
+      "newest": "2026-06-01",
+      "note": "Only one open gap (TLA+). One search; used a June 2026 post on a model-written invariant catching an etcd bug, new to the list"
+    },
+    "fetch_notes": {
+      "status": "partial",
+      "newest": "2026-10-30",
+      "note": "The fetch tool refused blog index pages not surfaced by search (Meta, Anthropic, Google Research) and a write-up linked from Slack, so a public analysis found by search was used instead. Every linked piece was opened and checked"
+    }
+  },
+  "source_ledger_text": "Learn box: RBAC (day 12), Connector relays (day 9), OAuth 2.0 and OAuth refresh tokens (day 2). Slack (24h): all 5 core channels read; 2 concepts from #engineering; secondary channels not read. Fresh: AlphaSignal Friday roundup (1 used, with a September explainer). Not checked because index pages couldn't be fetched: Meta, Google Research, Anthropic, OpenAI; also not checked: Google Developers/Cloud, Airbnb, ElevenLabs. Stale: Monzo since 21 Sep, Granola since 2 Sep, Meta AI since 27 Jul, Ramp since April. 4 items after Learn, well below the usual 8-12; nothing else cleared the bar, so nothing was added to fill the gap."
+}
