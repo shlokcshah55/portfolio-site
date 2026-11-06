@@ -1,0 +1,344 @@
+{
+  "date": "2026-11-06",
+  "through_line": "Today's refresh-token read and a browser launch make the same point: a token anyone can copy is only as safe as every log, proxy and laptop it passes through. DPoP ties an OAuth token to a key the client never shares, and Device Bound Session Credentials do the same for browser cookies with a key held in hardware. In both cases a stolen copy is useless without the key.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "work",
+      "title": "Came up at work",
+      "sub": "Terms people used this week as if everyone already knew them."
+    },
+    {
+      "key": "shipping",
+      "title": "Shipping now",
+      "sub": "Released in the last few days."
+    },
+    {
+      "key": "foundations",
+      "title": "Foundations",
+      "sub": "Background reading, not news. Shown with the year it was published."
+    }
+  ],
+  "items": [
+    {
+      "id": "f33a31",
+      "section": "learn",
+      "concept_label": "OAuth refresh tokens",
+      "title": "Make a stolen refresh token useless: DPoP, acted out",
+      "url": "https://duendesoftware.com/blog/proof-of-possession-a-dpop-seance",
+      "summary": "Day nine, the hands-on angle: after a week on how refresh tokens leak, this shows the fix at wire level. The client signs a fresh proof for every request with a private key that never leaves it, the server burns that key's thumbprint into the token's cnf.jkt claim, and an attacker holding only the token can't produce a matching proof. It also flags the gap that remains: a proof replayed while still fresh is only caught if the server remembers each jti.",
+      "also": [],
+      "provenance": "Learn box · Duende (2026)",
+      "read_time": "~4 min",
+      "published": "2026-10-26",
+      "undated": false,
+      "concepts": [
+        "oauth-refresh-tokens",
+        "dpop"
+      ]
+    },
+    {
+      "id": "5dd868",
+      "section": "learn",
+      "concept_label": "OAuth 2.0",
+      "title": "One-click account takeover by bending the OAuth dance",
+      "url": "https://labs.detectify.com/writeups/account-hijacking-using-dirty-dancing-in-sign-in-oauth-flows/",
+      "summary": "Day nine, the how-it-fails angle. A researcher walks through three real sign-in flows he broke by deliberately putting OAuth into a state it doesn't expect: swapping response types and modes, carrying his own valid state into a victim's login, then fishing the victim's code out of an error page or a leaky postMessage listener. The lesson is that once codes and tokens travel in URLs, every page that can read a URL becomes part of your security boundary. Long, so read it in two sittings.",
+      "also": [],
+      "provenance": "Learn box · Detectify Labs (2022)",
+      "read_time": "~35 min",
+      "published": "2022-07-06",
+      "undated": false,
+      "concepts": [
+        "oauth-2",
+        "redirect-uri-validation",
+        "oauth-response-modes"
+      ]
+    },
+    {
+      "id": "facc04",
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "Figma rewrote permissions as data, not if-statements",
+      "url": "https://www.figma.com/blog/how-we-rolled-out-our-own-permissions-dsl-at-figma/",
+      "summary": "Day eighteen, the build-it-yourself angle. Figma's single has_access? function had grown boolean flags and was about a fifth of database load, so they split every rule into small allow/deny policies written as JSON-serialisable expressions, with deny overriding allow. Because policies are data, one evaluator runs in Ruby, TypeScript and Go, a loader fetches only the tables a rule needs (halving evaluation time), and a linter catches rules like comparing two fields that are both null.",
+      "also": [],
+      "provenance": "Learn box · Figma (undated; the work began in 2021)",
+      "read_time": "~20 min",
+      "published": null,
+      "undated": true,
+      "concepts": [
+        "rbac",
+        "policy-as-code",
+        "deny-overrides"
+      ]
+    },
+    {
+      "id": "75ae3d",
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "Reaching into a customer network without a VPN",
+      "url": "https://inlets.dev/blog/2022/08/03/accessing-customer-services.html",
+      "summary": "Day sixteen, the hands-on angle. A tunnel author sets out the options a SaaS has for reaching a database inside a customer's network (build your own agent, run VPNs, or tunnels) and then builds the third: one isolated tunnel per customer service. Only the authenticated control plane is public, and the data plane stays private inside your own cluster. That 'split plane' is the core shape of a connector relay.",
+      "also": [],
+      "provenance": "Learn box · inlets (2022)",
+      "read_time": "~7 min",
+      "published": "2022-08-03",
+      "undated": false,
+      "concepts": [
+        "connector-relays",
+        "reverse-tunnels",
+        "split-plane-tunnels"
+      ]
+    },
+    {
+      "id": "875c6a",
+      "section": "learn",
+      "concept_label": "Backtest",
+      "title": "GitHub ran old and new merge code side by side in production",
+      "url": "https://github.blog/engineering/engineering-principles/move-fast/",
+      "summary": "Day four, the real-world story. To replace the code behind GitHub's merge button, the team ran the new libgit2 path next to the old one on live traffic. They compared results, logged every mismatch and served users only the old answer until the two agreed. Most mismatches turned out to be the old code timing out, and the rest were timestamp differences. It's the same compare-before-you-switch idea as backtesting, run forwards on live traffic.",
+      "also": [],
+      "provenance": "Learn box · GitHub (2015)",
+      "read_time": "~19 min",
+      "published": "2015-12-15",
+      "undated": false,
+      "concepts": [
+        "backtesting",
+        "shadow-traffic",
+        "parallel-run"
+      ]
+    },
+    {
+      "id": "9b01ae",
+      "section": "work",
+      "concept_label": "Pooler session state",
+      "title": "Why poolers break SET, and how one proxy tracks it",
+      "url": "https://pgdog.dev/blog/why-yet-another-connection-pooler",
+      "summary": "The author of PgDog explains the leaky abstraction in transaction-mode pooling: a SET from one client can leak onto another's server connection, which in the worst case quietly breaks row-level security. PgDog parses each SET, stores it on the client side of the proxy, and replays it with pipelining before that client's next query. It also proxies LISTEN/NOTIFY and runs multithreaded instead of one process per core.",
+      "also": [],
+      "provenance": "#engineering · Thursday",
+      "read_time": "~5 min",
+      "published": "2026-07-06",
+      "undated": false,
+      "concepts": [
+        "postgres-connection-pooling",
+        "pooler-session-state"
+      ]
+    },
+    {
+      "id": "d5f1ca",
+      "section": "work",
+      "concept_label": "Timeout tuning",
+      "title": "Pick timeouts from the downstream p99.9, not a round number",
+      "url": "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter",
+      "summary": "Marc Brooker's rule: decide what share of false timeouts you'll accept (say 0.1%), then set the timeout at the matching percentile of the dependency's real latency. Also in the piece: a 20 ms timeout that only fired after deploys because it included the TLS handshake, retries at five layers multiplying load 243x, and why a retry token bucket beats a circuit breaker.",
+      "also": [],
+      "provenance": "#team-nexus · Thursday",
+      "read_time": "~11 min",
+      "published": "2019-12-05",
+      "undated": false,
+      "concepts": [
+        "timeout-tuning",
+        "retry-amplification"
+      ]
+    },
+    {
+      "id": "505afe",
+      "section": "work",
+      "concept_label": "AI R&D acceleration",
+      "title": "An outside lab measured how much AI speeds up AI research",
+      "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/",
+      "summary": "METR spent 11 weeks with internal data and concludes capability on well-specified tasks is likely improving about 2x faster than in March 2024 to October 2025, with a plausible range of 1.3x to 3x. They attribute roughly 80% of that speed-up to AI tools rather than more compute, and found no clear bottleneck in the next year. The redaction note at the top, which explains what evidence they could not show, is worth reading too. The opening summary takes about 10 minutes; the full report is much longer.",
+      "also": [
+        {
+          "title": "Simon Willison on OpenAI's own account of research acceleration (Sep 2026)",
+          "url": "https://simonwillison.net/2026/Sep/6/research-acceleration-the-view-inside-openai/"
+        }
+      ],
+      "provenance": "#ai-chat · Thursday · also AlphaSignal",
+      "read_time": "~10 min (summary)",
+      "published": "2026-11-05",
+      "undated": false,
+      "concepts": [
+        "ai-rd-acceleration"
+      ]
+    },
+    {
+      "id": "c9b593",
+      "section": "shipping",
+      "concept_label": "AI exploit development",
+      "title": "A security model that writes exploits, and how it stays in scope",
+      "url": "https://www.helpnetsecurity.com/2026/11/06/openai-gpt-6-cyber-released/",
+      "summary": "OpenAI's GPT-6 Cyber reportedly found 81 high-severity Firefox bugs and produced working exploits for 948 Linux kernel bugs. It scored 48.5% on ExploitGym, up from 32.1% for the previous version. The detail worth noticing is the honeypot test: an out-of-scope service is placed next to the target, and the model left it alone 99.93% of the time without safety prompts. Access is limited to vetted Daybreak Red customers.",
+      "also": [
+        {
+          "title": "OpenAI: GPT-6 Cyber announcement",
+          "url": "https://openai.com/index/introducing-gpt-6-cyber/"
+        }
+      ],
+      "provenance": "AlphaSignal · Friday · also #ai-chat",
+      "read_time": "~3 min",
+      "published": "2026-11-06",
+      "undated": false,
+      "concepts": [
+        "ai-vulnerability-discovery",
+        "exploit-scope-adherence"
+      ]
+    },
+    {
+      "id": "a2de14",
+      "section": "shipping",
+      "concept_label": "Device-bound sessions",
+      "title": "Session cookies tied to a hardware key: DPoP for browsers",
+      "url": "https://www.helpnetsecurity.com/2026/11/05/vercel-security-review-session-hijacking/",
+      "summary": "Vercel is rolling out Device Bound Session Credentials. The browser keeps a private key in the TPM or Secure Enclave, and the server issues short-lived cookies that can only be renewed by proving the device holds that key, so a cookie stolen by infostealer malware expires within minutes. Vercel's CTO says OAuth apps were the awkward edge cases, and that DPoP for their CLI is next. It's today's refresh-token idea, applied to browsers.",
+      "also": [],
+      "provenance": "Help Net Security · Thursday",
+      "read_time": "~4 min",
+      "published": "2026-11-05",
+      "undated": false,
+      "concepts": [
+        "device-bound-session-credentials",
+        "dpop"
+      ]
+    },
+    {
+      "id": "f5483c",
+      "section": "foundations",
+      "concept_label": "TLA+ · your gap",
+      "title": "Where an LLM helps you write TLA+, and where it misleads",
+      "url": "https://buttondown.com/hillelwayne/archive/ai-is-a-gamechanger-for-tla-users",
+      "summary": "Hillel Wayne tries an LLM as a TLA+ assistant. It's good at the parts that stop beginners: fixing syntax, explaining a 20-step error trace, and writing the tedious UNCHANGED clauses. It's bad at the strategic parts. Asked to fix a race, it would declare races allowed or assume them away, which makes the spec pass and teach you nothing. A useful guide to which parts of TLA+ you still need to understand yourself.",
+      "also": [],
+      "provenance": "Gap · Computer Things (2025)",
+      "read_time": "~8 min",
+      "published": "2025-06-05",
+      "undated": false,
+      "concepts": [
+        "tla-plus"
+      ]
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [
+      "nats"
+    ],
+    "most_met_unrated": "formal-verification",
+    "learning_requests": [
+      "backtesting",
+      "connector-relays",
+      "oauth-2",
+      "oauth-refresh-tokens",
+      "rbac"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "ok",
+      "newest": "2026-11-02",
+      "note": "Same five bullets: Rbac (day 18), Connector relays (day 16), Oauth refresh tokens and oauth 2.0 (day 9), Backtest (day 4). Do and Think boxes ignored"
+    },
+    "slack": {
+      "status": "ok",
+      "newest": "2026-11-06",
+      "note": "Widened to about 35h (from Thu 5 Nov 06:00 UTC) because no brief ran on 5 Nov. All 5 core channels read. #engineering gave the pooler item (a pooler rollout); #team-nexus gave the timeout item (a timeout resized from real latency data); #ai-chat gave the METR assessment and the GPT-6 Cyber link. #engineering also mentioned moving integration credentials to one store, but no narrative read was found, so it was skipped. #team-agent and #team-reliability were logistics. Secondary: #ai-tooling, #database-questions and #observability-chat were empty; #random-eng had one link to an OpenSSH bug site (one mention, so skipped). Other secondary channels were not skimmed"
+    },
+    "gmail": {
+      "status": "fresh",
+      "newest": "2026-11-06",
+      "note": "AlphaSignal Thursday (5 Nov) and Friday (6 Nov) issues read. Used: GPT-6 Cyber and the METR assessment. Skipped: Claude Code subagent cost cut, Images 2.6 and Kimi K3.1 weights (no substantive read found), vault-protein work (AI for science, low topic weight). Levels.fyi not checked"
+    },
+    "meta_engineering": {
+      "status": "ok",
+      "newest": "2026-11-03",
+      "note": "Nothing newer than F3 Lightning (3 Nov), which was used on 4 Nov"
+    },
+    "google_research": {
+      "status": "ok",
+      "newest": "2026-11-05",
+      "note": "Wearable hypertension (5 Nov) and Agile Deliberation (4 Nov) found by search; health and policy-labelling topics, not used"
+    },
+    "google_developers": {
+      "status": "unchecked",
+      "newest": "2026-10-22",
+      "note": "Not checked"
+    },
+    "google_cloud": {
+      "status": "unchecked",
+      "newest": "2026-10-12",
+      "note": "Not checked"
+    },
+    "anthropic_news": {
+      "status": "partial",
+      "newest": "2026-11-05",
+      "note": "Newsroom could not be fetched directly. Search found the economics model and the how-scientists-use-Claude report (5 Nov) and vault particles (4 Nov); none used"
+    },
+    "anthropic_engineering": {
+      "status": "ok",
+      "newest": "2026-10-13",
+      "note": "Newest is still the source-control post (13 Oct)"
+    },
+    "openai": {
+      "status": "ok",
+      "newest": "2026-11-05",
+      "note": "GPT-6 Cyber (5 Nov) used as a Shipping item via Help Net Security. The 4 Nov Linux-kernel privilege-escalation post could not be found by search, so it was not linked"
+    },
+    "airbnb": {
+      "status": "ok",
+      "newest": "2026-10-13",
+      "note": "Search shows nothing newer than a mid-October Medium post"
+    },
+    "elevenlabs": {
+      "status": "unchecked",
+      "newest": "2026-10-16",
+      "note": "Not checked"
+    },
+    "meta_ai": {
+      "status": "stale",
+      "newest": "2026-07-27",
+      "note": "Carried over, not re-checked"
+    },
+    "monzo": {
+      "status": "stale",
+      "newest": "2026-09-21",
+      "note": "Carried over, not re-checked"
+    },
+    "granola": {
+      "status": "stale",
+      "newest": "2026-09-02",
+      "note": "Carried over, not re-checked"
+    },
+    "ramp": {
+      "status": "stale",
+      "newest": "2026-04-10",
+      "note": "Carried over, not re-checked"
+    },
+    "help_net_security": {
+      "status": "ok",
+      "newest": "2026-11-06",
+      "note": "Not a regular source. Found while checking the GPT-6 Cyber story; its Vercel DBSC piece (5 Nov) was used"
+    },
+    "gap_search": {
+      "status": "ok",
+      "newest": "2025-06-05",
+      "note": "One open gap (TLA+). One search; Hillel Wayne on LLMs as a TLA+ assistant had not been linked before"
+    },
+    "fetch_notes": {
+      "status": "ok",
+      "newest": "2026-11-06",
+      "note": "Every main link was opened and checked, except the OpenAI GPT-6 Cyber page, which returned an empty JS shell (it is an extra link only). The Simon Willison extra link came from search and was not opened. The METR report and the Detectify write-up are long; read times reflect that. The Figma post shows no date"
+    }
+  },
+  "source_ledger_text": "Learn box: same five topics; RBAC is on day 18, Connector relays day 16, both OAuth topics day 9, Backtest day 4. Slack: window widened to ~35h because no brief ran yesterday; all 5 core channels read, 3 items. AlphaSignal: Thursday and Friday issues read, GPT-6 Cyber and METR used. Nothing new in the window from Meta, Airbnb or Anthropic engineering; Google Research and Anthropic news had posts, none used. Not checked: Google Developers and Cloud, ElevenLabs. Stale: Monzo since 21 Sep, Granola since 2 Sep, Meta AI since 27 Jul, Ramp since April. 6 items after Learn and no Worth reading section, below the usual 8 to 12; nothing added to fill the gap. The 4 Nov brief was written but never committed; it goes in with today's commit."
+}
