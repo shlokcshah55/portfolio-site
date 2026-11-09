@@ -1,0 +1,233 @@
+{
+  "date": "2026-11-07",
+  "through_line": "A quiet Saturday: nothing at work and no fresh news worth reading. Today is the five things you asked to learn, plus one essay that puts three weeks of TLA+ reading in context.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "foundations",
+      "title": "Foundations",
+      "sub": "Background reading, not news. Shown with the year it was published."
+    }
+  ],
+  "items": [
+    {
+      "id": "8418e2",
+      "section": "learn",
+      "concept_label": "OAuth refresh tokens",
+      "title": "Why Google quietly kills your refresh tokens",
+      "url": "https://nango.dev/blog/google-oauth-invalid-grant-token-has-been-expired-or-revoked",
+      "summary": "Day ten, back to how it fails, this time for one big provider. Google answers a refresh with invalid_grant for at least six documented reasons: an app left in Testing mode loses tokens after exactly seven days, a token unused for six months dies, a password reset kills Gmail-scoped tokens, and once a user holds 100 live tokens for one client the oldest is silently dropped. The author's yardstick is useful on its own: about 1% of tokens revoked per month is normal, and a revoked token can never be revived, only re-consented.",
+      "also": [],
+      "provenance": "Learn box · Nango (2026)",
+      "read_time": "~4 min",
+      "published": "2026-04-01",
+      "undated": false,
+      "concepts": [
+        "oauth-refresh-tokens",
+        "invalid-grant"
+      ]
+    },
+    {
+      "id": "04c774",
+      "section": "learn",
+      "concept_label": "OAuth 2.0",
+      "title": "OAuth hands out permission, not proof of who you are",
+      "url": "https://www.scottbrady.io/oauth/oauth-is-not-authentication",
+      "summary": "Day ten, an opinionated step back. A short, blunt essay on the most common OAuth misuse: treating an access token as a login. The token is addressed to the API, not your app; it represents permissions a user delegated, not the user; it may have no user behind it at all; and your app can't tell whether it was pasted in from someone else's flow. The fix it argues for is OpenID Connect, whose ID token is the piece actually built to say who signed in.",
+      "also": [],
+      "provenance": "Learn box · Scott Brady (2018)",
+      "read_time": "~4 min",
+      "published": "2018-04-24",
+      "undated": false,
+      "concepts": [
+        "oauth-2",
+        "openid-connect"
+      ]
+    },
+    {
+      "id": "abbb84",
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "Making the UI obey custom roles across a huge app",
+      "url": "https://medium.com/kustomerengineering/frontend-engineers-checklist-for-implementing-rbac-in-an-enterprise-saas-application-c9c24b0ac6ab",
+      "summary": "Day nineteen, the hands-on angle from the side most RBAC posts skip: the frontend. A support-software team moved from fixed roles to custom role groups over six months, kept old role strings working beside a new resource.action naming scheme, merged roles granted directly and through teams, and pushed role changes to open browsers over sockets. Two practical lessons stand out: test the app as a user with no roles at all, and split 'Unauthorized' errors by endpoint so each team sees the access checks it missed.",
+      "also": [],
+      "provenance": "Learn box · Kustomer Engineering (2020)",
+      "read_time": "~14 min",
+      "published": "2020-11-17",
+      "undated": false,
+      "concepts": [
+        "rbac",
+        "frontend-permission-gating"
+      ]
+    },
+    {
+      "id": "fe1785",
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "Tunnel plus PrivateLink: reaching one private service, not a network",
+      "url": "https://livekit.com/blog/introducing-private-links-on-livekit",
+      "summary": "Day seventeen, a design comparison. A hosted-agent platform explains how it reaches a customer's private database: an encrypted WireGuard tunnel to a gateway it runs in the customer's cloud region, then AWS PrivateLink or Azure Private Link for the last hop into the customer's network. It sets that against IP allowlisting (the service stays public and the IP lists drift) and VPC peering (routes both ways, far more access than one service needs). It's a product launch, but the trade-off table is the useful part.",
+      "also": [],
+      "provenance": "Learn box · LiveKit (2026)",
+      "read_time": "~6 min",
+      "published": "2026-09-22",
+      "undated": false,
+      "concepts": [
+        "connector-relays",
+        "aws-privatelink"
+      ]
+    },
+    {
+      "id": "0384dd",
+      "section": "learn",
+      "concept_label": "Backtest",
+      "title": "How incident.io turns a backtest score into a fix",
+      "url": "https://ai.engineer/talks/L2r6vLlLgs8-lawrence-jones-fighting-ai-ai",
+      "summary": "Day five, how it's used where you work. An edited write-up of a conference talk on debugging AI investigations. A backtest re-runs a batch of investigations against past incidents and yields one accuracy number, which can't say why it moved. So the batch is exported as files, about 25 coding-agent runs each analyse one investigation, their findings are clustered into recurring failure types, and each cluster is traced to a prompt and fixed with a failing-then-passing eval. The talk shows a merged pull request as the end of that loop.",
+      "also": [],
+      "provenance": "Learn box · AI Engineer Europe talk write-up (2026)",
+      "read_time": "~12 min",
+      "published": null,
+      "undated": true,
+      "concepts": [
+        "backtesting",
+        "agent-evaluation"
+      ]
+    },
+    {
+      "id": "e968d4",
+      "section": "foundations",
+      "concept_label": "TLA+ · your gap",
+      "title": "Why almost nobody uses formal methods, and where TLA+ fits",
+      "url": "https://www.hillelwayne.com/post/why-dont-people-use-formal-methods/",
+      "summary": "The map you've been missing behind three weeks of TLA+ pieces. Hillel Wayne separates proving code correct (so hard that one well-known verified project managed about four lines a day) from checking a design, where a model checker brute-forces every interleaving and hands you a counterexample, like the 35-step bugs AWS found. The barrier to design checking, he argues, is cultural, not technical: engineers distrust anything that isn't code. Long, so read it in two sittings.",
+      "also": [],
+      "provenance": "Gap · Hillel Wayne (2019)",
+      "read_time": "~22 min",
+      "published": "2019-01-21",
+      "undated": false,
+      "concepts": [
+        "tla-plus",
+        "formal-verification",
+        "model-checking"
+      ]
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [
+      "nats"
+    ],
+    "most_met_unrated": "formal-verification",
+    "learning_requests": [
+      "backtesting",
+      "connector-relays",
+      "oauth-2",
+      "oauth-refresh-tokens",
+      "rbac"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "fresh",
+      "newest": "2026-11-02",
+      "note": "Read-only fetch. Same five topics: RBAC, connector relays, OAuth refresh tokens, OAuth 2.0, backtest. Page last edited 2 Nov."
+    },
+    "slack": {
+      "status": "quiet",
+      "newest": "2026-11-07",
+      "note": "Window from Fri 6 Nov 13:00 UTC. All 5 core channels read: #ai-chat and #engineering had no messages; #team-agent, #team-nexus and #team-reliability had only reminders and a hand-off request. Secondary skimmed: #ai-tooling, #random-eng, #observability-chat and #database-questions were empty; the rest were not skimmed. No terms to lift."
+    },
+    "gmail": {
+      "status": "fresh",
+      "newest": "2026-11-06",
+      "note": "Only the 6 Nov AlphaSignal issue in the last 2 days, already used in yesterday's brief. No Saturday issue had arrived by 17:00 UTC. Levels.fyi not checked."
+    },
+    "meta_engineering": {
+      "status": "ok",
+      "newest": "2026-11-03",
+      "note": "Search found nothing newer than F3 Lightning (3 Nov), used on 4 Nov."
+    },
+    "google_research": {
+      "status": "ok",
+      "newest": "2026-11-05",
+      "note": "Not re-checked; carried from 6 Nov (nothing on-topic)."
+    },
+    "google_developers": {
+      "status": "unchecked",
+      "newest": "2026-10-22",
+      "note": "Not checked"
+    },
+    "google_cloud": {
+      "status": "unchecked",
+      "newest": "2026-10-12",
+      "note": "Not checked"
+    },
+    "anthropic_news": {
+      "status": "partial",
+      "newest": "2026-11-05",
+      "note": "Search turned up only IPO coverage, no new posts since 5 Nov."
+    },
+    "anthropic_engineering": {
+      "status": "ok",
+      "newest": "2026-10-13",
+      "note": "Carried over; newest is still the source-control post."
+    },
+    "openai": {
+      "status": "ok",
+      "newest": "2026-11-05",
+      "note": "Searched for the kernel privilege-escalation post flagged yesterday. The only coverage found is about July-August events, so not shown as news."
+    },
+    "airbnb": {
+      "status": "ok",
+      "newest": "2026-10-13",
+      "note": "Carried over, not re-checked"
+    },
+    "elevenlabs": {
+      "status": "unchecked",
+      "newest": "2026-10-16",
+      "note": "Not checked"
+    },
+    "meta_ai": {
+      "status": "stale",
+      "newest": "2026-07-27",
+      "note": "Carried over, not re-checked"
+    },
+    "monzo": {
+      "status": "stale",
+      "newest": "2026-09-21",
+      "note": "Carried over, not re-checked"
+    },
+    "granola": {
+      "status": "stale",
+      "newest": "2026-09-02",
+      "note": "Carried over, not re-checked"
+    },
+    "ramp": {
+      "status": "stale",
+      "newest": "2026-04-10",
+      "note": "Carried over, not re-checked"
+    },
+    "simon_willison": {
+      "status": "ok",
+      "newest": "2026-11-02",
+      "note": "Search showed nothing newer than 2 Nov."
+    },
+    "gap_search": {
+      "status": "ok",
+      "newest": "2019-01-21",
+      "note": "Only one gap (TLA+). Picked Hillel Wayne's 2019 overview essay. A first pick for RBAC (Infisical folder access) was dropped because it ran as a secondary link on 19 Oct."
+    }
+  },
+  "source_ledger_text": "Learn box: same five topics; RBAC is on day 19, connector relays day 17, both OAuth topics day 10, backtest day 5. Slack: a quiet Friday afternoon and Saturday; all 5 core channels read, nothing worth lifting. AlphaSignal: no issue since the 6 Nov one used yesterday. Meta, Anthropic, OpenAI and Simon Willison had nothing new in the window. Not checked: Google Developers and Cloud, ElevenLabs, Google Research, Airbnb. Stale: Monzo, Granola, Meta AI, Ramp. So today is the Learn section plus one Foundations read, with nothing added to make up numbers."
+}

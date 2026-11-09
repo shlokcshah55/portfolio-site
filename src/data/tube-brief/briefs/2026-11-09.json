@@ -1,0 +1,299 @@
+{
+ "date": "2026-11-09",
+ "through_line": "A Monday with one thread running through it: systems that look fine from the inside while failing at the edge. A backtest that peeked at the future, a tunnel the provider called fixed while customers were still down, an app that read the token too early and logged people out, and a garbage collector that only a model checker caught deleting live data.",
+ "sections": [
+  {
+   "key": "learn",
+   "title": "You asked to learn",
+   "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+  },
+  {
+   "key": "work",
+   "title": "Came up at work",
+   "sub": "Terms people used this week as if everyone already knew them."
+  },
+  {
+   "key": "shipping",
+   "title": "Shipping now",
+   "sub": "Released in the last few days."
+  },
+  {
+   "key": "foundations",
+   "title": "Foundations",
+   "sub": "Background reading, not news. Shown with the year it was published."
+  }
+ ],
+ "items": [
+  {
+   "id": "d30375",
+   "section": "learn",
+   "concept_label": "Backtest",
+   "title": "How backtests lie: lessons from the people who lose money to them",
+   "url": "https://robotwealth.com/backtesting-bias-feels-good-until-you-blow-up/",
+   "summary": "Day six, and a sideways step into where the word comes from: quant trading, where a lying backtest costs real money. Kris Longmore walks through three traps with a worked curve-fitting example: look-ahead bias (using a value you couldn't have known at decision time, like the day's close for an intraday trade), overfitting (the best in-sample model was the worst out of sample), and selection bias from keeping only the variant that won. Each maps straight onto replaying past incidents against an AI system.",
+   "also": [],
+   "provenance": "Learn box · Robot Wealth (2019)",
+   "read_time": "~10 min",
+   "published": "2019-05-15",
+   "undated": false,
+   "concepts": [
+    "backtesting",
+    "lookahead-bias",
+    "data-mining-bias"
+   ]
+  },
+  {
+   "id": "3374b5",
+   "section": "learn",
+   "concept_label": "RBAC",
+   "title": "The day RBAC stops scaling: role explosion",
+   "url": "https://workos.com/blog/rbac-role-explosion-what-comes-after",
+   "summary": "Day twenty, on how it fails as a product grows. The tell is typing a resource id into a role name: editor-of-project-x. Once each customer defines roles per resource, the roles table heads toward a million rows at 1,000 customers. The fix is to make resources first-class and let one role assigned high in a hierarchy flow down, and to migrate by running old and new checks side by side in shadow mode. Every disagreement is a bug found early. It's a vendor post, but the argument stands without the product.",
+   "also": [],
+   "provenance": "Learn box · WorkOS (2026)",
+   "read_time": "~7 min",
+   "published": "2026-08-06",
+   "undated": false,
+   "concepts": [
+    "rbac",
+    "role-explosion",
+    "rebac"
+   ]
+  },
+  {
+   "id": "115a3b",
+   "section": "learn",
+   "concept_label": "OAuth 2.0",
+   "title": "nOAuth: logging in as anyone by changing an email field",
+   "url": "https://www.descope.com/blog/post/noauth",
+   "summary": "Day eleven, a real-world failure that follows on from Saturday's 'OAuth is not authentication'. In Azure AD the email claim was editable and unverified, so an attacker set their own tenant's email to the victim's address, clicked 'Log in with Microsoft', and any app that keyed users on email (or merged accounts by email) handed over the account. The fix is one line of principle: identify users by the immutable sub (or tenant plus object id), never by email. The disclosure timeline shows how many big apps got this wrong.",
+   "also": [],
+   "provenance": "Learn box · Descope (2023)",
+   "read_time": "~8 min",
+   "published": "2023-06-20",
+   "undated": false,
+   "concepts": [
+    "oauth-2",
+    "openid-connect",
+    "mutable-identity-claims"
+   ]
+  },
+  {
+   "id": "0521c7",
+   "section": "learn",
+   "concept_label": "OAuth refresh tokens",
+   "title": "Why iOS kept logging users out: tokens the app could not read",
+   "url": "https://cur.at/moUsl8e?m=web",
+   "summary": "Day eleven, on the client side of the arc: where long-lived tokens are stored and how storage alone can end a session. Cookpad's users were logged out after iOS 15 shipped. The cause was the OS pre-warming the app up to 25 minutes before the user tapped it, while the phone was still locked, so the Keychain read failed with errSecInteractionNotAllowed and the app treated 'can't read the token' as 'no token'. Two lessons: wait for protected data before reading credentials, and never collapse a read error into a logout.",
+   "also": [],
+   "provenance": "Learn box · Cookpad Source Diving (2021)",
+   "read_time": "~7 min",
+   "published": "2021-11-25",
+   "undated": false,
+   "concepts": [
+    "oauth-refresh-tokens",
+    "client-token-storage"
+   ]
+  },
+  {
+   "id": "7bb8cd",
+   "section": "learn",
+   "concept_label": "Connector relays",
+   "title": "Tunnel fixed, customers still down: the connector restart gap",
+   "url": "https://btw.media/en/cloudflare-tunnel-provider-recovery-connector-restart",
+   "summary": "Day eighteen, on how relays fail at the customer edge. During a nearly three-hour Cloudflare Tunnel incident in July, the provider fixed its side, but the closing advice was for affected customers to restart their cloudflared connectors. The piece separates 'service restored' from 'access restored' and argues for checks from the user side: connector counts, private DNS, reachability from more than one site, and staged restarts so you never bounce every connector at once.",
+   "also": [],
+   "provenance": "Learn box · BTW Media (2026)",
+   "read_time": "~5 min",
+   "published": "2026-07-29",
+   "undated": false,
+   "concepts": [
+    "connector-relays",
+    "end-to-end-reachability-probes"
+   ]
+  },
+  {
+   "id": "ff9af8",
+   "section": "work",
+   "concept_label": "Durable execution · payload privacy",
+   "title": "Keeping sensitive data out of your workflow engine's history",
+   "url": "https://www.bitovi.com/blog/is-temporal-cloud-safe-for-sensitive-data-an-architecture-guide",
+   "summary": "When you move a job onto a durable-execution engine, every input and result is written to its event history, so what goes in those events matters. This short piece sets out the two standard answers. Pass by reference: the history holds only a pointer to data in your own encrypted store, also known as the claim-check pattern. Or encrypt payloads with a codec whose keys stay with your workers, so the orchestrator only sees ciphertext. Worth knowing: search attributes are never encrypted.",
+   "also": [],
+   "provenance": "#team-reliability · Monday",
+   "read_time": "~4 min",
+   "published": "2026-04-24",
+   "undated": false,
+   "concepts": [
+    "durable-execution",
+    "workflow-payload-encryption",
+    "claim-check-pattern"
+   ]
+  },
+  {
+   "id": "594105",
+   "section": "shipping",
+   "concept_label": "Agent memory",
+   "title": "How Claude decides what to remember, and fixes it while \"dreaming\"",
+   "url": "https://www.anthropic.com/research/components-of-agent-memory",
+   "summary": "Anthropic sets out a memory hierarchy: transcripts, notes, wikis, then a small injected layer. Offline 'dreaming' passes check notes against the transcripts and fix them. The numbers are concrete. On a database task, the best models gained about 0.17 to 0.25 reward from memory. Telling strong models to 'record only failures' cut their gain by up to 0.23. A wiki built over 128 dreaming sessions took wiki-only answers from 13% to 48%. A Pokémon run shows how one wrong note keeps an agent stuck in a loop.",
+   "also": [],
+   "provenance": "Anthropic · Friday",
+   "read_time": "~15 min",
+   "published": "2026-11-06",
+   "undated": false,
+   "concepts": [
+    "agent-memory",
+    "sleep-time-compute"
+   ]
+  },
+  {
+   "id": "5f85b4",
+   "section": "shipping",
+   "concept_label": "Sparse attention",
+   "title": "Latent sparse attention: what the 72x speedup actually compares",
+   "url": "https://explainx.ai/blog/latent-sparse-attention-lsa-72-4x-full-attention-22-7x-sparse-10m-tokens-claimed-vs-verified-2026",
+   "summary": "Sparse attention makes a small indexer choose which keys each query reads. At 10M tokens, that choosing took 98% of a layer's prefill time. LSA clusters keys in a learned space, so a query scores cluster centroids before individual keys. This write-up is useful because it splits the headline numbers: 72.4x is one layer against full attention, while the fairer number is 22.7x against an existing sparse design. End to end, time to first token improved about 2-9x.",
+   "also": [],
+   "provenance": "AlphaSignal · Sunday deep dive",
+   "read_time": "~9 min",
+   "published": "2026-11-03",
+   "undated": false,
+   "concepts": [
+    "latent-sparse-attention",
+    "sparse-attention",
+    "time-to-first-token"
+   ]
+  },
+  {
+   "id": "af15d3",
+   "section": "foundations",
+   "concept_label": "TLA+ · your gap",
+   "title": "An agent wrote the TLA+ spec; the model checker found a data-loss race",
+   "url": "https://depot.dev/blog/tla-verification",
+   "summary": "Depot rebuilt the garbage collector for its container registry. An agent translated the Go, SQL and S3 calls into a spec, and TLC explored 14 million states in 21 minutes. It found a race where GC deletes a blob just as a re-push commits a new reference to it. The fix is a neat pattern: S3 versioning used as a delete fence, so GC deletes only the version it inspected. It ends with a practical workflow: turn your doubts into invariants and treat counterexamples as leads to follow up.",
+   "also": [],
+   "provenance": "Gap · Depot (2026)",
+   "read_time": "~14 min",
+   "published": "2026-07-20",
+   "undated": false,
+   "concepts": [
+    "tla-plus",
+    "model-checking",
+    "formal-verification"
+   ]
+  }
+ ],
+ "bank_summary": {
+  "open_gaps": [
+   "tla-plus"
+  ],
+  "learning": [
+   "partial-indexes"
+  ],
+  "recently_closed": [
+   "nats"
+  ],
+  "most_met_unrated": "formal-verification",
+  "learning_requests": [
+   "backtesting",
+   "connector-relays",
+   "oauth-2",
+   "oauth-refresh-tokens",
+   "rbac"
+  ]
+ },
+ "source_ledger": {
+  "notion_learn_box": {
+   "status": "fresh",
+   "newest": "2026-11-02",
+   "note": "Read-only fetch. Same five topics: RBAC, connector relays, OAuth refresh tokens, OAuth 2.0, backtest. Page last edited 2 Nov."
+  },
+  "slack": {
+   "status": "ok",
+   "newest": "2026-11-09",
+   "note": "Monday window of 72h (from Fri 6 Nov 10:00 UTC). All 5 core channels read. #team-reliability: moving a backfill job onto durable execution, and whether its events need encrypting, gave the work item. #ai-chat and #engineering had one message each, nothing to lift. #team-agent and #team-nexus were logistics and internal tooling. Secondary: #ai-tooling, #random-eng, #observability-chat and #database-questions were empty; the others were not skimmed."
+  },
+  "gmail": {
+   "status": "fresh",
+   "newest": "2026-11-08",
+   "note": "AlphaSignal Sunday deep dive (8 Nov) on latent sparse attention used. The 6 Nov issue was already used on Friday. Levels.fyi not checked."
+  },
+  "meta_engineering": {
+   "status": "ok",
+   "newest": "2026-11-03",
+   "note": "Site-restricted search found nothing newer than F3 Lightning (3 Nov), already used. Direct fetch of the index was refused."
+  },
+  "google_research": {
+   "status": "unchecked",
+   "newest": "2026-11-05",
+   "note": "Search surfaced no November posts; index not fetchable. Carried over."
+  },
+  "google_developers": {
+   "status": "unchecked",
+   "newest": "2026-10-22",
+   "note": "Not checked"
+  },
+  "google_cloud": {
+   "status": "unchecked",
+   "newest": "2026-10-12",
+   "note": "Not checked"
+  },
+  "anthropic_news": {
+   "status": "partial",
+   "newest": "2026-11-06",
+   "note": "Index fetch refused; site-restricted search used instead."
+  },
+  "anthropic_engineering": {
+   "status": "fresh",
+   "newest": "2026-11-06",
+   "note": "New: 'The components of agent memory' (6 Nov), used in Shipping."
+  },
+  "openai": {
+   "status": "unchecked",
+   "newest": "2026-11-05",
+   "note": "Search turned up nothing new dated after 5 Nov; not fetched."
+  },
+  "airbnb": {
+   "status": "ok",
+   "newest": "2026-10-13",
+   "note": "Carried over, not re-checked"
+  },
+  "elevenlabs": {
+   "status": "unchecked",
+   "newest": "2026-10-16",
+   "note": "Not checked"
+  },
+  "meta_ai": {
+   "status": "stale",
+   "newest": "2026-07-27",
+   "note": "Carried over, not re-checked"
+  },
+  "monzo": {
+   "status": "stale",
+   "newest": "2026-09-21",
+   "note": "Carried over, not re-checked"
+  },
+  "granola": {
+   "status": "stale",
+   "newest": "2026-09-02",
+   "note": "Carried over, not re-checked"
+  },
+  "ramp": {
+   "status": "stale",
+   "newest": "2026-04-10",
+   "note": "Carried over, not re-checked"
+  },
+  "gap_search": {
+   "status": "ok",
+   "newest": "2026-07-20",
+   "note": "One gap (TLA+). Found a new war story not used before: Depot model-checking its registry GC (Jul 2026)."
+  },
+  "fetch_notes": {
+   "status": "partial",
+   "newest": "2026-11-09",
+   "note": "Direct fetches of engineering.fb.com and anthropic.com/news were refused (URL not surfaced by search). Learn picks: no first-hand RBAC migration retrospective found, so used the WorkOS essay; no tunnel postmortem from a provider, so used an analysis of Cloudflare status-page records. The Cookpad piece is linked via a cur.at redirect because its canonical URL never surfaced."
+  }
+ },
+ "source_ledger_text": "Learn box: same five topics; RBAC on day 20, connector relays day 18, both OAuth topics day 11, backtest day 6. Slack (72h Monday window): all 5 core channels read; one term from #team-reliability. AlphaSignal: Sunday deep dive used. Anthropic Engineering had a new post (6 Nov). Meta, OpenAI and Google Research had nothing new found. Their index pages couldn't be fetched, so searches were used instead. Not checked: Google Developers and Cloud, ElevenLabs. Stale: Monzo, Granola, Meta AI, Ramp."
+}

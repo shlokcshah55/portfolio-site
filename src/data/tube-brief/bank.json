@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-06",
+  "updated_at": "2026-11-09",
   "concepts": {
     "abac": {
       "name": "ABAC",
@@ -75,15 +75,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-10-18",
-      "last_seen": "2026-11-03",
+      "last_seen": "2026-11-07",
       "channels": [],
       "origins": [
         "blogs",
         "learn"
       ],
-      "last_article": "https://dikrana.netlify.app/blog/backtesting-ai-agents"
+      "last_article": "https://ai.engineer/talks/L2r6vLlLgs8-lawrence-jones-fighting-ai-ai"
     },
     "agent-hooks": {
       "name": "Agent hooks",
@@ -139,14 +139,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-25",
-      "last_seen": "2026-10-25",
+      "last_seen": "2026-11-09",
       "channels": [],
       "origins": [
         "alphasignal"
       ],
-      "last_article": "https://arxiv.org/html/2610.29823"
+      "last_article": "https://www.anthropic.com/research/components-of-agent-memory"
     },
     "agent-overreach": {
       "name": "Agent overreach",
@@ -363,16 +363,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 5,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-11-06",
+      "last_seen": "2026-11-09",
       "channels": [
         "#team-nexus"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://github.blog/engineering/engineering-principles/move-fast/",
+      "last_article": "https://robotwealth.com/backtesting-bias-feels-good-until-you-blow-up/",
       "learn_request": true
     },
     "bearer-tokens": {
@@ -733,14 +733,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 15,
+      "times_seen": 17,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-11-06",
+      "last_seen": "2026-11-09",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://inlets.dev/blog/2022/08/03/accessing-customer-services.html",
+      "last_article": "https://btw.media/en/cloudflare-tunnel-provider-recovery-connector-restart",
       "learn_request": true
     },
     "consent-phishing": {
@@ -1134,9 +1134,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-10-23",
-      "last_seen": "2026-10-27",
+      "last_seen": "2026-11-09",
       "channels": [
         "#team-reliability",
         "#engineering"
@@ -1144,7 +1144,7 @@
       "origins": [
         "slack"
       ],
-      "last_article": "https://nejckorasa.github.io/posts/temporal-in-production/"
+      "last_article": "https://www.bitovi.com/blog/is-temporal-cloud-safe-for-sensitive-data-an-architecture-guide"
     },
     "dynamic-client-registration": {
       "name": "Dynamic client registration",
@@ -1387,9 +1387,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 11,
+      "times_seen": 13,
       "first_seen": "2026-10-23",
-      "last_seen": "2026-11-03",
+      "last_seen": "2026-11-09",
       "channels": [
         "#random-eng"
       ],
@@ -1397,7 +1397,7 @@
         "blogs",
         "foundations"
       ],
-      "last_article": "https://mergify.com/blog/how-we-formally-verified-our-merge-queue-with-tla-plus"
+      "last_article": "https://depot.dev/blog/tla-verification"
     },
     "git-monorepo-scaling": {
       "name": "Scaling Git for monorepos",
@@ -1752,14 +1752,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-11-03",
+      "last_seen": "2026-11-07",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://truto.one/blog/handling-oauth-token-refresh-failures-in-production-for-third-party-integrations/"
+      "last_article": "https://nango.dev/blog/google-oauth-invalid-grant-token-has-been-expired-or-revoked"
     },
     "jepsen-testing": {
       "name": "Jepsen testing",
@@ -2071,14 +2071,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 3,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-11-03",
+      "last_seen": "2026-11-09",
       "channels": [],
       "origins": [
         "foundations"
       ],
-      "last_article": "https://mergify.com/blog/how-we-formally-verified-our-merge-queue-with-tla-plus"
+      "last_article": "https://depot.dev/blog/tla-verification"
     },
     "model-context-protocol": {
       "name": "Model Context Protocol",
@@ -2362,14 +2362,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 8,
+      "times_seen": 10,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-11-06",
+      "last_seen": "2026-11-09",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://labs.detectify.com/writeups/account-hijacking-using-dirty-dancing-in-sign-in-oauth-flows/",
+      "last_article": "https://www.descope.com/blog/post/noauth",
       "learn_request": true
     },
     "oauth-2-1": {
@@ -2401,16 +2401,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 8,
+      "times_seen": 10,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-11-06",
+      "last_seen": "2026-11-09",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://duendesoftware.com/blog/proof-of-possession-a-dpop-seance",
+      "last_article": "https://cur.at/moUsl8e?m=web",
       "learn_request": true
     },
     "oauth-response-modes": {
@@ -2968,16 +2968,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 18,
+      "times_seen": 20,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-11-06",
+      "last_seen": "2026-11-09",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.figma.com/blog/how-we-rolled-out-our-own-permissions-dsl-at-figma/",
+      "last_article": "https://workos.com/blog/rbac-role-explosion-what-comes-after",
       "learn_request": true
     },
     "react-compiler": {
@@ -3034,14 +3034,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 4,
+      "times_seen": 5,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-11-04",
+      "last_seen": "2026-11-09",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.osohq.com/post/falsehoods-about-authorization"
+      "last_article": "https://workos.com/blog/rbac-role-explosion-what-comes-after"
     },
     "recsys-foundation-models": {
       "name": "Recommendation foundation models",
@@ -3913,14 +3913,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-11-03",
+      "last_seen": "2026-11-09",
       "channels": [],
       "origins": [
         "alphasignal"
       ],
-      "last_article": "https://aiweekly.co/alerts/anthropic-opens-message-threads-beta-35-faster-first-token"
+      "last_article": "https://explainx.ai/blog/latent-sparse-attention-lsa-72-4x-full-attention-22-7x-sparse-10m-tokens-claimed-vs-verified-2026"
     },
     "timeout-tuning": {
       "name": "Timeout tuning",
@@ -3954,9 +3954,9 @@
       "familiarity": 2,
       "status": "gap",
       "rated_at": "2026-09-28",
-      "times_seen": 25,
+      "times_seen": 27,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-11-06",
+      "last_seen": "2026-11-09",
       "channels": [
         "#engineering",
         "#team-reliability"
@@ -3965,7 +3965,7 @@
         "slack",
         "foundations"
       ],
-      "last_article": "https://buttondown.com/hillelwayne/archive/ai-is-a-gamechanger-for-tla-users"
+      "last_article": "https://depot.dev/blog/tla-verification"
     },
     "tracer-bullet": {
       "name": "Tracer bullets",
@@ -4203,6 +4203,274 @@
         "blogs"
       ],
       "last_article": "https://www.anthropic.com/research/provable-inference"
+    },
+    "openid-connect": {
+      "name": "OpenID Connect",
+      "what": "An identity layer on top of OAuth 2.0 that adds an ID token, a signed statement for the client app saying who signed in, when and to whom it was issued.",
+      "aliases": [
+        "OIDC",
+        "ID token"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 2,
+      "first_seen": "2026-11-07",
+      "last_seen": "2026-11-09",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.descope.com/blog/post/noauth"
+    },
+    "aws-privatelink": {
+      "name": "AWS PrivateLink",
+      "what": "A way to expose one service to another cloud account over private IPs inside the consumer's network, with no public endpoint and no network peering.",
+      "aliases": [
+        "PrivateLink",
+        "Azure Private Link",
+        "VPC endpoint service"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-07",
+      "last_seen": "2026-11-07",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://livekit.com/blog/introducing-private-links-on-livekit"
+    },
+    "frontend-permission-gating": {
+      "name": "Frontend permission gating",
+      "what": "Hiding or disabling routes, buttons and inputs in the UI based on the user's roles, as a usability layer on top of the server-side checks that actually enforce access.",
+      "aliases": [
+        "UI access checks",
+        "permission-aware UI"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-07",
+      "last_seen": "2026-11-07",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://medium.com/kustomerengineering/frontend-engineers-checklist-for-implementing-rbac-in-an-enterprise-saas-application-c9c24b0ac6ab"
+    },
+    "lookahead-bias": {
+      "name": "Look-ahead bias",
+      "what": "Letting information that wasn't available at decision time leak into a backtest or evaluation, so results look better than reality.",
+      "aliases": [
+        "peeking bias",
+        "future leakage"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-09",
+      "last_seen": "2026-11-09",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://robotwealth.com/backtesting-bias-feels-good-until-you-blow-up/"
+    },
+    "data-mining-bias": {
+      "name": "Data-mining bias",
+      "what": "Overstated results that come from trying many variants and keeping the one that happened to do best on the test data.",
+      "aliases": [
+        "selection bias",
+        "multiple testing"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-09",
+      "last_seen": "2026-11-09",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://robotwealth.com/backtesting-bias-feels-good-until-you-blow-up/"
+    },
+    "role-explosion": {
+      "name": "Role explosion",
+      "what": "When per-resource or per-customer roles multiply until there are more roles than users and the role model stops being manageable.",
+      "aliases": [
+        "role sprawl"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-09",
+      "last_seen": "2026-11-09",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://workos.com/blog/rbac-role-explosion-what-comes-after"
+    },
+    "mutable-identity-claims": {
+      "name": "Mutable identity claims",
+      "what": "Token claims like email or username that can change or be unverified, and so must never be used as the stable key for a user.",
+      "aliases": [
+        "nOAuth",
+        "email as identifier"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-09",
+      "last_seen": "2026-11-09",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.descope.com/blog/post/noauth"
+    },
+    "client-token-storage": {
+      "name": "Client token storage",
+      "what": "Where apps keep access and refresh tokens on a device (Keychain, secure storage, cookies) and the ways that storage can fail or leak.",
+      "aliases": [
+        "keychain token storage",
+        "secure storage"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-09",
+      "last_seen": "2026-11-09",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://cur.at/moUsl8e?m=web"
+    },
+    "end-to-end-reachability-probes": {
+      "name": "End-to-end reachability probes",
+      "what": "Checks run from the user's side that prove a private resource is actually reachable, rather than trusting a provider's or component's health status.",
+      "aliases": [
+        "synthetic probes",
+        "black-box monitoring"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-09",
+      "last_seen": "2026-11-09",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://btw.media/en/cloudflare-tunnel-provider-recovery-connector-restart"
+    },
+    "workflow-payload-encryption": {
+      "name": "Workflow payload encryption",
+      "what": "Encrypting the inputs and results a durable-execution engine stores in its event history, with keys that stay on your own workers.",
+      "aliases": [
+        "payload codec",
+        "codec server"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-09",
+      "last_seen": "2026-11-09",
+      "channels": [
+        "#team-reliability"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://www.bitovi.com/blog/is-temporal-cloud-safe-for-sensitive-data-an-architecture-guide"
+    },
+    "claim-check-pattern": {
+      "name": "Claim-check pattern",
+      "what": "Putting large or sensitive data in your own store and passing only a reference through a queue or workflow history.",
+      "aliases": [
+        "pass by reference"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-09",
+      "last_seen": "2026-11-09",
+      "channels": [
+        "#team-reliability"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://www.bitovi.com/blog/is-temporal-cloud-safe-for-sensitive-data-an-architecture-guide"
+    },
+    "sleep-time-compute": {
+      "name": "Sleep-time compute",
+      "what": "Using an agent's idle time between tasks to reorganise, check and consolidate its memory or context, sometimes called dreaming.",
+      "aliases": [
+        "dreaming",
+        "memory consolidation"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-09",
+      "last_seen": "2026-11-09",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://www.anthropic.com/research/components-of-agent-memory"
+    },
+    "latent-sparse-attention": {
+      "name": "Latent sparse attention",
+      "what": "A sparse-attention method that clusters keys in a learned space so queries score clusters first, cutting the cost of picking keys at very long contexts.",
+      "aliases": [
+        "LSA"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-09",
+      "last_seen": "2026-11-09",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://explainx.ai/blog/latent-sparse-attention-lsa-72-4x-full-attention-22-7x-sparse-10m-tokens-claimed-vs-verified-2026"
+    },
+    "sparse-attention": {
+      "name": "Sparse attention",
+      "what": "Attention where each query reads only a chosen subset of earlier keys instead of all of them, using an indexer to pick which.",
+      "aliases": [
+        "DSA",
+        "NSA"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-09",
+      "last_seen": "2026-11-09",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://explainx.ai/blog/latent-sparse-attention-lsa-72-4x-full-attention-22-7x-sparse-10m-tokens-claimed-vs-verified-2026"
     }
   }
 }
