@@ -1870,14 +1870,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-11-03",
+      "last_seen": "2026-11-09",
       "channels": [],
       "origins": [
-        "learn"
+        "learn",
+        "alphasignal"
       ],
-      "last_article": "https://dikrana.netlify.app/blog/backtesting-ai-agents"
+      "last_article": "https://explainx.ai/blog/nous-research-arete-27b-qwen3-8-western-values-propaganda-22-to-0-9-percent-claimed-vs-verified-2026"
     },
     "load-shedding": {
       "name": "Priority scheduling and load shedding",
@@ -4471,6 +4472,42 @@
         "alphasignal"
       ],
       "last_article": "https://explainx.ai/blog/latent-sparse-attention-lsa-72-4x-full-attention-22-7x-sparse-10m-tokens-claimed-vs-verified-2026"
+    },
+    "shallow-alignment": {
+      "name": "Shallow alignment",
+      "what": "The finding that post-training mostly changes a model's first few output tokens or a thin late layer, so a small fine-tune can undo or replace it.",
+      "aliases": [
+        "shallow safety alignment"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-09",
+      "last_seen": "2026-11-09",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://explainx.ai/blog/nous-research-arete-27b-qwen3-8-western-values-propaganda-22-to-0-9-percent-claimed-vs-verified-2026"
+    },
+    "supervised-fine-tuning": {
+      "name": "Supervised fine-tuning (SFT)",
+      "what": "Further training a pretrained model on example prompt-answer pairs so it imitates them, without reinforcement learning.",
+      "aliases": [
+        "SFT"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-09",
+      "last_seen": "2026-11-09",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://explainx.ai/blog/nous-research-arete-27b-qwen3-8-western-values-propaganda-22-to-0-9-percent-claimed-vs-verified-2026"
     }
   }
 }

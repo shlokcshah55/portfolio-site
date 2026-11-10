@@ -166,6 +166,28 @@
    ]
   },
   {
+   "id": "f0d404",
+   "section": "shipping",
+   "concept_label": "Shallow alignment · fine-tuning",
+   "title": "Stripping a model's political slant with 53M tokens of fine-tuning",
+   "summary": "Nous retrained an open Qwen 27B model with plain supervised fine-tuning, no RL, and says its state-aligned answer rate fell from 22% to 0.9% while benchmarks stayed flat. The claim is that behaviour added in post-training sits in a thin late layer that a small fine-tune can overwrite. This piece separates what is verified from what is self-graded: the eval, the prompts and the LLM judge were all chosen by the lab, and nobody has replicated it yet.",
+   "also": [
+    {
+     "title": "Paper: Safety alignment should be more than a few tokens deep (2024)",
+     "url": "https://arxiv.org/abs/2406.05946"
+    }
+   ],
+   "provenance": "AlphaSignal · Monday",
+   "read_time": "~9 min",
+   "published": "2026-11-06",
+   "undated": false,
+   "concepts": [
+    "shallow-alignment",
+    "supervised-fine-tuning",
+    "llm-as-judge"
+   ]
+  },
+  {
    "id": "af15d3",
    "section": "foundations",
    "concept_label": "TLA+ · your gap",
@@ -212,12 +234,12 @@
   "slack": {
    "status": "ok",
    "newest": "2026-11-09",
-   "note": "Monday window of 72h (from Fri 6 Nov 10:00 UTC). All 5 core channels read. #team-reliability: moving a backfill job onto durable execution, and whether its events need encrypting, gave the work item. #ai-chat and #engineering had one message each, nothing to lift. #team-agent and #team-nexus were logistics and internal tooling. Secondary: #ai-tooling, #random-eng, #observability-chat and #database-questions were empty; the others were not skimmed."
+   "note": "Monday window of 72h (from Fri 6 Nov 10:00 UTC). All 5 core channels read. #team-reliability: moving a backfill job onto durable execution, and whether its events need encrypting, gave the work item. #ai-chat and #engineering had one message each, nothing to lift. #team-agent and #team-nexus were logistics and internal tooling. Secondary: #ai-tooling, #random-eng, #observability-chat and #database-questions were empty; the others were not skimmed. Afternoon re-run (since 11:00 UTC): core channels re-read. Nothing new lifted: one term was too close to unannounced product plans for a public page, and proxies were already covered in recent briefs."
   },
   "gmail": {
    "status": "fresh",
-   "newest": "2026-11-08",
-   "note": "AlphaSignal Sunday deep dive (8 Nov) on latent sparse attention used. The 6 Nov issue was already used on Friday. Levels.fyi not checked."
+   "newest": "2026-11-09",
+   "note": "Re-run at 17:00 UTC. Monday's AlphaSignal (9 Nov, 14:10 UTC) arrived after the morning run; its lead story on fine-tuning away a model's political slant was added to Shipping. Sunday deep dive (8 Nov) used this morning. Levels.fyi not checked."
   },
   "meta_engineering": {
    "status": "ok",
@@ -295,5 +317,5 @@
    "note": "Direct fetches of engineering.fb.com and anthropic.com/news were refused (URL not surfaced by search). Learn picks: no first-hand RBAC migration retrospective found, so used the WorkOS essay; no tunnel postmortem from a provider, so used an analysis of Cloudflare status-page records. The Cookpad piece is linked via a cur.at redirect because its canonical URL never surfaced."
   }
  },
- "source_ledger_text": "Learn box: same five topics; RBAC on day 20, connector relays day 18, both OAuth topics day 11, backtest day 6. Slack (72h Monday window): all 5 core channels read; one term from #team-reliability. AlphaSignal: Sunday deep dive used. Anthropic Engineering had a new post (6 Nov). Meta, OpenAI and Google Research had nothing new found. Their index pages couldn't be fetched, so searches were used instead. Not checked: Google Developers and Cloud, ElevenLabs. Stale: Monzo, Granola, Meta AI, Ramp."
+ "source_ledger_text": "Learn box: same five topics; RBAC on day 20, connector relays day 18, both OAuth topics day 11, backtest day 6. Slack (72h Monday window): all 5 core channels read; one term from #team-reliability. AlphaSignal: Sunday deep dive used; Monday issue added on an afternoon re-run. Anthropic Engineering had a new post (6 Nov). Meta, OpenAI and Google Research had nothing new found. Their index pages couldn't be fetched, so searches were used instead. Not checked: Google Developers and Cloud, ElevenLabs. Stale: Monzo, Granola, Meta AI, Ramp."
 }
