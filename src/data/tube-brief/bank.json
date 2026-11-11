@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-09",
+  "updated_at": "2026-11-10",
   "concepts": {
     "abac": {
       "name": "ABAC",
@@ -363,16 +363,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 5,
+      "times_seen": 6,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-11-09",
+      "last_seen": "2026-11-10",
       "channels": [
         "#team-nexus"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://robotwealth.com/backtesting-bias-feels-good-until-you-blow-up/",
+      "last_article": "https://www.alphaxiv.org/abs/2609.20625.md",
       "learn_request": true
     },
     "bearer-tokens": {
@@ -733,14 +733,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 17,
+      "times_seen": 18,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-11-09",
+      "last_seen": "2026-11-10",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://btw.media/en/cloudflare-tunnel-provider-recovery-connector-restart",
+      "last_article": "https://www.twingate.com/blog/byoc-connectivity-patterns",
       "learn_request": true
     },
     "consent-phishing": {
@@ -1387,9 +1387,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 13,
+      "times_seen": 14,
       "first_seen": "2026-10-23",
-      "last_seen": "2026-11-09",
+      "last_seen": "2026-11-10",
       "channels": [
         "#random-eng"
       ],
@@ -1397,7 +1397,7 @@
         "blogs",
         "foundations"
       ],
-      "last_article": "https://depot.dev/blog/tla-verification"
+      "last_article": "https://thenewstack.io/tla-the-best-debugger-optimizer-youve-never-heard-of/"
     },
     "git-monorepo-scaling": {
       "name": "Scaling Git for monorepos",
@@ -2072,14 +2072,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-11-09",
+      "last_seen": "2026-11-10",
       "channels": [],
       "origins": [
         "foundations"
       ],
-      "last_article": "https://depot.dev/blog/tla-verification"
+      "last_article": "https://thenewstack.io/tla-the-best-debugger-optimizer-youve-never-heard-of/"
     },
     "model-context-protocol": {
       "name": "Model Context Protocol",
@@ -2363,14 +2363,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 10,
+      "times_seen": 11,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-11-09",
+      "last_seen": "2026-11-10",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.descope.com/blog/post/noauth",
+      "last_article": "https://www.nccgroup.com/research/an-offensive-guide-to-the-authorization-code-grant/",
       "learn_request": true
     },
     "oauth-2-1": {
@@ -2402,16 +2402,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 10,
+      "times_seen": 11,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-11-09",
+      "last_seen": "2026-11-10",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://cur.at/moUsl8e?m=web",
+      "last_article": "https://workos.com/blog/oauth-refresh-token-race-condition",
       "learn_request": true
     },
     "oauth-response-modes": {
@@ -2613,14 +2613,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-11-02",
+      "last_seen": "2026-11-10",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://dev.to/pockit_tools/oauth-21-is-here-what-changed-whats-deprecated-and-how-to-migrate-your-app-ah3",
+      "last_article": "https://www.nccgroup.com/research/an-offensive-guide-to-the-authorization-code-grant/",
       "learn_request": false
     },
     "policy-as-code": {
@@ -2969,16 +2969,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 20,
+      "times_seen": 21,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-11-09",
+      "last_seen": "2026-11-10",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://workos.com/blog/rbac-role-explosion-what-comes-after",
+      "last_article": "https://advancedweb.hu/aws-iam-deep-dive-how-the-policy-evaluation-logic-works/",
       "learn_request": true
     },
     "react-compiler": {
@@ -3132,14 +3132,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-11-03",
+      "last_seen": "2026-11-10",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://dikrana.netlify.app/blog/backtesting-ai-agents"
+      "last_article": "https://www.alphaxiv.org/abs/2609.20625.md"
     },
     "retry-amplification": {
       "name": "Retry amplification",
@@ -3173,14 +3173,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 4,
+      "times_seen": 5,
       "first_seen": "2026-11-02",
-      "last_seen": "2026-11-06",
+      "last_seen": "2026-11-10",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://inlets.dev/blog/2022/08/03/accessing-customer-services.html"
+      "last_article": "https://www.twingate.com/blog/byoc-connectivity-patterns"
     },
     "reward-hacking": {
       "name": "Reward hacking",
@@ -3278,17 +3278,19 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-10-24",
-      "last_seen": "2026-10-29",
+      "last_seen": "2026-11-10",
       "channels": [
-        "#team-nexus"
+        "#team-nexus",
+        "#ai-chat"
       ],
       "origins": [
         "blogs",
-        "slack"
+        "slack",
+        "alphasignal"
       ],
-      "last_article": "https://dev.to/toxsec/how-to-run-untrusted-ai-agent-code-without-docker-37k5"
+      "last_article": "https://thenextweb.com/news/claude-fable-5-2-mythos-5-2-anthropic-launch-price"
     },
     "search-based-testing": {
       "name": "Search-based testing",
@@ -3955,9 +3957,9 @@
       "familiarity": 2,
       "status": "gap",
       "rated_at": "2026-09-28",
-      "times_seen": 27,
+      "times_seen": 28,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-11-09",
+      "last_seen": "2026-11-10",
       "channels": [
         "#engineering",
         "#team-reliability"
@@ -3966,7 +3968,7 @@
         "slack",
         "foundations"
       ],
-      "last_article": "https://depot.dev/blog/tla-verification"
+      "last_article": "https://thenewstack.io/tla-the-best-debugger-optimizer-youve-never-heard-of/"
     },
     "tracer-bullet": {
       "name": "Tracer bullets",
@@ -4508,6 +4510,251 @@
         "alphasignal"
       ],
       "last_article": "https://explainx.ai/blog/nous-research-arete-27b-qwen3-8-western-values-propaganda-22-to-0-9-percent-claimed-vs-verified-2026"
+    },
+    "iam-policy-evaluation": {
+      "name": "IAM policy evaluation",
+      "what": "How a cloud IAM system combines every applicable policy into one allow or deny: an explicit deny wins, and no allow means denied.",
+      "aliases": [
+        "AWS policy evaluation logic"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-10",
+      "last_seen": "2026-11-10",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://advancedweb.hu/aws-iam-deep-dive-how-the-policy-evaluation-logic-works/"
+    },
+    "permission-boundaries": {
+      "name": "Permission boundaries",
+      "what": "Policies that cap the most an identity can ever be allowed to do without granting anything themselves.",
+      "aliases": [
+        "permissions boundary",
+        "SCP"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-10",
+      "last_seen": "2026-11-10",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://advancedweb.hu/aws-iam-deep-dive-how-the-policy-evaluation-logic-works/"
+    },
+    "byoc-connectivity-patterns": {
+      "name": "BYOC connectivity patterns",
+      "what": "The ways vendor software running inside a customer network reaches its control plane without inbound access: reverse tunnels, polling, brokers, overlays.",
+      "aliases": [
+        "bring your own cloud"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-10",
+      "last_seen": "2026-11-10",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.twingate.com/blog/byoc-connectivity-patterns"
+    },
+    "refresh-token-rotation": {
+      "name": "Refresh token rotation",
+      "what": "Issuing a new refresh token on every use and invalidating the old one, so a reused token signals theft.",
+      "aliases": [
+        "rotating refresh tokens"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-10",
+      "last_seen": "2026-11-10",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://workos.com/blog/oauth-refresh-token-race-condition"
+    },
+    "fencing-tokens": {
+      "name": "Fencing tokens",
+      "what": "A number that goes up on every lock grant or write, which storage checks so it can reject writes from a holder whose lock already expired.",
+      "aliases": [
+        "fencing token",
+        "versioned conditional write"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-10",
+      "last_seen": "2026-11-10",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://workos.com/blog/oauth-refresh-token-race-condition"
+    },
+    "authorization-code-grant": {
+      "name": "Authorization code grant",
+      "what": "The main OAuth 2.0 flow: the browser carries back a short-lived code that the app exchanges server-side for tokens.",
+      "aliases": [
+        "auth code flow"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-10",
+      "last_seen": "2026-11-10",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.nccgroup.com/research/an-offensive-guide-to-the-authorization-code-grant/"
+    },
+    "oauth-state-parameter": {
+      "name": "OAuth state parameter",
+      "what": "A random value the client sends and checks on return to stop login CSRF in the OAuth redirect.",
+      "aliases": [
+        "state param"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-10",
+      "last_seen": "2026-11-10",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.nccgroup.com/research/an-offensive-guide-to-the-authorization-code-grant/"
+    },
+    "record-and-replay-testing": {
+      "name": "Record-and-replay testing",
+      "what": "Capturing a run at its non-deterministic boundaries so it can be replayed exactly, with chosen parts re-run against new code.",
+      "aliases": [
+        "record and replay",
+        "cut-point replay"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-10",
+      "last_seen": "2026-11-10",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.alphaxiv.org/abs/2609.20625.md"
+    },
+    "evaluation-awareness": {
+      "name": "Evaluation awareness",
+      "what": "When a model recognises it is probably being tested, which can change how it behaves and weaken evaluation results.",
+      "aliases": [
+        "eval awareness",
+        "test awareness"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-10",
+      "last_seen": "2026-11-10",
+      "channels": [
+        "#ai-chat"
+      ],
+      "origins": [
+        "slack",
+        "alphasignal"
+      ],
+      "last_article": "https://thenextweb.com/news/claude-fable-5-2-mythos-5-2-anthropic-launch-price"
+    },
+    "autoformalization": {
+      "name": "Autoformalization",
+      "what": "Translating informal mathematics into a formal language a proof checker can verify step by step.",
+      "aliases": [
+        "proof formalisation"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-10",
+      "last_seen": "2026-11-10",
+      "channels": [
+        "#ai-chat"
+      ],
+      "origins": [
+        "slack",
+        "alphasignal"
+      ],
+      "last_article": "https://thenextweb.com/news/claude-fable-5-2-mythos-5-2-anthropic-launch-price"
+    },
+    "fail-closed-design": {
+      "name": "Fail-closed design",
+      "what": "Making a control deny by default when it is unavailable, trading availability for safety.",
+      "aliases": [
+        "fail closed",
+        "fail-safe default"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-10",
+      "last_seen": "2026-11-10",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://forkast.news/openai-moves-research-stop-enforcement-into-the-inference-path/"
+    },
+    "ai-kill-switch": {
+      "name": "AI kill switch",
+      "what": "A mechanism to stop a running model workload quickly, ideally enforced where the model produces output.",
+      "aliases": [
+        "model kill switch"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-10",
+      "last_seen": "2026-11-10",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://forkast.news/openai-moves-research-stop-enforcement-into-the-inference-path/"
+    },
+    "authorization-caching": {
+      "name": "Authorization caching",
+      "what": "Caching allow decisions to cut latency, at the cost of a window where a revoked permission still works.",
+      "aliases": [
+        "authz cache"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-10",
+      "last_seen": "2026-11-10",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://forkast.news/openai-moves-research-stop-enforcement-into-the-inference-path/"
     }
   }
 }
