@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-10",
+  "updated_at": "2026-11-11",
   "concepts": {
     "abac": {
       "name": "ABAC",
@@ -363,16 +363,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 6,
+      "times_seen": 7,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-11-10",
+      "last_seen": "2026-11-11",
       "channels": [
         "#team-nexus"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.alphaxiv.org/abs/2609.20625.md",
+      "last_article": "https://www.ada.cx/labs/research/delta-evaluation-production-replay-pipeline/",
       "learn_request": true
     },
     "bearer-tokens": {
@@ -691,9 +691,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-01",
-      "last_seen": "2026-11-01",
+      "last_seen": "2026-11-11",
       "channels": [],
       "origins": [
         "foundations"
@@ -733,14 +733,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 18,
+      "times_seen": 19,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-11-10",
+      "last_seen": "2026-11-11",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.twingate.com/blog/byoc-connectivity-patterns",
+      "last_article": "https://octopus.com/blog/octopus-cloud-connection-agent",
       "learn_request": true
     },
     "consent-phishing": {
@@ -1387,9 +1387,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 14,
+      "times_seen": 15,
       "first_seen": "2026-10-23",
-      "last_seen": "2026-11-10",
+      "last_seen": "2026-11-11",
       "channels": [
         "#random-eng"
       ],
@@ -1492,14 +1492,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-30",
-      "last_seen": "2026-10-30",
+      "last_seen": "2026-11-11",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://blog.zulip.com/2025/03/20/engineering-flexible-permissions/"
+      "last_article": "https://www.semperis.com/blog/exploiting-group-ownership-in-entra-id/"
     },
     "head-of-line-blocking": {
       "name": "Head-of-line blocking",
@@ -1870,15 +1870,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-11-09",
+      "last_seen": "2026-11-11",
       "channels": [],
       "origins": [
         "learn",
         "alphasignal"
       ],
-      "last_article": "https://explainx.ai/blog/nous-research-arete-27b-qwen3-8-western-values-propaganda-22-to-0-9-percent-claimed-vs-verified-2026"
+      "last_article": "https://www.ada.cx/labs/research/delta-evaluation-production-replay-pipeline/"
     },
     "load-shedding": {
       "name": "Priority scheduling and load shedding",
@@ -2363,14 +2363,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 11,
+      "times_seen": 12,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-11-10",
+      "last_seen": "2026-11-11",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.nccgroup.com/research/an-offensive-guide-to-the-authorization-code-grant/",
+      "last_article": "https://osec.io/blog/2025-10-16-how-we-broke-exchanges-oauth-misconfigurations",
       "learn_request": true
     },
     "oauth-2-1": {
@@ -2402,16 +2402,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 11,
+      "times_seen": 12,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-11-10",
+      "last_seen": "2026-11-11",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://workos.com/blog/oauth-refresh-token-race-condition",
+      "last_article": "https://lucid.co/techblog/2023/09/18/avoiding-false-positives-in-oauth-2-0-refresh-token-theft-detection",
       "learn_request": true
     },
     "oauth-response-modes": {
@@ -2829,14 +2829,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-10-25",
-      "last_seen": "2026-11-03",
+      "last_seen": "2026-11-11",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://horizon3.ai/attack-research/when-read-only-isnt-k8s-nodes-proxy-get-to-rce/"
+      "last_article": "https://www.semperis.com/blog/exploiting-group-ownership-in-entra-id/"
     },
     "probabilistic-forecasting": {
       "name": "Probabilistic forecasting",
@@ -2969,16 +2969,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 21,
+      "times_seen": 22,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-11-10",
+      "last_seen": "2026-11-11",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://advancedweb.hu/aws-iam-deep-dive-how-the-policy-evaluation-logic-works/",
+      "last_article": "https://www.semperis.com/blog/exploiting-group-ownership-in-entra-id/",
       "learn_request": true
     },
     "react-compiler": {
@@ -3074,14 +3074,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-10-30",
-      "last_seen": "2026-11-06",
+      "last_seen": "2026-11-11",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://labs.detectify.com/writeups/account-hijacking-using-dirty-dancing-in-sign-in-oauth-flows/"
+      "last_article": "https://osec.io/blog/2025-10-16-how-we-broke-exchanges-oauth-misconfigurations"
     },
     "refresh-token-reuse-detection": {
       "name": "Refresh token reuse detection",
@@ -3093,14 +3093,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-10-30",
-      "last_seen": "2026-11-03",
+      "last_seen": "2026-11-11",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://truto.one/blog/handling-oauth-token-refresh-failures-in-production-for-third-party-integrations/"
+      "last_article": "https://lucid.co/techblog/2023/09/18/avoiding-false-positives-in-oauth-2-0-refresh-token-theft-detection"
     },
     "refresh-token-sliding-expiry": {
       "name": "Sliding refresh-token expiry",
@@ -3132,14 +3132,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-11-10",
+      "last_seen": "2026-11-11",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.alphaxiv.org/abs/2609.20625.md"
+      "last_article": "https://www.ada.cx/labs/research/delta-evaluation-production-replay-pipeline/"
     },
     "retry-amplification": {
       "name": "Retry amplification",
@@ -3173,14 +3173,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 5,
+      "times_seen": 6,
       "first_seen": "2026-11-02",
-      "last_seen": "2026-11-10",
+      "last_seen": "2026-11-11",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.twingate.com/blog/byoc-connectivity-patterns"
+      "last_article": "https://octopus.com/blog/octopus-cloud-connection-agent"
     },
     "reward-hacking": {
       "name": "Reward hacking",
@@ -3836,16 +3836,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-24",
-      "last_seen": "2026-10-24",
+      "last_seen": "2026-11-11",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "slack"
       ],
-      "last_article": "https://www.apistronghold.com/blog/ai-agent-observability-secrets-leak"
+      "last_article": "https://transcend.io/blog/keep-sensitive-values-out-of-your-logs-with-types"
     },
     "thin-orchestrator": {
       "name": "Thin orchestrator",
@@ -3957,9 +3957,9 @@
       "familiarity": 2,
       "status": "gap",
       "rated_at": "2026-09-28",
-      "times_seen": 28,
+      "times_seen": 29,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-11-10",
+      "last_seen": "2026-11-11",
       "channels": [
         "#engineering",
         "#team-reliability"
@@ -3968,7 +3968,7 @@
         "slack",
         "foundations"
       ],
-      "last_article": "https://thenewstack.io/tla-the-best-debugger-optimizer-youve-never-heard-of/"
+      "last_article": "https://www.datadoghq.com/blog/engineering/continuous-formal-spec-validation"
     },
     "tracer-bullet": {
       "name": "Tracer bullets",
@@ -4755,6 +4755,257 @@
         "alphasignal"
       ],
       "last_article": "https://forkast.news/openai-moves-research-stop-enforcement-into-the-inference-path/"
+    },
+    "group-ownership": {
+      "name": "Group ownership as delegated admin",
+      "what": "Owning a group usually means controlling its membership, so an owner of a group that carries a role can grant that role to themselves.",
+      "aliases": [
+        "group owner escalation",
+        "AddSelf"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-11",
+      "last_seen": "2026-11-11",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.semperis.com/blog/exploiting-group-ownership-in-entra-id/"
+    },
+    "outbound-only-connectivity": {
+      "name": "Outbound-only connectivity",
+      "what": "A pattern where an agent inside a private network dials out to a hosted service, which then sends requests back down that connection, so no inbound firewall rules are needed.",
+      "aliases": [
+        "outbound-only agent",
+        "connection agent"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-11",
+      "last_seen": "2026-11-11",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://octopus.com/blog/octopus-cloud-connection-agent"
+    },
+    "refresh-token-grace-period": {
+      "name": "Refresh token grace period",
+      "what": "A short window after a refresh token is rotated during which reusing it returns the same new tokens instead of tripping theft detection, so concurrent legitimate refreshes don't log the user out.",
+      "aliases": [
+        "reuse interval",
+        "rotation leeway"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-11",
+      "last_seen": "2026-11-11",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://lucid.co/techblog/2023/09/18/avoiding-false-positives-in-oauth-2-0-refresh-token-theft-detection"
+    },
+    "idempotency": {
+      "name": "Idempotency",
+      "what": "An operation is idempotent if doing it twice has the same effect as doing it once, which makes retries and duplicate requests safe.",
+      "aliases": [
+        "idempotent requests"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-11",
+      "last_seen": "2026-11-11",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://lucid.co/techblog/2023/09/18/avoiding-false-positives-in-oauth-2-0-refresh-token-theft-detection"
+    },
+    "oauth-environment-separation": {
+      "name": "Separate OAuth clients per environment",
+      "what": "Using distinct client IDs and redirect allow-lists for test and production so that convenient test settings like localhost redirects can't be abused against real users.",
+      "aliases": [
+        "test vs prod client IDs"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-11",
+      "last_seen": "2026-11-11",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://osec.io/blog/2025-10-16-how-we-broke-exchanges-oauth-misconfigurations"
+    },
+    "cors-misconfiguration": {
+      "name": "CORS misconfiguration",
+      "what": "A cross-origin policy that trusts origins it shouldn't, such as plain-http subdomains, letting an attacker's page make credentialed requests and read the responses.",
+      "aliases": [
+        "CORS"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-11",
+      "last_seen": "2026-11-11",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://osec.io/blog/2025-10-16-how-we-broke-exchanges-oauth-misconfigurations"
+    },
+    "stratified-sampling": {
+      "name": "Stratified sampling",
+      "what": "Drawing a sample that keeps the same proportions of important groups as the full population, so metrics from the sample can be reweighted to estimate the whole.",
+      "aliases": [
+        "stratified sub-sampling"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-11",
+      "last_seen": "2026-11-11",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.ada.cx/labs/research/delta-evaluation-production-replay-pipeline/"
+    },
+    "secret-wrapper-types": {
+      "name": "Secret wrapper types",
+      "what": "A type that holds a sensitive value and prints as redacted however it is logged or serialised, forcing code to unwrap it explicitly before use.",
+      "aliases": [
+        "Secret<T>",
+        "LogValuer",
+        "redacted types"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-11",
+      "last_seen": "2026-11-11",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": null
+    },
+    "structured-logging": {
+      "name": "Structured logging",
+      "what": "Emitting logs as typed key-value fields rather than free text, so they can be queried and so each field can be checked for what it's allowed to contain.",
+      "aliases": [
+        "typed log metadata"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-11",
+      "last_seen": "2026-11-11",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": null
+    },
+    "react-server-components": {
+      "name": "React Server Components",
+      "what": "React components that run on the server and stream their output to the browser over a custom wire format called Flight, with server actions sending data back the other way.",
+      "aliases": [
+        "RSC",
+        "Flight protocol"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-11",
+      "last_seen": "2026-11-11",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://smashingmagazine.com/2026/07/weaponizing-defending-react-flight-protocol/"
+    },
+    "insecure-deserialization": {
+      "name": "Insecure deserialization",
+      "what": "A bug class where a server rebuilds objects from attacker-controlled input in a way that lets the input reach dangerous code paths, often leading to code execution.",
+      "aliases": [
+        "deserialization sink"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-11",
+      "last_seen": "2026-11-11",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": null
+    },
+    "prototype-pollution": {
+      "name": "Prototype pollution",
+      "what": "A JavaScript attack that writes properties onto shared object prototypes through crafted keys like __proto__, changing the behaviour of every object that inherits from them.",
+      "aliases": [
+        "__proto__ injection"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-11",
+      "last_seen": "2026-11-11",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": null
+    },
+    "runtime-verification": {
+      "name": "Runtime verification",
+      "what": "Checking a running system's observed events against a formal specification and alerting when it takes a step the spec doesn't allow.",
+      "aliases": [
+        "spec-derived monitors",
+        "trace checking"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-11",
+      "last_seen": "2026-11-11",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": null
     }
   }
 }

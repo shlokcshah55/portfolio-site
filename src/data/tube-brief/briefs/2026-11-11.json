@@ -1,0 +1,282 @@
+{
+  "date": "2026-11-11",
+  "through_line": "Three of today's reads are about a convenience left switched on: a localhost redirect kept from testing, a group owner who can add themselves to an admin role, and a log line that dumps a whole object. Each was harmless where it started and dangerous once it reached production.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "work",
+      "title": "Came up at work",
+      "sub": "Terms used this week without explanation, with something good to read about each."
+    },
+    {
+      "key": "foundations",
+      "title": "Foundations",
+      "sub": "Background reading for your gaps. Shown with the year it was published."
+    }
+  ],
+  "items": [
+    {
+      "id": "4fe5b8",
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "Own the group, own the role: a privilege escalation walkthrough",
+      "url": "https://www.semperis.com/blog/exploiting-group-ownership-in-entra-id/",
+      "summary": "Day twenty-two, and how it fails in practice. A low-level support account owns a few groups, one of which carries an admin role. It adds itself, inherits the role, plants a secret on a privileged service account and resets the global admin's password. Every step is a legitimate feature. The lesson for any team-based access model: whoever controls membership controls the permission, so the right to add yourself to a team must be guarded as tightly as the role.",
+      "also": [],
+      "provenance": "Learn box · Semperis research blog",
+      "read_time": "~9 min",
+      "published": null,
+      "undated": true,
+      "concepts": [
+        "rbac",
+        "group-based-permissions",
+        "privilege-escalation",
+        "group-ownership"
+      ]
+    },
+    {
+      "id": "856f04",
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "A bank moves to SaaS without opening one inbound port",
+      "url": "https://octopus.com/blog/octopus-cloud-connection-agent",
+      "summary": "Day twenty, and a real rollout. A large financial firm couldn't let a hosted deploy tool reach its internal Git and artifact servers, so it ran a small agent in its own Kubernetes cluster that dials out on 443 and proxies traffic back in. The details are the useful part: short-lived signed tokens for the agent, an allow-list of internal hosts it may reach, several agents for redundancy, and the honest gap that internal certificate authorities aren't handled yet.",
+      "also": [],
+      "provenance": "Learn box · Octopus Deploy blog (Aug 2026)",
+      "read_time": "~5 min",
+      "published": "2026-08-03",
+      "undated": false,
+      "concepts": [
+        "connector-relays",
+        "reverse-tunnels",
+        "outbound-only-connectivity"
+      ]
+    },
+    {
+      "id": "c57daa",
+      "section": "learn",
+      "concept_label": "OAuth refresh tokens",
+      "title": "Theft detection that logs out honest users, and the 60-second fix",
+      "url": "https://lucid.co/techblog/2023/09/18/avoiding-false-positives-in-oauth-2-0-refresh-token-theft-detection",
+      "summary": "Day thirteen, from the server's side this time. Reuse detection revokes the whole grant when a used refresh token comes back, which is right for a thief but also fires when two browser tabs refresh at once. Lucid's fix is a grace window of under a minute in which a reused token returns the same new tokens from a short-lived encrypted cache. It explains why that barely weakens detection and why you might switch it off for public clients.",
+      "also": [],
+      "provenance": "Learn box · Lucid engineering blog (2023)",
+      "read_time": "~7 min",
+      "published": "2023-09-18",
+      "undated": false,
+      "concepts": [
+        "oauth-refresh-tokens",
+        "refresh-token-reuse-detection",
+        "refresh-token-grace-period",
+        "idempotency"
+      ]
+    },
+    {
+      "id": "1ae42c",
+      "section": "learn",
+      "concept_label": "OAuth 2.0",
+      "title": "Allowing localhost as a redirect let a phone app steal logins",
+      "url": "https://osec.io/blog/2025-10-16-how-we-broke-exchanges-oauth-misconfigurations",
+      "summary": "Day thirteen, another real break. Auditors found sign-in setups that still trusted localhost as a redirect, a leftover from local testing. On a phone, any installed app can run a localhost server, so a malicious app could catch the token with no user interaction and take over the account. The fix is boring and important: separate client IDs for test and production, and no http or localhost entries in production allow-lists. A second bug shows the same mistake in CORS rules.",
+      "also": [],
+      "provenance": "Learn box · OtterSec (Oct 2025)",
+      "read_time": "~8 min",
+      "published": "2025-10-16",
+      "undated": false,
+      "concepts": [
+        "oauth-2",
+        "redirect-uri-validation",
+        "oauth-environment-separation",
+        "cors-misconfiguration"
+      ]
+    },
+    {
+      "id": "4e1773",
+      "section": "learn",
+      "concept_label": "Backtest",
+      "title": "Replay thousands of real conversations before merging a prompt",
+      "url": "https://www.ada.cx/labs/research/delta-evaluation-production-replay-pipeline/",
+      "summary": "Day eight, and how one team runs it every day. Ada replays recent production conversations through the old and new prompt, uses cheap checks to drop pairs that are obviously equivalent, and sends only the rest to an expensive judge model. Thousands of replays finish in tens of minutes. The best detail is a judge that preferred an answer that gave up over one that asked a needed question, a reminder that the judge itself needs backtesting.",
+      "also": [],
+      "provenance": "Learn box · Ada Labs (2025-26)",
+      "read_time": "~5 min",
+      "published": null,
+      "undated": true,
+      "concepts": [
+        "backtesting",
+        "replay-testing",
+        "llm-as-judge",
+        "stratified-sampling"
+      ]
+    },
+    {
+      "id": "2bc757",
+      "section": "work",
+      "concept_label": "Type-safe log redaction",
+      "title": "Make the compiler refuse to log a secret",
+      "url": "https://transcend.io/blog/keep-sensitive-values-out-of-your-logs-with-types",
+      "summary": "Logging whole objects is how passwords and credentials end up in log stores, and big companies have done it. This piece walks the pipeline from code to log store, shows why redaction gets weaker the further right it happens, and makes the case for a wrapper type that prints as [redacted] however it is logged. The type moves the decision to whoever defines the field, not whoever writes the log line. Same idea as making a log value declare its safe fields.",
+      "also": [],
+      "provenance": "#engineering · Wednesday · Transcend (2021)",
+      "read_time": "~5 min",
+      "published": "2021-02-17",
+      "undated": false,
+      "concepts": [
+        "telemetry-secret-redaction",
+        "secret-wrapper-types",
+        "structured-logging"
+      ]
+    },
+    {
+      "id": "9909d8",
+      "section": "work",
+      "concept_label": "React Server Components",
+      "title": "How React's Flight protocol became a remote-code-execution hole",
+      "url": "https://smashingmagazine.com/2026/07/weaponizing-defending-react-flight-protocol/",
+      "summary": "Server Components stream UI using a custom wire format called Flight, and the server also parses Flight data sent back by the browser. This piece takes apart the CVSS 10 React2Shell bug: the deserializer followed attacker-supplied property paths, which allowed prototype pollution and then code execution with no login needed. Useful for knowing what to check if someone asks whether your codebase uses Server Components, and why a WAF rule isn't a fix.",
+      "also": [],
+      "provenance": "#engineering · Wednesday · Smashing Magazine (Jul 2026)",
+      "read_time": "~14 min",
+      "published": "2026-07-21",
+      "undated": false,
+      "concepts": [
+        "react-server-components",
+        "insecure-deserialization",
+        "prototype-pollution"
+      ]
+    },
+    {
+      "id": "a4a1db",
+      "section": "foundations",
+      "concept_label": "TLA+ · your gap",
+      "title": "Datadog checks live production traffic against its TLA+ spec",
+      "url": "https://www.datadoghq.com/blog/engineering/continuous-formal-spec-validation",
+      "summary": "Published last week, and a new angle on your TLA+ gap: not only model-checking a design but checking production against it. Datadog turns TLA+ specs into Rust monitors that read logs and flag any step the spec forbids. On their event store's router it cost about 2% CPU at p90 across 1,300 pods and caught a bug where conflicting shard placements were persisted, something tests and dashboards had missed. It is clear about the limits too.",
+      "also": [],
+      "provenance": "Gap · Datadog engineering (5 Nov 2026)",
+      "read_time": "~13 min",
+      "published": "2026-11-05",
+      "undated": false,
+      "concepts": [
+        "tla-plus",
+        "runtime-verification",
+        "conformance-checking",
+        "formal-verification"
+      ]
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [],
+    "most_met_unrated": "formal-verification",
+    "learning_requests": [
+      "backtesting",
+      "connector-relays",
+      "oauth-2",
+      "oauth-refresh-tokens",
+      "rbac"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "fresh",
+      "newest": "2026-11-09",
+      "note": "Read-only fetch. Same five topics: RBAC, connector relays, OAuth refresh tokens, OAuth 2.0, backtest. Page last edited 9 Nov."
+    },
+    "slack": {
+      "status": "ok",
+      "newest": "2026-11-11",
+      "note": "24h window to ~17:00 UTC Wed (run started late). All 5 core channels read. #engineering gave two concepts: compile-time checks that stop whole objects being logged, and React Server Components. #ai-chat silent. #team-agent and #team-nexus: internal project talk only; nothing general lifted. #team-reliability: reminders only. Secondary channels not skimmed."
+    },
+    "gmail": {
+      "status": "fresh",
+      "newest": "2026-11-11",
+      "note": "Wednesday's AlphaSignal (11 Nov, 14:06 UTC) read: Fable 5.2 research results (covered yesterday), Claude workspace tools (product launch, low weight), ChatGPT business agents (marketing). Signals (Qwen4-Max, GPU clustering, shorter-thinking Qwen) had no solid primary source found. No Shipping item today. Levels.fyi not checked."
+    },
+    "meta_engineering": {
+      "status": "unchecked",
+      "newest": "2026-11-03",
+      "note": "Not checked this run; carried over."
+    },
+    "google_research": {
+      "status": "unchecked",
+      "newest": "2026-11-05",
+      "note": "Not checked; carried over."
+    },
+    "google_developers": {
+      "status": "unchecked",
+      "newest": "2026-10-22",
+      "note": "Not checked"
+    },
+    "google_cloud": {
+      "status": "unchecked",
+      "newest": "2026-10-12",
+      "note": "Not checked"
+    },
+    "anthropic_news": {
+      "status": "fresh",
+      "newest": "2026-11-09",
+      "note": "Carried over; only news is the 5.2 launch, already covered."
+    },
+    "openai": {
+      "status": "unchecked",
+      "newest": "2026-11-09",
+      "note": "Not re-checked; business agents seen via AlphaSignal only."
+    },
+    "anthropic_engineering": {
+      "status": "ok",
+      "newest": "2026-11-06",
+      "note": "Carried over, not re-checked."
+    },
+    "airbnb": {
+      "status": "ok",
+      "newest": "2026-10-13",
+      "note": "Carried over, not re-checked"
+    },
+    "elevenlabs": {
+      "status": "unchecked",
+      "newest": "2026-10-16",
+      "note": "Not checked"
+    },
+    "meta_ai": {
+      "status": "stale",
+      "newest": "2026-07-27",
+      "note": "Carried over, not re-checked"
+    },
+    "monzo": {
+      "status": "stale",
+      "newest": "2026-09-21",
+      "note": "Carried over, not re-checked"
+    },
+    "granola": {
+      "status": "stale",
+      "newest": "2026-09-02",
+      "note": "Carried over, not re-checked"
+    },
+    "ramp": {
+      "status": "stale",
+      "newest": "2026-04-10",
+      "note": "Carried over, not re-checked"
+    },
+    "gap_search": {
+      "status": "ok",
+      "newest": "2026-11-05",
+      "note": "One gap (TLA+). Found Datadog's 5 Nov post on checking production against TLA+ specs, not linked before."
+    },
+    "fetch_notes": {
+      "status": "partial",
+      "newest": "2026-11-11",
+      "note": "A Hashnode post on refresh-token reuse detection could not be fetched (URL not surfaced by search), so Lucid's engineering post is used instead. Semperis and Ada pages carry no exact publish date and are marked undated."
+    }
+  },
+  "source_ledger_text": "Learn box: same five topics; RBAC day 22, connector relays day 20, both OAuth topics day 13, backtest day 8. Slack (24h, late run): all 5 core channels read, two concepts from #engineering. AlphaSignal Wednesday read, nothing new worth shipping. Blogs not re-checked. Stale: Monzo, Granola, Meta AI, Ramp. No Shipping or Worth reading items today."
+}
