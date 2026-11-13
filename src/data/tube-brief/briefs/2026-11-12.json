@@ -1,0 +1,348 @@
+{
+  "date": "2026-11-12",
+  "through_line": "Two of today's Learn reads are about access that outlives its need: Netflix strips permissions an app stops using, and a device's long-lived refresh token signs in anywhere without MFA. Just-in-time admin elevation, which came up at work this week, is the same idea from the other side: grant access for the task, then take it away.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "work",
+      "title": "Came up at work",
+      "sub": "Terms used this week without explanation, with something good to read about each."
+    },
+    {
+      "key": "shipping",
+      "title": "Shipping now",
+      "sub": "Released in the last few days."
+    },
+    {
+      "key": "reading",
+      "title": "Worth reading"
+    },
+    {
+      "key": "foundations",
+      "title": "Foundations",
+      "sub": "Background reading for your gaps. Shown with the year it was published."
+    }
+  ],
+  "items": [
+    {
+      "id": "f033ca",
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "Netflix lets unused permissions fall away on their own",
+      "url": "https://tldrsec.com/p/appsec-netflix-s-layered-approach-to-reducing-risk-of-credential-compromise",
+      "summary": "Day twenty-three, and an opinionated take on keeping roles honest over time. Netflix gives each new app a base role, watches which permissions it actually uses, and strips the rest automatically, rolling back if something breaks, so apps drift towards least privilege and abandoned apps drift towards zero. Credentials are short-lived and only work from inside Netflix's network. Pairs with just-in-time admin elevation, which also came up at work this week: standing access is the thing both are designed to remove.",
+      "also": [],
+      "provenance": "Learn box · tl;dr sec write-up of a Netflix security talk (2023)",
+      "read_time": "~8 min",
+      "published": "2023-06-13",
+      "undated": false,
+      "concepts": [
+        "rbac",
+        "permission-right-sizing",
+        "standing-privileges",
+        "just-in-time-access"
+      ]
+    },
+    {
+      "id": "700bcb",
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "When every connector reconnects at once",
+      "url": "https://evilmartians.com/chronicles/connection-avalanche-safety-tips-and-prepping-for-realtime-applications",
+      "summary": "Day twenty-one, and how relays fail at the moment they restart. Long-lived connections are expensive to set up (auth, then several subscribes each), so a deploy that drops thousands of them causes a reconnect avalanche that can knock the server over again. The fixes come in layers: slow rollouts with least-connections balancing, backoff with jitter, telling clients a restart is coming, resumable sessions, pre-authorised subscriptions and draining connections gradually. Every one applies to an agent-to-relay tunnel.",
+      "also": [],
+      "provenance": "Learn box · Evil Martians engineering blog (2024)",
+      "read_time": "~13 min",
+      "published": "2024-07-09",
+      "undated": false,
+      "concepts": [
+        "connector-relays",
+        "thundering-herd",
+        "reconnect-backoff-jitter",
+        "session-resumption"
+      ]
+    },
+    {
+      "id": "d68fa1",
+      "section": "learn",
+      "concept_label": "OAuth refresh tokens",
+      "title": "The device token that skips your password and MFA",
+      "url": "https://pulsesecurity.co.nz/articles/exploiting-entraid-prt",
+      "summary": "Day fourteen, and a hands-on attack. A Windows laptop joined to Microsoft Entra holds a Primary Refresh Token, a master refresh token that can mint sign-ins to any Entra service. With code running on that laptop, a tester copies one signed cookie into a browser elsewhere and signs into the admin portals with no password or MFA prompt for about five minutes, then turns that into lasting CLI access. Microsoft called the replay window working as intended. Shows why a refresh token is only as safe as the device holding it.",
+      "also": [],
+      "provenance": "Learn box · Pulse Security research (Dec 2025)",
+      "read_time": "~11 min",
+      "published": "2025-12-16",
+      "undated": false,
+      "concepts": [
+        "oauth-refresh-tokens",
+        "primary-refresh-token",
+        "token-replay"
+      ]
+    },
+    {
+      "id": "d97b54",
+      "section": "learn",
+      "concept_label": "OAuth 2.0",
+      "title": "Keep JWTs inside your network: the phantom token pattern",
+      "url": "https://curity.io/blog/how-should-you-serve-your-access-tokens-jwts-phantom-or-split/",
+      "summary": "Day fourteen, and an opinionated design choice most OAuth tutorials skip: what the access token should look like. A JWT handed to clients leaks its claims and quietly becomes part of your API contract once integrators start reading it. The piece argues for giving clients an opaque token and having the gateway swap it for a JWT by introspection (the phantom token), or a split-token variant that avoids calling the auth server per request, and is honest about the cache and availability costs. Written by an identity vendor, so expect a sales tilt.",
+      "also": [],
+      "provenance": "Learn box · Curity blog (2022)",
+      "read_time": "~9 min",
+      "published": "2022-07-18",
+      "undated": false,
+      "concepts": [
+        "oauth-2",
+        "phantom-token-pattern",
+        "opaque-access-tokens",
+        "token-introspection"
+      ]
+    },
+    {
+      "id": "8891ed",
+      "section": "learn",
+      "concept_label": "Backtesting",
+      "title": "Your backtest mostly measures how much you resemble the old system",
+      "url": "https://www.froomle.com/resource/online-eats-offline-evaluation-for-breakfast",
+      "summary": "Day nine, and an opinionated limit on what replaying history can tell you. A recommender researcher shows two traps: leave-one-out evaluation lets a model use the future, and logged data only contains what the old system chose to show, so offline scores reward whichever candidate behaves most like it. Collecting data under a different policy flipped which of two algorithms won. The same bias applies when you replay past agent runs: the record only holds what the old version did.",
+      "also": [],
+      "provenance": "Learn box · Froomle blog",
+      "read_time": "~5 min",
+      "published": null,
+      "undated": true,
+      "concepts": [
+        "backtesting",
+        "logging-policy-bias",
+        "offline-online-metric-gap"
+      ]
+    },
+    {
+      "id": "d00323",
+      "section": "work",
+      "concept_label": "Durable timers",
+      "title": "Timers do business logic, timeouts only detect failure",
+      "url": "https://temporal.io/blog/timers-timeouts-and-the-art-of-waiting-in-temporal",
+      "summary": "Waiting in a durable workflow is cheap: a pending timer lives on the server, survives worker crashes and uses no worker resources, so one worker can hold millions. The trap is using a workflow timeout for 'give up after 48 hours', which kills the run server-side with no chance to clean up and can drop a signal that arrived while workers were down. The fix is waiting on a condition with a timer and reacting when it fires, plus heartbeats so hung activities do not become zombies. Directly relevant to building 'wake me when X is true' features on a workflow engine.",
+      "also": [],
+      "provenance": "#team-reliability · Thursday · Temporal blog (Jun 2026)",
+      "read_time": "~16 min",
+      "published": "2026-06-30",
+      "undated": false,
+      "concepts": [
+        "durable-timers",
+        "durable-execution",
+        "heartbeat-timeout"
+      ]
+    },
+    {
+      "id": "e884d1",
+      "section": "shipping",
+      "concept_label": "Long-horizon agents",
+      "title": "Gemini 4 Carbon opens up, and swarms check each other's work",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+      "summary": "Google's strongest model is now on the paid API at $2/$10 per million tokens until 30 November, then double. The engineering detail is in how it is meant to be used: spend more tokens per task on long verification loops, and a /swarm preview that pairs Carbon as planner and auditor with cheaper models and adversarial verifiers that test each change. One research use stands out given your TLA+ gap: agents generated Lean proofs of security properties of real cryptographic protocol code in weeks. Vendor claims, vendor benchmarks.",
+      "also": [],
+      "provenance": "AlphaSignal · Thursday · Google blog",
+      "read_time": "~12 min",
+      "published": "2026-11-10",
+      "undated": false,
+      "concepts": [
+        "long-horizon-agents",
+        "multi-agent-orchestration",
+        "adversarial-verifiers",
+        "formal-verification"
+      ]
+    },
+    {
+      "id": "56dc73",
+      "section": "shipping",
+      "concept_label": "Mini-batch k-means",
+      "title": "Meta's k-means replacement needs a tenth of the passes",
+      "url": "https://ai-tldr.dev/releases/meta-fair-e-means/",
+      "summary": "Clustering embeddings is the expensive first step in building a vector index or deduplicating training data. Meta FAIR's e-means reads mini-batches and keeps a running average of each cluster's count and sum instead of rescanning everything every round, reaching 25 rounds of standard k-means quality in about two passes and running 10-45x faster on GPU. Batch and step sizes come from scaling laws, so there is nothing new to tune. Short summary page; the paper and Faiss code are linked from it.",
+      "also": [],
+      "provenance": "AlphaSignal · Thursday · AI/TLDR summary",
+      "read_time": "~3 min",
+      "published": "2026-11-06",
+      "undated": false,
+      "concepts": [
+        "e-means",
+        "mini-batch-k-means",
+        "vector-index-clustering"
+      ]
+    },
+    {
+      "id": "457103",
+      "section": "reading",
+      "concept_label": "Warp specialization",
+      "title": "Why new GPUs need a programming model between CUDA and Triton",
+      "url": "https://engineering.fb.com/2026/11/10/open-source/tlx-a-hardware-native-gpu-compiler-for-production-ml/",
+      "summary": "Recent GPUs get their speed from groups of warps with different jobs: one moves data asynchronously, another does the maths, a third writes results. CUDA can express that but takes reams of code; Triton hides it. Meta's TLX extends Triton so you name those roles and the barriers between them, and reports up to 2x faster attention and a third of the latency on some ranking models. Triton kernel count at Meta grew 3.8x in ten months against 2x for CUDA.",
+      "also": [],
+      "provenance": "Meta Engineering · Tuesday",
+      "read_time": "~19 min",
+      "published": "2026-11-10",
+      "undated": false,
+      "concepts": [
+        "warp-specialization",
+        "triton-kernels",
+        "kernel-fusion"
+      ]
+    },
+    {
+      "id": "8ca61c",
+      "section": "reading",
+      "concept_label": "GPU debugging",
+      "title": "Debugging one program that runs on both CPU and GPU",
+      "url": "https://engineering.fb.com/2026/11/09/developer-tools/extending-lldb-to-debug-applications-that-span-cpus-and-gpus/",
+      "summary": "A debugger assumes one process, one instruction set and one memory map; a GPU program breaks all three, and the same address can mean different memory on each side. Meta's LLDB work keeps the CPU and GPU as two separate debugger targets in one session, with a vendor plugin translating device state into threads, registers and breakpoints. A clean example of drawing an abstraction boundary instead of forcing two models into one.",
+      "also": [],
+      "provenance": "Meta Engineering · Monday",
+      "read_time": "~7 min",
+      "published": "2026-11-09",
+      "undated": false,
+      "concepts": [
+        "gpu-debugging",
+        "debugger-architecture"
+      ]
+    },
+    {
+      "id": "d068b4",
+      "section": "foundations",
+      "concept_label": "TLA+",
+      "title": "Model a 16-year-old SQLite bug, then check if you have it",
+      "url": "https://canonical.com/blog/hunting-a-16-year-old-sqlite-bug-with-tla-is-dqlite-affected",
+      "summary": "A worked example of the most practical TLA+ use: a known bug, a small model, one question. The team models SQLite's write-ahead log as a sequence of numbered pages, writes the two actions that race (appending and checkpointing), and the checker reproduces the corruption. Adding their own system's extra lock to the spec shows it cannot happen there, and modelling SQLite's one-line fix confirms it works. The C code and spec sit side by side, which makes the translation easy to follow.",
+      "also": [],
+      "provenance": "Gap: TLA+ · Canonical blog (2026)",
+      "read_time": "~14 min",
+      "published": "2026-06-25",
+      "undated": false,
+      "concepts": [
+        "tla-plus",
+        "model-checking",
+        "sqlite-wal-checkpointing"
+      ]
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [],
+    "most_met_unrated": "formal-verification",
+    "learning_requests": [
+      "backtesting",
+      "connector-relays",
+      "oauth-2",
+      "oauth-refresh-tokens",
+      "rbac"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "fresh",
+      "newest": "2026-11-09",
+      "note": "Read-only fetch. Same five topics: RBAC, connector relays, OAuth refresh tokens, OAuth 2.0, backtest. Page last edited 9 Nov."
+    },
+    "slack": {
+      "status": "ok",
+      "newest": "2026-11-12",
+      "note": "24h window from 17:00 UTC Wed (run started late, ~17:00 UTC Thu). All 5 core channels read. #engineering: just-in-time admin elevation with peer approval (folded into the RBAC item; no narrative read found that was not vendor marketing). #team-reliability: durable timers for condition-based agent wake-ups. #ai-chat silent; #team-agent and #team-nexus: internal and logistics only. Secondary channels not skimmed."
+    },
+    "gmail": {
+      "status": "fresh",
+      "newest": "2026-11-12",
+      "note": "Thursday's AlphaSignal (12 Nov, 14:19 UTC) read: Gemini 4 Carbon general availability and FAISS e-means used; Grok team bots skipped as a product launch; NYU sparse fine-tuning and Anthropic interpretability signals had no primary source surfaced. Levels.fyi not checked."
+    },
+    "meta_engineering": {
+      "status": "fresh",
+      "newest": "2026-11-11",
+      "note": "Homepage read. TLX (10 Nov) and LLDB CPU/GPU debugging (9 Nov) used; Intelligent Delivery (11 Nov) and Your Algorithm (10 Nov) skipped as ads/product."
+    },
+    "google_research": {
+      "status": "ok",
+      "newest": "2026-11-09",
+      "note": "Seen via search only: wearable hypertension (5 Nov) and Language Explorer (~9 Nov). Not used."
+    },
+    "google_developers": {
+      "status": "unchecked",
+      "newest": "2026-10-22",
+      "note": "Not checked."
+    },
+    "google_cloud": {
+      "status": "unchecked",
+      "newest": "2026-10-12",
+      "note": "Not checked."
+    },
+    "google_blog": {
+      "status": "fresh",
+      "newest": "2026-11-10",
+      "note": "Gemini 4 Carbon availability post (10 Nov) fetched and used."
+    },
+    "anthropic_news": {
+      "status": "unchecked",
+      "newest": "2026-11-09",
+      "note": "Index URL not fetchable without a search hit; carried over."
+    },
+    "openai": {
+      "status": "unchecked",
+      "newest": "2026-11-09",
+      "note": "Not re-checked this run."
+    },
+    "anthropic_engineering": {
+      "status": "ok",
+      "newest": "2026-11-06",
+      "note": "Carried over, not re-checked."
+    },
+    "airbnb": {
+      "status": "ok",
+      "newest": "2026-10-13",
+      "note": "Carried over, not re-checked."
+    },
+    "elevenlabs": {
+      "status": "unchecked",
+      "newest": "2026-10-16",
+      "note": "Not checked."
+    },
+    "meta_ai": {
+      "status": "stale",
+      "newest": "2026-07-27",
+      "note": "Carried over, not re-checked."
+    },
+    "monzo": {
+      "status": "stale",
+      "newest": "2026-09-21",
+      "note": "Carried over, not re-checked."
+    },
+    "granola": {
+      "status": "stale",
+      "newest": "2026-09-02",
+      "note": "Carried over, not re-checked."
+    },
+    "ramp": {
+      "status": "stale",
+      "newest": "2026-04-10",
+      "note": "JS-rendered; a Ramp post on just-in-time access was found but returned no body, so it was not used."
+    },
+    "gap_search": {
+      "status": "ok",
+      "newest": "2026-06-25",
+      "note": "One gap (TLA+). Canonical's SQLite WAL bug model, not linked before."
+    },
+    "fetch_notes": {
+      "status": "partial",
+      "newest": "2026-11-12",
+      "note": "e-means HN thread and Faiss post not fetchable (URL not surfaced by search); AI/TLDR summary used. Froomle post carries no date and is marked undated."
+    }
+  },
+  "source_ledger_text": "Learn box: same five topics; RBAC day 23, connector relays day 21, both OAuth topics day 14, backtest day 9. Slack (24h, late run): all 5 core channels read, one item from #team-reliability and one concept folded into RBAC. AlphaSignal Thursday read, two Shipping items. Meta Engineering checked, two reads. Stale: Monzo, Granola, Meta AI, Ramp. Anthropic and OpenAI not re-checked."
+}

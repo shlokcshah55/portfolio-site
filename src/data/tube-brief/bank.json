@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-11",
+  "updated_at": "2026-11-12",
   "concepts": {
     "abac": {
       "name": "ABAC",
@@ -363,16 +363,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 7,
+      "times_seen": 8,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-11-11",
+      "last_seen": "2026-11-12",
       "channels": [
         "#team-nexus"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.ada.cx/labs/research/delta-evaluation-production-replay-pipeline/",
+      "last_article": "https://www.froomle.com/resource/online-eats-offline-evaluation-for-breakfast",
       "learn_request": true
     },
     "bearer-tokens": {
@@ -733,14 +733,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 19,
+      "times_seen": 20,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-11-11",
+      "last_seen": "2026-11-12",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://octopus.com/blog/octopus-cloud-connection-agent",
+      "last_article": "https://evilmartians.com/chronicles/connection-avalanche-safety-tips-and-prepping-for-realtime-applications",
       "learn_request": true
     },
     "consent-phishing": {
@@ -1134,9 +1134,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-10-23",
-      "last_seen": "2026-11-09",
+      "last_seen": "2026-11-12",
       "channels": [
         "#team-reliability",
         "#engineering"
@@ -1144,7 +1144,7 @@
       "origins": [
         "slack"
       ],
-      "last_article": "https://www.bitovi.com/blog/is-temporal-cloud-safe-for-sensitive-data-an-architecture-guide"
+      "last_article": "https://temporal.io/blog/timers-timeouts-and-the-art-of-waiting-in-temporal"
     },
     "dynamic-client-registration": {
       "name": "Dynamic client registration",
@@ -1387,17 +1387,18 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 15,
+      "times_seen": 16,
       "first_seen": "2026-10-23",
-      "last_seen": "2026-11-11",
+      "last_seen": "2026-11-12",
       "channels": [
         "#random-eng"
       ],
       "origins": [
         "blogs",
-        "foundations"
+        "foundations",
+        "alphasignal"
       ],
-      "last_article": "https://thenewstack.io/tla-the-best-debugger-optimizer-youve-never-heard-of/"
+      "last_article": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/"
     },
     "git-monorepo-scaling": {
       "name": "Scaling Git for monorepos",
@@ -1793,14 +1794,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-10-29",
+      "last_seen": "2026-11-12",
       "channels": [],
       "origins": [
         "blogs"
       ],
-      "last_article": "https://engineering.fb.com/2026/10/28/ml-applications/meta-andromeda-next-gen-ads-retrieval-gpu-co-design/"
+      "last_article": "https://engineering.fb.com/2026/11/10/open-source/tlx-a-hardware-native-gpu-compiler-for-production-ml/"
     },
     "konnectivity": {
       "name": "Konnectivity",
@@ -2072,14 +2073,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 4,
+      "times_seen": 5,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-11-10",
+      "last_seen": "2026-11-12",
       "channels": [],
       "origins": [
         "foundations"
       ],
-      "last_article": "https://thenewstack.io/tla-the-best-debugger-optimizer-youve-never-heard-of/"
+      "last_article": "https://canonical.com/blog/hunting-a-16-year-old-sqlite-bug-with-tla-is-dqlite-affected"
     },
     "model-context-protocol": {
       "name": "Model Context Protocol",
@@ -2182,15 +2183,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-09-28",
-      "last_seen": "2026-10-19",
+      "last_seen": "2026-11-12",
       "channels": [],
       "origins": [
         "blogs",
         "alphasignal"
       ],
-      "last_article": "https://engineering.fb.com/2026/10/19/ml-applications/thin-orchestrator-ai-agent-architecture/"
+      "last_article": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/"
     },
     "multiplane-network-fabrics": {
       "name": "Multiplane network fabrics",
@@ -2363,14 +2364,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 12,
+      "times_seen": 13,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-11-11",
+      "last_seen": "2026-11-12",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://osec.io/blog/2025-10-16-how-we-broke-exchanges-oauth-misconfigurations",
+      "last_article": "https://curity.io/blog/how-should-you-serve-your-access-tokens-jwts-phantom-or-split/",
       "learn_request": true
     },
     "oauth-2-1": {
@@ -2402,16 +2403,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 12,
+      "times_seen": 13,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-11-11",
+      "last_seen": "2026-11-12",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://lucid.co/techblog/2023/09/18/avoiding-false-positives-in-oauth-2-0-refresh-token-theft-detection",
+      "last_article": "https://pulsesecurity.co.nz/articles/exploiting-entraid-prt",
       "learn_request": true
     },
     "oauth-response-modes": {
@@ -2969,16 +2970,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 22,
+      "times_seen": 23,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-11-11",
+      "last_seen": "2026-11-12",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.semperis.com/blog/exploiting-group-ownership-in-entra-id/",
+      "last_article": "https://tldrsec.com/p/appsec-netflix-s-layered-approach-to-reducing-risk-of-credential-compromise",
       "learn_request": true
     },
     "react-compiler": {
@@ -3957,9 +3958,9 @@
       "familiarity": 2,
       "status": "gap",
       "rated_at": "2026-09-28",
-      "times_seen": 29,
+      "times_seen": 30,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-11-11",
+      "last_seen": "2026-11-12",
       "channels": [
         "#engineering",
         "#team-reliability"
@@ -3968,7 +3969,7 @@
         "slack",
         "foundations"
       ],
-      "last_article": "https://www.datadoghq.com/blog/engineering/continuous-formal-spec-validation"
+      "last_article": "https://canonical.com/blog/hunting-a-16-year-old-sqlite-bug-with-tla-is-dqlite-affected"
     },
     "tracer-bullet": {
       "name": "Tracer bullets",
@@ -5006,6 +5007,476 @@
         "foundations"
       ],
       "last_article": null
+    },
+    "permission-right-sizing": {
+      "name": "Permission right-sizing",
+      "what": "Automatically removing permissions a role or app has not used in a set period, so access shrinks to what is actually needed.",
+      "aliases": [
+        "auto least privilege",
+        "unused permission removal"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-12",
+      "last_seen": "2026-11-12",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://tldrsec.com/p/appsec-netflix-s-layered-approach-to-reducing-risk-of-credential-compromise"
+    },
+    "standing-privileges": {
+      "name": "Standing privileges",
+      "what": "Access that is granted permanently and always on, rather than requested when needed and expired afterwards.",
+      "aliases": [
+        "standing access",
+        "zero standing privilege"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-12",
+      "last_seen": "2026-11-12",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://tldrsec.com/p/appsec-netflix-s-layered-approach-to-reducing-risk-of-credential-compromise"
+    },
+    "just-in-time-access": {
+      "name": "Just-in-time access",
+      "what": "Granting elevated access only on request, for a limited time and often after another person approves, instead of holding it permanently.",
+      "aliases": [
+        "JIT access",
+        "privileged access management",
+        "PAM"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-12",
+      "last_seen": "2026-11-12",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://tldrsec.com/p/appsec-netflix-s-layered-approach-to-reducing-risk-of-credential-compromise"
+    },
+    "thundering-herd": {
+      "name": "Thundering herd",
+      "what": "Many clients hitting a resource at the same moment, typically after an outage or restart, so the recovery itself overloads the system.",
+      "aliases": [
+        "connection avalanche",
+        "reconnect storm"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-12",
+      "last_seen": "2026-11-12",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://evilmartians.com/chronicles/connection-avalanche-safety-tips-and-prepping-for-realtime-applications"
+    },
+    "reconnect-backoff-jitter": {
+      "name": "Reconnect backoff with jitter",
+      "what": "Delaying each reconnect attempt by a growing, randomised interval so clients spread out instead of retrying in lockstep.",
+      "aliases": [
+        "exponential backoff",
+        "jitter"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-12",
+      "last_seen": "2026-11-12",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://evilmartians.com/chronicles/connection-avalanche-safety-tips-and-prepping-for-realtime-applications"
+    },
+    "session-resumption": {
+      "name": "Session resumption",
+      "what": "Letting a reconnecting client present a token so the server restores its previous session instead of redoing authentication and subscriptions.",
+      "aliases": [
+        "resumable sessions",
+        "connection state recovery"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-12",
+      "last_seen": "2026-11-12",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://evilmartians.com/chronicles/connection-avalanche-safety-tips-and-prepping-for-realtime-applications"
+    },
+    "primary-refresh-token": {
+      "name": "Primary refresh token",
+      "what": "Microsoft Entra's device-bound master token that can obtain sign-ins to any Entra service, enabling single sign-on on joined devices.",
+      "aliases": [
+        "PRT",
+        "pass-the-PRT"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-12",
+      "last_seen": "2026-11-12",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://pulsesecurity.co.nz/articles/exploiting-entraid-prt"
+    },
+    "token-replay": {
+      "name": "Token replay",
+      "what": "Reusing a captured token or signed credential from another place or time to authenticate as its owner.",
+      "aliases": [
+        "replay attack"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-12",
+      "last_seen": "2026-11-12",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://pulsesecurity.co.nz/articles/exploiting-entraid-prt"
+    },
+    "phantom-token-pattern": {
+      "name": "Phantom token pattern",
+      "what": "Clients receive an opaque access token and an API gateway exchanges it for a JWT via introspection, so JWTs only travel inside your network.",
+      "aliases": [
+        "phantom token",
+        "split token"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-12",
+      "last_seen": "2026-11-12",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://curity.io/blog/how-should-you-serve-your-access-tokens-jwts-phantom-or-split/"
+    },
+    "opaque-access-tokens": {
+      "name": "Opaque access tokens",
+      "what": "Access tokens that are random references with no readable content, which the receiver must look up with the issuer.",
+      "aliases": [
+        "by-reference tokens",
+        "reference tokens"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-12",
+      "last_seen": "2026-11-12",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://curity.io/blog/how-should-you-serve-your-access-tokens-jwts-phantom-or-split/"
+    },
+    "token-introspection": {
+      "name": "Token introspection",
+      "what": "An OAuth endpoint (RFC 7662) where a resource server asks the authorization server whether a token is active and what it grants.",
+      "aliases": [
+        "RFC 7662",
+        "introspection endpoint"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-12",
+      "last_seen": "2026-11-12",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://curity.io/blog/how-should-you-serve-your-access-tokens-jwts-phantom-or-split/"
+    },
+    "logging-policy-bias": {
+      "name": "Logging policy bias",
+      "what": "Historical interaction data only reflects what the old system chose to show, so offline evaluation favours models that behave like it.",
+      "aliases": [
+        "exposure bias",
+        "selection bias in logs"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-12",
+      "last_seen": "2026-11-12",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.froomle.com/resource/online-eats-offline-evaluation-for-breakfast"
+    },
+    "offline-online-metric-gap": {
+      "name": "Offline-online metric gap",
+      "what": "When a model that scores better in offline evaluation does not perform better in a live A/B test.",
+      "aliases": [
+        "offline vs online evaluation"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-12",
+      "last_seen": "2026-11-12",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.froomle.com/resource/online-eats-offline-evaluation-for-breakfast"
+    },
+    "durable-timers": {
+      "name": "Durable timers",
+      "what": "Timers persisted by a workflow engine's server, so a wait of seconds or months survives worker crashes and uses no worker resources.",
+      "aliases": [
+        "workflow sleep",
+        "durable sleep"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-12",
+      "last_seen": "2026-11-12",
+      "channels": [
+        "#team-reliability"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://temporal.io/blog/timers-timeouts-and-the-art-of-waiting-in-temporal"
+    },
+    "heartbeat-timeout": {
+      "name": "Heartbeat timeout",
+      "what": "A long-running task periodically reports it is alive; if no heartbeat arrives within the timeout, the engine treats it as lost and retries.",
+      "aliases": [
+        "activity heartbeat"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-12",
+      "last_seen": "2026-11-12",
+      "channels": [
+        "#team-reliability"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://temporal.io/blog/timers-timeouts-and-the-art-of-waiting-in-temporal"
+    },
+    "long-horizon-agents": {
+      "name": "Long-horizon agents",
+      "what": "AI agents designed to work on one task for hours or days, planning, executing and verifying over many steps.",
+      "aliases": [
+        "long-running agents"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-12",
+      "last_seen": "2026-11-12",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/"
+    },
+    "adversarial-verifiers": {
+      "name": "Adversarial verifiers",
+      "what": "Separate agents or models whose job is to attack or test another agent's changes before they are accepted.",
+      "aliases": [
+        "verifier agents"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-12",
+      "last_seen": "2026-11-12",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/"
+    },
+    "e-means": {
+      "name": "e-means",
+      "what": "Meta FAIR's mini-batch replacement for k-means that tracks a moving average of each cluster's count and sum, reaching similar quality in far fewer passes.",
+      "aliases": [
+        "e-means clustering"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-12",
+      "last_seen": "2026-11-12",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://ai-tldr.dev/releases/meta-fair-e-means/"
+    },
+    "mini-batch-k-means": {
+      "name": "Mini-batch k-means",
+      "what": "A k-means variant that updates centroids from small random batches of data instead of the full dataset each round.",
+      "aliases": [
+        "streaming k-means"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-12",
+      "last_seen": "2026-11-12",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://ai-tldr.dev/releases/meta-fair-e-means/"
+    },
+    "vector-index-clustering": {
+      "name": "Vector index clustering",
+      "what": "Grouping embedding vectors into clusters so a search only scans the few clusters nearest the query, as in IVF indexes.",
+      "aliases": [
+        "IVF",
+        "coarse quantization"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-12",
+      "last_seen": "2026-11-12",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://ai-tldr.dev/releases/meta-fair-e-means/"
+    },
+    "warp-specialization": {
+      "name": "Warp specialization",
+      "what": "Assigning different groups of GPU warps different roles, such as loading data, computing and writing results, so they overlap.",
+      "aliases": [
+        "producer-consumer warps",
+        "MIMW"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-12",
+      "last_seen": "2026-11-12",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://engineering.fb.com/2026/11/10/open-source/tlx-a-hardware-native-gpu-compiler-for-production-ml/"
+    },
+    "triton-kernels": {
+      "name": "Triton kernels",
+      "what": "GPU kernels written in Triton, a Python-embedded language that works on blocks of tensors and leaves thread details to the compiler.",
+      "aliases": [
+        "OpenAI Triton"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-12",
+      "last_seen": "2026-11-12",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://engineering.fb.com/2026/11/10/open-source/tlx-a-hardware-native-gpu-compiler-for-production-ml/"
+    },
+    "gpu-debugging": {
+      "name": "GPU debugging",
+      "what": "Inspecting and stepping through code running on a GPU, including its threads, registers and separate memory spaces.",
+      "aliases": [
+        "heterogeneous debugging"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-12",
+      "last_seen": "2026-11-12",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://engineering.fb.com/2026/11/09/developer-tools/extending-lldb-to-debug-applications-that-span-cpus-and-gpus/"
+    },
+    "debugger-architecture": {
+      "name": "Debugger architecture",
+      "what": "How a debugger is split between a client, a server that controls the process, and the protocol between them.",
+      "aliases": [
+        "lldb-server",
+        "GDB remote protocol"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-12",
+      "last_seen": "2026-11-12",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://engineering.fb.com/2026/11/09/developer-tools/extending-lldb-to-debug-applications-that-span-cpus-and-gpus/"
+    },
+    "sqlite-wal-checkpointing": {
+      "name": "SQLite WAL checkpointing",
+      "what": "Copying pages from SQLite's write-ahead log back into the main database file, coordinated through locks and shared memory.",
+      "aliases": [
+        "write-ahead log checkpoint"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-12",
+      "last_seen": "2026-11-12",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": "https://canonical.com/blog/hunting-a-16-year-old-sqlite-bug-with-tla-is-dqlite-affected"
     }
   }
 }
