@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-13",
+  "updated_at": "2026-11-14",
   "concepts": {
     "abac": {
       "name": "ABAC",
@@ -43,7 +43,7 @@
     },
     "agent-context-engineering": {
       "name": "Agent context engineering",
-      "what": "Deciding what an agent's context window actually holds \u2014 including whether to mount knowledge as a filesystem it reads on demand versus pre-rendering it into the system prompt, trading tokens against tool calls.",
+      "what": "Deciding what an agent's context window actually holds — including whether to mount knowledge as a filesystem it reads on demand versus pre-rendering it into the system prompt, trading tokens against tool calls.",
       "aliases": [
         "context window curation",
         "filesystem-mounted context",
@@ -276,7 +276,7 @@
     },
     "assignment-problems": {
       "name": "Assignment problems",
-      "what": "The optimisation class behind 'which shard on which host' \u2014 matching items to slots at minimum cost, solved with Hungarian-algorithm or min-cost-flow style methods.",
+      "what": "The optimisation class behind 'which shard on which host' — matching items to slots at minimum cost, solved with Hungarian-algorithm or min-cost-flow style methods.",
       "aliases": [
         "bipartite matching",
         "min-cost flow",
@@ -296,7 +296,7 @@
     },
     "attention-head-shapes": {
       "name": "Attention head shapes",
-      "what": "How you split a fixed attention budget between head count and head dimension \u2014 mathematically equivalent configurations can differ sharply in throughput depending on the accelerator's matrix-multiply dimensions.",
+      "what": "How you split a fixed attention budget between head count and head dimension — mathematically equivalent configurations can differ sharply in throughput depending on the accelerator's matrix-multiply dimensions.",
       "aliases": [
         "head dim",
         "num heads",
@@ -364,16 +364,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 9,
+      "times_seen": 10,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-11-13",
+      "last_seen": "2026-11-14",
       "channels": [
         "#team-nexus"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.uber.com/us/en/blog/omphalos/",
+      "last_article": "https://airbnb.tech/infrastructure/it-wasnt-a-culture-problem-upleveling-alert-development-at-airbnb/",
       "learn_request": true
     },
     "bearer-tokens": {
@@ -468,14 +468,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-26",
-      "last_seen": "2026-10-26",
+      "last_seen": "2026-11-14",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://samcurry.net/hacking-kia"
+      "last_article": "https://depthfirst.com/research/how-an-authorization-flaw-reveals-a-common-security-blind-spot-cve-2025-59305-case-study"
     },
     "broken-windows-theory": {
       "name": "Broken windows theory",
@@ -662,7 +662,7 @@
     },
     "confidential-computing": {
       "name": "Confidential computing",
-      "what": "Executing workloads inside hardware-attested encrypted VMs so even the infrastructure operator cannot read the data being processed \u2014 extending a device's trust boundary into the data centre.",
+      "what": "Executing workloads inside hardware-attested encrypted VMs so even the infrastructure operator cannot read the data being processed — extending a device's trust boundary into the data centre.",
       "aliases": [
         "confidential VMs",
         "TEE",
@@ -734,14 +734,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 21,
+      "times_seen": 22,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-11-13",
+      "last_seen": "2026-11-14",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://developers.openai.com/blog/connect-private-mcp-servers-to-openai-products",
+      "last_article": "https://tailscale.com/blog/cleric-tsnet-automate-software-operations",
       "learn_request": true
     },
     "consent-phishing": {
@@ -1061,7 +1061,7 @@
     },
     "dns-tunnelling": {
       "name": "DNS tunnelling",
-      "what": "Encoding data into DNS queries to move it past egress controls that only inspect HTTP \u2014 the canonical escape route from a network-isolated sandbox.",
+      "what": "Encoding data into DNS queries to move it past egress controls that only inspect HTTP — the canonical escape route from a network-isolated sandbox.",
       "aliases": [
         "DNS exfiltration",
         "DNS C2",
@@ -1136,17 +1136,18 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 4,
+      "times_seen": 5,
       "first_seen": "2026-10-23",
-      "last_seen": "2026-11-12",
+      "last_seen": "2026-11-14",
       "channels": [
         "#team-reliability",
         "#engineering"
       ],
       "origins": [
-        "slack"
+        "slack",
+        "blogs"
       ],
-      "last_article": "https://temporal.io/blog/timers-timeouts-and-the-art-of-waiting-in-temporal"
+      "last_article": "https://airbnb.tech/open-source/skipper-airbnbs-embedded-workflow-engine-is-now-open-source/"
     },
     "dynamic-client-registration": {
       "name": "Dynamic client registration",
@@ -1210,7 +1211,7 @@
     },
     "evaluation-benchmarks": {
       "name": "Evaluation benchmarks",
-      "what": "Constructing a scored set of realistic cases with an explicit rubric, so a model or prompt change can be measured rather than guessed at \u2014 eval coverage is what sets your change velocity.",
+      "what": "Constructing a scored set of realistic cases with an explicit rubric, so a model or prompt change can be measured rather than guessed at — eval coverage is what sets your change velocity.",
       "aliases": [
         "evals",
         "rubric grading",
@@ -1389,9 +1390,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 16,
+      "times_seen": 17,
       "first_seen": "2026-10-23",
-      "last_seen": "2026-11-12",
+      "last_seen": "2026-11-14",
       "channels": [
         "#random-eng"
       ],
@@ -1400,7 +1401,7 @@
         "foundations",
         "alphasignal"
       ],
-      "last_article": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/"
+      "last_article": "https://antithesis.com/blog/2026/finding-bugs-in-raft-implementations/"
     },
     "git-monorepo-scaling": {
       "name": "Scaling Git for monorepos",
@@ -2131,7 +2132,7 @@
     },
     "model-flops-utilisation": {
       "name": "Model FLOPs utilisation",
-      "what": "The fraction of an accelerator's theoretical peak FLOPs a training run actually achieves \u2014 the headline efficiency number for large-scale training, and the thing hardware-aware architecture choices move.",
+      "what": "The fraction of an accelerator's theoretical peak FLOPs a training run actually achieves — the headline efficiency number for large-scale training, and the thing hardware-aware architecture choices move.",
       "aliases": [
         "MFU",
         "hardware utilisation",
@@ -2175,7 +2176,7 @@
     },
     "multi-agent-orchestration": {
       "name": "Multi-agent orchestration",
-      "what": "Coordinating several specialised models behind a controller that allocates work and scores results \u2014 often with a judge model supplying the reward and a persistent memory holding shared state.",
+      "what": "Coordinating several specialised models behind a controller that allocates work and scores results — often with a judge model supplying the reward and a persistent memory holding shared state.",
       "aliases": [
         "orchestrator",
         "MLLM judge",
@@ -2185,15 +2186,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 4,
+      "times_seen": 5,
       "first_seen": "2026-09-28",
-      "last_seen": "2026-11-12",
+      "last_seen": "2026-11-14",
       "channels": [],
       "origins": [
         "blogs",
         "alphasignal"
       ],
-      "last_article": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/"
+      "last_article": "https://research.google/blog/advancing-science-engineering-with-antigravitys-teamwork-feature/"
     },
     "multiplane-network-fabrics": {
       "name": "Multiplane network fabrics",
@@ -2366,14 +2367,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 14,
+      "times_seen": 15,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-11-13",
+      "last_seen": "2026-11-14",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://github.blog/news-insights/company-news/security-alert-stolen-oauth-user-tokens/",
+      "last_article": "https://workos.com/blog/oauth-on-behalf-of-ai-agents",
       "learn_request": true
     },
     "oauth-2-1": {
@@ -2405,16 +2406,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 14,
+      "times_seen": 15,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-11-13",
+      "last_seen": "2026-11-14",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://payatu.ai/blog/microsofts-family-of-client-ids-foci-convenience-vs-compromise",
+      "last_article": "https://auth0.com/blog/achieving-a-seamless-user-experience-with-refresh-token-inactivity-lifetimes/",
       "learn_request": true
     },
     "oauth-response-modes": {
@@ -2460,7 +2461,7 @@
     },
     "on-device-inference": {
       "name": "On-device inference",
-      "what": "Running a model locally rather than calling a hosted API \u2014 enabling cloud-planner / local-executor splits where token-heavy work stays on the machine.",
+      "what": "Running a model locally rather than calling a hosted API — enabling cloud-planner / local-executor splits where token-heavy work stays on the machine.",
       "aliases": [
         "local models",
         "edge inference",
@@ -2544,7 +2545,7 @@
     },
     "partial-indexes": {
       "name": "Partial indexes",
-      "what": "A Postgres index carrying a WHERE clause so it covers only matching rows \u2014 smaller, cheaper to write, and often the fix for one slow filtered query.",
+      "what": "A Postgres index carrying a WHERE clause so it covers only matching rows — smaller, cheaper to write, and often the fix for one slow filtered query.",
       "aliases": [
         "filtered index",
         "conditional index"
@@ -2972,16 +2973,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 24,
+      "times_seen": 25,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-11-13",
+      "last_seen": "2026-11-14",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.uber.com/us/en/blog/securing-ai-agents/",
+      "last_article": "https://depthfirst.com/research/how-an-authorization-flaw-reveals-a-common-security-blind-spot-cve-2025-59305-case-study",
       "learn_request": true
     },
     "react-compiler": {
@@ -3721,7 +3722,7 @@
       "last_article": "https://workos.com/blog/step-up-authentication"
     },
     "storage-compute-separation": {
-      "name": "Storage\u2013compute separation",
+      "name": "Storage–compute separation",
       "what": "Decoupling a database's query compute from its durable storage layer so each scales independently, enabling scale-to-zero compute and non-contending analytical reads.",
       "aliases": [
         "disaggregated storage",
@@ -3801,7 +3802,7 @@
     },
     "system-one-models": {
       "name": "System One models (Jev)",
-      "what": "Schema-constrained models that return typed decisions and calibrated probabilities rather than text \u2014 built for classification, routing and gating, where they cannot answer outside the schema you define.",
+      "what": "Schema-constrained models that return typed decisions and calibrated probabilities rather than text — built for classification, routing and gating, where they cannot answer outside the schema you define.",
       "aliases": [
         "Jev",
         "SearchJev",
@@ -3951,7 +3952,7 @@
     },
     "tla-plus": {
       "name": "TLA+",
-      "what": "A formal specification language and model checker for concurrent and distributed systems \u2014 you state an invariant and it searches the state space for a sequence that violates it.",
+      "what": "A formal specification language and model checker for concurrent and distributed systems — you state an invariant and it searches the state space for a sequence that violates it.",
       "aliases": [
         "temporal logic of actions",
         "PlusCal",
@@ -3960,9 +3961,9 @@
       "familiarity": 2,
       "status": "gap",
       "rated_at": "2026-09-28",
-      "times_seen": 30,
+      "times_seen": 31,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-11-12",
+      "last_seen": "2026-11-14",
       "channels": [
         "#engineering",
         "#team-reliability"
@@ -3971,7 +3972,7 @@
         "slack",
         "foundations"
       ],
-      "last_article": "https://canonical.com/blog/hunting-a-16-year-old-sqlite-bug-with-tla-is-dqlite-affected"
+      "last_article": "https://antithesis.com/blog/2026/finding-bugs-in-raft-implementations/"
     },
     "tracer-bullet": {
       "name": "Tracer bullets",
@@ -4578,14 +4579,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-10",
-      "last_seen": "2026-11-10",
+      "last_seen": "2026-11-14",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://workos.com/blog/oauth-refresh-token-race-condition"
+      "last_article": "https://auth0.com/blog/achieving-a-seamless-user-experience-with-refresh-token-inactivity-lifetimes/"
     },
     "fencing-tokens": {
       "name": "Fencing tokens",
@@ -4788,14 +4789,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-11",
-      "last_seen": "2026-11-13",
+      "last_seen": "2026-11-14",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://developers.openai.com/blog/connect-private-mcp-servers-to-openai-products"
+      "last_article": "https://tailscale.com/blog/cleric-tsnet-automate-software-operations"
     },
     "refresh-token-grace-period": {
       "name": "Refresh token grace period",
@@ -5324,14 +5325,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-12",
-      "last_seen": "2026-11-12",
+      "last_seen": "2026-11-14",
       "channels": [],
       "origins": [
-        "alphasignal"
+        "alphasignal",
+        "blogs"
       ],
-      "last_article": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/"
+      "last_article": "https://research.google/blog/advancing-science-engineering-with-antigravitys-teamwork-feature/"
     },
     "e-means": {
       "name": "e-means",
@@ -5847,6 +5849,214 @@
         "blogs"
       ],
       "last_article": "https://www.uber.com/us/en/blog/velox-at-uber/"
+    },
+    "authentication-vs-authorization": {
+      "name": "Authentication vs authorization",
+      "what": "Authentication proves who the caller is; authorization decides whether that caller may do this specific thing, and having the first says nothing about the second.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-14",
+      "last_seen": "2026-11-14",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://depthfirst.com/research/how-an-authorization-flaw-reveals-a-common-security-blind-spot-cve-2025-59305-case-study"
+    },
+    "identity-based-connectivity": {
+      "name": "Identity-based connectivity",
+      "what": "Granting network access per named service or device identity rather than per IP range or subnet, so a client can only reach endpoints it was explicitly given.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-14",
+      "last_seen": "2026-11-14",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://tailscale.com/blog/cleric-tsnet-automate-software-operations"
+    },
+    "overlay-networks": {
+      "name": "Overlay networks",
+      "what": "A virtual network built on top of existing ones (often encrypted tunnels like WireGuard) so machines in different clouds or behind NAT can talk as if on one private network.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-14",
+      "last_seen": "2026-11-14",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://tailscale.com/blog/cleric-tsnet-automate-software-operations"
+    },
+    "refresh-token-lifetimes": {
+      "name": "Refresh token lifetimes",
+      "what": "The two expiry rules for refresh tokens: an absolute lifetime fixed from issue, and an inactivity lifetime that resets each time the token is used.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-14",
+      "last_seen": "2026-11-14",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://auth0.com/blog/achieving-a-seamless-user-experience-with-refresh-token-inactivity-lifetimes/"
+    },
+    "token-exchange": {
+      "name": "Token exchange (RFC 8693)",
+      "what": "An OAuth grant where a service swaps a token it holds for a new one with a different audience or narrower scope, optionally recording who is acting in an act claim.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-14",
+      "last_seen": "2026-11-14",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://workos.com/blog/oauth-on-behalf-of-ai-agents"
+    },
+    "on-behalf-of-delegation": {
+      "name": "On-behalf-of delegation",
+      "what": "A caller acting for a user with a token that names both the user and the acting party, so downstream systems can tell the user from the agent or service using their authority.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-14",
+      "last_seen": "2026-11-14",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://workos.com/blog/oauth-on-behalf-of-ai-agents"
+    },
+    "alert-backtesting": {
+      "name": "Alert backtesting",
+      "what": "Replaying a proposed alert rule over historical metrics to see when and how often it would have fired before it goes live.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-14",
+      "last_seen": "2026-11-14",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://airbnb.tech/infrastructure/it-wasnt-a-culture-problem-upleveling-alert-development-at-airbnb/"
+    },
+    "observability-as-code": {
+      "name": "Observability as code",
+      "what": "Defining alerts, dashboards and SLOs in version-controlled code that goes through review and CI, instead of clicking them together in a UI.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-14",
+      "last_seen": "2026-11-14",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://airbnb.tech/infrastructure/it-wasnt-a-culture-problem-upleveling-alert-development-at-airbnb/"
+    },
+    "context-partitioning": {
+      "name": "Context partitioning",
+      "what": "Giving each sub-agent in a multi-agent system only the files and tools its step needs, so long tasks do not degrade as one context window fills up.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-14",
+      "last_seen": "2026-11-14",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://research.google/blog/advancing-science-engineering-with-antigravitys-teamwork-feature/"
+    },
+    "embedded-workflow-engine": {
+      "name": "Embedded workflow engine",
+      "what": "A durable-execution engine that runs as a library inside your own service and stores workflow state in its existing database, rather than as a separate orchestration cluster.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-14",
+      "last_seen": "2026-11-14",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://airbnb.tech/open-source/skipper-airbnbs-embedded-workflow-engine-is-now-open-source/"
+    },
+    "deterministic-replay": {
+      "name": "Deterministic replay",
+      "what": "Recovering a workflow by re-running its code from the start and substituting recorded results for completed steps, which only works if the orchestration code is deterministic.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-14",
+      "last_seen": "2026-11-14",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://airbnb.tech/open-source/skipper-airbnbs-embedded-workflow-engine-is-now-open-source/"
+    },
+    "deterministic-simulation-testing": {
+      "name": "Deterministic simulation testing",
+      "what": "Running a whole distributed system inside a simulator that controls time, scheduling and fault injection, so rare failures can be found and replayed exactly.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-14",
+      "last_seen": "2026-11-14",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": "https://antithesis.com/blog/2026/finding-bugs-in-raft-implementations/"
+    },
+    "raft": {
+      "name": "Raft",
+      "what": "A consensus protocol where a cluster elects a leader per term and replicates a log to a majority, so every replica applies the same commands in the same order.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-14",
+      "last_seen": "2026-11-14",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": "https://antithesis.com/blog/2026/finding-bugs-in-raft-implementations/"
     }
   }
 }

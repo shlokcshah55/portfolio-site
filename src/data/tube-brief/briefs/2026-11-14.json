@@ -1,0 +1,244 @@
+{
+  "date": "2026-11-14",
+  "through_line": "Three reads today are about a check that looks present but tests the wrong thing. An admin endpoint verified the session but not the role; Airbnb found that code review of alert definitions said nothing about how the alerts would behave on real data; and Raft libraries built from a verified TLA+ spec still diverged, because the spec never modelled the threads and snapshots the code actually has.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "shipping",
+      "title": "Shipping now",
+      "sub": "Released in the last few days."
+    },
+    {
+      "key": "foundations",
+      "title": "Foundations",
+      "sub": "Filling a gap the bank says you have."
+    }
+  ],
+  "items": [
+    {
+      "id": "94ab90",
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "Logged in is not allowed: one missing role check",
+      "url": "https://depthfirst.com/research/how-an-authorization-flaw-reveals-a-common-security-blind-spot-cve-2025-59305-case-study",
+      "summary": "How it fails, at its smallest. An open-source LLM platform guarded its admin endpoints for restarting database migrations with a middleware that checked for a valid session but never for an admin role, so anyone who signed up could re-run a live migration and corrupt data. The fix was one new procedure wrapper that enforces the role. Worth it for how cleanly it separates authentication from authorization, and the argument that copy-the-nearest-endpoint coding, human or AI, is exactly how this gap spreads.",
+      "also": [],
+      "provenance": "Learn box · depthfirst research (Sep 2025)",
+      "read_time": "~6 min",
+      "published": "2025-09-30",
+      "undated": false,
+      "concepts": [
+        "rbac",
+        "broken-access-control",
+        "authentication-vs-authorization"
+      ]
+    },
+    {
+      "id": "749e7a",
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "An AI SRE reaches private systems without a VPN",
+      "url": "https://tailscale.com/blog/cleric-tsnet-automate-software-operations",
+      "summary": "A real-world build. An engineer at an AI SRE startup explains why reverse proxies and VPC peering both failed their needs, then how a small connector inside the customer network joins an overlay network and exposes each allowed endpoint (Prometheus, Grafana, the Kubernetes API) as its own identity. The agent can only see what is on that list, so there is no subnet to wander around in, and the security review becomes reading one config.",
+      "also": [],
+      "provenance": "Learn box · Tailscale blog, written by Cleric (May 2026)",
+      "read_time": "~5 min",
+      "published": "2026-05-01",
+      "undated": false,
+      "concepts": [
+        "connector-relays",
+        "outbound-only-connectivity",
+        "identity-based-connectivity",
+        "overlay-networks"
+      ]
+    },
+    {
+      "id": "9637a0",
+      "section": "learn",
+      "concept_label": "OAuth refresh tokens",
+      "title": "Two timers decide when a refresh token dies",
+      "url": "https://auth0.com/blog/achieving-a-seamless-user-experience-with-refresh-token-inactivity-lifetimes/",
+      "summary": "A design decision rather than an attack: how long should a refresh token live? The piece separates the absolute lifetime (fixed from issue) from the inactivity lifetime (slides forward on every use), shows how a 365-day cap plus a 14-day idle window keeps active users logged in for a year, and notes that with rotation the absolute cap covers the whole token family, not each token. Old and from a vendor, but the clearest short treatment of the two knobs.",
+      "also": [],
+      "provenance": "Learn box · Auth0 blog (Dec 2020)",
+      "read_time": "~7 min",
+      "published": "2020-12-17",
+      "undated": false,
+      "concepts": [
+        "oauth-refresh-tokens",
+        "refresh-token-lifetimes",
+        "refresh-token-rotation"
+      ]
+    },
+    {
+      "id": "fc68a4",
+      "section": "learn",
+      "concept_label": "OAuth 2.0",
+      "title": "When an agent acts for you, who does the token name?",
+      "url": "https://workos.com/blog/oauth-on-behalf-of-ai-agents",
+      "summary": "Opinionated and forward-looking. Walks through why the authorization code grant hides the agent, why client credentials drop the user, and where RFC 8693 token exchange gets close but stops: it is back-channel only and assumes the caller is forwarding intent, not creating it. Then a draft extension that names the agent on the consent screen and in an act claim, so logs can answer which agent did what for which user. Good for the rule that delegated authority is the intersection, never the union.",
+      "also": [],
+      "provenance": "Learn box · WorkOS blog (Apr 2026)",
+      "read_time": "~10 min",
+      "published": "2026-04-28",
+      "undated": false,
+      "concepts": [
+        "oauth-2",
+        "token-exchange",
+        "on-behalf-of-delegation"
+      ]
+    },
+    {
+      "id": "d2d37d",
+      "section": "learn",
+      "concept_label": "Backtest",
+      "title": "Airbnb backtests 300,000 alerts before they page anyone",
+      "url": "https://airbnb.tech/infrastructure/it-wasnt-a-culture-problem-upleveling-alert-development-at-airbnb/",
+      "summary": "Backtesting in your own field: alerts. Airbnb hooked Prometheus rule evaluation into a tool that replays proposed alerts over past data, so a pull request shows which alerts would have fired, when, and how noisily. Changes that took a month of side-by-side deploys now take an afternoon, noise fell 90%, and they migrated 300,000 alerts off a vendor. Look for the guardrails (isolated pods, circuit breakers) and the honest gap they shipped with: recording-rule dependencies are not simulated.",
+      "also": [],
+      "provenance": "Learn box · Airbnb Engineering (2026)",
+      "read_time": "~8 min",
+      "published": null,
+      "undated": true,
+      "concepts": [
+        "backtesting",
+        "alert-backtesting",
+        "observability-as-code"
+      ]
+    },
+    {
+      "id": "90d40f",
+      "section": "shipping",
+      "concept_label": "Multi-agent orchestration",
+      "title": "Google splits agent context and adds falsifiers to every step",
+      "url": "https://research.google/blog/advancing-science-engineering-with-antigravitys-teamwork-feature/",
+      "summary": "A results roundup, but the design section is the useful part: each sub-agent gets only the files and tools for its step, critics review from a clean context without the producer's reasoning, and every candidate is checked by something objective (a proof checker, an unmodified test suite, hardware counters). The code results show why that matters: a C++ to Rust port only worked once modules were scheduled after their dependencies compiled and linked against the original tests, so agents could not stub their way to green.",
+      "also": [],
+      "provenance": "Google Research · Friday",
+      "read_time": "~12 min",
+      "published": "2026-11-13",
+      "undated": false,
+      "concepts": [
+        "multi-agent-orchestration",
+        "adversarial-verifiers",
+        "context-partitioning"
+      ]
+    },
+    {
+      "id": "f0bd24",
+      "section": "shipping",
+      "concept_label": "Durable execution",
+      "title": "Durable workflows without a separate orchestration cluster",
+      "url": "https://airbnb.tech/open-source/skipper-airbnbs-embedded-workflow-engine-is-now-open-source/",
+      "summary": "Airbnb open-sourced Skipper, a workflow engine that runs as a library inside your service and keeps state in the database you already have, with replicas polling for work under leases. Short, and clear on the trade-offs: workflow code must be deterministic because recovery re-runs it from the top, checkpoints are batched so side effects stay at-least-once, and your team now owns the recovery that a central engine would have owned.",
+      "also": [],
+      "provenance": "Airbnb Engineering · Tuesday",
+      "read_time": "~5 min",
+      "published": "2026-11-10",
+      "undated": false,
+      "concepts": [
+        "durable-execution",
+        "embedded-workflow-engine",
+        "deterministic-replay"
+      ]
+    },
+    {
+      "id": "540128",
+      "section": "foundations",
+      "concept_label": "TLA+",
+      "title": "Raft is formally verified; every implementation tested had bugs",
+      "url": "https://antithesis.com/blog/2026/finding-bugs-in-raft-implementations/",
+      "summary": "The other side of TLA+: what a verified spec does not cover. Running a trivial replicate-and-hash workload under network faults found divergence bugs in every Raft library tried. The deep dive on one shows why: heartbeats handled on a side thread race the main loop (the spec assumes each node is one atomic state machine), and snapshot install and leadership transfer were never in the TLA+ model at all. Read the four implicit assumptions section twice.",
+      "also": [],
+      "provenance": "Foundations · Antithesis (Jul 2026)",
+      "read_time": "~16 min",
+      "published": "2026-07-27",
+      "undated": false,
+      "concepts": [
+        "tla-plus",
+        "formal-verification",
+        "deterministic-simulation-testing",
+        "raft"
+      ]
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [],
+    "most_met_unrated": "formal-verification",
+    "learning_requests": [
+      "backtesting",
+      "connector-relays",
+      "oauth-2",
+      "oauth-refresh-tokens",
+      "rbac"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "fresh",
+      "newest": "2026-11-09",
+      "note": "Read-only fetch. Same five topics: RBAC, connector relays, OAuth refresh tokens, OAuth 2.0, backtest. Page last edited 9 Nov."
+    },
+    "slack": {
+      "status": "quiet",
+      "newest": "2026-11-13",
+      "note": "24h window from ~17:20 UTC Fri (this run started ~17:20 UTC Sat; no brief existed for today). All 5 core channels read: #ai-chat and #team-reliability empty; #engineering, #team-agent and #team-nexus only logistics and internal project talk. Secondary: #ai-tooling had one mention of summarised thinking, not lifted; #random-eng, #database-questions, #observability-chat empty; others not read. No work items."
+    },
+    "gmail": {
+      "status": "stale",
+      "newest": "2026-11-13",
+      "note": "No new AlphaSignal since Friday's issue (13 Nov 14:07 UTC), which was used yesterday. No Saturday deep dive by 17:20 UTC. Levels.fyi not checked."
+    },
+    "airbnb_engineering": {
+      "status": "fresh",
+      "newest": "2026-11-10",
+      "note": "Feed read. Skipper (10 Nov) used in Shipping; the alert-backtesting post used for Learn."
+    },
+    "google_research": {
+      "status": "fresh",
+      "newest": "2026-11-13",
+      "note": "Index read. Antigravity /teamwork (13 Nov) used. Wearables CKM (11 Nov) and Language Explorer (9 Nov) skipped as off-topic."
+    },
+    "meta_engineering": {
+      "status": "unchecked",
+      "newest": "2026-11-11",
+      "note": "Search found no November index; homepage not fetchable this run. Carried over."
+    },
+    "anthropic_news": {
+      "status": "unchecked",
+      "newest": "2026-11-09",
+      "note": "Search found nothing after the 9 Nov model launch; IPO news skipped as funding."
+    },
+    "openai": {
+      "status": "unchecked",
+      "newest": "2026-11-09",
+      "note": "Search could not confirm any November post."
+    },
+    "gap_search": {
+      "status": "ok",
+      "newest": "2026-07-27",
+      "note": "One gap (TLA+). Antithesis Raft post found and not linked before; used in Foundations."
+    },
+    "fetch_notes": {
+      "status": "partial",
+      "newest": "2026-11-14",
+      "note": "1Password session-lifetime post now redirects to the homepage, dropped. Evil Martians connection-avalanche post rejected as linked on 12 Nov. A Palo Alto engineering post on reaching AI systems behind firewalls returned an empty page. Teleport and ngrok results were docs only. The Airbnb alerting post has no visible date (images from Mar 2026), marked undated."
+    },
+    "stale_sources": {
+      "status": "stale",
+      "newest": null,
+      "note": "Monzo, Granola, Meta AI and Ramp still stale or unreadable; not re-checked. Monzo feed.xml not used."
+    }
+  },
+  "source_ledger_text": "Learn box: same five topics. Slack (24h, Friday evening): all 5 core channels read, nothing worth lifting, so no work section. No new AlphaSignal since Friday. Airbnb and Google Research gave two fresh Shipping reads; one TLA+ gap read in Foundations. Meta Engineering, Anthropic news and OpenAI not confirmed. Stale: Monzo, Granola, Meta AI, Ramp."
+}
