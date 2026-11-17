@@ -1,0 +1,295 @@
+{
+  "date": "2026-11-17",
+  "through_line": "Fresh data versus cheap data. The RBAC read is about permission caches that can be a few seconds stale, the OAuth read is about scopes frozen into a token for hours, and the refresh-token thread argues over the same trade-off. At work, two pieces about limits that shouldn't be fixed in advance.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "work",
+      "title": "Came up at work",
+      "sub": "Ideas used this week without explanation, with the best read on each."
+    },
+    {
+      "key": "reading",
+      "title": "Worth reading",
+      "sub": "Recent pieces with substance, from the last week."
+    }
+  ],
+  "items": [
+    {
+      "id": "83ec15",
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "Why caching permission checks can leak a document",
+      "url": "https://authzed.com/blog/consistency-is-the-key-to-performance-and-safety",
+      "summary": "How it fails at scale. Every permission system caches checks, and this piece explains the trap Google named the 'new enemy problem': you remove someone's access, then add sensitive content, and a stale cached 'yes' lets them read it. The fix from Zanzibar is a token stored next to each document that says 'the cache must be at least this fresh', plus a per-request choice of how fresh, so only the checks that need it pay for consistency.",
+      "also": [],
+      "provenance": "Learn box · AuthZed engineering blog (Sep 2024)",
+      "read_time": "~7 min",
+      "published": "2024-09-05",
+      "undated": false,
+      "concepts": [
+        "rbac",
+        "new-enemy-problem",
+        "authorization-caching",
+        "zanzibar"
+      ]
+    },
+    {
+      "id": "b0e375",
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "How a cloud product queries a database it cannot reach",
+      "url": "https://grafana.com/blog/2023/06/23/new-in-grafana-10-securely-monitor-and-query-network-secured-data-sources-from-grafana-cloud",
+      "summary": "Back to a concrete, real-world design after the NAT traversal deep dive. Grafana's answer to querying a customer's private MySQL or Elasticsearch: a small agent inside the network dials out over SSH, and the cloud side wraps each query in a SOCKS proxy request that rides back down that tunnel, so the customer opens no inbound ports and addresses data sources by their internal hostnames. Short, and the same shape as most SaaS connector relays.",
+      "also": [],
+      "provenance": "Learn box · Grafana Labs blog (Jun 2023)",
+      "read_time": "~3 min",
+      "published": "2023-06-24",
+      "undated": false,
+      "concepts": [
+        "connector-relays",
+        "socks-proxy",
+        "reverse-tunnels",
+        "outbound-only-connectivity"
+      ]
+    },
+    {
+      "id": "7f3c7e",
+      "section": "learn",
+      "concept_label": "OAuth refresh tokens",
+      "title": "Developers argue whether refresh tokens add any security at all",
+      "url": "https://elixirforum.com/t/do-refresh-tokens-provide-a-false-sense-of-security/49702",
+      "summary": "The opinionated end of the arc. A developer asks the obvious question (if a stolen refresh token mints new access tokens, what did we gain?) and the thread splits: one camp says stateless tokens plus refresh is more convoluted and no safer than an HTTP-only session cookie; the other points out that the refresh call goes back to the auth server, which can check revocations and blocks that the access token never does. A good test of whether the last few weeks of reading have stuck.",
+      "also": [],
+      "provenance": "Learn box · Elixir Forum thread (Aug 2022)",
+      "read_time": "~8 min",
+      "published": "2022-08-22",
+      "undated": false,
+      "concepts": [
+        "oauth-refresh-tokens",
+        "stateless-tokens",
+        "jwt-revocation"
+      ]
+    },
+    {
+      "id": "b969d8",
+      "section": "learn",
+      "concept_label": "OAuth 2.0",
+      "title": "OAuth scopes are not permissions, and treating them so backfires",
+      "url": "https://www.aserto.com/blog/oauth2-scopes-are-not-permissions",
+      "summary": "An opinionated piece that links your two RBAC and OAuth requests. Putting an 'admin' scope in a JWT works on day one, then fails four ways: scopes multiply into hundreds of resource-action pairs that won't fit in a header, permissions go stale for the token's 1-24 hour life, scopes can't say which document, and shortening lifetimes to fix staleness hammers the login system. Scopes were designed for delegation to apps; authorization should be checked live against the resource.",
+      "also": [],
+      "provenance": "Learn box · Aserto blog (May 2021)",
+      "read_time": "~5 min",
+      "published": "2021-05-03",
+      "undated": false,
+      "concepts": [
+        "oauth-2",
+        "oauth-scopes",
+        "scope-explosion",
+        "rbac"
+      ]
+    },
+    {
+      "id": "ae7021",
+      "section": "learn",
+      "concept_label": "Backtest",
+      "title": "The internal tooling that makes backtesting AI changes practical",
+      "url": "https://incident.io/blog/built-our-own-ai-tooling",
+      "summary": "How it's used at incident.io, and it came up again this week as the way to test an agent change. A walkthrough of the internal workbench: every agent interaction is classified and scored, a trace view shows which prompts ran and where latency went, and a leaderboard re-runs one request several times or across models to tell a 1% flake from a 100% failure. The closing section sketches the customer-facing version: showing how the system would have done on past incidents.",
+      "also": [],
+      "provenance": "Learn box · incident.io blog (Mar 2025)",
+      "read_time": "~12 min",
+      "published": "2025-03-25",
+      "undated": false,
+      "concepts": [
+        "backtesting",
+        "agent-evaluation",
+        "llm-as-judge",
+        "prompt-leaderboards"
+      ]
+    },
+    {
+      "id": "36c765",
+      "section": "work",
+      "concept_label": "Bounded fan-out in Go",
+      "title": "Stop reaching for errgroup by default",
+      "url": "https://dev.to/gabrielanhaia/why-your-team-should-stop-reaching-for-errgroup-by-default-53f4",
+      "summary": "New parallel-work helpers landed this week with a deliberate choice: every item runs even if one fails. This piece explains why that matters. errgroup.WithContext cancels the other goroutines on the first error, which throws away 75% finished work when only an optional call failed; a recover() in middleware can swallow the panic that should have cancelled peers; and an unguarded channel send leaks a goroutine forever. Three patterns to pick from by the semantics you want.",
+      "also": [],
+      "provenance": "#engineering · Monday",
+      "read_time": "~8 min",
+      "published": "2026-04-29",
+      "undated": false,
+      "concepts": [
+        "bounded-concurrency",
+        "errgroup",
+        "goroutine-leaks",
+        "fail-fast-vs-wait-all"
+      ]
+    },
+    {
+      "id": "f61574",
+      "section": "work",
+      "concept_label": "Filesystem as agent context",
+      "title": "Why agents write big tool results to files and grep them",
+      "url": "https://blog.langchain.com/how-agents-can-use-filesystems-for-context-engineering",
+      "summary": "An idea floated this week for the chat agent: stop pulling large log results into the conversation and let the agent save them to disk and use jq and grep instead. This post lays out why it works: a few 10k-token tool results bloat every later call, a file lets the agent read back only the lines it needs, and models are already trained to navigate filesystems. The Manus write-up it cites is the original source of the pattern.",
+      "also": [
+        {
+          "title": "Manus: context engineering lessons from building an agent",
+          "url": "https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus"
+        }
+      ],
+      "provenance": "#team-agent · Tuesday",
+      "read_time": "~9 min",
+      "published": "2025-11-21",
+      "undated": false,
+      "concepts": [
+        "context-offloading",
+        "agent-context-engineering",
+        "parallel-tool-calls"
+      ]
+    },
+    {
+      "id": "6a047a",
+      "section": "work",
+      "concept_label": "Adaptive concurrency limits",
+      "title": "Netflix borrows TCP congestion control to set its own limits",
+      "url": "https://netflixtechblog.medium.com/performance-under-load-3e6fa9a60581",
+      "summary": "A conversation this week about fixed processing limits being outgrown, and wanting dynamic windows and fan-outs instead. This is the classic answer. Fixed limits go stale as soon as topology or latency changes, so Netflix borrowed latency-based TCP congestion control: compare the no-load latency to current latency, shrink the limit when a queue forms, grow by roughly the square root of the limit when it doesn't. Little's law in one paragraph and a clean sawtooth diagram.",
+      "also": [],
+      "provenance": "#team-nexus · Tuesday",
+      "read_time": "~5 min",
+      "published": "2018-03-23",
+      "undated": false,
+      "concepts": [
+        "adaptive-concurrency-limits",
+        "littles-law",
+        "load-shedding",
+        "tcp-congestion-control"
+      ]
+    },
+    {
+      "id": "788416",
+      "section": "reading",
+      "concept_label": "Numerical stability in training",
+      "title": "KL divergence quietly breaks when two distributions are nearly equal",
+      "url": "https://arxiv.org/abs/2611.18511",
+      "summary": "A new paper showing that the standard KL, JSD, Monte Carlo KL and entropy code all suffer rounding and cancellation when the two distributions are close, which is exactly the regime of distillation, RL fine-tuning and proximal methods. Both the loss value and its gradient go wrong. It gives stable reformulations with example code checked by property-based tests. A paper, so skim the abstract and the reformulations.",
+      "also": [],
+      "provenance": "AlphaSignal · Tuesday · arXiv (13 Nov 2026)",
+      "read_time": "~20 min",
+      "published": "2026-11-13",
+      "undated": false,
+      "concepts": [
+        "kl-divergence",
+        "catastrophic-cancellation",
+        "numerical-stability",
+        "knowledge-distillation"
+      ]
+    },
+    {
+      "id": "e28e8a",
+      "section": "reading",
+      "concept_label": "Energy-based models",
+      "title": "A 1980s Hopfield-style solver beats looped models on Sudoku",
+      "url": "https://kenashe.ai/blog/2026-11-13-cram-makes-sudoku-reasoning-look-too-easy",
+      "summary": "CRAM learns a Hopfield-and-Tank style energy from solved puzzles, then solves by descending it: 99.996% on Sudoku-Extreme after 42 ms of training on one GPU, and matching looped models with at least 282x fewer inference FLOPs. This short critique argues the real lesson is that constraint puzzles are weak tests of reasoning, and that agent workflows should hand checkable sub-problems to a solver. It is an automated digest, so the paper is linked too.",
+      "also": [
+        {
+          "title": "Classical Energies Learn to Reason 1,000x Faster than Looped Models (arXiv)",
+          "url": "https://arxiv.org/html/2611.17309v1"
+        }
+      ],
+      "provenance": "AlphaSignal · Monday · Ken Ashe digest (13 Nov 2026)",
+      "read_time": "~4 min",
+      "published": "2026-11-13",
+      "undated": false,
+      "concepts": [
+        "energy-based-models",
+        "hopfield-networks",
+        "looped-transformers"
+      ]
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [],
+    "most_met_unrated": "formal-verification",
+    "learning_requests": [
+      "rbac",
+      "connector-relays",
+      "oauth-refresh-tokens",
+      "oauth-2",
+      "backtesting"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "fresh",
+      "newest": "2026-11-09",
+      "note": "Read-only fetch. Same five topics: RBAC, connector relays, OAuth refresh tokens, OAuth 2.0, backtest. Page last edited 9 Nov."
+    },
+    "slack": {
+      "status": "fresh",
+      "newest": "2026-11-17",
+      "note": "24h window from 12:00 UTC Mon. All 5 core channels read. #engineering gave bounded fan-out; #team-agent gave filesystem context offloading (and a backtest mention, folded into the Learn item); #team-nexus gave adaptive limits; #ai-chat and #team-reliability had nothing technical to lift. Secondary: #ai-tooling read (empty); others not read."
+    },
+    "gmail": {
+      "status": "fresh",
+      "newest": "2026-11-17",
+      "note": "AlphaSignal 16 and 17 Nov read. Links are tracking redirects, so the KL divergence paper and CRAM were found by search. Product items (Claude Code plugins, OpenCode rewrite, LiquidAI) skipped as launches with no deep read."
+    },
+    "anthropic_news": {
+      "status": "fresh",
+      "newest": "2026-11-17",
+      "note": "Index not fetchable this run; search shows IPO pricing news only, skipped as funding."
+    },
+    "google_research": {
+      "status": "fresh",
+      "newest": "2026-11-13",
+      "note": "Newest post (Antigravity /teamwork, 13 Nov) already covered on 14 Nov. Other November posts are health and language tools."
+    },
+    "meta_engineering": {
+      "status": "unchecked",
+      "newest": "2026-11-11",
+      "note": "Homepage not fetchable this run; search found no November index. Carried over."
+    },
+    "openai": {
+      "status": "unchecked",
+      "newest": null,
+      "note": "Not checked this run."
+    },
+    "airbnb_engineering": {
+      "status": "unchecked",
+      "newest": "2026-11-10",
+      "note": "Not checked this run. Carried over."
+    },
+    "gap_search": {
+      "status": "empty",
+      "newest": null,
+      "note": "One gap (TLA+). Every narrative TLA+ read the search surfaced (Depot, etcd, Datadog, Mergify, Murat, Hillel Wayne) was already linked in the last few weeks, so no Foundations item today rather than repeat one."
+    },
+    "fetch_notes": {
+      "status": "ok",
+      "newest": "2026-11-17",
+      "note": "No narrative alert-fingerprinting read found (vendor docs only), so that work topic was dropped. An updated scopes essay by the Aserto author was refused by the fetch tool."
+    },
+    "stale_sources": {
+      "status": "stale",
+      "newest": null,
+      "note": "Monzo, Granola, Meta AI, Ramp, ElevenLabs and Google Developers/Cloud not re-checked. Monzo feed.xml not used."
+    }
+  },
+  "source_ledger_text": "Learn box: same five topics. Slack (24h): all 5 core channels read, three work items from #engineering, #team-agent and #team-nexus. AlphaSignal (16-17 Nov) gave two research reads. Anthropic was IPO news only; Google Research already covered. Meta, Airbnb and OpenAI not checked. No Foundations today: every unlinked TLA+ narrative read has run out. Stale: Monzo, Granola, Meta AI, Ramp."
+}
