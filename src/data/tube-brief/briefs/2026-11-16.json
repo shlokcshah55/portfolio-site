@@ -1,0 +1,238 @@
+{
+  "date": "2026-11-16",
+  "through_line": "Two of today's OAuth reads go after the same weakness: a bearer token works for whoever holds it. Curity's answer is to keep refresh tokens out of browser JavaScript entirely; AAuth's is to drop bearer tokens and have each agent sign its requests with its own key.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "reading",
+      "title": "Worth reading",
+      "sub": "Recent pieces with substance, from the last week."
+    },
+    {
+      "key": "foundations",
+      "title": "Foundations",
+      "sub": "Filling a gap the bank says you have."
+    }
+  ],
+  "items": [
+    {
+      "id": "f4f03e",
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "How incident.io added roles without locking anyone out",
+      "url": "https://incident.io/blog/rolling-out-roles",
+      "summary": "Hands-on, and from your own codebase. A small fixed set of roles maps to granular scopes behind the scenes, so every API asks one question (does this user have scope X?) through a single identity helper, and the frontend gets the same scope list as a typed enum to grey out buttons. The better half is the rollout: enforcement switched on per organisation via an opt-in timestamp with a hard deadline, and initial admins were chosen from who had already done admin-only things in product usage data.",
+      "also": [],
+      "provenance": "Learn box · incident.io blog (Mar 2022)",
+      "read_time": "~6 min",
+      "published": "2022-03-11",
+      "undated": false,
+      "concepts": [
+        "rbac",
+        "permission-scopes",
+        "gated-rollout"
+      ]
+    },
+    {
+      "id": "789c47",
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "Why every Tailscale connection starts on a relay",
+      "url": "https://tailscale.com/blog/nat-traversal-improvements-pt-1",
+      "summary": "Where the relay sits in the bigger picture. Every connection begins through Tailscale's DERP relay, which carries the address exchange, and then over 90% upgrade to direct peer-to-peer once hole punching works. The rest stay relayed for concrete reasons the post walks through: symmetric NATs that pick a new port per destination, double NAT, carrier-grade NAT on mobile, and firewalls that drop all UDP, which is why the relay runs over HTTPS on port 443. Read it for when an outbound-only relay is a fallback and when it is the only path.",
+      "also": [],
+      "provenance": "Learn box · Tailscale blog (Oct 2025)",
+      "read_time": "~11 min",
+      "published": "2025-10-15",
+      "undated": false,
+      "concepts": [
+        "connector-relays",
+        "nat-traversal",
+        "symmetric-nat",
+        "derp-relay"
+      ]
+    },
+    {
+      "id": "ab3f82",
+      "section": "learn",
+      "concept_label": "OAuth refresh tokens",
+      "title": "Refresh token rotation detects theft; it does not stop it",
+      "url": "https://curity.io/blog/secure-single-page-applications-by-preventing-token-theft/",
+      "summary": "The opinionated take. Refresh tokens were designed for backends that can authenticate themselves, and browser apps only got them because third-party cookie blocking broke silent re-login in hidden iframes. Rotation then only tells you after the fact that a token was reused, and an attacker with XSS on the page can bypass it entirely. The argument: keep tokens out of JavaScript altogether and let a small backend-for-frontend hold them behind an HttpOnly cookie. Short, and written by a vendor, but the reasoning holds without the product.",
+      "also": [],
+      "provenance": "Learn box · Curity blog (Jul 2024)",
+      "read_time": "~4 min",
+      "published": "2024-07-02",
+      "undated": false,
+      "concepts": [
+        "oauth-refresh-tokens",
+        "refresh-token-rotation",
+        "backend-for-frontend",
+        "xss-token-theft"
+      ]
+    },
+    {
+      "id": "d6a302",
+      "section": "learn",
+      "concept_label": "OAuth 2.0",
+      "title": "AAuth: what an OAuth for agents looks like, step by step",
+      "url": "https://aembit.io/blog/how-aauth-brings-human-approval-into-ai-agent-authorization/",
+      "summary": "Where OAuth goes next, and it also came up in #ai-chat this week as a new OpenID Foundation working group formed around it. AAuth is a draft by one of OAuth 2.0's designers: agents get their own key pair and sign every request instead of carrying bearer tokens, the resource answers with a 401 naming who must approve, and a person server issues a token that names both the agent and the human it acts for, after an optional approval click. The walkthrough runs the real CLI and decodes each token, so you can map every step back to the authorization code flow you already know.",
+      "also": [],
+      "provenance": "Learn box · also in #ai-chat · Sunday · Aembit blog (Aug 2026)",
+      "read_time": "~13 min",
+      "published": "2026-08-14",
+      "undated": false,
+      "concepts": [
+        "oauth-2",
+        "aauth",
+        "agent-identity",
+        "http-message-signatures",
+        "human-in-the-loop-approvals"
+      ]
+    },
+    {
+      "id": "4c5955",
+      "section": "learn",
+      "concept_label": "Backtesting",
+      "title": "The model upgrade that dropped from 100% to 79%",
+      "url": "https://blog.lawrencejones.dev/ai-mvp/",
+      "summary": "How incident.io uses it. Upgrading to a newer snapshot of the same model took one core prompt from passing 100% of its tests to 79%, while a different vendor's model scored 95%, and the team only knew because they had built the suite to replay it. The post lays out four stages of AI product maturity and what you need before changes stop being vibes: eval suites, automated grading of production interactions, and tooling that turns a failing production run into a test case in seconds. The second link is the year-end retro where a first backtest system proved a ~20% precision and recall gain from one change.",
+      "also": [
+        {
+          "title": "Looking back at 2025 (the backtest breakthrough)",
+          "url": "https://blog.lawrencejones.dev/2025/"
+        }
+      ],
+      "provenance": "Learn box · Lawrence Jones (Feb 2025)",
+      "read_time": "~6 min",
+      "published": "2025-02-01",
+      "undated": false,
+      "concepts": [
+        "backtesting",
+        "agent-evaluation",
+        "llm-as-judge"
+      ]
+    },
+    {
+      "id": "40ae88",
+      "section": "reading",
+      "concept_label": "Context compaction",
+      "title": "Agents can forget most of their history. Is it cheaper?",
+      "url": "https://nikolettabasiou.substack.com/p/you-dont-need-long-context-but-is",
+      "summary": "A critical read of NVIDIA's new paper arguing agents rarely need long context: compact the history into a handoff note and restart, and frontier models keep their SWE-bench scores, even when compacting after every single action. The twist is cost. Shorter windows gave 3.6x to 7x more decode throughput on GPUs, but every compaction throws away a prompt-cache prefix, so at real list prices one model got more expensive in 21 of 22 settings. Also good on why the long-document gains come from grepping files rather than from shorter context.",
+      "also": [
+        {
+          "title": "The paper: You don’t need long context (arXiv, Nov 2026)",
+          "url": "https://arxiv.org/pdf/2611.05306"
+        }
+      ],
+      "provenance": "AlphaSignal Sunday deep dive · The Evidence Layer (10 Nov)",
+      "read_time": "~13 min",
+      "published": "2026-11-10",
+      "undated": false,
+      "concepts": [
+        "context-compaction",
+        "prompt-caching",
+        "agent-memory"
+      ]
+    },
+    {
+      "id": "89a356",
+      "section": "foundations",
+      "concept_label": "TLA+ · your gap",
+      "title": "Hillel Wayne on what TLA+ is good for, and what it is not",
+      "url": "https://newsletter.pragmaticengineer.com/p/formal-methods-with-hillel-wayne",
+      "summary": "A step back from the bug hunts you have been reading. The written takeaways cover how TLA+ enumerates every reachable state and checks your invariants against each, the AWS bug whose shortest failing trace was 35 steps, and why specs of real systems get painful fast. His honest advice is that most engineers should adopt property-based testing and stop there, keeping TLA+ for concurrency and distributed protocols. The full 84-minute episode includes a live TLA+ demo if you want it later.",
+      "also": [],
+      "provenance": "Foundations · The Pragmatic Engineer (Jul 2026)",
+      "read_time": "~6 min",
+      "published": "2026-07-29",
+      "undated": false,
+      "concepts": [
+        "tla-plus",
+        "property-based-testing",
+        "time-of-check-time-of-use"
+      ]
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [],
+    "most_met_unrated": "formal-verification",
+    "learning_requests": [
+      "backtesting",
+      "connector-relays",
+      "oauth-2",
+      "oauth-refresh-tokens",
+      "rbac"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "fresh",
+      "newest": "2026-11-09",
+      "note": "Read-only fetch. Same five topics: RBAC, connector relays, OAuth refresh tokens, OAuth 2.0, backtest. Page last edited 9 Nov."
+    },
+    "slack": {
+      "status": "quiet",
+      "newest": "2026-11-16",
+      "note": "Monday 72h window from ~08:40 UTC Fri. All 5 core channels read. #ai-chat had one strong concept (AAuth, an agent authorization draft), folded into the OAuth 2.0 Learn item rather than repeated as a work item. #engineering, #team-agent, #team-nexus and #team-reliability were logistics and internal project talk; a review-rules post repeated a concept shown on 13 Nov. Secondary: #ai-tooling, #random-eng, #database-questions read, nothing lifted; others not read."
+    },
+    "gmail": {
+      "status": "fresh",
+      "newest": "2026-11-15",
+      "note": "AlphaSignal Sunday deep dive (15 Nov, NVIDIA on short-context agents) used in Worth reading via an independent critique. Friday's issue (13 Nov) was already covered. Levels.fyi not checked."
+    },
+    "anthropic_news": {
+      "status": "fresh",
+      "newest": "2026-11-10",
+      "note": "Index read. Nothing new since the 10 Nov IPO roadshow notice, skipped as funding."
+    },
+    "openai": {
+      "status": "unchecked",
+      "newest": null,
+      "note": "Search could not confirm any OpenAI post from 13-16 Nov."
+    },
+    "meta_engineering": {
+      "status": "unchecked",
+      "newest": "2026-11-11",
+      "note": "Homepage not fetchable this run; search surfaced no November index. Carried over."
+    },
+    "airbnb_engineering": {
+      "status": "unchecked",
+      "newest": "2026-11-10",
+      "note": "Feed URL refused by the fetch tool this run (not surfaced by search). Carried over."
+    },
+    "google_research": {
+      "status": "unchecked",
+      "newest": "2026-11-13",
+      "note": "Index URL refused by the fetch tool this run. Carried over."
+    },
+    "gap_search": {
+      "status": "ok",
+      "newest": "2026-07-29",
+      "note": "One gap (TLA+). Pragmatic Engineer episode with Hillel Wayne not linked before; used in Foundations. Datadog, Mergify, Antithesis and Amazon results all linked previously."
+    },
+    "fetch_notes": {
+      "status": "ok",
+      "newest": "2026-11-16",
+      "note": "Tailscale's 2020 NAT traversal post and Airbnb's Himeji post were rejected as already linked (Oct). No narrative AAuth post by its author found; the Aembit walkthrough used instead. Paper itself added as an also link to the critique."
+    },
+    "stale_sources": {
+      "status": "stale",
+      "newest": null,
+      "note": "Monzo, Granola, Meta AI, Ramp, ElevenLabs and Google Developers/Cloud not re-checked. Monzo feed.xml not used."
+    }
+  },
+  "source_ledger_text": "Learn box: same five topics. Slack (72h, Fri-Mon): all 5 core channels read; AAuth from #ai-chat folded into the OAuth 2.0 Learn item, nothing else worth lifting, so no work section. AlphaSignal's Sunday deep dive gave one Worth reading item. Anthropic quiet since 10 Nov. Meta, Airbnb, Google Research and OpenAI not confirmed this run. One TLA+ gap read in Foundations. Stale: Monzo, Granola, Meta AI, Ramp."
+}

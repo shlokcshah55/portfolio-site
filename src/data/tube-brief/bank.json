@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-14",
+  "updated_at": "2026-11-16",
   "concepts": {
     "abac": {
       "name": "ABAC",
@@ -75,9 +75,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 4,
+      "times_seen": 5,
       "first_seen": "2026-10-18",
-      "last_seen": "2026-11-07",
+      "last_seen": "2026-11-16",
       "channels": [],
       "origins": [
         "blogs",
@@ -140,9 +140,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-10-25",
-      "last_seen": "2026-11-09",
+      "last_seen": "2026-11-16",
       "channels": [],
       "origins": [
         "alphasignal"
@@ -345,9 +345,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-01",
-      "last_seen": "2026-11-01",
+      "last_seen": "2026-11-16",
       "channels": [],
       "origins": [
         "learn"
@@ -364,16 +364,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 10,
+      "times_seen": 11,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-11-14",
+      "last_seen": "2026-11-16",
       "channels": [
         "#team-nexus"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://airbnb.tech/infrastructure/it-wasnt-a-culture-problem-upleveling-alert-development-at-airbnb/",
+      "last_article": "https://blog.lawrencejones.dev/ai-mvp/",
       "learn_request": true
     },
     "bearer-tokens": {
@@ -734,14 +734,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 22,
+      "times_seen": 23,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-11-14",
+      "last_seen": "2026-11-16",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://tailscale.com/blog/cleric-tsnet-automate-software-operations",
+      "last_article": "https://tailscale.com/blog/nat-traversal-improvements-pt-1",
       "learn_request": true
     },
     "consent-phishing": {
@@ -1571,14 +1571,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-10-13",
-      "last_seen": "2026-10-28",
+      "last_seen": "2026-11-16",
       "channels": [
         "#team-nexus"
       ],
       "origins": [
-        "slack"
+        "slack",
+        "learn"
       ],
       "last_article": "https://ysecurity.io/blog/human-in-the-loop-is-going-away/"
     },
@@ -1874,9 +1875,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-11-11",
+      "last_seen": "2026-11-16",
       "channels": [],
       "origins": [
         "learn",
@@ -2248,9 +2249,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 4,
+      "times_seen": 5,
       "first_seen": "2026-10-23",
-      "last_seen": "2026-11-01",
+      "last_seen": "2026-11-16",
       "channels": [],
       "origins": [
         "learn"
@@ -2367,14 +2368,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 15,
+      "times_seen": 16,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-11-14",
-      "channels": [],
-      "origins": [
-        "learn"
+      "last_seen": "2026-11-16",
+      "channels": [
+        "#ai-chat"
       ],
-      "last_article": "https://workos.com/blog/oauth-on-behalf-of-ai-agents",
+      "origins": [
+        "learn",
+        "slack"
+      ],
+      "last_article": "https://aembit.io/blog/how-aauth-brings-human-approval-into-ai-agent-authorization/",
       "learn_request": true
     },
     "oauth-2-1": {
@@ -2406,16 +2410,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 15,
+      "times_seen": 16,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-11-14",
+      "last_seen": "2026-11-16",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://auth0.com/blog/achieving-a-seamless-user-experience-with-refresh-token-inactivity-lifetimes/",
+      "last_article": "https://curity.io/blog/secure-single-page-applications-by-preventing-token-theft/",
       "learn_request": true
     },
     "oauth-response-modes": {
@@ -2895,9 +2899,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-11-03",
+      "last_seen": "2026-11-16",
       "channels": [],
       "origins": [
         "blogs",
@@ -2973,16 +2977,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 25,
+      "times_seen": 26,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-11-14",
+      "last_seen": "2026-11-16",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://depthfirst.com/research/how-an-authorization-flaw-reveals-a-common-security-blind-spot-cve-2025-59305-case-study",
+      "last_article": "https://incident.io/blog/rolling-out-roles",
       "learn_request": true
     },
     "react-compiler": {
@@ -3961,9 +3965,9 @@
       "familiarity": 2,
       "status": "gap",
       "rated_at": "2026-09-28",
-      "times_seen": 31,
+      "times_seen": 32,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-11-14",
+      "last_seen": "2026-11-16",
       "channels": [
         "#engineering",
         "#team-reliability"
@@ -3972,7 +3976,7 @@
         "slack",
         "foundations"
       ],
-      "last_article": "https://antithesis.com/blog/2026/finding-bugs-in-raft-implementations/"
+      "last_article": "https://newsletter.pragmaticengineer.com/p/formal-methods-with-hillel-wayne"
     },
     "tracer-bullet": {
       "name": "Tracer bullets",
@@ -4579,9 +4583,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-10",
-      "last_seen": "2026-11-14",
+      "last_seen": "2026-11-16",
       "channels": [],
       "origins": [
         "learn"
@@ -6057,6 +6061,217 @@
         "foundations"
       ],
       "last_article": "https://antithesis.com/blog/2026/finding-bugs-in-raft-implementations/"
+    },
+    "permission-scopes": {
+      "name": "Permission scopes",
+      "what": "Fine-grained named permissions (e.g. 'update billing') that roles bundle together, so code checks the scope rather than the role.",
+      "aliases": [
+        "scopes",
+        "granular permissions"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-16",
+      "last_seen": "2026-11-16",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://incident.io/blog/rolling-out-roles"
+    },
+    "gated-rollout": {
+      "name": "Gated rollout",
+      "what": "Turning a risky behaviour change on per customer or per cohort, often with an opt-in window and a deadline, so mistakes surface on a few accounts first.",
+      "aliases": [
+        "opt-in rollout",
+        "feature gating"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-16",
+      "last_seen": "2026-11-16",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://incident.io/blog/rolling-out-roles"
+    },
+    "symmetric-nat": {
+      "name": "Symmetric NAT",
+      "what": "A 'hard' NAT that assigns a different external port for every destination, so peers cannot predict an address to punch through and must fall back to a relay.",
+      "aliases": [
+        "hard NAT",
+        "endpoint-dependent mapping"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-16",
+      "last_seen": "2026-11-16",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://tailscale.com/blog/nat-traversal-improvements-pt-1"
+    },
+    "derp-relay": {
+      "name": "DERP relay",
+      "what": "Tailscale's encrypted relay over HTTPS that every connection starts on to exchange addresses, and that carries traffic when direct peer-to-peer fails.",
+      "aliases": [
+        "DERP",
+        "designated encrypted relay for packets"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-16",
+      "last_seen": "2026-11-16",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://tailscale.com/blog/nat-traversal-improvements-pt-1"
+    },
+    "xss-token-theft": {
+      "name": "XSS token theft",
+      "what": "Cross-site scripting that runs attacker code in your page and reads or uses any token JavaScript can reach, defeating most browser-side token protections.",
+      "aliases": [
+        "token exfiltration"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-16",
+      "last_seen": "2026-11-16",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://curity.io/blog/secure-single-page-applications-by-preventing-token-theft/"
+    },
+    "aauth": {
+      "name": "AAuth",
+      "what": "A draft protocol for agent authorization by one of OAuth 2.0's designers: agents sign requests with their own keys, and tokens name both the agent and the person it acts for, with optional human approval.",
+      "aliases": [
+        "agent auth protocol",
+        "draft-hardt-oauth-aauth-protocol"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-16",
+      "last_seen": "2026-11-16",
+      "channels": [
+        "#ai-chat"
+      ],
+      "origins": [
+        "learn",
+        "slack"
+      ],
+      "last_article": "https://aembit.io/blog/how-aauth-brings-human-approval-into-ai-agent-authorization/"
+    },
+    "agent-identity": {
+      "name": "Agent identity",
+      "what": "Giving an AI agent its own verifiable credential (often a key pair) so services can tell which agent is calling, separately from which human it acts for.",
+      "aliases": [
+        "workload identity for agents"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-16",
+      "last_seen": "2026-11-16",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://aembit.io/blog/how-aauth-brings-human-approval-into-ai-agent-authorization/"
+    },
+    "http-message-signatures": {
+      "name": "HTTP message signatures",
+      "what": "Signing selected parts of an HTTP request (method, path, headers) with a private key so the receiver can verify the sender, replacing bearer tokens with proof of possession.",
+      "aliases": [
+        "RFC 9421",
+        "signed requests"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-16",
+      "last_seen": "2026-11-16",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://aembit.io/blog/how-aauth-brings-human-approval-into-ai-agent-authorization/"
+    },
+    "context-compaction": {
+      "name": "Context compaction",
+      "what": "Periodically replacing an agent's growing history with a short structured handoff note and restarting from it, trading recall for shorter, cheaper context.",
+      "aliases": [
+        "history compaction",
+        "context resets",
+        "handoff notes"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-16",
+      "last_seen": "2026-11-16",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://nikolettabasiou.substack.com/p/you-dont-need-long-context-but-is"
+    },
+    "property-based-testing": {
+      "name": "Property-based testing",
+      "what": "Tests that state a property that must always hold and let a framework throw thousands of generated inputs at it, shrinking any failure to a minimal case.",
+      "aliases": [
+        "PBT",
+        "QuickCheck",
+        "Hypothesis"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-16",
+      "last_seen": "2026-11-16",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": "https://newsletter.pragmaticengineer.com/p/formal-methods-with-hillel-wayne"
+    },
+    "time-of-check-time-of-use": {
+      "name": "Time-of-check to time-of-use",
+      "what": "A race where a condition is checked, then changes before the action that relied on it runs, such as a balance check followed by a withdrawal.",
+      "aliases": [
+        "TOCTOU"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-16",
+      "last_seen": "2026-11-16",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": "https://newsletter.pragmaticengineer.com/p/formal-methods-with-hillel-wayne"
     }
   }
 }
