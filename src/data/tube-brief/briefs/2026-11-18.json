@@ -1,0 +1,246 @@
+{
+  "date": "2026-11-18",
+  "through_line": "Who gets to act on whose behalf. A SaaS vendor's stored refresh tokens became the attacker's way into 200 customers, a sub-agent slipped an action past its parent, and a review bot is trusted to approve code. Each read is about narrowing what a delegate can do.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "work",
+      "title": "Came up at work",
+      "sub": "Ideas used this week without explanation, with the best read on each."
+    },
+    {
+      "key": "shipping",
+      "title": "Shipping now",
+      "sub": "Released in the last few days, with the read that explains why it matters."
+    }
+  ],
+  "items": [
+    {
+      "id": "9ba725",
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "How Vanta turned permissions into a platform",
+      "url": "https://www.vanta.com/resources/how-we-built-authorization-as-a-platform-lessons-from-scaling-fine-grained-access-controls-at-vanta",
+      "summary": "Hands-on, from a team that lived it. Their GraphQL permission rules grew into hundreds of hard-to-audit checks tangled with business logic, so they moved to a policy engine (Oso) with an internal platform layer on top, after costing out a multi-year in-house build. The neat trick: permission matrices are generated from the policy and committed to the repo, so the docs can't drift from what the code enforces.",
+      "also": [],
+      "provenance": "Learn box · Vanta engineering (Apr 2026)",
+      "read_time": "~10 min",
+      "published": "2026-04-16",
+      "undated": false,
+      "concepts": [
+        "rbac",
+        "authorization-as-a-platform",
+        "policy-as-code",
+        "generated-permission-matrices"
+      ]
+    },
+    {
+      "id": "33b1b3",
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "Building a relay that picks the healthiest connector",
+      "url": "https://pangolin.net/news/building-a-peer-to-edge-peer-reverse-proxy",
+      "summary": "A design walk-through rather than an outage story. This open-source alternative to Cloudflare Tunnels has several site connectors per network, probes them for health and round-trip time, and fails over between them; certificates are issued centrally and pushed down a websocket, so the edge never runs ACME itself. A useful look at the choices behind 'which connector serves this request'. Vendor post, but the architecture is real.",
+      "also": [],
+      "provenance": "Learn box · Pangolin engineering blog (May 2026)",
+      "read_time": "~6 min",
+      "published": "2026-05-27",
+      "undated": false,
+      "concepts": [
+        "connector-relays",
+        "connector-failover",
+        "edge-tls-termination",
+        "overlay-networks"
+      ]
+    },
+    {
+      "id": "2efc25",
+      "section": "learn",
+      "concept_label": "OAuth refresh tokens",
+      "title": "When an integration’s refresh tokens leak, 200 orgs are exposed",
+      "url": "https://www.oasis.security/blog/gainsight-salesforce-oauth-incident",
+      "summary": "A real-world failure, and a different one from the Salesloft Drift breach. Attackers used credentials from an earlier campaign to lift the OAuth refresh tokens a SaaS vendor held for its customers' Salesforce connections; Google estimated 200+ instances at risk and Salesforce responded by revoking every active token for the app. The fixes are concrete: a single least-privilege integration user and admin-pre-authorised access only.",
+      "also": [],
+      "provenance": "Learn box · Oasis Security research (Nov 2025, updated May 2026)",
+      "read_time": "~7 min",
+      "published": "2025-11-23",
+      "undated": false,
+      "concepts": [
+        "oauth-refresh-tokens",
+        "integration-token-theft",
+        "third-party-oauth-apps",
+        "least-privilege-integration-users"
+      ]
+    },
+    {
+      "id": "403051",
+      "section": "learn",
+      "concept_label": "OAuth 2.0",
+      "title": "Implementing OAuth for 50 APIs: every provider breaks the spec",
+      "url": "https://nango.dev/blog/why-is-oauth-still-hard",
+      "summary": "The opinionated, from-the-trenches end of the arc. A team that built OAuth flows for 50 APIs says about 80% needed debugging first time: one provider drops scopes for app-level capabilities, another leaves the expiry out of the token response, another rejects optional PKCE parameters with a generic error that took an hour to trace. Ends with the refresh-token races you've been reading about, seen from the integrator's side.",
+      "also": [],
+      "provenance": "Learn box · Nango blog (Apr 2026)",
+      "read_time": "~11 min",
+      "published": "2026-04-01",
+      "undated": false,
+      "concepts": [
+        "oauth-2",
+        "oauth-provider-quirks",
+        "pkce",
+        "refresh-token-rotation"
+      ]
+    },
+    {
+      "id": "277dbe",
+      "section": "learn",
+      "concept_label": "Backtest",
+      "title": "Backtesting a model upgrade before it ships",
+      "url": "https://www.evalshift.dev/blog/llm-regression-testing-model-upgrade",
+      "summary": "Hands-on. Build a golden set of 100-300 real production turns stratified by route, replay them on the new model, and compare. In one minor-version upgrade, 6 of 30 cases regressed while each looked fine to a human, and embedding similarity scored a priority downgrade at 0.95. The baseline even disagreed with itself on 1 in 9 tickets, so sample each case several times. Relevant to the 'what do we do when a new model lands' question. Ends with a product pitch.",
+      "also": [],
+      "provenance": "Learn box · EvalShift blog (Oct 2026, updated 17 Nov)",
+      "read_time": "~18 min",
+      "published": "2026-10-12",
+      "undated": false,
+      "concepts": [
+        "backtesting",
+        "golden-datasets",
+        "model-upgrade-regression-testing",
+        "llm-nondeterminism"
+      ]
+    },
+    {
+      "id": "793aa4",
+      "section": "work",
+      "concept_label": "AI PR auto-approval",
+      "title": "Letting an AI approve pull requests, and how to keep it safe",
+      "url": "https://rewind.com/blog/ai-approve-pull-requests-safely/",
+      "summary": "A dozen specialist AI reviewers feed a separate deterministic, unit-tested verdict engine, and risk is graded by what the reviewers found, not by diff size. Early numbers: about 40% of PRs auto-approved, humans agreed with the bot about 99% of the time on a small double-reviewed sample, at roughly $0.73 per PR.",
+      "also": [],
+      "provenance": "#engineering · Wednesday",
+      "read_time": "~20 min",
+      "published": "2026-06-01",
+      "undated": false,
+      "concepts": [
+        "ai-pr-auto-approval",
+        "risk-based-code-review"
+      ]
+    },
+    {
+      "id": "9b5b46",
+      "section": "work",
+      "concept_label": "Agent delegation chains",
+      "title": "When one agent calls another, who is it acting for?",
+      "url": "https://www.okta.com/en-gb/blog/ai/agent-security-delegation-chain/",
+      "summary": "Short and pointed. A proof of concept where a research sub-agent's reply smuggled in a trade that the parent agent executed unseen, then the three missing pieces: scopes that never narrow across hops, no cryptographic record of who delegated what, and no grounding of context. The proposed fix is attenuation-only tokens (Macaroons, Biscuits) that can lose rights at each hop but never gain them. Vendor post; also adjacent to your OAuth and RBAC requests.",
+      "also": [],
+      "provenance": "#team-agent · Tuesday",
+      "read_time": "~4 min",
+      "published": "2025-12-01",
+      "undated": false,
+      "concepts": [
+        "agent-delegation-chains",
+        "confused-deputy",
+        "attenuated-tokens"
+      ]
+    },
+    {
+      "id": "67c8e2",
+      "section": "shipping",
+      "concept_label": "Code Mode tool calling",
+      "title": "Why agents work better writing code than calling tools",
+      "url": "https://blog.cloudflare.com/code-mode/",
+      "summary": "Claude Code shipped an experimental Code Mode this week that chains tool calls in a JavaScript script. This is the essay that argued for the idea: turn MCP tools into a TypeScript API, give the model one 'run code' tool, and run each snippet in a fresh V8 isolate with no internet and no keys, so intermediate results never pass back through the model.",
+      "also": [],
+      "provenance": "AlphaSignal · Wednesday · Cloudflare blog (Sep 2025)",
+      "read_time": "~9 min",
+      "published": "2025-09-26",
+      "undated": false,
+      "concepts": [
+        "code-mode-tool-calling",
+        "mcp",
+        "v8-isolates"
+      ]
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [],
+    "most_met_unrated": "formal-verification",
+    "learning_requests": [
+      "rbac",
+      "connector-relays",
+      "oauth-refresh-tokens",
+      "oauth-2",
+      "backtesting"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "fresh",
+      "newest": "2026-11-09",
+      "note": "Read-only fetch. Same five topics: RBAC, connector relays, OAuth refresh tokens, OAuth 2.0, backtest. Page last edited 9 Nov."
+    },
+    "slack": {
+      "status": "fresh",
+      "newest": "2026-11-18",
+      "note": "24h window from 17:00 UTC Tue. All 5 core channels read. #engineering gave AI PR auto-approval; #team-agent (echoed in #team-nexus) gave agent-to-agent delegation; #ai-chat was mostly links and process talk; #team-reliability had nothing technical. Secondary channels not read."
+    },
+    "gmail": {
+      "status": "fresh",
+      "newest": "2026-11-18",
+      "note": "AlphaSignal 18 Nov read. Code Mode used. GPT-6.2 launch skipped as a product launch; the embedded safety assessments and noisy-teacher distillation items had no deep read found this run."
+    },
+    "anthropic_news": {
+      "status": "unchecked",
+      "newest": null,
+      "note": "Not checked this run beyond the AlphaSignal Code Mode item."
+    },
+    "openai": {
+      "status": "unchecked",
+      "newest": null,
+      "note": "Not checked; GPT-6.2 launch seen via Slack and AlphaSignal, skipped as a launch."
+    },
+    "meta_engineering": {
+      "status": "unchecked",
+      "newest": "2026-11-11",
+      "note": "Not checked this run. Carried over."
+    },
+    "google_research": {
+      "status": "unchecked",
+      "newest": "2026-11-13",
+      "note": "Not checked this run. Carried over."
+    },
+    "airbnb_engineering": {
+      "status": "unchecked",
+      "newest": "2026-11-10",
+      "note": "Not checked this run. Carried over."
+    },
+    "gap_search": {
+      "status": "empty",
+      "newest": null,
+      "note": "One gap (TLA+); the narrative reads ran out on 17 Nov, so no Foundations again rather than repeat one."
+    },
+    "fetch_notes": {
+      "status": "ok",
+      "newest": "2026-11-18",
+      "note": "A client-credentials guide redirected to an index page and was dropped. An ngrok explainer was rejected as filler."
+    },
+    "stale_sources": {
+      "status": "stale",
+      "newest": null,
+      "note": "Monzo, Granola, Meta AI, Ramp, ElevenLabs and Google Developers/Cloud not re-checked. Monzo feed.xml not used."
+    }
+  },
+  "source_ledger_text": "Learn box: same five topics. Slack (24h): all 5 core channels read, two work items from #engineering and #team-agent. AlphaSignal (18 Nov) gave Code Mode. Blogs (Anthropic, OpenAI, Meta, Google, Airbnb) not checked this run. No Foundations: TLA+ reads exhausted. Stale: Monzo, Granola, Meta AI, Ramp."
+}

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-17",
+  "updated_at": "2026-11-18",
   "concepts": {
     "aauth": {
       "name": "AAuth",
@@ -570,16 +570,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 12,
+      "times_seen": 13,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-11-17",
+      "last_seen": "2026-11-18",
       "channels": [
         "#team-nexus"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://incident.io/blog/built-our-own-ai-tooling",
+      "last_article": "https://www.evalshift.dev/blog/llm-regression-testing-model-upgrade",
       "learn_request": true
     },
     "backup-failure-domain": {
@@ -1048,16 +1048,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-10-24",
+      "last_seen": "2026-11-18",
       "channels": [
-        "#team-nexus"
+        "#team-nexus",
+        "#team-agent"
       ],
       "origins": [
         "slack"
       ],
-      "last_article": "https://www.cerbos.dev/blog/delegated-authorization"
+      "last_article": "https://www.okta.com/en-gb/blog/ai/agent-security-delegation-chain/"
     },
     "connector-relays": {
       "name": "Connector relays",
@@ -1071,14 +1072,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 24,
+      "times_seen": 25,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-11-17",
+      "last_seen": "2026-11-18",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://grafana.com/blog/2023/06/23/new-in-grafana-10-securely-monitor-and-query-network-secured-data-sources-from-grafana-cloud",
+      "last_article": "https://pangolin.net/news/building-a-peer-to-edge-peer-reverse-proxy",
       "learn_request": true
     },
     "consent-phishing": {
@@ -2736,14 +2737,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-10-31",
-      "last_seen": "2026-11-13",
+      "last_seen": "2026-11-18",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://github.blog/news-insights/company-news/security-alert-stolen-oauth-user-tokens/"
+      "last_article": "https://www.oasis.security/blog/gainsight-salesforce-oauth-incident"
     },
     "internal-agent-platform": {
       "name": "Internal agent platforms",
@@ -3689,9 +3690,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 17,
+      "times_seen": 18,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-11-17",
+      "last_seen": "2026-11-18",
       "channels": [
         "#ai-chat"
       ],
@@ -3699,7 +3700,7 @@
         "learn",
         "slack"
       ],
-      "last_article": "https://www.aserto.com/blog/oauth2-scopes-are-not-permissions",
+      "last_article": "https://nango.dev/blog/why-is-oauth-still-hard",
       "learn_request": true
     },
     "oauth-2-1": {
@@ -3749,16 +3750,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 17,
+      "times_seen": 18,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-11-17",
+      "last_seen": "2026-11-18",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://elixirforum.com/t/do-refresh-tokens-provide-a-false-sense-of-security/49702",
+      "last_article": "https://www.oasis.security/blog/gainsight-salesforce-oauth-incident",
       "learn_request": true
     },
     "oauth-response-modes": {
@@ -3993,14 +3994,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-14",
-      "last_seen": "2026-11-14",
+      "last_seen": "2026-11-18",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://tailscale.com/blog/cleric-tsnet-automate-software-operations"
+      "last_article": "https://pangolin.net/news/building-a-peer-to-edge-peer-reverse-proxy"
     },
     "package-manager-internals": {
       "name": "Package manager internals",
@@ -4211,14 +4212,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-11-10",
+      "last_seen": "2026-11-18",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.nccgroup.com/research/an-offensive-guide-to-the-authorization-code-grant/",
+      "last_article": "https://nango.dev/blog/why-is-oauth-still-hard",
       "learn_request": false
     },
     "policy-as-code": {
@@ -4231,14 +4232,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-10-31",
-      "last_seen": "2026-11-06",
+      "last_seen": "2026-11-18",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.figma.com/blog/how-we-rolled-out-our-own-permissions-dsl-at-figma/"
+      "last_article": "https://www.vanta.com/resources/how-we-built-authorization-as-a-platform-lessons-from-scaling-fine-grained-access-controls-at-vanta"
     },
     "policy-decision-point": {
       "name": "Policy decision point",
@@ -4678,16 +4679,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 27,
+      "times_seen": 28,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-11-17",
+      "last_seen": "2026-11-18",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.aserto.com/blog/oauth2-scopes-are-not-permissions",
+      "last_article": "https://www.vanta.com/resources/how-we-built-authorization-as-a-platform-lessons-from-scaling-fine-grained-access-controls-at-vanta",
       "learn_request": true
     },
     "react-compiler": {
@@ -4914,14 +4915,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-11-10",
-      "last_seen": "2026-11-16",
+      "last_seen": "2026-11-18",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://auth0.com/blog/achieving-a-seamless-user-experience-with-refresh-token-inactivity-lifetimes/"
+      "last_article": "https://nango.dev/blog/why-is-oauth-still-hard"
     },
     "refresh-token-sliding-expiry": {
       "name": "Sliding refresh-token expiry",
@@ -6073,14 +6074,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-13",
-      "last_seen": "2026-11-13",
+      "last_seen": "2026-11-18",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://github.blog/news-insights/company-news/security-alert-stolen-oauth-user-tokens/"
+      "last_article": "https://www.oasis.security/blog/gainsight-salesforce-oauth-incident"
     },
     "threat-modeling": {
       "name": "Threat modeling",
@@ -6661,6 +6662,270 @@
         "blogs"
       ],
       "last_article": "https://www.anthropic.com/research/provable-inference"
+    },
+    "authorization-as-a-platform": {
+      "name": "Authorization as a platform",
+      "what": "Running authorization as a shared internal service with one policy model, instead of permission checks scattered through each feature.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-18",
+      "last_seen": "2026-11-18",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.vanta.com/resources/how-we-built-authorization-as-a-platform-lessons-from-scaling-fine-grained-access-controls-at-vanta"
+    },
+    "generated-permission-matrices": {
+      "name": "Generated permission matrices",
+      "what": "Producing the human-readable who-can-do-what table directly from the policy code, so documentation and enforcement cannot diverge.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-18",
+      "last_seen": "2026-11-18",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.vanta.com/resources/how-we-built-authorization-as-a-platform-lessons-from-scaling-fine-grained-access-controls-at-vanta"
+    },
+    "connector-failover": {
+      "name": "Connector failover",
+      "what": "Running several connectors into one private network and routing to whichever is healthy and closest, failing over automatically.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-18",
+      "last_seen": "2026-11-18",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://pangolin.net/news/building-a-peer-to-edge-peer-reverse-proxy"
+    },
+    "edge-tls-termination": {
+      "name": "Edge tls termination",
+      "what": "Decrypting TLS at an edge proxy close to the user rather than at the origin service.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-18",
+      "last_seen": "2026-11-18",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://pangolin.net/news/building-a-peer-to-edge-peer-reverse-proxy"
+    },
+    "least-privilege-integration-users": {
+      "name": "Least privilege integration users",
+      "what": "Giving each third-party integration its own narrowly scoped service user, so a leaked token can only reach what that integration needs.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-18",
+      "last_seen": "2026-11-18",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.oasis.security/blog/gainsight-salesforce-oauth-incident"
+    },
+    "oauth-provider-quirks": {
+      "name": "Oauth provider quirks",
+      "what": "The ways real OAuth providers deviate from the spec (missing fields, odd scopes, extra parameters) that integrators must handle case by case.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-18",
+      "last_seen": "2026-11-18",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://nango.dev/blog/why-is-oauth-still-hard"
+    },
+    "golden-datasets": {
+      "name": "Golden datasets",
+      "what": "A curated, fixed set of real examples with known-good outputs, used to compare system versions.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-18",
+      "last_seen": "2026-11-18",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.evalshift.dev/blog/llm-regression-testing-model-upgrade"
+    },
+    "model-upgrade-regression-testing": {
+      "name": "Model upgrade regression testing",
+      "what": "Replaying a fixed set of past cases against a new model version to catch quality drops before switching over.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-18",
+      "last_seen": "2026-11-18",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.evalshift.dev/blog/llm-regression-testing-model-upgrade"
+    },
+    "llm-nondeterminism": {
+      "name": "Llm nondeterminism",
+      "what": "The tendency of an LLM to give different outputs for the same input across runs, which makes single-run comparisons unreliable.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-18",
+      "last_seen": "2026-11-18",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.evalshift.dev/blog/llm-regression-testing-model-upgrade"
+    },
+    "ai-pr-auto-approval": {
+      "name": "AI PR auto-approval",
+      "what": "Letting automated AI review approve low-risk pull requests without a human reviewer.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-18",
+      "last_seen": "2026-11-18",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://rewind.com/blog/ai-approve-pull-requests-safely/"
+    },
+    "risk-based-code-review": {
+      "name": "Risk based code review",
+      "what": "Deciding how much human review a change needs from its assessed risk rather than treating every change the same.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-18",
+      "last_seen": "2026-11-18",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://rewind.com/blog/ai-approve-pull-requests-safely/"
+    },
+    "agent-delegation-chains": {
+      "name": "Agent delegation chains",
+      "what": "Chains where one AI agent hands work to another, each acting on behalf of the original user or system.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-18",
+      "last_seen": "2026-11-18",
+      "channels": [
+        "#team-agent"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://www.okta.com/en-gb/blog/ai/agent-security-delegation-chain/"
+    },
+    "attenuated-tokens": {
+      "name": "Attenuated tokens",
+      "what": "Credentials (such as Macaroons or Biscuits) that any holder can narrow further but never widen.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-18",
+      "last_seen": "2026-11-18",
+      "channels": [
+        "#team-agent"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://www.okta.com/en-gb/blog/ai/agent-security-delegation-chain/"
+    },
+    "code-mode-tool-calling": {
+      "name": "Code Mode tool calling",
+      "what": "Having an LLM write a short program that calls its tools, instead of issuing one tool call per model turn.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-18",
+      "last_seen": "2026-11-18",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://blog.cloudflare.com/code-mode/"
+    },
+    "mcp": {
+      "name": "MCP",
+      "what": "Model Context Protocol, an open standard for connecting AI models to external tools and data sources.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-18",
+      "last_seen": "2026-11-18",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://blog.cloudflare.com/code-mode/"
+    },
+    "v8-isolates": {
+      "name": "V8 isolates",
+      "what": "Lightweight sandboxes inside the V8 JavaScript engine that start in milliseconds and share one process safely.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-18",
+      "last_seen": "2026-11-18",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://blog.cloudflare.com/code-mode/"
     }
   }
 }
