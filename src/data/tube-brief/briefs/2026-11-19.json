@@ -1,0 +1,262 @@
+{
+ "date": "2026-11-19",
+ "through_line": "Tokens that outlive their purpose. Today's refresh-token read copies a cloud CLI folder and keeps access for a month, the work postmortem turns one leaked CI token into a poisoned release, and the OAuth piece shows CI that holds no keys at all.",
+ "sections": [
+  {
+   "key": "learn",
+   "title": "You asked to learn",
+   "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+  },
+  {
+   "key": "work",
+   "title": "Came up at work",
+   "sub": "Ideas used this week without explanation, with the best read on each."
+  }
+ ],
+ "items": [
+  {
+   "id": "edeb16",
+   "section": "learn",
+   "concept_label": "RBAC",
+   "title": "How AWS designed a permissions language you can prove safe",
+   "url": "https://aws.amazon.com/blogs/security/how-we-designed-cedar-to-be-intuitive-to-use-fast-and-safe",
+   "summary": "How it works, from one of Cedar's designers. Policies have no loops, so the worst-case check is bounded, and apps only hand the engine the policies whose scope matches the request. Default-deny, forbid-beats-permit and order-independence were proved with automated reasoning rather than just tested.",
+   "also": [],
+   "provenance": "Learn box · AWS Security Blog (Aug 2023)",
+   "read_time": "~8 min",
+   "published": "2023-08-21",
+   "undated": false,
+   "concepts": [
+    "rbac",
+    "cedar-policy-language",
+    "policy-slicing",
+    "deny-overrides"
+   ]
+  },
+  {
+   "id": "e45c6e",
+   "section": "learn",
+   "concept_label": "Connector relays",
+   "title": "Build your own tunnel relay in one Go binary",
+   "url": "https://nexo.sh/posts/building-your-own-https-tunnel",
+   "summary": "Hands-on. One developer rebuilds an ngrok-style relay: the client dials out over a WebSocket, yamux multiplexes every incoming HTTP request as its own stream on that one connection, and Caddy handles wildcard TLS via a DNS challenge. Small enough to hold the whole relay in your head.",
+   "also": [],
+   "provenance": "Learn box · Oleg Pustovit (Apr 2025)",
+   "read_time": "~5 min",
+   "published": "2025-04-30",
+   "undated": false,
+   "concepts": [
+    "connector-relays",
+    "stream-multiplexing",
+    "reverse-tunnels"
+   ]
+  },
+  {
+   "id": "66d0d9",
+   "section": "learn",
+   "concept_label": "OAuth refresh tokens",
+   "title": "Copy one folder, keep cloud access for a month",
+   "url": "https://threatlabs.netskope.com/blog/2020/08/gcp-oauth-token-hijacking-in-google-cloud-part-1",
+   "summary": "How it fails, from the attacker's side. The gcloud CLI caches a refresh token on disk; copied to another machine it kept minting access tokens with no MFA prompt, and one was still valid over a month after first use. Pairs with this week's talk about limiting what a stolen developer token can do.",
+   "also": [],
+   "provenance": "Learn box · Netskope Threat Labs (Aug 2020)",
+   "read_time": "~6 min",
+   "published": "2020-08-07",
+   "undated": false,
+   "concepts": [
+    "oauth-refresh-tokens",
+    "cli-credential-theft",
+    "token-replay"
+   ]
+  },
+  {
+   "id": "f9a850",
+   "section": "learn",
+   "concept_label": "OAuth 2.0",
+   "title": "CI jobs that hold no cloud keys at all",
+   "url": "https://cloud.google.com/blog/products/identity-security/enabling-keyless-authentication-from-github-actions",
+   "summary": "OAuth used between machines instead of people. A GitHub Actions job presents its own signed OIDC token, Google's token service exchanges it for credentials that expire in an hour, and an attribute condition pins access to one repository. Nothing long-lived is stored for anyone to steal.",
+   "also": [],
+   "provenance": "Learn box · Google Cloud blog (Dec 2021)",
+   "read_time": "~4 min",
+   "published": "2021-12-07",
+   "undated": false,
+   "concepts": [
+    "oauth-2",
+    "workload-identity-federation",
+    "token-exchange"
+   ]
+  },
+  {
+   "id": "bb5809",
+   "section": "learn",
+   "concept_label": "Backtest",
+   "title": "Your backtest suite quietly overfits to today's model",
+   "url": "https://tianpan.co/blog/2026/07/03/your-eval-suite-is-overfit-to-your-incumbent-model",
+   "summary": "Opinionated. Cases written to catch what the current model got wrong punish a better model that fails differently. The fix: tag every case as regression (born from an old failure) or capability (what a good answer looks like) and score the two separately before trusting a swap.",
+   "also": [
+    {
+     "title": "Google keeps self-improving agents from memorising their tests (Oct 2026)",
+     "url": "https://the-decoder.com/google-researchers-find-a-way-to-keep-self-improving-ai-agents-from-memorizing-their-tests/"
+    }
+   ],
+   "provenance": "Learn box · Tian Pan (Jul 2026)",
+   "read_time": "~8 min",
+   "published": "2026-07-03",
+   "undated": false,
+   "concepts": [
+    "backtesting",
+    "eval-overfitting",
+    "regression-vs-capability-evals",
+    "self-improving-agents"
+   ]
+  },
+  {
+   "id": "aa2cfe",
+   "section": "work",
+   "concept_label": "Git pack indexes",
+   "title": "How GitHub keeps giant repos fast without full repacks",
+   "url": "https://github.blog/engineering/infrastructure/scaling-monorepo-maintenance/",
+   "summary": "Why huge repos slow down when maintenance stops: GitHub added multi-pack indexes, multi-pack reachability bitmaps and on-disk reverse indexes so it never has to repack everything. One number: a kernel history walk drops from 33 seconds to 1.6 with bitmaps. Long, but the opening half is the useful part.",
+   "also": [],
+   "provenance": "#team-nexus · Wednesday",
+   "read_time": "~22 min",
+   "published": "2021-04-29",
+   "undated": false,
+   "concepts": [
+    "multi-pack-index",
+    "git-repacking",
+    "reachability-bitmaps",
+    "git-monorepo-scaling"
+   ]
+  },
+  {
+   "id": "aac359",
+   "section": "work",
+   "concept_label": "Stolen CI tokens",
+   "title": "One workflow trigger, one stolen token, a poisoned npm release",
+   "url": "https://posthog.com/blog/nov-24-shai-hulud-attack-post-mortem.md",
+   "summary": "A first-hand postmortem. A pull_request_target workflow ran fork code with secrets in reach, an external PR lifted a bot token, and about twelve hours later the attacker used it to publish malicious packages. A clear lesson in why the blast radius of a stolen token matters more than the theft.",
+   "also": [],
+   "provenance": "#engineering · Thursday",
+   "read_time": "~10 min",
+   "published": "2025-11-26",
+   "undated": false,
+   "concepts": [
+    "ci-token-theft",
+    "pull-request-target",
+    "software-supply-chain-attacks"
+   ]
+  },
+  {
+   "id": "7f8bcc",
+   "section": "work",
+   "concept_label": "Regional failover",
+   "title": "The failover worked; failing back was the outage",
+   "url": "https://tech.trivago.com/post/2022-06-10-how-to-survive-a-regional-outage",
+   "summary": "A team drains a region by scaling its ingress to zero and traffic moves in seconds. Moving it back turned into an accidental load test that knocked over a partner's servers, fixed with a rate limit that only lets traffic grow so fast per time window.",
+   "also": [],
+   "provenance": "#engineering · Thursday",
+   "read_time": "~5 min",
+   "published": "2022-08-15",
+   "undated": false,
+   "concepts": [
+    "regional-failover-testing",
+    "failback-load-spike"
+   ]
+  },
+  {
+   "id": "a32f6c",
+   "section": "work",
+   "concept_label": "Dropping stale messages",
+   "title": "Why Facebook serves the newest request first when overloaded",
+   "url": "https://blog.acolyer.org/2015/11/19/fail-at-scale-controlling-queue-delay/",
+   "summary": "A queue should shed work by how long it has waited, not how long the queue is. CoDel drops anything waiting past a 5 ms target once the queue stays busy for 100 ms, and Facebook pairs it with adaptive LIFO because the oldest requests have probably already given up.",
+   "also": [],
+   "provenance": "#team-agent · Thursday",
+   "read_time": "~6 min",
+   "published": "2015-11-19",
+   "undated": false,
+   "concepts": [
+    "controlled-delay-queues",
+    "adaptive-lifo",
+    "load-shedding"
+   ]
+  }
+ ],
+ "bank_summary": {
+  "open_gaps": [
+   "tla-plus"
+  ],
+  "learning": [
+   "partial-indexes"
+  ],
+  "recently_closed": [],
+  "most_met_unrated": "formal-verification",
+  "learning_requests": [
+   "rbac",
+   "connector-relays",
+   "oauth-refresh-tokens",
+   "oauth-2",
+   "backtesting"
+  ]
+ },
+ "source_ledger": {
+  "notion_learn_box": {
+   "status": "fresh",
+   "newest": "2026-11-09",
+   "note": "Read-only fetch. Same five topics: RBAC, connector relays, OAuth refresh tokens, OAuth 2.0, backtest. Page last edited 9 Nov."
+  },
+  "slack": {
+   "status": "fresh",
+   "newest": "2026-11-19",
+   "note": "24h window from 17:00 UTC Wed. All 5 core channels read. #engineering gave token-theft hardening and a regional failover test; #team-nexus gave large-repo Git indexing; #team-agent gave stale-message dropping; #ai-chat and #team-reliability had nothing technical. Secondary channels not read."
+  },
+  "gmail": {
+   "status": "fresh",
+   "newest": "2026-11-19",
+   "note": "AlphaSignal 19 Nov read. Gemini 4 Neon and Devin Bots skipped as product launches. The OpenAI/AMD chip-design result had no deep read from this week (coverage found dated early October), so Shipping is empty rather than padded."
+  },
+  "anthropic_news": {
+   "status": "unchecked",
+   "newest": null,
+   "note": "Not checked this run."
+  },
+  "openai": {
+   "status": "unchecked",
+   "newest": null,
+   "note": "Not checked this run beyond the AlphaSignal item."
+  },
+  "meta_engineering": {
+   "status": "unchecked",
+   "newest": "2026-11-11",
+   "note": "Not checked this run. Carried over."
+  },
+  "google_research": {
+   "status": "unchecked",
+   "newest": "2026-11-13",
+   "note": "Not checked this run. Carried over."
+  },
+  "airbnb_engineering": {
+   "status": "unchecked",
+   "newest": "2026-11-10",
+   "note": "Not checked this run. Carried over."
+  },
+  "gap_search": {
+   "status": "empty",
+   "newest": null,
+   "note": "One gap (TLA+) and its narrative reads ran out on 17 Nov, so no Foundations rather than repeat one."
+  },
+  "fetch_notes": {
+   "status": "ok",
+   "newest": "2026-11-19",
+   "note": "Two candidates were dropped as likely AI-written news rewrites. The Netskope link redirects to its Threat Labs blog; the redirect target is used."
+  },
+  "stale_sources": {
+   "status": "stale",
+   "newest": null,
+   "note": "Monzo, Granola, Meta AI, Ramp, ElevenLabs and Google Developers/Cloud not re-checked. Monzo feed.xml not used."
+  }
+ },
+ "source_ledger_text": "Learn box: same five topics. Slack (24h): all 5 core channels read, four work items from #engineering, #team-nexus and #team-agent. AlphaSignal (19 Nov) read; nothing fresh enough for Shipping. Blogs (Anthropic, OpenAI, Meta, Google, Airbnb) not checked this run. No Foundations: TLA+ reads exhausted. Stale: Monzo, Granola, Meta AI, Ramp."
+}

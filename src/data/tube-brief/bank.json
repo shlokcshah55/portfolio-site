@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-18",
+  "updated_at": "2026-11-19",
   "concepts": {
     "aauth": {
       "name": "AAuth",
@@ -570,16 +570,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 13,
+      "times_seen": 14,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-11-18",
+      "last_seen": "2026-11-19",
       "channels": [
         "#team-nexus"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.evalshift.dev/blog/llm-regression-testing-model-upgrade",
+      "last_article": "https://tianpan.co/blog/2026/07/03/your-eval-suite-is-overfit-to-your-incumbent-model",
       "learn_request": true
     },
     "backup-failure-domain": {
@@ -1072,14 +1072,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 25,
+      "times_seen": 26,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-11-18",
+      "last_seen": "2026-11-19",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://pangolin.net/news/building-a-peer-to-edge-peer-reverse-proxy",
+      "last_article": "https://nexo.sh/posts/building-your-own-https-tunnel",
       "learn_request": true
     },
     "consent-phishing": {
@@ -1478,14 +1478,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-06",
-      "last_seen": "2026-11-06",
+      "last_seen": "2026-11-19",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.figma.com/blog/how-we-rolled-out-our-own-permissions-dsl-at-figma/"
+      "last_article": "https://aws.amazon.com/blogs/security/how-we-designed-cedar-to-be-intuitive-to-use-fast-and-safe"
     },
     "derp-relay": {
       "name": "DERP relay",
@@ -2209,15 +2209,18 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-11-03",
-      "channels": [],
+      "last_seen": "2026-11-19",
+      "channels": [
+        "#team-nexus"
+      ],
       "origins": [
         "alphasignal",
-        "blogs"
+        "blogs",
+        "slack"
       ],
-      "last_article": "https://openai.com/index/scaling-git-at-openai/"
+      "last_article": "https://github.blog/engineering/infrastructure/scaling-monorepo-maintenance/"
     },
     "gitops": {
       "name": "GitOps",
@@ -3057,18 +3060,19 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 6,
+      "times_seen": 7,
       "first_seen": "2026-10-09",
-      "last_seen": "2026-11-17",
+      "last_seen": "2026-11-19",
       "channels": [
         "#random-eng",
-        "#team-nexus"
+        "#team-nexus",
+        "#team-agent"
       ],
       "origins": [
         "slack",
         "blogs"
       ],
-      "last_article": "https://netflixtechblog.medium.com/performance-under-load-3e6fa9a60581"
+      "last_article": "https://blog.acolyer.org/2015/11/19/fail-at-scale-controlling-queue-delay/"
     },
     "logging-policy-bias": {
       "name": "Logging policy bias",
@@ -3690,9 +3694,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 18,
+      "times_seen": 19,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-11-18",
+      "last_seen": "2026-11-19",
       "channels": [
         "#ai-chat"
       ],
@@ -3700,7 +3704,7 @@
         "learn",
         "slack"
       ],
-      "last_article": "https://nango.dev/blog/why-is-oauth-still-hard",
+      "last_article": "https://cloud.google.com/blog/products/identity-security/enabling-keyless-authentication-from-github-actions",
       "learn_request": true
     },
     "oauth-2-1": {
@@ -3750,16 +3754,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 18,
+      "times_seen": 19,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-11-18",
+      "last_seen": "2026-11-19",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.oasis.security/blog/gainsight-salesforce-oauth-incident",
+      "last_article": "https://threatlabs.netskope.com/blog/2020/08/gcp-oauth-token-hijacking-in-google-cloud-part-1",
       "learn_request": true
     },
     "oauth-response-modes": {
@@ -4679,16 +4683,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 28,
+      "times_seen": 29,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-11-18",
+      "last_seen": "2026-11-19",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.vanta.com/resources/how-we-built-authorization-as-a-platform-lessons-from-scaling-fine-grained-access-controls-at-vanta",
+      "last_article": "https://aws.amazon.com/blogs/security/how-we-designed-cedar-to-be-intuitive-to-use-fast-and-safe",
       "learn_request": true
     },
     "react-compiler": {
@@ -4995,14 +4999,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 7,
+      "times_seen": 8,
       "first_seen": "2026-11-02",
-      "last_seen": "2026-11-17",
+      "last_seen": "2026-11-19",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://grafana.com/blog/2023/06/23/new-in-grafana-10-securely-monitor-and-query-network-secured-data-sources-from-grafana-cloud"
+      "last_article": "https://nexo.sh/posts/building-your-own-https-tunnel"
     },
     "review-precision-calibration": {
       "name": "Precision calibration for AI suggestions",
@@ -5658,16 +5662,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-10-30",
+      "last_seen": "2026-11-19",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "slack"
       ],
-      "last_article": "https://www.stepsecurity.io/blog/claude-code-extension-trojanized"
+      "last_article": "https://posthog.com/blog/nov-24-shai-hulud-attack-post-mortem.md"
     },
     "sparse-attention": {
       "name": "Sparse attention",
@@ -5870,9 +5874,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-30",
-      "last_seen": "2026-10-30",
+      "last_seen": "2026-11-19",
       "channels": [],
       "origins": [
         "learn"
@@ -6231,14 +6235,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-14",
-      "last_seen": "2026-11-14",
+      "last_seen": "2026-11-19",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://workos.com/blog/oauth-on-behalf-of-ai-agents"
+      "last_article": "https://cloud.google.com/blog/products/identity-security/enabling-keyless-authentication-from-github-actions"
     },
     "token-introspection": {
       "name": "Token introspection",
@@ -6268,14 +6272,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-12",
-      "last_seen": "2026-11-12",
+      "last_seen": "2026-11-19",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://pulsesecurity.co.nz/articles/exploiting-entraid-prt"
+      "last_article": "https://threatlabs.netskope.com/blog/2020/08/gcp-oauth-token-hijacking-in-google-cloud-part-1"
     },
     "tracer-bullet": {
       "name": "Tracer bullets",
@@ -6926,6 +6930,280 @@
         "alphasignal"
       ],
       "last_article": "https://blog.cloudflare.com/code-mode/"
+    },
+    "cedar-policy-language": {
+      "name": "Cedar policy language",
+      "what": "An authorization language from AWS, built without loops so every policy check finishes in bounded time and its safety properties can be proved by automated reasoning.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-19",
+      "last_seen": "2026-11-19",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://aws.amazon.com/blogs/security/how-we-designed-cedar-to-be-intuitive-to-use-fast-and-safe"
+    },
+    "policy-slicing": {
+      "name": "Policy slicing",
+      "what": "Passing an authorizer only the policies whose scope could match the current request, so checks stay fast as the policy set grows.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-19",
+      "last_seen": "2026-11-19",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://aws.amazon.com/blogs/security/how-we-designed-cedar-to-be-intuitive-to-use-fast-and-safe"
+    },
+    "cli-credential-theft": {
+      "name": "CLI credential theft",
+      "what": "Copying the cached tokens a command-line tool keeps on disk, such as a cloud CLI config folder, to act as the user from another machine without a password or MFA.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-19",
+      "last_seen": "2026-11-19",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://threatlabs.netskope.com/blog/2020/08/gcp-oauth-token-hijacking-in-google-cloud-part-1"
+    },
+    "workload-identity-federation": {
+      "name": "Workload identity federation",
+      "what": "Letting a workload such as a CI job swap its own short-lived identity token for cloud credentials, so no long-lived key is ever stored.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-19",
+      "last_seen": "2026-11-19",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://cloud.google.com/blog/products/identity-security/enabling-keyless-authentication-from-github-actions"
+    },
+    "eval-overfitting": {
+      "name": "Eval overfitting",
+      "what": "When an evaluation suite slowly encodes the quirks of the current model or system, so a genuinely better replacement scores worse on it.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-19",
+      "last_seen": "2026-11-19",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://tianpan.co/blog/2026/07/03/your-eval-suite-is-overfit-to-your-incumbent-model"
+    },
+    "regression-vs-capability-evals": {
+      "name": "Regression vs capability evals",
+      "what": "Splitting eval cases into ones that guard against a specific past failure and ones that test what a good answer should be, and scoring them separately.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-19",
+      "last_seen": "2026-11-19",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://tianpan.co/blog/2026/07/03/your-eval-suite-is-overfit-to-your-incumbent-model"
+    },
+    "self-improving-agents": {
+      "name": "Self-improving agents",
+      "what": "Agents that edit their own prompts, tools or memory between runs based on their results, which risks them learning the test rather than the task.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-19",
+      "last_seen": "2026-11-19",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://tianpan.co/blog/2026/07/03/your-eval-suite-is-overfit-to-your-incumbent-model"
+    },
+    "multi-pack-index": {
+      "name": "Multi-pack index",
+      "what": "A Git index file that covers many packfiles at once, so object lookups stay fast without repacking a huge repository into one pack.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-19",
+      "last_seen": "2026-11-19",
+      "channels": [
+        "#team-nexus"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://github.blog/engineering/infrastructure/scaling-monorepo-maintenance/"
+    },
+    "git-repacking": {
+      "name": "Git repacking",
+      "what": "Rewriting a repository's packfiles to merge or compact them; on very large repos the cost of this maintenance becomes a scaling problem of its own.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-19",
+      "last_seen": "2026-11-19",
+      "channels": [
+        "#team-nexus"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://github.blog/engineering/infrastructure/scaling-monorepo-maintenance/"
+    },
+    "reachability-bitmaps": {
+      "name": "Reachability bitmaps",
+      "what": "Precomputed bitsets recording which objects each commit can reach, letting Git answer clone and fetch questions without walking history.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-19",
+      "last_seen": "2026-11-19",
+      "channels": [
+        "#team-nexus"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://github.blog/engineering/infrastructure/scaling-monorepo-maintenance/"
+    },
+    "ci-token-theft": {
+      "name": "CI token theft",
+      "what": "Stealing tokens or secrets from a build pipeline, often via a workflow that runs untrusted code with privileged credentials.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-19",
+      "last_seen": "2026-11-19",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://posthog.com/blog/nov-24-shai-hulud-attack-post-mortem.md"
+    },
+    "pull-request-target": {
+      "name": "pull_request_target",
+      "what": "A GitHub Actions trigger that runs with the base repository's secrets even for pull requests from forks, which is dangerous if it checks out the fork's code.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-19",
+      "last_seen": "2026-11-19",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://posthog.com/blog/nov-24-shai-hulud-attack-post-mortem.md"
+    },
+    "regional-failover-testing": {
+      "name": "Regional failover testing",
+      "what": "Deliberately draining traffic out of a cloud region to prove the remaining regions can carry it, and then failing back.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-19",
+      "last_seen": "2026-11-19",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://tech.trivago.com/post/2022-06-10-how-to-survive-a-regional-outage"
+    },
+    "failback-load-spike": {
+      "name": "Failback load spike",
+      "what": "The surge that hits a region or downstream dependency when traffic shifts back after a failover, often bigger than the failover itself.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-19",
+      "last_seen": "2026-11-19",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://tech.trivago.com/post/2022-06-10-how-to-survive-a-regional-outage"
+    },
+    "controlled-delay-queues": {
+      "name": "Controlled-delay queues (CoDel)",
+      "what": "Queue management that drops work based on how long it has waited rather than how long the queue is, so stale requests are shed under overload.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-19",
+      "last_seen": "2026-11-19",
+      "channels": [
+        "#team-agent"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://blog.acolyer.org/2015/11/19/fail-at-scale-controlling-queue-delay/"
+    },
+    "adaptive-lifo": {
+      "name": "Adaptive LIFO",
+      "what": "Serving the newest requests first when a queue is backed up, since older ones have likely already timed out on the caller's side.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-19",
+      "last_seen": "2026-11-19",
+      "channels": [
+        "#team-agent"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://blog.acolyer.org/2015/11/19/fail-at-scale-controlling-queue-delay/"
     }
   }
 }
