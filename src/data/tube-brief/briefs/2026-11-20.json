@@ -1,0 +1,253 @@
+{
+  "date": "2026-11-20",
+  "through_line": "Shared things being used up. Two work reads are about one tenant or one backlog swallowing a shared queue, and today's refresh-token story is a single integration's tokens draining a whole CRM.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "work",
+      "title": "Came up at work",
+      "sub": "Ideas used this week without explanation, with the best read on each."
+    },
+    {
+      "key": "shipping",
+      "title": "Shipping now",
+      "sub": "New this week in AI and systems, with the most substantive write-up."
+    }
+  ],
+  "items": [
+    {
+      "id": "bd4f23",
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "Roles for people, tags for things, one policy between",
+      "url": "https://tailscale.com/blog/rbac-like-it-was-meant-to-be",
+      "summary": "Something opinionated: Avery Pennarun argues most so-called RBAC is just groups plus per-object ACLs, then sketches the fix. Users get roles, resources get tags only their owners can apply, and one central policy maps role-tag pairs to entitlements, so a prod box gets its tag's rights rather than whoever launched it.",
+      "also": [],
+      "provenance": "Learn box · Tailscale blog (Aug 2021)",
+      "read_time": "~10 min",
+      "published": "2021-08-27",
+      "undated": false,
+      "concepts": [
+        "rbac",
+        "tag-based-entitlements"
+      ]
+    },
+    {
+      "id": "379e39",
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "Running many connectors behind one tunnel without downtime",
+      "url": "https://blog.cloudflare.com/highly-available-and-highly-scalable-cloudflare-tunnels",
+      "summary": "The hands-on side of relays: one tunnel can be served by several connector processes at once, each with its own ID, so losing one doesn't drop traffic. It also shows the zero-downtime config change: start a connector with the new settings, then retire the old one and let its connections drain.",
+      "also": [],
+      "provenance": "Learn box · Cloudflare blog (May 2021)",
+      "read_time": "~5 min",
+      "published": "2021-05-12",
+      "undated": false,
+      "concepts": [
+        "connector-relays",
+        "connector-failover",
+        "outbound-only-connectivity"
+      ]
+    },
+    {
+      "id": "0e07c4",
+      "section": "learn",
+      "concept_label": "OAuth refresh tokens",
+      "title": "One chat integration's tokens opened a CRM to attackers",
+      "url": "https://blog.cloudflare.com/response-to-salesloft-drift-incident",
+      "summary": "How it fails, as a postmortem: attackers used OAuth credentials belonging to a third-party chat integration to bulk-export support cases from a CRM in about three minutes, after checking API limits first. The victim found 104 API tokens inside the stolen data, rotated them, and rebuilt the timeline after the attacker deleted the export job.",
+      "also": [],
+      "provenance": "Learn box · Cloudflare blog (Sep 2025)",
+      "read_time": "~13 min",
+      "published": "2025-09-02",
+      "undated": false,
+      "concepts": [
+        "oauth-refresh-tokens",
+        "integration-token-theft",
+        "third-party-oauth-apps"
+      ]
+    },
+    {
+      "id": "cc5625",
+      "section": "learn",
+      "concept_label": "OAuth 2.0",
+      "title": "The spec editor who quit OAuth 2.0 explains why",
+      "url": "https://gist.github.com/nckroy/dd2d4dfc86f7d13045ad715377b6a48f",
+      "summary": "The opinionated end of the arc: the lead author walked away from the spec and laid out what he thought went wrong, from bearer tokens that rely only on TLS to an extensibility so loose almost anything counts as compliant. Read it alongside what you now know about PKCE and DPoP to see which complaints were later patched.",
+      "also": [
+        {
+          "title": "Tim Bray: On the deadness of OAuth 2 (the rebuttal, 2012)",
+          "url": "https://tbray.org/ongoing/When/201x/2012/07/28/Oauth2-dead"
+        }
+      ],
+      "provenance": "Learn box · Eran Hammer essay, reposted from the Wayback Machine (Jul 2012)",
+      "read_time": "~8 min",
+      "published": "2012-07-26",
+      "undated": false,
+      "concepts": [
+        "oauth-2",
+        "bearer-tokens"
+      ]
+    },
+    {
+      "id": "140c21",
+      "section": "learn",
+      "concept_label": "Backtest",
+      "title": "Replaying real investigations to grade an SRE agent",
+      "url": "https://datadoghq.com/blog/engineering/bits-ai-eval-platform",
+      "summary": "A real-world build: a feature that pulled in too many irrelevant signals quietly made investigations worse, which pushed the team to replay past incidents offline. Adding deliberately noisy but uninvolved components to snapshots dropped the pass rate about 11% and predicted production behaviour better than clean ones.",
+      "also": [],
+      "provenance": "Learn box · Datadog engineering blog (Apr 2026)",
+      "read_time": "~16 min",
+      "published": "2026-04-07",
+      "undated": false,
+      "concepts": [
+        "backtesting",
+        "replay-testing",
+        "golden-datasets"
+      ]
+    },
+    {
+      "id": "bd8f3a",
+      "section": "work",
+      "concept_label": "Per-tenant fairness",
+      "title": "Stopping one tenant from eating a shared service",
+      "url": "https://aws.amazon.com/builders-library/fairness-in-multi-tenant-systems",
+      "summary": "A long, worked essay on per-client quotas: how to let a tenant burst into spare capacity without starving others, why two stacked token buckets bound bursts better than one, and why throttles should say 429 rather than 503. Long, so maybe save half for the ride home.",
+      "also": [],
+      "provenance": "#engineering · Friday",
+      "read_time": "~28 min",
+      "published": "2020-11-13",
+      "undated": false,
+      "concepts": [
+        "multi-tenant-fairness",
+        "token-bucket",
+        "noisy-neighbors"
+      ]
+    },
+    {
+      "id": "a8e92b",
+      "section": "work",
+      "concept_label": "Queue drain time",
+      "title": "Alert on when the backlog will clear, not how big",
+      "url": "https://infoq.com/articles/capacity-planning-queue-recovery",
+      "summary": "Drain time is backlog divided by the spare capacity left over after new arrivals, so a fleet sized exactly for steady traffic never recovers. Worked example: 25 consumers need 7 more, about 28% headroom, to clear a backlog within a recovery target, plus how retries push a queue into a state it can't leave.",
+      "also": [
+        {
+          "title": "Detecting hidden saturation with drain time and retry growth",
+          "url": "https://oneuptime.com/blog/post/2026-09-08-queue-drain-retry-hidden-saturation/view"
+        }
+      ],
+      "provenance": "#engineering · Friday",
+      "read_time": "~17 min",
+      "published": "2026-05-21",
+      "undated": false,
+      "concepts": [
+        "queue-drain-time",
+        "retry-amplification",
+        "metastable-failure"
+      ]
+    },
+    {
+      "id": "b3f843",
+      "section": "shipping",
+      "concept_label": "Self-rewriting weights",
+      "title": "A 27B model edits its own weights, no training",
+      "url": "https://gigazine.net/gsc_news/en/20261120-large-language-model-can-rewrite-itself/",
+      "summary": "Researchers let Qwen models read their own weights in a Python sandbox and propose edits, keeping only ones that scored better. Only the 27B model gained, from 57.2% to 63.8% on 490 maths problems, with 3 of 8 sessions kept; the smaller ones did nothing or got worse.",
+      "also": [
+        {
+          "title": "The paper: Language Models Can Rewrite Their Own Weights (arXiv)",
+          "url": "https://arxiv.org/html/2611.21885v2"
+        }
+      ],
+      "provenance": "AlphaSignal · Friday",
+      "read_time": "~4 min",
+      "published": "2026-11-20",
+      "undated": false,
+      "concepts": [
+        "self-rewriting-weights"
+      ]
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [],
+    "most_met_unrated": "formal-verification",
+    "learning_requests": [
+      "rbac",
+      "connector-relays",
+      "oauth-refresh-tokens",
+      "oauth-2",
+      "backtesting"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "fresh",
+      "newest": "2026-11-09",
+      "note": "Read-only fetch. Same five topics: RBAC, connector relays, OAuth refresh tokens, OAuth 2.0, backtest. Page last edited 9 Nov."
+    },
+    "slack": {
+      "status": "fresh",
+      "newest": "2026-11-20",
+      "note": "24h window from 17:00 UTC Thu. All 5 core channels read. #engineering gave per-tenant queue fairness and drain-time alerting; #ai-chat was empty; #team-agent, #team-nexus and #team-reliability were project and status chatter with no general concept to lift. Secondary channels not read."
+    },
+    "gmail": {
+      "status": "fresh",
+      "newest": "2026-11-20",
+      "note": "AlphaSignal 20 Nov read. Self-rewriting weights used; Gemini 4 Neon, GPT-Live-1.1 and Hermes in Teams skipped as product launches."
+    },
+    "anthropic_news": {
+      "status": "unchecked",
+      "newest": null,
+      "note": "A search surfaced no dated post from this week; index not fetched."
+    },
+    "openai": {
+      "status": "unchecked",
+      "newest": null,
+      "note": "Not checked beyond AlphaSignal."
+    },
+    "meta_engineering": {
+      "status": "unchecked",
+      "newest": "2026-11-11",
+      "note": "Search surfaced nothing newer; carried over."
+    },
+    "google_research": {
+      "status": "unchecked",
+      "newest": "2026-11-13",
+      "note": "Not checked this run. Carried over."
+    },
+    "airbnb_engineering": {
+      "status": "unchecked",
+      "newest": "2026-11-10",
+      "note": "Not checked this run. Carried over."
+    },
+    "gap_search": {
+      "status": "empty",
+      "newest": null,
+      "note": "Only gap is TLA+, whose narrative reads ran out on 17 Nov, so no Foundations rather than a repeat."
+    },
+    "fetch_notes": {
+      "status": "ok",
+      "newest": "2026-11-20",
+      "note": "arXiv returned a rate limit, so the paper is an also link and the dated news write-up is the main read. The OAuth 2.0 essay's original site is gone; the link is a full-text repost of the Wayback copy. A short reaction post on the same essay was rejected as commentary."
+    },
+    "stale_sources": {
+      "status": "stale",
+      "newest": null,
+      "note": "Monzo, Granola, Meta AI, Ramp, ElevenLabs and Google Developers/Cloud not re-checked. Monzo feed.xml not used."
+    }
+  },
+  "source_ledger_text": "Learn box: same five topics. Slack (24h): all 5 core channels read, two work items from #engineering. AlphaSignal (20 Nov) read, one Shipping item. Blogs barely checked; no Worth reading. No Foundations: TLA+ reads exhausted. Stale: Monzo, Granola, Meta AI, Ramp."
+}
