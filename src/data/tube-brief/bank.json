@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-20",
+  "updated_at": "2026-11-22",
   "concepts": {
     "aauth": {
       "name": "AAuth",
@@ -135,15 +135,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 6,
+      "times_seen": 7,
       "first_seen": "2026-10-18",
-      "last_seen": "2026-11-17",
+      "last_seen": "2026-11-22",
       "channels": [],
       "origins": [
         "blogs",
         "learn"
       ],
-      "last_article": "https://incident.io/blog/built-our-own-ai-tooling"
+      "last_article": "https://engineering.fb.com/2026/11/18/ml-applications/ai-agents-to-scale-ml-innovations-across-ads-ranking-models/"
     },
     "agent-hooks": {
       "name": "Agent hooks",
@@ -570,16 +570,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 15,
+      "times_seen": 16,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-11-20",
+      "last_seen": "2026-11-22",
       "channels": [
         "#team-nexus"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://datadoghq.com/blog/engineering/bits-ai-eval-platform",
+      "last_article": "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/",
       "learn_request": true
     },
     "backup-failure-domain": {
@@ -1072,14 +1072,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 27,
+      "times_seen": 28,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-11-20",
+      "last_seen": "2026-11-22",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://blog.cloudflare.com/highly-available-and-highly-scalable-cloudflare-tunnels",
+      "last_article": "https://live.paloaltonetworks.com/t5/engineering-blogs/network-channels-securely-reaching-ai-systems-behind-enterprise/ba-p/1264425",
       "learn_request": true
     },
     "consent-phishing": {
@@ -2740,14 +2740,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 4,
+      "times_seen": 5,
       "first_seen": "2026-10-31",
-      "last_seen": "2026-11-20",
+      "last_seen": "2026-11-22",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://blog.cloudflare.com/response-to-salesloft-drift-incident"
+      "last_article": "https://unit42.paloaltonetworks.com/third-party-supply-chain-token-management/"
     },
     "internal-agent-platform": {
       "name": "Internal agent platforms",
@@ -3696,9 +3696,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 20,
+      "times_seen": 21,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-11-20",
+      "last_seen": "2026-11-22",
       "channels": [
         "#ai-chat"
       ],
@@ -3706,7 +3706,7 @@
         "learn",
         "slack"
       ],
-      "last_article": "https://gist.github.com/nckroy/dd2d4dfc86f7d13045ad715377b6a48f",
+      "last_article": "https://www.hexclave.com/blog/oauth-from-first-principles",
       "learn_request": true
     },
     "oauth-2-1": {
@@ -3756,16 +3756,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 20,
+      "times_seen": 21,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-11-20",
+      "last_seen": "2026-11-22",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://blog.cloudflare.com/response-to-salesloft-drift-incident",
+      "last_article": "https://unit42.paloaltonetworks.com/third-party-supply-chain-token-management/",
       "learn_request": true
     },
     "oauth-response-modes": {
@@ -3812,14 +3812,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-10",
-      "last_seen": "2026-11-10",
+      "last_seen": "2026-11-22",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.nccgroup.com/research/an-offensive-guide-to-the-authorization-code-grant/"
+      "last_article": "https://www.hexclave.com/blog/oauth-from-first-principles"
     },
     "observability-as-code": {
       "name": "Observability as code",
@@ -3963,14 +3963,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 5,
+      "times_seen": 6,
       "first_seen": "2026-11-11",
-      "last_seen": "2026-11-20",
+      "last_seen": "2026-11-22",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://blog.cloudflare.com/highly-available-and-highly-scalable-cloudflare-tunnels"
+      "last_article": "https://live.paloaltonetworks.com/t5/engineering-blogs/network-channels-securely-reaching-ai-systems-behind-enterprise/ba-p/1264425"
     },
     "outcome-level-delegation": {
       "name": "Outcome-level delegation",
@@ -4218,14 +4218,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 4,
+      "times_seen": 5,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-11-18",
+      "last_seen": "2026-11-22",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://nango.dev/blog/why-is-oauth-still-hard",
+      "last_article": "https://www.hexclave.com/blog/oauth-from-first-principles",
       "learn_request": false
     },
     "policy-as-code": {
@@ -4685,16 +4685,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 30,
+      "times_seen": 31,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-11-20",
+      "last_seen": "2026-11-22",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://tailscale.com/blog/rbac-like-it-was-meant-to-be",
+      "last_article": "https://slack.engineering/role-management-at-slack/",
       "learn_request": true
     },
     "react-compiler": {
@@ -5165,9 +5165,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 4,
+      "times_seen": 5,
       "first_seen": "2026-10-24",
-      "last_seen": "2026-11-10",
+      "last_seen": "2026-11-22",
       "channels": [
         "#team-nexus",
         "#ai-chat"
@@ -5177,7 +5177,7 @@
         "slack",
         "alphasignal"
       ],
-      "last_article": "https://thenextweb.com/news/claude-fable-5-2-mythos-5-2-anthropic-launch-price"
+      "last_article": "https://openai.com/index/inside-the-codex-sandbox/"
     },
     "scope-explosion": {
       "name": "Scope explosion",
@@ -6081,14 +6081,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-11-13",
-      "last_seen": "2026-11-20",
+      "last_seen": "2026-11-22",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://blog.cloudflare.com/response-to-salesloft-drift-incident"
+      "last_article": "https://unit42.paloaltonetworks.com/third-party-supply-chain-token-management/"
     },
     "threat-modeling": {
       "name": "Threat modeling",
@@ -7311,6 +7311,226 @@
         "alphasignal"
       ],
       "last_article": "https://gigazine.net/gsc_news/en/20261120-large-language-model-can-rewrite-itself/"
+    },
+    "dual-read-migration": {
+      "name": "Dual-read migration",
+      "what": "Reading from both the old and new system during a cutover and logging every disagreement, before switching which one is the source of truth.",
+      "aliases": [
+        "dark mode reads",
+        "shadow reads"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-22",
+      "last_seen": "2026-11-22",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://slack.engineering/role-management-at-slack/"
+    },
+    "websocket-tunnels": {
+      "name": "WebSocket tunnels",
+      "what": "A long-lived outbound WebSocket from a customer network to a vendor that carries requests back in, so no inbound port is opened.",
+      "aliases": [
+        "reverse WebSocket"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-22",
+      "last_seen": "2026-11-22",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://live.paloaltonetworks.com/t5/engineering-blogs/network-channels-securely-reaching-ai-systems-behind-enterprise/ba-p/1264425"
+    },
+    "token-inventory": {
+      "name": "Token inventory",
+      "what": "Keeping a list of every third-party integration token, its scopes, owner and age, so dormant or over-scoped ones can be revoked.",
+      "aliases": [
+        "integration token inventory"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-22",
+      "last_seen": "2026-11-22",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://unit42.paloaltonetworks.com/third-party-supply-chain-token-management/"
+    },
+    "adversarial-verification": {
+      "name": "Adversarial verification",
+      "what": "Having a second, independent model session try to disprove an LLM diagnosis before anyone acts on it.",
+      "aliases": [
+        "critic model",
+        "red-team review"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-22",
+      "last_seen": "2026-11-22",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/"
+    },
+    "agent-task-state-machines": {
+      "name": "Agent task state machines",
+      "what": "Running long agent work as tasks moving through declared states, dispatched one turn at a time and woken by external events.",
+      "aliases": [
+        "agent workflows"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-22",
+      "last_seen": "2026-11-22",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/"
+    },
+    "seccomp-bpf": {
+      "name": "seccomp-bpf",
+      "what": "A Linux filter attached to a process that allows or blocks individual system calls, inherited by every child.",
+      "aliases": [
+        "seccomp"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-22",
+      "last_seen": "2026-11-22",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://openai.com/index/inside-the-codex-sandbox/"
+    },
+    "linux-namespaces": {
+      "name": "Linux namespaces",
+      "what": "Kernel feature giving a process its own view of mounts, network, PIDs and more, the building block of containers and sandboxes.",
+      "aliases": [
+        "namespaces",
+        "unshare"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-22",
+      "last_seen": "2026-11-22",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://openai.com/index/inside-the-codex-sandbox/"
+    },
+    "egress-policy-proxy": {
+      "name": "Egress policy proxy",
+      "what": "Forcing all outbound traffic from a sandbox through a proxy that allows or denies each destination domain.",
+      "aliases": [
+        "egress proxy"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-22",
+      "last_seen": "2026-11-22",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://openai.com/index/inside-the-codex-sandbox/"
+    },
+    "multi-fidelity-screening": {
+      "name": "Multi-fidelity screening",
+      "what": "Testing many candidate changes cheaply on small or short runs and promoting only the winners to full-size evaluation.",
+      "aliases": [
+        "scaled-down screening"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-22",
+      "last_seen": "2026-11-22",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://engineering.fb.com/2026/11/18/ml-applications/ai-agents-to-scale-ml-innovations-across-ads-ranking-models/"
+    },
+    "pii-de-identification": {
+      "name": "PII de-identification",
+      "what": "Finding personal data in text and replacing or masking it before the text is stored or used for training.",
+      "aliases": [
+        "PII scrubbing",
+        "redaction"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-22",
+      "last_seen": "2026-11-22",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://airbnb.tech/infrastructure/de-identifying-text-at-scale-how-airbnb-protects-personal-data-in-ai-training/"
+    },
+    "keyed-pseudonymization": {
+      "name": "Keyed pseudonymization",
+      "what": "Replacing a real value with a fake one derived from the value plus a secret, so it is consistent within a run but not reversible without the key.",
+      "aliases": [
+        "deterministic fake replacement"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-22",
+      "last_seen": "2026-11-22",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://airbnb.tech/infrastructure/de-identifying-text-at-scale-how-airbnb-protects-personal-data-in-ai-training/"
+    },
+    "zero-shot-ner": {
+      "name": "Zero-shot NER",
+      "what": "Named-entity recognition that finds entity types it was not specifically trained on, from a label name alone.",
+      "aliases": [
+        "GLiNER"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-11-22",
+      "last_seen": "2026-11-22",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://airbnb.tech/infrastructure/de-identifying-text-at-scale-how-airbnb-protects-personal-data-in-ai-training/"
     }
   }
 }

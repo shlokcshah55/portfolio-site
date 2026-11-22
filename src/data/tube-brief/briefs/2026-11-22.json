@@ -1,0 +1,277 @@
+{
+  "date": "2026-11-22",
+  "through_line": "Two OpenAI engineering posts from this week land on your Learn list: one backtests a regression-hunting agent against past incidents, the other is default-deny enforced by the operating system rather than by roles.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "reading",
+      "title": "Worth reading",
+      "sub": "The strongest engineering write-ups from the past week."
+    }
+  ],
+  "items": [
+    {
+      "id": "80a882",
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "How Slack swapped its role system without breaking anyone",
+      "url": "https://slack.engineering/role-management-at-slack/",
+      "summary": "How it actually works in a big app: Slack moved from five fixed roles to custom RBAC backed by a separate Go permissions service. The useful part is the rollout, where both old and new checks ran side by side and every disagreement was logged before the new service became the source of truth.",
+      "also": [],
+      "provenance": "Learn box · Engineering at Slack (May 2021)",
+      "read_time": "~10 min",
+      "published": "2021-05-24",
+      "undated": false,
+      "concepts": [
+        "rbac",
+        "dual-read-migration"
+      ]
+    },
+    {
+      "id": "35f668",
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "One outbound WebSocket instead of a VPN into customers",
+      "url": "https://live.paloaltonetworks.com/t5/engineering-blogs/network-channels-securely-reaching-ai-systems-behind-enterprise/ba-p/1264425",
+      "summary": "A design write-up with the rejected alternatives left in: a customer-side client holds one outbound WebSocket open and requests ride back over it, with round-robin across clients and a minimum client version. They report 1.5M proxied requests a month at under 400 ms p95 overhead.",
+      "also": [],
+      "provenance": "Learn box · Palo Alto Networks engineering blog",
+      "read_time": "~7 min",
+      "published": null,
+      "undated": true,
+      "concepts": [
+        "connector-relays",
+        "websocket-tunnels",
+        "outbound-only-connectivity"
+      ]
+    },
+    {
+      "id": "c52326",
+      "section": "learn",
+      "concept_label": "OAuth refresh tokens",
+      "title": "Every big integration-token breach, and the pattern behind them",
+      "url": "https://unit42.paloaltonetworks.com/third-party-supply-chain-token-management/",
+      "summary": "Pulling the stories together: Salesloft Drift, the Heroku and Travis CI tokens, CircleCI and a GitLab token that stayed valid for 22 months. Then the opinionated part, a short list of what to do about long-lived refresh tokens held by third parties: inventory, shorter lifetimes, storage and revocation drills.",
+      "also": [],
+      "provenance": "Learn box · Unit 42 (Sep 2025)",
+      "read_time": "~7 min",
+      "published": "2025-09-12",
+      "undated": false,
+      "concepts": [
+        "oauth-refresh-tokens",
+        "token-inventory",
+        "integration-token-theft",
+        "third-party-oauth-apps"
+      ]
+    },
+    {
+      "id": "2189ba",
+      "section": "learn",
+      "concept_label": "OAuth 2.0",
+      "title": "Rebuild OAuth yourself by breaking each naive version",
+      "url": "https://www.hexclave.com/blog/oauth-from-first-principles",
+      "summary": "Back to why it is shaped this way: starts from sharing passwords and attacks each fix in turn, so the state parameter, the authorization code and PKCE each show up as the patch for a specific attack. After three weeks of failure stories, this ties the pieces together.",
+      "also": [],
+      "provenance": "Learn box · Stack Auth blog, now Hexclave (Aug 2024)",
+      "read_time": "~13 min",
+      "published": "2024-08-24",
+      "undated": false,
+      "concepts": [
+        "oauth-2",
+        "pkce",
+        "oauth-state-parameter"
+      ]
+    },
+    {
+      "id": "246f05",
+      "section": "learn",
+      "concept_label": "Backtest",
+      "title": "OpenAI backtests its regression-hunting agent on past incidents",
+      "url": "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/",
+      "summary": "Hands-on and very close to your job: an agent workflow that detects latency regressions, finds the cause and proposes a fix, evaluated by replaying past incidents with fresh investigators and the answer stripped out. A second session tries to disprove each diagnosis; 70 of 100 sampled root causes were graded right.",
+      "also": [
+        {
+          "title": "Evals as a deployment gate, and how to spot drift (Oct 2026)",
+          "url": "https://stackoverflow.blog/2026/10/07/evals-as-a-deployment-gate-and-how-to-know-when-they-drift/"
+        }
+      ],
+      "provenance": "Learn box · OpenAI engineering (19 Nov 2026)",
+      "read_time": "~17 min",
+      "published": "2026-11-19",
+      "undated": false,
+      "concepts": [
+        "backtesting",
+        "adversarial-verification",
+        "agent-task-state-machines"
+      ]
+    },
+    {
+      "id": "bd5ade",
+      "section": "reading",
+      "concept_label": "Process sandboxing",
+      "title": "How Codex locks down the commands an agent runs",
+      "url": "https://openai.com/index/inside-the-codex-sandbox/",
+      "summary": "A long, concrete tour: bubblewrap namespaces plus a seccomp filter on Linux, Seatbelt on macOS, and all network forced through a domain allow-list proxy. Everything starts from deny, which makes it a nice OS-level companion to the RBAC reading.",
+      "also": [],
+      "provenance": "OpenAI engineering · Wednesday",
+      "read_time": "~28 min",
+      "published": "2026-11-18",
+      "undated": false,
+      "concepts": [
+        "sandbox-isolation",
+        "seccomp-bpf",
+        "linux-namespaces",
+        "egress-policy-proxy"
+      ]
+    },
+    {
+      "id": "cd34e4",
+      "section": "reading",
+      "concept_label": "Agents in ML platforms",
+      "title": "Meta lets agents roll model improvements across a fleet",
+      "url": "https://engineering.fb.com/2026/11/18/ml-applications/ai-agents-to-scale-ml-innovations-across-ads-ranking-models/",
+      "summary": "Agents find a proven model change, screen it cheaply on scaled-down models, then adopt it across many ranking models, with each stage scored separately (precision and recall, then human interventions per experiment). Meta claims agents now do most of this work; treat the savings figures as their own estimates.",
+      "also": [],
+      "provenance": "Engineering at Meta · Wednesday",
+      "read_time": "~12 min",
+      "published": "2026-11-18",
+      "undated": false,
+      "concepts": [
+        "multi-fidelity-screening",
+        "agent-evaluation"
+      ]
+    },
+    {
+      "id": "e3d95e",
+      "section": "reading",
+      "concept_label": "PII de-identification",
+      "title": "Scrubbing personal data from text before it trains a model",
+      "url": "https://airbnb.tech/infrastructure/de-identifying-text-at-scale-how-airbnb-protects-personal-data-in-ai-training/",
+      "summary": "Airbnb swapped the default NER for a zero-shot model to find names and places, and replaces each value with a fake one seeded from the real value plus a per-run secret, so nothing maps back. A release ships only if no language or entity type gets worse.",
+      "also": [],
+      "provenance": "Airbnb Engineering · Wednesday",
+      "read_time": "~11 min",
+      "published": "2026-11-18",
+      "undated": false,
+      "concepts": [
+        "pii-de-identification",
+        "keyed-pseudonymization",
+        "zero-shot-ner"
+      ]
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [],
+    "most_met_unrated": "formal-verification",
+    "learning_requests": [
+      "rbac",
+      "connector-relays",
+      "oauth-refresh-tokens",
+      "oauth-2",
+      "backtesting"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "fresh",
+      "newest": "2026-11-09",
+      "note": "Read-only fetch. Same five topics: RBAC, connector relays, OAuth refresh tokens, OAuth 2.0, backtest. Page last edited 9 Nov."
+    },
+    "slack": {
+      "status": "empty",
+      "newest": "2026-11-21",
+      "note": "Widened to 48h because no brief ran on Saturday. All 5 core channels read: four were silent over the weekend and #ai-chat had one bare news link, nothing to lift. Secondary channels not read."
+    },
+    "gmail": {
+      "status": "fresh",
+      "newest": "2026-11-22",
+      "note": "AlphaSignal Sunday deep dive on e-means read. Skipped: the same release was shown on 12 Nov and nothing new happened since."
+    },
+    "anthropic_news": {
+      "status": "fresh",
+      "newest": "2026-11-20",
+      "note": "Only IPO announcements this week, cut as corporate news."
+    },
+    "anthropic_engineering": {
+      "status": "fresh",
+      "newest": "2026-11-13",
+      "note": "Nothing in the last 7 days."
+    },
+    "openai": {
+      "status": "fresh",
+      "newest": "2026-11-20",
+      "note": "Two engineering posts used (Performance Factory, Codex sandbox). GPT-6.2 launch, partnership and benchmark posts cut. First index page only."
+    },
+    "meta_engineering": {
+      "status": "fresh",
+      "newest": "2026-11-18",
+      "note": "Ads-ranking agents post used; template-driven ML post skipped as overlapping."
+    },
+    "google_research": {
+      "status": "fresh",
+      "newest": "2026-11-20",
+      "note": "Duplex in Gemini (product angle) and a quantum post; neither used."
+    },
+    "airbnb_engineering": {
+      "status": "fresh",
+      "newest": "2026-11-18",
+      "note": "De-identification post used; date taken from the feed."
+    },
+    "meta_ai": {
+      "status": "stale",
+      "newest": "2026-07-27",
+      "note": "Nothing since July. Excluded."
+    },
+    "monzo": {
+      "status": "fresh",
+      "newest": "2026-11-12",
+      "note": "Nothing in the last 7 days."
+    },
+    "elevenlabs": {
+      "status": "fresh",
+      "newest": "2026-11-16",
+      "note": "Acquisition news only, cut."
+    },
+    "granola": {
+      "status": "fresh",
+      "newest": "2026-11-12",
+      "note": "Nothing in the last 7 days."
+    },
+    "google_developers": {
+      "status": "unchecked",
+      "newest": null,
+      "note": "Not checked this run."
+    },
+    "google_cloud": {
+      "status": "unchecked",
+      "newest": null,
+      "note": "Not checked this run."
+    },
+    "ramp": {
+      "status": "unchecked",
+      "newest": null,
+      "note": "JS-rendered; not checked."
+    },
+    "gap_search": {
+      "status": "empty",
+      "newest": null,
+      "note": "Only gap is TLA+, whose narrative reads ran out on 17 Nov, so no Foundations rather than a repeat."
+    },
+    "fetch_notes": {
+      "status": "ok",
+      "newest": "2026-11-22",
+      "note": "All links fetched and checked. Palo Alto post shows no date, marked undated. Stack Auth OAuth essay now lives at hexclave.com."
+    }
+  },
+  "source_ledger_text": "Learn box: same five topics. Slack (48h, weekend): all 5 core channels read, nothing to lift. AlphaSignal (22 Nov) was a repeat of e-means, skipped. Blogs: OpenAI, Meta and Airbnb gave three Worth reading items. No Foundations: TLA+ reads exhausted. Stale: Meta AI."
+}
