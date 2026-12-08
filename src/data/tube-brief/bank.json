@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-22",
+  "updated_at": "2026-12-08",
   "concepts": {
     "aauth": {
       "name": "AAuth",
@@ -570,16 +570,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 16,
+      "times_seen": 17,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-11-22",
+      "last_seen": "2026-12-08",
       "channels": [
         "#team-nexus"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/",
+      "last_article": "https://airbnb.tech/ai-ml/how-airbnb-evaluates-coding-models/",
       "learn_request": true
     },
     "backup-failure-domain": {
@@ -1072,14 +1072,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 28,
+      "times_seen": 29,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-11-22",
+      "last_seen": "2026-12-08",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://live.paloaltonetworks.com/t5/engineering-blogs/network-channels-securely-reaching-ai-systems-behind-enterprise/ba-p/1264425",
+      "last_article": "https://news.ycombinator.com/item?id=45946865",
       "learn_request": true
     },
     "consent-phishing": {
@@ -1150,14 +1150,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-16",
-      "last_seen": "2026-11-16",
-      "channels": [],
-      "origins": [
-        "alphasignal"
+      "last_seen": "2026-12-08",
+      "channels": [
+        "#ai-chat"
       ],
-      "last_article": "https://nikolettabasiou.substack.com/p/you-dont-need-long-context-but-is"
+      "origins": [
+        "alphasignal",
+        "slack"
+      ],
+      "last_article": "https://letsdatascience.com/news/freehand-agent-harness-outscores-codex-claude-code-and-gemin-ca1b204b"
     },
     "context-offloading": {
       "name": "Context offloading",
@@ -2334,14 +2337,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-10-30",
-      "last_seen": "2026-11-11",
+      "last_seen": "2026-12-08",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.semperis.com/blog/exploiting-group-ownership-in-entra-id/"
+      "last_article": "https://dev.to/raviraj_jariwala/what-we-learned-while-rebuilding-rbac-for-a-b2b-saas-1ome"
     },
     "group-ownership": {
       "name": "Group ownership as delegated admin",
@@ -2601,14 +2604,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-11",
-      "last_seen": "2026-11-11",
+      "last_seen": "2026-12-08",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://lucid.co/techblog/2023/09/18/avoiding-false-positives-in-oauth-2-0-refresh-token-theft-detection"
+      "last_article": "https://community.shopify.dev/t/520-during-refresh-token-rotation-permanently-orphans-the-offline-access-token/35182"
     },
     "idempotent-consumer": {
       "name": "Idempotent consumer",
@@ -3352,14 +3355,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 5,
+      "times_seen": 6,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-11-12",
+      "last_seen": "2026-12-08",
       "channels": [],
       "origins": [
         "foundations"
       ],
-      "last_article": "https://canonical.com/blog/hunting-a-16-year-old-sqlite-bug-with-tla-is-dqlite-affected"
+      "last_article": "https://ahelwer.ca/post/2023-04-05-checkpoint-coordination/"
     },
     "model-context-protocol": {
       "name": "Model Context Protocol",
@@ -3696,9 +3699,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 21,
+      "times_seen": 22,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-11-22",
+      "last_seen": "2026-12-08",
       "channels": [
         "#ai-chat"
       ],
@@ -3706,7 +3709,7 @@
         "learn",
         "slack"
       ],
-      "last_article": "https://www.hexclave.com/blog/oauth-from-first-principles",
+      "last_article": "https://www.wiz.io/de-de/blog/midnight-blizzard-microsoft-breach-analysis-and-best-practices",
       "learn_request": true
     },
     "oauth-2-1": {
@@ -3756,16 +3759,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 21,
+      "times_seen": 22,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-11-22",
+      "last_seen": "2026-12-08",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://unit42.paloaltonetworks.com/third-party-supply-chain-token-management/",
+      "last_article": "https://community.shopify.dev/t/520-during-refresh-token-rotation-permanently-orphans-the-offline-access-token/35182",
       "learn_request": true
     },
     "oauth-response-modes": {
@@ -3846,14 +3849,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-12",
-      "last_seen": "2026-11-12",
+      "last_seen": "2026-12-08",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.froomle.com/resource/online-eats-offline-evaluation-for-breakfast"
+      "last_article": "https://airbnb.tech/ai-ml/how-airbnb-evaluates-coding-models/"
     },
     "on-behalf-of-delegation": {
       "name": "On-behalf-of delegation",
@@ -4100,14 +4103,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 4,
+      "times_seen": 5,
       "first_seen": "2026-10-09",
-      "last_seen": "2026-10-14",
+      "last_seen": "2026-12-08",
       "channels": [],
       "origins": [
-        "learn"
+        "learn",
+        "blogs"
       ],
-      "last_article": "https://medium.com/@akshat161181/tryhackme-guided-pentest-web-walkthrough-b59d113a8b92",
+      "last_article": "https://monzo.com/blog/using-ai-agents-to-test-our-banks-security",
       "learn_request": false
     },
     "permission-boundaries": {
@@ -4345,16 +4349,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 4,
+      "times_seen": 5,
       "first_seen": "2026-10-23",
-      "last_seen": "2026-11-06",
+      "last_seen": "2026-12-08",
       "channels": [
-        "#engineering"
+        "#engineering",
+        "#team-reliability"
       ],
       "origins": [
         "slack"
       ],
-      "last_article": "https://pgdog.dev/blog/why-yet-another-connection-pooler"
+      "last_article": "https://notion.com/blog/the-great-re-shard"
     },
     "postgres-failover-timelines": {
       "name": "Postgres timelines",
@@ -4685,16 +4690,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 31,
+      "times_seen": 32,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-11-22",
+      "last_seen": "2026-12-08",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://slack.engineering/role-management-at-slack/",
+      "last_article": "https://dev.to/raviraj_jariwala/what-we-learned-while-rebuilding-rbac-for-a-b2b-saas-1ome",
       "learn_request": true
     },
     "react-compiler": {
@@ -4868,14 +4873,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-11",
-      "last_seen": "2026-11-11",
+      "last_seen": "2026-12-08",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://lucid.co/techblog/2023/09/18/avoiding-false-positives-in-oauth-2-0-refresh-token-theft-detection"
+      "last_article": "https://community.shopify.dev/t/520-during-refresh-token-rotation-permanently-orphans-the-offline-access-token/35182"
     },
     "refresh-token-lifetimes": {
       "name": "Refresh token lifetimes",
@@ -4921,14 +4926,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 4,
+      "times_seen": 5,
       "first_seen": "2026-11-10",
-      "last_seen": "2026-11-18",
+      "last_seen": "2026-12-08",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://nango.dev/blog/why-is-oauth-still-hard"
+      "last_article": "https://community.shopify.dev/t/520-during-refresh-token-rotation-permanently-orphans-the-offline-access-token/35182"
     },
     "refresh-token-sliding-expiry": {
       "name": "Sliding refresh-token expiry",
@@ -5085,16 +5090,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-10-12",
+      "last_seen": "2026-12-08",
       "channels": [
         "#ai-chat"
       ],
       "origins": [
-        "slack"
+        "slack",
+        "blogs"
       ],
-      "last_article": "https://openai.com/index/advancing-computer-use-with-ironclad/"
+      "last_article": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/"
     },
     "role-explosion": {
       "name": "Role explosion",
@@ -6218,9 +6224,9 @@
       "familiarity": 2,
       "status": "gap",
       "rated_at": "2026-09-28",
-      "times_seen": 32,
+      "times_seen": 33,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-11-16",
+      "last_seen": "2026-12-08",
       "channels": [
         "#engineering",
         "#team-reliability"
@@ -6229,7 +6235,7 @@
         "slack",
         "foundations"
       ],
-      "last_article": "https://newsletter.pragmaticengineer.com/p/formal-methods-with-hillel-wayne"
+      "last_article": "https://ahelwer.ca/post/2023-04-05-checkpoint-coordination/"
     },
     "token-exchange": {
       "name": "Token exchange (RFC 8693)",
@@ -6433,14 +6439,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-25",
-      "last_seen": "2026-10-25",
+      "last_seen": "2026-12-08",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://dev.to/explita/i-built-an-encrypted-ngrok-alternative-the-hardest-part-wasnt-the-crypto-108i"
+      "last_article": "https://news.ycombinator.com/item?id=45946865"
     },
     "use-after-free": {
       "name": "Use-after-free",
@@ -6725,14 +6731,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-18",
-      "last_seen": "2026-11-18",
+      "last_seen": "2026-12-08",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://pangolin.net/news/building-a-peer-to-edge-peer-reverse-proxy"
+      "last_article": "https://news.ycombinator.com/item?id=45946865"
     },
     "least-privilege-integration-users": {
       "name": "Least privilege integration users",
@@ -6773,14 +6779,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-18",
-      "last_seen": "2026-11-20",
+      "last_seen": "2026-12-08",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://datadoghq.com/blog/engineering/bits-ai-eval-platform"
+      "last_article": "https://airbnb.tech/ai-ml/how-airbnb-evaluates-coding-models/"
     },
     "model-upgrade-regression-testing": {
       "name": "Model upgrade regression testing",
@@ -7531,6 +7537,323 @@
         "blogs"
       ],
       "last_article": "https://airbnb.tech/infrastructure/de-identifying-text-at-scale-how-airbnb-protects-personal-data-in-ai-training/"
+    },
+    "deny-only-overrides": {
+      "name": "Deny-only overrides",
+      "what": "Per-user permission exceptions that can only remove access, never grant it, so there is one place that grants access.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://dev.to/raviraj_jariwala/what-we-learned-while-rebuilding-rbac-for-a-b2b-saas-1ome"
+    },
+    "client-credentials-grant": {
+      "name": "Client credentials grant",
+      "what": "The OAuth grant where an app authenticates as itself with its own secret or certificate to get a token, with no user involved.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.wiz.io/de-de/blog/midnight-blizzard-microsoft-breach-analysis-and-best-practices"
+    },
+    "application-vs-delegated-permissions": {
+      "name": "Application vs delegated permissions",
+      "what": "Delegated permissions let an app act as a signed-in user; application permissions let it act as itself across every user's data.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.wiz.io/de-de/blog/midnight-blizzard-microsoft-breach-analysis-and-best-practices"
+    },
+    "admin-consent": {
+      "name": "Admin consent",
+      "what": "A tenant administrator approving an app's requested permissions for the whole organisation at once.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.wiz.io/de-de/blog/midnight-blizzard-microsoft-breach-analysis-and-best-practices"
+    },
+    "cross-family-grading": {
+      "name": "Cross-family grading",
+      "what": "Grading a model's output with a judge from a different model family, to avoid a model favouring its own style.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://airbnb.tech/ai-ml/how-airbnb-evaluates-coding-models/"
+    },
+    "minimal-agent-harness": {
+      "name": "Minimal agent harness",
+      "what": "An agent setup with a short prompt and very few tools that leaves planning, timeouts and memory to the model.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "channels": [
+        "#ai-chat"
+      ],
+      "origins": [
+        "slack",
+        "alphasignal"
+      ],
+      "last_article": "https://letsdatascience.com/news/freehand-agent-harness-outscores-codex-claude-code-and-gemin-ca1b204b"
+    },
+    "compile-critical-path": {
+      "name": "Compile critical path",
+      "what": "The longest chain of packages that must compile one after another, which sets build time however many cores you have.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://incident.io/blog/go-build-faster"
+    },
+    "go-build-tracing": {
+      "name": "Go build tracing",
+      "what": "Recording a timeline of what the Go toolchain compiled and when, to see where cores sit idle.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://incident.io/blog/go-build-faster"
+    },
+    "horizontal-sharding": {
+      "name": "Horizontal sharding",
+      "what": "Splitting one database's rows across many machines by a key, so each machine holds and serves a slice.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "channels": [
+        "#team-reliability"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://notion.com/blog/the-great-re-shard"
+    },
+    "logical-replication": {
+      "name": "Logical replication",
+      "what": "Postgres replication that streams row-level changes, so data can be copied between databases with different layouts.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "channels": [
+        "#team-reliability"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://notion.com/blog/the-great-re-shard"
+    },
+    "dark-reads": {
+      "name": "Dark reads",
+      "what": "Sending a read to both the old and the new data store and comparing results, while only serving the old one.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "channels": [
+        "#team-reliability"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://notion.com/blog/the-great-re-shard"
+    },
+    "ai-offensive-security-testing": {
+      "name": "AI offensive security testing",
+      "what": "Using AI agents to run attacker-style tests, like a pentest, against your own systems on a schedule.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://monzo.com/blog/using-ai-agents-to-test-our-banks-security"
+    },
+    "pre-execution-action-review": {
+      "name": "Pre-execution action review",
+      "what": "Checking every action an agent proposes against rules and a reviewer before it is allowed to run.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://monzo.com/blog/using-ai-agents-to-test-our-banks-security"
+    },
+    "cube-attacks": {
+      "name": "Cube attacks",
+      "what": "A cryptanalysis technique that sums cipher outputs over a chosen set of inputs to find outputs that cancel to a predictable value.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://engineering.fb.com/2026/12/02/security/using-ai-to-expand-the-cryptanalytic-frontiers-of-aegis-128l/"
+    },
+    "reduced-round-cryptanalysis": {
+      "name": "Reduced-round cryptanalysis",
+      "what": "Attacking a weakened version of a cipher with fewer rounds to measure how much safety margin the full version has.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://engineering.fb.com/2026/12/02/security/using-ai-to-expand-the-cryptanalytic-frontiers-of-aegis-128l/"
+    },
+    "user-history-retrieval": {
+      "name": "Retrieval over user history",
+      "what": "Fetching the most relevant slice of a user's long history for each request instead of feeding a model all of it.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/"
+    },
+    "maximal-marginal-relevance": {
+      "name": "Maximal marginal relevance",
+      "what": "A selection rule that picks items that are relevant to the query but not redundant with items already picked.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/"
+    },
+    "commitment-tuning": {
+      "name": "Commitment tuning",
+      "what": "A post-training loss with one dial that moves between reinforcement learning and supervised fine-tuning.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/"
+    },
+    "rl-cold-start": {
+      "name": "RL cold start",
+      "what": "When a model almost never earns a reward early in reinforcement learning, so it gets no signal to learn from.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/"
     }
   }
 }

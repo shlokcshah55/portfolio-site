@@ -1,0 +1,386 @@
+{
+  "date": "2026-12-08",
+  "through_line": "Two reads today are about what goes into a model's context. FreeHand lets the model edit its own history, and Meta retrieves a small slice of a person's history instead of feeding in all of it.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "work",
+      "title": "Came up at work",
+      "sub": "Ideas used this week without explanation, with the best read on each."
+    },
+    {
+      "key": "reading",
+      "title": "Worth reading",
+      "sub": "The strongest engineering write-ups from the past week."
+    },
+    {
+      "key": "foundations",
+      "title": "Foundations",
+      "sub": "Filling a gap the bank says you have."
+    }
+  ],
+  "items": [
+    {
+      "id": "fe99ba",
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "Rebuilding RBAC: flat groups, policies and deny-only overrides",
+      "url": "https://dev.to/raviraj_jariwala/what-we-learned-while-rebuilding-rbac-for-a-b2b-saas-1ome",
+      "summary": "Something hands-on: one team's rebuild of permissions in a B2B app. Three choices worth stealing: map groups to a flat list of policies instead of a role hierarchy, gate routes as well as menus so a hidden page cannot be reached by URL, and let per-user overrides only take access away, so there is a single place that grants it.",
+      "also": [],
+      "provenance": "Learn box · DEV Community",
+      "read_time": "~8 min",
+      "published": null,
+      "undated": true,
+      "concepts": [
+        "rbac",
+        "group-based-permissions",
+        "deny-only-overrides"
+      ]
+    },
+    {
+      "id": "49d9aa",
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "Who can read your traffic when the relay sits in the middle?",
+      "url": "https://news.ycombinator.com/item?id=45946865",
+      "summary": "The opinionated angle: 300+ points and about 100 comments arguing over a Cloudflare Tunnel explainer. The core fight is trust. A relay that terminates TLS can read everything, while a Tailscale-style setup keeps certificates on the endpoints. Practitioners also trade notes on relay latency, peer relays, upload limits and self-hosted alternatives.",
+      "also": [
+        {
+          "title": "The post being discussed: I finally understand Cloudflare Zero Trust tunnels",
+          "url": "https://david.coffee/cloudflare-zero-trust-tunnels"
+        }
+      ],
+      "provenance": "Learn box · Hacker News (late 2025)",
+      "read_time": "~15 min",
+      "published": null,
+      "undated": true,
+      "concepts": [
+        "connector-relays",
+        "edge-tls-termination",
+        "untrusted-relay"
+      ]
+    },
+    {
+      "id": "1271ea",
+      "section": "learn",
+      "concept_label": "OAuth refresh tokens",
+      "title": "When the refresh response is lost, so is the token",
+      "url": "https://community.shopify.dev/t/520-during-refresh-token-rotation-permanently-orphans-the-offline-access-token/35182",
+      "summary": "How rotation fails in practice. An app's refresh call got two 5xx errors; the server had already spent the old refresh token but the new one never arrived, so the merchant was locked out for about two hours. The thread ends with the fix: retrying with the old token within a window returns the same new credentials, which makes the refresh idempotent.",
+      "also": [],
+      "provenance": "Learn box · Shopify developer forum (Jun 2026)",
+      "read_time": "~8 min",
+      "published": "2026-06-15",
+      "undated": false,
+      "concepts": [
+        "oauth-refresh-tokens",
+        "refresh-token-rotation",
+        "refresh-token-grace-period",
+        "idempotency"
+      ]
+    },
+    {
+      "id": "c18a3a",
+      "section": "learn",
+      "concept_label": "OAuth 2.0",
+      "title": "How one forgotten test OAuth app opened Microsoft's corporate mailboxes",
+      "url": "https://www.wiz.io/de-de/blog/midnight-blizzard-microsoft-breach-analysis-and-best-practices",
+      "summary": "A real-world attack, step by step. A password spray hit a test account with no MFA, which controlled a legacy OAuth app with rights in the corporate tenant. The attacker used the client credentials grant to act as the app, made themselves an admin, and granted a new app mailbox-wide application permissions. It is the clearest picture of why admin consent and app-only permissions matter.",
+      "also": [],
+      "provenance": "Learn box · Wiz blog (Feb 2024)",
+      "read_time": "~9 min",
+      "published": "2024-02-08",
+      "undated": false,
+      "concepts": [
+        "oauth-2",
+        "client-credentials-grant",
+        "application-vs-delegated-permissions",
+        "admin-consent"
+      ]
+    },
+    {
+      "id": "01eaf1",
+      "section": "learn",
+      "concept_label": "Backtest",
+      "title": "How Airbnb backtests coding models on its engineers' own sessions",
+      "url": "https://airbnb.tech/ai-ml/how-airbnb-evaluates-coding-models/",
+      "summary": "Hands-on, and close to what incident.io does with AI changes. Airbnb reruns 241 tasks built from real agent sessions and past PRs on every model release. Each case must score full marks with the known-good answer and zero untouched. Blind grading by another model family cut an inflated 38-point spread to 11, and one model that looked cheap in evals cost 9x more per person in production.",
+      "also": [
+        {
+          "title": "Plain-text version of the post",
+          "url": "https://airbnb.tech/ai-ml/how-airbnb-evaluates-coding-models.md"
+        }
+      ],
+      "provenance": "Learn box · Airbnb Engineering (2 Dec 2026)",
+      "read_time": "~12 min",
+      "published": "2026-12-02",
+      "undated": false,
+      "concepts": [
+        "backtesting",
+        "golden-datasets",
+        "cross-family-grading",
+        "offline-online-metric-gap"
+      ]
+    },
+    {
+      "id": "28aa8c",
+      "section": "work",
+      "concept_label": "Minimal agent harness",
+      "title": "A 200-word prompt and one bash tool beat the big coding agents",
+      "url": "https://letsdatascience.com/news/freehand-agent-harness-outscores-codex-claude-code-and-gemin-ca1b204b",
+      "summary": "Microsoft's FreeHand drops the usual scaffolding. It has a short prompt that only explains the runtime, a single shell tool where the model sets its own timeouts, and a history file the model edits instead of fixed compaction. The authors report it won all 11 frontier-model settings by 5.1 points at 49% lower cost, though first-party harnesses still won with weaker models.",
+      "also": [],
+      "provenance": "#ai-chat · Tuesday · also in AlphaSignal",
+      "read_time": "~6 min",
+      "published": "2026-12-05",
+      "undated": false,
+      "concepts": [
+        "minimal-agent-harness",
+        "context-compaction"
+      ]
+    },
+    {
+      "id": "586253",
+      "section": "work",
+      "concept_label": "Go build critical path",
+      "title": "Finding the one Go package that holds up the whole build",
+      "url": "https://incident.io/blog/go-build-faster",
+      "summary": "A worked example of profiling the compiler. A build trace viewed in Perfetto showed most cores idle while one huge package compiled. Removing one of its dependencies let it start about 10 seconds earlier, and moving generated test helpers into their own package cut its compile time by about 30%.",
+      "also": [],
+      "provenance": "#engineering · Tuesday · incident.io blog (Jan 2024)",
+      "read_time": "~6 min",
+      "published": "2024-01-15",
+      "undated": false,
+      "concepts": [
+        "compile-critical-path",
+        "go-build-tracing"
+      ]
+    },
+    {
+      "id": "bd996c",
+      "section": "work",
+      "concept_label": "Horizontal sharding",
+      "title": "How Notion tripled its Postgres shards with no downtime",
+      "url": "https://notion.com/blog/the-great-re-shard",
+      "summary": "A full re-shard from 32 to 96 databases. Logical replication filled the new shards, and skipping index builds cut the sync from 3 days to 12 hours. Dark reads checked the copies matched, and a four-step cutover swapped each one. The surprise was connection limits: they had to shard the connection pooler too. Peak CPU fell from over 90% to about 20%.",
+      "also": [],
+      "provenance": "#team-reliability · Tuesday · Notion (Jul 2023)",
+      "read_time": "~12 min",
+      "published": "2023-07-17",
+      "undated": false,
+      "concepts": [
+        "horizontal-sharding",
+        "logical-replication",
+        "dark-reads",
+        "postgres-connection-pooling"
+      ]
+    },
+    {
+      "id": "fc9b6c",
+      "section": "reading",
+      "concept_label": "AI offensive testing",
+      "title": "Monzo lets AI agents attack its own bank, with a referee",
+      "url": "https://monzo.com/blog/using-ai-agents-to-test-our-banks-security",
+      "summary": "How Monzo runs pentest-style attacks with agents. Each test starts from a realistic foothold, such as the internet, a stolen laptop or a supply-chain bug, on a fresh throwaway host. Before any action runs, a separate safety layer checks it with hard rules and AI reviewers, and every decision is logged. Tests run on schedules, on code changes and when new threats appear.",
+      "also": [],
+      "provenance": "Monzo tech · Monday",
+      "read_time": "~7 min",
+      "published": "2026-12-07",
+      "undated": false,
+      "concepts": [
+        "ai-offensive-security-testing",
+        "pre-execution-action-review",
+        "penetration-testing"
+      ]
+    },
+    {
+      "id": "cbf572",
+      "section": "reading",
+      "concept_label": "AI cryptanalysis",
+      "title": "AI pushed attacks on a modern cipher further, and it still held",
+      "url": "https://engineering.fb.com/2026/12/02/security/using-ai-to-expand-the-cryptanalytic-frontiers-of-aegis-128l/",
+      "summary": "Meta pointed several models at AEGIS-128L, including a falsifier model rewarded for disproving claims. They beat published attacks on reduced-round versions, reaching 6 of 10 rounds with about 2^32 data where the record needed 2^128. The full cipher showed no weakness. It is a useful read on how AI-assisted cryptanalysis is done, and why cutting rounds is how people measure safety margin.",
+      "also": [
+        {
+          "title": "OpenAI and Anthropic joint statement on recent advances in cryptography (5 Dec)",
+          "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+        }
+      ],
+      "provenance": "Engineering at Meta · Wednesday",
+      "read_time": "~17 min",
+      "published": "2026-12-02",
+      "undated": false,
+      "concepts": [
+        "cube-attacks",
+        "reduced-round-cryptanalysis"
+      ]
+    },
+    {
+      "id": "0b1da7",
+      "section": "reading",
+      "concept_label": "Retrieval over user history",
+      "title": "Meta retrieves a slice of your history instead of feeding all of it",
+      "url": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/",
+      "summary": "This is RAG applied to ad ranking. Each person's engagement history is chunked by week and indexed, each request becomes a query, and maximal marginal relevance picks a relevant but non-redundant subset. Meta reports a 1% click-through lift and 5-10x better return on compute than simply making the history longer.",
+      "also": [],
+      "provenance": "Engineering at Meta · Friday",
+      "read_time": "~8 min",
+      "published": "2026-12-04",
+      "undated": false,
+      "concepts": [
+        "user-history-retrieval",
+        "maximal-marginal-relevance"
+      ]
+    },
+    {
+      "id": "964880",
+      "section": "reading",
+      "concept_label": "Commitment tuning",
+      "title": "One dial between RL and fine-tuning fixes the cold start",
+      "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+      "summary": "Google trains reasoning from question-answer pairs alone. One parameter slides the loss between reinforcement learning and maximum likelihood. Turning it up rescues runs where plain GRPO scored zero because the model never got a reward. Keeping it below the top makes training robust to wrong labels: with 20% corrupted answers it lost at most 3%, against 29% at the fine-tuning end.",
+      "also": [],
+      "provenance": "Google Research · Friday",
+      "read_time": "~7 min",
+      "published": "2026-12-04",
+      "undated": false,
+      "concepts": [
+        "commitment-tuning",
+        "rl-cold-start",
+        "rl-post-training"
+      ]
+    },
+    {
+      "id": "e59253",
+      "section": "foundations",
+      "concept_label": "TLA+ · your gap",
+      "title": "TLA+ found a 12-step bug in a design before any code",
+      "url": "https://ahelwer.ca/post/2023-04-05-checkpoint-coordination/",
+      "summary": "A practitioner story from Azure DNS. Only one replica at a time may take a snapshot, and an innocent-looking optimisation let two of them believe they could. The model checker found a 12-step path through failures and a leader change that testing would never hit. With the spec done, the code took a handful of days.",
+      "also": [],
+      "provenance": "Gap fill · Andrew Helwer (Apr 2023)",
+      "read_time": "~9 min",
+      "published": "2023-04-05",
+      "undated": false,
+      "concepts": [
+        "tla-plus",
+        "model-checking"
+      ]
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [],
+    "most_met_unrated": "formal-verification",
+    "learning_requests": [
+      "rbac",
+      "connector-relays",
+      "oauth-refresh-tokens",
+      "oauth-2",
+      "backtesting"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "fresh",
+      "newest": "2026-11-09",
+      "note": "Read-only fetch. Same five topics: RBAC, connector relays, OAuth refresh tokens, OAuth 2.0, backtest. Page last edited 9 Nov."
+    },
+    "slack": {
+      "status": "fresh",
+      "newest": "2026-12-08",
+      "note": "Last 24h. All 5 core channels read; three concepts lifted from #ai-chat, #engineering and #team-reliability. #team-agent and #team-nexus had project and status chatter only. Secondary channels not read."
+    },
+    "gmail": {
+      "status": "fresh",
+      "newest": "2026-12-08",
+      "note": "AlphaSignal now sends from briefing@alphasignal.ai. The 8 Dec issue was product launches, all cut. An earlier issue led on FreeHand, which also came up in Slack, so it was merged into that item."
+    },
+    "anthropic_news": {
+      "status": "fresh",
+      "newest": "2026-12-05",
+      "note": "Joint cryptography statement with OpenAI. It has no technical detail, so it is an also link on the Meta cryptanalysis item."
+    },
+    "anthropic_engineering": {
+      "status": "fresh",
+      "newest": "2026-11-25",
+      "note": "Nothing in the last 7 days."
+    },
+    "openai": {
+      "status": "fresh",
+      "newest": "2026-12-05",
+      "note": "Statements, partnerships and product posts this week; no engineering posts. First index page only."
+    },
+    "meta_engineering": {
+      "status": "fresh",
+      "newest": "2026-12-07",
+      "note": "Two used (AEGIS cryptanalysis, long memory search). Ads fleet agents post skipped as close to 18 Nov; Velox foundation news cut."
+    },
+    "google_research": {
+      "status": "fresh",
+      "newest": "2026-12-04",
+      "note": "Commitment tuning used. MedGemma 2 launch cut."
+    },
+    "airbnb_engineering": {
+      "status": "fresh",
+      "newest": "2026-12-02",
+      "note": "Coding-model evals post used for Backtest; the page needs JavaScript, so the plain-text version was read."
+    },
+    "monzo": {
+      "status": "fresh",
+      "newest": "2026-12-07",
+      "note": "AI security-testing post used."
+    },
+    "elevenlabs": {
+      "status": "fresh",
+      "newest": "2026-11-16",
+      "note": "Nothing in the last 7 days."
+    },
+    "granola": {
+      "status": "fresh",
+      "newest": "2026-12-01",
+      "note": "Year-in-review marketing post only, cut."
+    },
+    "meta_ai": {
+      "status": "stale",
+      "newest": "2026-07-27",
+      "note": "Not rechecked; nothing since July at last check. Excluded."
+    },
+    "google_developers": {
+      "status": "unchecked",
+      "newest": null,
+      "note": "Not checked this run."
+    },
+    "google_cloud": {
+      "status": "unchecked",
+      "newest": null,
+      "note": "Not checked this run."
+    },
+    "ramp": {
+      "status": "unchecked",
+      "newest": null,
+      "note": "JS-rendered; not checked."
+    },
+    "gap_search": {
+      "status": "fresh",
+      "newest": "2023-04-05",
+      "note": "TLA+: found one practitioner story not shown before."
+    },
+    "fetch_notes": {
+      "status": "ok",
+      "newest": "2026-12-08",
+      "note": "Every main link fetched and checked. The RBAC post and the HN thread show no exact date, so both are marked undated."
+    }
+  },
+  "source_ledger_text": "Learn box: same five topics. Slack (24h): all 5 core channels read, three concepts lifted. AlphaSignal (8 Dec) was product news, cut; its FreeHand coverage is merged into the Slack item. Blogs: Meta, Monzo, Google Research and Airbnb gave items. Foundations: one new TLA+ story. Stale: Meta AI. Not checked: Google Developers, Google Cloud, Ramp."
+}
