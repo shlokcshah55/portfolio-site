@@ -1,0 +1,400 @@
+{
+  "date": "2026-12-09",
+  "through_line": "Three reads today are about a headline number hiding the real question: a refusal rate that was mostly a comprehension failure, a 99.7% backtest that had seen the future, and a proof of safety that says nothing about latency.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "work",
+      "title": "Came up at work",
+      "sub": "Ideas used this week without explanation, with the best read on each."
+    },
+    {
+      "key": "reading",
+      "title": "Worth reading",
+      "sub": "The strongest engineering write-ups from the past week."
+    },
+    {
+      "key": "foundations",
+      "title": "Foundations",
+      "sub": "Filling a gap the bank says you have."
+    }
+  ],
+  "items": [
+    {
+      "id": "974b50",
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "Carta threw out five permission systems for one graph",
+      "url": "https://medium.com/building-carta/authz-cartas-highly-scalable-permissions-system-782a7f2c840f",
+      "summary": "How RBAC fails at scale, and what replaced it. Carta was running five legacy permission systems that disagreed with each other. A first fix, stuffing permissions into JWTs, produced tokens close to 1 MB for power users, and plain roles exploded once permissions were scoped per portfolio. The replacement is a Zanzibar-style graph of actor, relation, object tuples with a precomputed index: sub-10 ms checks, 130 permission types, seven apps. The second part explains the index.",
+      "also": [
+        {
+          "title": "Part 2: how the index gets a check under 10 ms",
+          "url": "https://medium.com/building-carta/user-authorization-in-less-than-10-milliseconds-f20d277fec47"
+        }
+      ],
+      "provenance": "Learn box · Building Carta (Jun 2021)",
+      "read_time": "~9 min",
+      "published": "2021-06-11",
+      "undated": false,
+      "concepts": [
+        "rbac",
+        "zanzibar",
+        "relation-tuples",
+        "role-explosion"
+      ]
+    },
+    {
+      "id": "f7d607",
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "The relay every video call falls back to, and when it kicks in",
+      "url": "https://bloggeek.me/webrtc-turn/",
+      "summary": "A relay seen from another domain. WebRTC tries a direct path first, uses STUN to learn its public address, and only falls back to a TURN relay when NAT or a firewall blocks both ends. The author has seen anywhere from 0% to 50% of sessions end up relayed, calls 30% high, and explains why ICE prefers direct over relay and UDP over TCP over TLS. The relay carries the bytes but cannot read them, since the media is encrypted end to end. The same trade-offs apply to any connector that reaches a private network.",
+      "also": [
+        {
+          "title": "Cloudflare: running TURN on anycast",
+          "url": "https://blog.cloudflare.com/webrtc-turn-using-anycast"
+        }
+      ],
+      "provenance": "Learn box · BlogGeek.me (Nov 2025)",
+      "read_time": "~7 min",
+      "published": "2025-11-10",
+      "undated": false,
+      "concepts": [
+        "connector-relays",
+        "turn-relays",
+        "ice-candidate-selection",
+        "nat-traversal"
+      ]
+    },
+    {
+      "id": "e81155",
+      "section": "learn",
+      "concept_label": "OAuth refresh tokens",
+      "title": "The case for five-minute tokens and refreshing constantly",
+      "url": "https://clerk.com/blog/lets-stop-arguing-about-jwts-and-just-fix-them",
+      "summary": "The opinionated take. The argument is that a stateless token you cannot revoke is only safe if it dies fast: five minutes or less, refreshed through an HttpOnly cookie, with the database session kept as the source of truth. The numbers behind it are a 10 ms session lookup against under 1 ms to verify a token. Pair it with Dropbox's note on why it retired long-lived tokens and moved every integration to four-hour tokens plus refresh for offline access.",
+      "also": [
+        {
+          "title": "Dropbox: migrating apps to short-lived tokens and refresh tokens (2020)",
+          "url": "https://dropbox.tech/developers/migrating-app-permissions-and-access-tokens"
+        }
+      ],
+      "provenance": "Learn box · Clerk engineering (Oct 2022)",
+      "read_time": "~4 min + 6 min",
+      "published": "2022-10-05",
+      "undated": false,
+      "concepts": [
+        "oauth-refresh-tokens",
+        "short-lived-access-tokens",
+        "stateless-tokens",
+        "jwt-revocation"
+      ]
+    },
+    {
+      "id": "ba8282",
+      "section": "learn",
+      "concept_label": "OAuth 2.0",
+      "title": "One stolen token, three sites, hundreds of millions of accounts",
+      "url": "https://www.salt.security/blog/oh-auth-abusing-oauth-to-take-over-millions-of-accounts",
+      "summary": "A real-world failure that is not a protocol bug. Sites accepted a Facebook access token as proof of identity without checking which app it was issued to. An attacker who runs any harmless site with Facebook login can collect tokens and replay them: one site returned the victim's credentials from a single API call, another used the code flow correctly until the researcher renamed the parameter to access_token and it took that instead. The fix is one call to check the token's audience before trusting it.",
+      "also": [],
+      "provenance": "Learn box · Salt Labs (Oct 2023)",
+      "read_time": "~13 min",
+      "published": "2023-10-24",
+      "undated": false,
+      "concepts": [
+        "oauth-2",
+        "access-token-audience-validation",
+        "token-replay",
+        "authorization-code-grant"
+      ]
+    },
+    {
+      "id": "34f20e",
+      "section": "learn",
+      "concept_label": "Backtest",
+      "title": "The fraud model that scored 99.7% because it saw the future",
+      "url": "https://aravinds-kannappan.github.io/posts/2025/08/temporal-leakage-postmortem/",
+      "summary": "How a backtest lies. A rolling fraud-rate feature was computed with a window that included the next 15 days, so validation precision read 99.7% and production came in at 61%. The author found it by comparing each feature's mutual information with the label on a random split against a strict time-ordered holdout: the leaky feature scored 0.43 versus 0.02. After rewriting the window to look backward and using point-in-time joins, validation dropped to 84% and production matched it within two points.",
+      "also": [],
+      "provenance": "Learn box · Aravind Kannappan (Aug 2025)",
+      "read_time": "~4 min",
+      "published": "2025-08-01",
+      "undated": false,
+      "concepts": [
+        "backtesting",
+        "temporal-leakage",
+        "point-in-time-correctness",
+        "temporal-holdout"
+      ]
+    },
+    {
+      "id": "69dcd3",
+      "section": "work",
+      "concept_label": "Postgres lock queue",
+      "title": "Why a 300 ms migration took the API down for 15 seconds",
+      "url": "https://gocardless.com/blog/zero-downtime-postgres-migrations-the-hard-parts/",
+      "summary": "The mechanism behind the question of how to drop a table without an incident. Any DDL that wants an ACCESS EXCLUSIVE lock queues behind a slow read, and then every ordinary query queues behind the waiting DDL until clients time out. GoCardless hit this on a change that ran in a few hundred milliseconds against a backup. The fix is a short lock_timeout so the deploy fails instead of the app, plus log_lock_waits, splitting schema changes, and keeping long reads off the primary.",
+      "also": [],
+      "provenance": "#engineering · Wednesday · GoCardless (2015, revised 2024)",
+      "read_time": "~5 min",
+      "published": null,
+      "undated": true,
+      "concepts": [
+        "postgres-lock-queue",
+        "lock-timeout",
+        "access-exclusive-lock",
+        "zero-downtime-migrations"
+      ]
+    },
+    {
+      "id": "9e1412",
+      "section": "work",
+      "concept_label": "Valkey",
+      "title": "Why Redis got forked, from the people who forked it",
+      "url": "https://thenewstack.io/how-the-team-behind-valkey-knew-it-was-time-to-fork/",
+      "summary": "Context for a cache moving from Memcached to Valkey. Two long-time Redis maintainers describe the warning signs before the March 2024 license change: closed governance, a company veto on features, and infrastructure nobody outside could see. The fork set four priorities, public meetings and a six-month release cadence, and Redis went back to AGPL in 2025. It is a one-sided account, but a clear one of what a healthy fork needs.",
+      "also": [],
+      "provenance": "#tech-scopes via #team-reliability · Wednesday · The New Stack (Dec 2025)",
+      "read_time": "~5 min",
+      "published": "2025-12-12",
+      "undated": false,
+      "concepts": [
+        "valkey",
+        "open-source-forks",
+        "source-available-licences"
+      ]
+    },
+    {
+      "id": "19d128",
+      "section": "work",
+      "concept_label": "Durable execution",
+      "title": "A durable execution engine in under 1,000 lines",
+      "url": "https://www.morling.dev/blog/building-durable-execution-engine-with-sqlite/",
+      "summary": "The idea behind running agent chat sessions on a workflow engine, built small enough to see all of it. Every step's inputs and result go into one SQLite table; on a crash the flow reruns from the top and completed steps return their stored result instead of running again. The post is honest about the gap: a crash between running a step and logging it means the step runs twice, so external calls need idempotency keys. Timers and human-in-the-loop waits are covered too.",
+      "also": [],
+      "provenance": "#team-reliability · Tuesday · Gunnar Morling (Nov 2025)",
+      "read_time": "~10 min",
+      "published": "2025-11-20",
+      "undated": false,
+      "concepts": [
+        "durable-execution",
+        "execution-journal",
+        "idempotency",
+        "replay-determinism"
+      ]
+    },
+    {
+      "id": "77045c",
+      "section": "work",
+      "concept_label": "Merge queue batching",
+      "title": "What a merge queue is really solving: 40% breakage at 16 changes",
+      "url": "https://blog.acolyer.org/2019/04/18/keeping-master-green-at-scale/",
+      "summary": "Why a PR waits alone at the head of the queue. Uber's data shows that 16 concurrent changes that each pass alone have a 40% chance of breaking the build together, and their iOS mainline was green only 52% of a sampled week. Serialising fixes it but 1,000 changes a day at 30 minutes each means a 20-day wait, so SubmitQueue speculates: a tree of likely outcomes, builds run in parallel for the probable ones, and a 97%-accurate model to prune the rest. Batching is the same trade of cost against turnaround.",
+      "also": [],
+      "provenance": "#engineering · Wednesday · The Morning Paper (Apr 2019)",
+      "read_time": "~7 min",
+      "published": "2019-04-18",
+      "undated": false,
+      "concepts": [
+        "merge-queues",
+        "speculative-builds",
+        "monorepo-ci"
+      ]
+    },
+    {
+      "id": "b64533",
+      "section": "work",
+      "concept_label": "MCP Apps",
+      "title": "How a tool result becomes a live UI inside the chat",
+      "url": "https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/",
+      "summary": "The design post from the protocol maintainers, for the idea of previewing changes inside an agent conversation. A tool points at a ui:// resource, the host renders that HTML in a sandboxed iframe, and the two sides talk JSON-RPC over postMessage so the model stays in the loop when a person clicks. The interesting part is the security framing: the host is running code the user did not write, so the layers are the sandbox, host review of the HTML, auditable messages and consent for UI-initiated tool calls.",
+      "also": [],
+      "provenance": "#team-agent · Wednesday · MCP blog (Jan 2026)",
+      "read_time": "~9 min",
+      "published": "2026-01-26",
+      "undated": false,
+      "concepts": [
+        "mcp-apps",
+        "sandboxed-iframe-ui",
+        "postmessage-json-rpc"
+      ]
+    },
+    {
+      "id": "64e257",
+      "section": "reading",
+      "concept_label": "Rust rewrite under load",
+      "title": "Shopify rewrote its storefront renderer in Rust in 90 days",
+      "url": "https://shopify.engineering/rust",
+      "summary": "A rewrite story with the verification spelled out. The Ruby renderer was stuck behind the global VM lock, so the team rebuilt it in Rust before Black Friday, growing a JSON spec suite from 20 to over 34,000 cases, many imported from the old tests, with agents landing most of the pull requests. Traffic was mirrored through Envoy and ramped by canary. New in the design: a binomial-test circuit breaker, per-shop admission control and a pressure metric for autoscaling. Result: under half the CPU, median response time down 48%, 80 billion requests over the weekend.",
+      "also": [
+        {
+          "title": "Anthropic: migrating the Messages API to Rust (Nov 2026)",
+          "url": "https://www.anthropic.com/research/migrating-api-to-rust"
+        }
+      ],
+      "provenance": "#random-eng · Tuesday · Shopify Engineering (8 Dec 2026)",
+      "read_time": "~18 min",
+      "published": "2026-12-08",
+      "undated": false,
+      "concepts": [
+        "traffic-mirroring",
+        "admission-control",
+        "circuit-breakers",
+        "global-vm-lock"
+      ]
+    },
+    {
+      "id": "6f1dc0",
+      "section": "reading",
+      "concept_label": "Refusal rates",
+      "title": "One refusal rate hides three different failures",
+      "url": "https://airbnb.tech/ai-ml/understood-unaligned-or-unrouted/",
+      "summary": "A careful piece of evaluation thinking. A model refused 92% of harmful Arabic-script prompts and 12% of the same prompts in Arabizi, which looks like a safety gap until you check that it misunderstood 61% of the Arabizi ones. The authors split the metric into not understood, understood but unaligned, and recognised but not routed to a refusal, and show how non-standard spellings fragment into many tokens so harm recognition can arrive late. Of 32 studies they reviewed, only six measured comprehension separately.",
+      "also": [],
+      "provenance": "Airbnb Engineering · Tuesday",
+      "read_time": "~11 min",
+      "published": "2026-12-08",
+      "undated": false,
+      "concepts": [
+        "refusal-decomposition",
+        "multilingual-safety-evaluation",
+        "tokenizer-fragmentation"
+      ]
+    },
+    {
+      "id": "524ea7",
+      "section": "foundations",
+      "concept_label": "TLA+ · your gap",
+      "title": "What a TLA+ proof tells you, and the half it cannot",
+      "url": "https://brooker.co.za/blog/2022/06/02/formal/",
+      "summary": "The opinionated angle on your longest-running gap. Model checking answers safety and liveness: will the data stay consistent, will the system make progress. It says nothing about latency, cost, how many replicas you need for a durability target, or what happens under overload, and for those questions engineers still fall back on prototypes, closed-form models and simulation, each with its own failure mode. A short argument for pairing the spec with numbers.",
+      "also": [],
+      "provenance": "Gap fill · Marc Brooker (Jun 2022)",
+      "read_time": "~4 min",
+      "published": "2022-06-02",
+      "undated": false,
+      "concepts": [
+        "tla-plus",
+        "formal-verification",
+        "quantitative-system-design"
+      ]
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [],
+    "most_met_unrated": "formal-verification",
+    "learning_requests": [
+      "rbac",
+      "connector-relays",
+      "oauth-refresh-tokens",
+      "oauth-2",
+      "backtesting"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "fresh",
+      "newest": "2026-11-09",
+      "note": "Read-only fetch of the Home page. Same five topics: RBAC, connector relays, OAuth refresh tokens, OAuth 2.0, backtest. Page last edited 9 Nov."
+    },
+    "slack": {
+      "status": "fresh",
+      "newest": "2026-12-09",
+      "note": "Last 24h. All 5 core channels read; concepts lifted from #engineering (two), #team-reliability (two, one via a #tech-scopes link) and #team-agent (one). #ai-chat and #team-nexus had links and status chatter only. Secondary: #tech-scopes, #random-eng, #ai-tooling read; #database-questions and #observability-chat empty; others not read."
+    },
+    "gmail": {
+      "status": "fresh",
+      "newest": "2026-12-09",
+      "note": "AlphaSignal 9 Dec issue (briefing@alphasignal.ai, 15:08 UTC) read in full. Image-model launch, a QuickBooks plugin and a telescope-data story; all product or news, nothing lifted."
+    },
+    "anthropic_news": {
+      "status": "fresh",
+      "newest": "2026-12-05",
+      "note": "Nothing new since the joint cryptography statement."
+    },
+    "anthropic_engineering": {
+      "status": "fresh",
+      "newest": "2026-11-25",
+      "note": "Nothing in the last 7 days. The 25 Nov Rust migration post is an also link on the Shopify item."
+    },
+    "openai": {
+      "status": "fresh",
+      "newest": "2026-12-08",
+      "note": "Vulnerability-response post (8 Dec) fetched: mostly a programme announcement with little measurable detail, cut. First index page only."
+    },
+    "meta_engineering": {
+      "status": "fresh",
+      "newest": "2026-12-07",
+      "note": "Nothing new since yesterday; both 7 Dec posts already judged."
+    },
+    "google_research": {
+      "status": "fresh",
+      "newest": "2026-12-08",
+      "note": "Flood forecasting pilot (8 Dec) is applied science, cut."
+    },
+    "airbnb_engineering": {
+      "status": "fresh",
+      "newest": "2026-12-08",
+      "note": "Multilingual refusal post (8 Dec) used."
+    },
+    "monzo": {
+      "status": "fresh",
+      "newest": "2026-12-07",
+      "note": "Nothing new since the AI security-testing post used yesterday."
+    },
+    "elevenlabs": {
+      "status": "stale",
+      "newest": "2026-11-16",
+      "note": "Newest post is an acquisition note from 16 Nov; nothing in 3 weeks. Excluded."
+    },
+    "granola": {
+      "status": "fresh",
+      "newest": "2026-12-01",
+      "note": "Year-in-review post only, cut."
+    },
+    "meta_ai": {
+      "status": "stale",
+      "newest": "2026-07-27",
+      "note": "Rechecked: still nothing since July. Excluded."
+    },
+    "google_developers": {
+      "status": "unchecked",
+      "newest": null,
+      "note": "Not checked this run."
+    },
+    "google_cloud": {
+      "status": "unchecked",
+      "newest": null,
+      "note": "Not checked this run."
+    },
+    "ramp": {
+      "status": "unchecked",
+      "newest": null,
+      "note": "JS-rendered; not checked."
+    },
+    "gap_search": {
+      "status": "fresh",
+      "newest": "2022-06-02",
+      "note": "TLA+: one Marc Brooker essay not shown before."
+    },
+    "fetch_notes": {
+      "status": "ok",
+      "newest": "2026-12-09",
+      "note": "Every main link fetched and checked. The GoCardless post shows only a 2024 edit date, so it is marked undated with the original year in the provenance. Shopify item surfaced in #random-eng (secondary) but is dated this week, so it sits in Worth reading."
+    }
+  },
+  "source_ledger_text": "Learn box: same five topics. Slack (24h): all 5 core channels read, five concepts lifted. AlphaSignal (9 Dec) was product news, cut. Blogs: Airbnb and Shopify gave items; OpenAI vuln post cut as thin. Foundations: one new TLA+ essay. Stale: Meta AI, ElevenLabs. Not checked: Google Developers, Google Cloud, Ramp."
+}

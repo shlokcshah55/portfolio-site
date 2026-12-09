@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-09",
   "concepts": {
     "aauth": {
       "name": "AAuth",
@@ -471,14 +471,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-10",
-      "last_seen": "2026-11-10",
+      "last_seen": "2026-12-09",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.nccgroup.com/research/an-offensive-guide-to-the-authorization-code-grant/"
+      "last_article": "https://www.salt.security/blog/oh-auth-abusing-oauth-to-take-over-millions-of-accounts"
     },
     "autoformalization": {
       "name": "Autoformalization",
@@ -570,16 +570,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 17,
+      "times_seen": 18,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "channels": [
         "#team-nexus"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://airbnb.tech/ai-ml/how-airbnb-evaluates-coding-models/",
+      "last_article": "https://aravinds-kannappan.github.io/posts/2025/08/temporal-leakage-postmortem/",
       "learn_request": true
     },
     "backup-failure-domain": {
@@ -1072,14 +1072,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 29,
+      "times_seen": 30,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://news.ycombinator.com/item?id=45946865",
+      "last_article": "https://bloggeek.me/webrtc-turn/",
       "learn_request": true
     },
     "consent-phishing": {
@@ -1694,9 +1694,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 5,
+      "times_seen": 6,
       "first_seen": "2026-10-23",
-      "last_seen": "2026-11-14",
+      "last_seen": "2026-12-09",
       "channels": [
         "#team-reliability",
         "#engineering"
@@ -1705,7 +1705,7 @@
         "slack",
         "blogs"
       ],
-      "last_article": "https://airbnb.tech/open-source/skipper-airbnbs-embedded-workflow-engine-is-now-open-source/"
+      "last_article": "https://www.morling.dev/blog/building-durable-execution-engine-with-sqlite/"
     },
     "durable-timers": {
       "name": "Durable timers",
@@ -2154,9 +2154,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 17,
+      "times_seen": 18,
       "first_seen": "2026-10-23",
-      "last_seen": "2026-11-14",
+      "last_seen": "2026-12-09",
       "channels": [
         "#random-eng"
       ],
@@ -2165,7 +2165,7 @@
         "foundations",
         "alphasignal"
       ],
-      "last_article": "https://antithesis.com/blog/2026/finding-bugs-in-raft-implementations/"
+      "last_article": "https://brooker.co.za/blog/2022/06/02/formal/"
     },
     "frontend-permission-gating": {
       "name": "Frontend permission gating",
@@ -2604,14 +2604,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-11",
-      "last_seen": "2026-12-08",
-      "channels": [],
-      "origins": [
-        "learn"
+      "last_seen": "2026-12-09",
+      "channels": [
+        "#team-reliability"
       ],
-      "last_article": "https://community.shopify.dev/t/520-during-refresh-token-rotation-permanently-orphans-the-offline-access-token/35182"
+      "origins": [
+        "learn",
+        "slack"
+      ],
+      "last_article": "https://www.morling.dev/blog/building-durable-execution-engine-with-sqlite/"
     },
     "idempotent-consumer": {
       "name": "Idempotent consumer",
@@ -2838,14 +2841,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-17",
-      "last_seen": "2026-11-17",
+      "last_seen": "2026-12-09",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://elixirforum.com/t/do-refresh-tokens-provide-a-false-sense-of-security/49702"
+      "last_article": "https://clerk.com/blog/lets-stop-arguing-about-jwts-and-just-fix-them"
     },
     "kernel-fusion": {
       "name": "Kernel fusion",
@@ -3296,16 +3299,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-27",
-      "last_seen": "2026-10-27",
+      "last_seen": "2026-12-09",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "slack"
       ],
-      "last_article": "https://julien.danjou.info/blog/merge-queues-built-for-humans/"
+      "last_article": "https://blog.acolyer.org/2019/04/18/keeping-master-green-at-scale/"
     },
     "mini-batch-k-means": {
       "name": "Mini-batch k-means",
@@ -3546,14 +3549,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 5,
+      "times_seen": 6,
       "first_seen": "2026-10-23",
-      "last_seen": "2026-11-16",
+      "last_seen": "2026-12-09",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://tailscale.com/blog/peer-relays-international-networks"
+      "last_article": "https://bloggeek.me/webrtc-turn/"
     },
     "nats": {
       "name": "NATS",
@@ -3699,9 +3702,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 22,
+      "times_seen": 23,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "channels": [
         "#ai-chat"
       ],
@@ -3709,7 +3712,7 @@
         "learn",
         "slack"
       ],
-      "last_article": "https://www.wiz.io/de-de/blog/midnight-blizzard-microsoft-breach-analysis-and-best-practices",
+      "last_article": "https://www.salt.security/blog/oh-auth-abusing-oauth-to-take-over-millions-of-accounts",
       "learn_request": true
     },
     "oauth-2-1": {
@@ -3759,16 +3762,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 22,
+      "times_seen": 23,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://community.shopify.dev/t/520-during-refresh-token-rotation-permanently-orphans-the-offline-access-token/35182",
+      "last_article": "https://clerk.com/blog/lets-stop-arguing-about-jwts-and-just-fix-them",
       "learn_request": true
     },
     "oauth-response-modes": {
@@ -4392,16 +4395,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-10-14",
-      "last_seen": "2026-10-28",
+      "last_seen": "2026-12-09",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "slack"
       ],
-      "last_article": "https://dev.to/ahmed_mahmoud360/zero-downtime-postgres-migrations-field-notes-on-expandcontract-locktimeout-and-the-alter-3d3m"
+      "last_article": "https://gocardless.com/blog/zero-downtime-postgres-migrations-the-hard-parts/"
     },
     "postgres-toast": {
       "name": "Postgres TOAST",
@@ -4690,16 +4693,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 32,
+      "times_seen": 33,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://dev.to/raviraj_jariwala/what-we-learned-while-rebuilding-rbac-for-a-b2b-saas-1ome",
+      "last_article": "https://medium.com/building-carta/authz-cartas-highly-scalable-permissions-system-782a7f2c840f",
       "learn_request": true
     },
     "react-compiler": {
@@ -5111,14 +5114,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-09",
-      "last_seen": "2026-11-09",
+      "last_seen": "2026-12-09",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://workos.com/blog/rbac-role-explosion-what-comes-after"
+      "last_article": "https://medium.com/building-carta/authz-cartas-highly-scalable-permissions-system-782a7f2c840f"
     },
     "row-level-security": {
       "name": "Row-level security",
@@ -5804,14 +5807,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-17",
-      "last_seen": "2026-11-17",
+      "last_seen": "2026-12-09",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://elixirforum.com/t/do-refresh-tokens-provide-a-false-sense-of-security/49702"
+      "last_article": "https://clerk.com/blog/lets-stop-arguing-about-jwts-and-just-fix-them"
     },
     "step-up-authentication": {
       "name": "Step-up authentication",
@@ -6224,9 +6227,9 @@
       "familiarity": 2,
       "status": "gap",
       "rated_at": "2026-09-28",
-      "times_seen": 33,
+      "times_seen": 34,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "channels": [
         "#engineering",
         "#team-reliability"
@@ -6235,7 +6238,7 @@
         "slack",
         "foundations"
       ],
-      "last_article": "https://ahelwer.ca/post/2023-04-05-checkpoint-coordination/"
+      "last_article": "https://brooker.co.za/blog/2022/06/02/formal/"
     },
     "token-exchange": {
       "name": "Token exchange (RFC 8693)",
@@ -6281,14 +6284,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-12",
-      "last_seen": "2026-11-19",
+      "last_seen": "2026-12-09",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://threatlabs.netskope.com/blog/2020/08/gcp-oauth-token-hijacking-in-google-cloud-part-1"
+      "last_article": "https://www.salt.security/blog/oh-auth-abusing-oauth-to-take-over-millions-of-accounts"
     },
     "tracer-bullet": {
       "name": "Tracer bullets",
@@ -6649,14 +6652,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-17",
-      "last_seen": "2026-11-17",
+      "last_seen": "2026-12-09",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://authzed.com/blog/consistency-is-the-key-to-performance-and-safety"
+      "last_article": "https://medium.com/building-carta/authz-cartas-highly-scalable-permissions-system-782a7f2c840f"
     },
     "zksnark": {
       "name": "zkSNARK",
@@ -7854,6 +7857,582 @@
         "blogs"
       ],
       "last_article": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/"
+    },
+    "relation-tuples": {
+      "name": "Relation tuples",
+      "what": "Zanzibar-style authorization data: one row per (actor, relation, object), with indirect access implied by paths through the graph.",
+      "aliases": [
+        "tuple",
+        "ACL tuple"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://medium.com/building-carta/authz-cartas-highly-scalable-permissions-system-782a7f2c840f"
+    },
+    "turn-relays": {
+      "name": "TURN relays",
+      "what": "A public server that forwards traffic between two endpoints when neither can reach the other directly, used as the last resort after STUN and direct paths fail.",
+      "aliases": [
+        "TURN",
+        "relay server"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://bloggeek.me/webrtc-turn/"
+    },
+    "ice-candidate-selection": {
+      "name": "ICE candidate selection",
+      "what": "The procedure that gathers possible network paths (local, STUN-discovered, relayed) and picks the first that works, preferring direct over relay and UDP over TCP.",
+      "aliases": [
+        "ICE",
+        "trickle ICE"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://bloggeek.me/webrtc-turn/"
+    },
+    "short-lived-access-tokens": {
+      "name": "Short-lived access tokens",
+      "what": "Access tokens that expire in minutes or hours so that revocation happens by expiry, with a refresh step to get the next one.",
+      "aliases": [
+        "token lifetime"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://clerk.com/blog/lets-stop-arguing-about-jwts-and-just-fix-them"
+    },
+    "access-token-audience-validation": {
+      "name": "Access token audience validation",
+      "what": "Checking that a token presented to you was issued for your application before trusting it, rather than only that it is valid.",
+      "aliases": [
+        "token verification",
+        "aud claim",
+        "debug_token"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.salt.security/blog/oh-auth-abusing-oauth-to-take-over-millions-of-accounts"
+    },
+    "temporal-leakage": {
+      "name": "Temporal leakage",
+      "what": "A feature or label that includes information from after the prediction time, inflating offline metrics that collapse in production.",
+      "aliases": [
+        "look-ahead leakage",
+        "target leakage"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://aravinds-kannappan.github.io/posts/2025/08/temporal-leakage-postmortem/"
+    },
+    "point-in-time-correctness": {
+      "name": "Point-in-time correctness",
+      "what": "Building each training row only from feature values that were known at that row's timestamp, usually via point-in-time joins.",
+      "aliases": [
+        "PIT join",
+        "as-of join"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://aravinds-kannappan.github.io/posts/2025/08/temporal-leakage-postmortem/"
+    },
+    "temporal-holdout": {
+      "name": "Temporal holdout",
+      "what": "Validating on a strictly later time slice than training instead of a random split, so leakage shows up as a gap.",
+      "aliases": [
+        "time-based split"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://aravinds-kannappan.github.io/posts/2025/08/temporal-leakage-postmortem/"
+    },
+    "lock-timeout": {
+      "name": "lock_timeout",
+      "what": "A Postgres setting that makes a statement fail fast if it cannot get its lock, so a migration aborts instead of queueing the application behind it.",
+      "aliases": [
+        "lock timeout"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://gocardless.com/blog/zero-downtime-postgres-migrations-the-hard-parts/"
+    },
+    "access-exclusive-lock": {
+      "name": "ACCESS EXCLUSIVE lock",
+      "what": "The strongest Postgres table lock, taken by most DDL; it conflicts with every other lock, including plain reads.",
+      "aliases": [
+        "AccessExclusiveLock"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://gocardless.com/blog/zero-downtime-postgres-migrations-the-hard-parts/"
+    },
+    "zero-downtime-migrations": {
+      "name": "Zero-downtime migrations",
+      "what": "Schema changes run against a live database without blocking traffic: short DDL transactions, lock timeouts, expand-then-contract.",
+      "aliases": [
+        "online schema change"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://gocardless.com/blog/zero-downtime-postgres-migrations-the-hard-parts/"
+    },
+    "valkey": {
+      "name": "Valkey",
+      "what": "The Linux Foundation fork of Redis created after the 2024 licence change; protocol-compatible, backed by AWS, Google and others.",
+      "aliases": [
+        "Redis fork"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "channels": [
+        "#tech-scopes",
+        "#team-reliability"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://thenewstack.io/how-the-team-behind-valkey-knew-it-was-time-to-fork/"
+    },
+    "open-source-forks": {
+      "name": "Open-source forks",
+      "what": "Splitting a project when its governance or licence changes; what the fork must preserve and how it earns trust.",
+      "aliases": [
+        "hard fork"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "channels": [
+        "#tech-scopes",
+        "#team-reliability"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://thenewstack.io/how-the-team-behind-valkey-knew-it-was-time-to-fork/"
+    },
+    "source-available-licences": {
+      "name": "Source-available licences",
+      "what": "Licences like SSPL or RSAL that publish code but restrict offering it as a service; the trigger for the Redis and Elasticsearch forks.",
+      "aliases": [
+        "SSPL",
+        "RSAL",
+        "BSL"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "channels": [
+        "#tech-scopes",
+        "#team-reliability"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://thenewstack.io/how-the-team-behind-valkey-knew-it-was-time-to-fork/"
+    },
+    "execution-journal": {
+      "name": "Execution journal",
+      "what": "The append-only log of step inputs and results that a durable execution engine replays to resume a flow after a crash.",
+      "aliases": [
+        "event history",
+        "step log"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "channels": [
+        "#team-reliability"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://www.morling.dev/blog/building-durable-execution-engine-with-sqlite/"
+    },
+    "replay-determinism": {
+      "name": "Replay determinism",
+      "what": "The requirement that a replayed workflow makes the same decisions as the original, so non-deterministic values must be recorded once and reused.",
+      "aliases": [
+        "deterministic replay"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "channels": [
+        "#team-reliability"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://www.morling.dev/blog/building-durable-execution-engine-with-sqlite/"
+    },
+    "speculative-builds": {
+      "name": "Speculative builds",
+      "what": "Running CI ahead of time on the combinations of queued changes most likely to merge, so a merge queue approaches serial safety at parallel speed.",
+      "aliases": [
+        "speculation tree"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://blog.acolyer.org/2019/04/18/keeping-master-green-at-scale/"
+    },
+    "monorepo-ci": {
+      "name": "Monorepo CI",
+      "what": "Keeping a shared mainline green when thousands of engineers land changes that each pass alone but can break together.",
+      "aliases": [
+        "keeping master green"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://blog.acolyer.org/2019/04/18/keeping-master-green-at-scale/"
+    },
+    "mcp-apps": {
+      "name": "MCP Apps",
+      "what": "The official MCP extension that lets a tool return interactive UI, served as a ui:// resource and rendered by the host in a sandboxed iframe.",
+      "aliases": [
+        "MCP-UI",
+        "interactive tool results"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "channels": [
+        "#team-agent"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/"
+    },
+    "sandboxed-iframe-ui": {
+      "name": "Sandboxed iframe UI",
+      "what": "Rendering third-party HTML in an iframe with restricted permissions so it cannot reach the host page, used by MCP Apps and browser extensions.",
+      "aliases": [
+        "iframe sandbox"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "channels": [
+        "#team-agent"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/"
+    },
+    "postmessage-json-rpc": {
+      "name": "JSON-RPC over postMessage",
+      "what": "Driving a request/response protocol between a host page and an embedded frame using the browser postMessage channel.",
+      "aliases": [
+        "postMessage bridge"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "channels": [
+        "#team-agent"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/"
+    },
+    "traffic-mirroring": {
+      "name": "Traffic mirroring",
+      "what": "Copying live requests to a new system whose responses are discarded, to compare behaviour and load before cutover.",
+      "aliases": [
+        "shadowing",
+        "Envoy mirror"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "channels": [
+        "#random-eng"
+      ],
+      "origins": [
+        "slack",
+        "blogs"
+      ],
+      "last_article": "https://shopify.engineering/rust"
+    },
+    "admission-control": {
+      "name": "Admission control",
+      "what": "Deciding at the edge of a service how much work to accept per tenant or in total, rejecting early rather than degrading everyone.",
+      "aliases": [
+        "per-tenant limits"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "channels": [
+        "#random-eng"
+      ],
+      "origins": [
+        "slack",
+        "blogs"
+      ],
+      "last_article": "https://shopify.engineering/rust"
+    },
+    "circuit-breakers": {
+      "name": "Circuit breakers",
+      "what": "Cutting calls to a failing dependency after an error threshold and probing for recovery; Shopify uses a binomial test for the threshold.",
+      "aliases": [
+        "binomial-test breaker"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "channels": [
+        "#random-eng"
+      ],
+      "origins": [
+        "slack",
+        "blogs"
+      ],
+      "last_article": "https://shopify.engineering/rust"
+    },
+    "global-vm-lock": {
+      "name": "Global VM lock",
+      "what": "The interpreter-wide lock in Ruby (GVL) and CPython (GIL) that keeps only one thread running language code at a time.",
+      "aliases": [
+        "GVL",
+        "GIL"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "channels": [
+        "#random-eng"
+      ],
+      "origins": [
+        "slack",
+        "blogs"
+      ],
+      "last_article": "https://shopify.engineering/rust"
+    },
+    "refusal-decomposition": {
+      "name": "Refusal decomposition",
+      "what": "Splitting a model's refusal rate into not understood, understood but unaligned, and recognised but not routed to a refusal.",
+      "aliases": [
+        "understand-recognise-refuse"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://airbnb.tech/ai-ml/understood-unaligned-or-unrouted/"
+    },
+    "multilingual-safety-evaluation": {
+      "name": "Multilingual safety evaluation",
+      "what": "Testing safety behaviour across languages, scripts and registers, with comprehension measured separately from refusal.",
+      "aliases": [
+        "cross-lingual safety"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://airbnb.tech/ai-ml/understood-unaligned-or-unrouted/"
+    },
+    "tokenizer-fragmentation": {
+      "name": "Tokenizer fragmentation",
+      "what": "Non-standard spellings and scripts splitting into many more tokens, which costs context and can delay the model recognising meaning.",
+      "aliases": [
+        "token inflation"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://airbnb.tech/ai-ml/understood-unaligned-or-unrouted/"
+    },
+    "quantitative-system-design": {
+      "name": "Quantitative system design",
+      "what": "Answering latency, cost, scaling and durability questions with models, data and sensitivity analysis rather than experience alone.",
+      "aliases": [
+        "design modelling"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": "https://brooker.co.za/blog/2022/06/02/formal/"
     }
   }
 }
