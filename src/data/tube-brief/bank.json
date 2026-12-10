@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-10",
   "concepts": {
     "aauth": {
       "name": "AAuth",
@@ -551,14 +551,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-01",
-      "last_seen": "2026-11-16",
+      "last_seen": "2026-12-10",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://duendesoftware.com/blog/20260414-the-cookie-apocalypse-already-happened"
+      "last_article": "https://www.pingidentity.com/en/resources/blog/post/refresh-token-rotation-spa.html"
     },
     "backtesting": {
       "name": "Backtesting",
@@ -570,16 +570,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 18,
+      "times_seen": 19,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "channels": [
         "#team-nexus"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://aravinds-kannappan.github.io/posts/2025/08/temporal-leakage-postmortem/",
+      "last_article": "https://www.uber.com/en-GB/blog/raising-the-bar-on-ml-model-deployment-safety/",
       "learn_request": true
     },
     "backup-failure-domain": {
@@ -1072,14 +1072,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 30,
+      "times_seen": 31,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://bloggeek.me/webrtc-turn/",
+      "last_article": "https://dev.to/mitulshah1/from-it-just-works-to-building-a-reverse-tunnel-final-59fk",
       "learn_request": true
     },
     "consent-phishing": {
@@ -1738,14 +1738,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-10-31",
-      "last_seen": "2026-11-04",
+      "last_seen": "2026-12-10",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://blog.modelcontextprotocol.io/posts/client_registration/"
+      "last_article": "https://portswigger.net/research/hidden-oauth-attack-vectors"
     },
     "e-means": {
       "name": "e-means",
@@ -2374,14 +2374,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-31",
-      "last_seen": "2026-10-31",
+      "last_seen": "2026-12-10",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://blog.cloudflare.com/getting-cloudflare-tunnels-to-connect-to-the-cloudflare-network-with-quic/"
+      "last_article": "https://dev.to/mitulshah1/from-it-just-works-to-building-a-reverse-tunnel-final-59fk"
     },
     "headless-browser-detection": {
       "name": "Headless browser detection",
@@ -2860,14 +2860,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-11-12",
+      "last_seen": "2026-12-10",
       "channels": [],
       "origins": [
         "blogs"
       ],
-      "last_article": "https://engineering.fb.com/2026/11/10/open-source/tlx-a-hardware-native-gpu-compiler-for-production-ml/"
+      "last_article": "https://developers.googleblog.com/optimizing-splash-attention-with-jax-and-xla-on-ironwood-tpu-v7x/"
     },
     "kl-divergence": {
       "name": "KL divergence",
@@ -3358,14 +3358,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 6,
+      "times_seen": 7,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-10",
       "channels": [],
       "origins": [
         "foundations"
       ],
-      "last_article": "https://ahelwer.ca/post/2023-04-05-checkpoint-coordination/"
+      "last_article": "https://blogs.oracle.com/cloud-infrastructure/post/sleeping-soundly-with-the-help-of-tla"
     },
     "model-context-protocol": {
       "name": "Model Context Protocol",
@@ -3702,9 +3702,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 23,
+      "times_seen": 24,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "channels": [
         "#ai-chat"
       ],
@@ -3712,7 +3712,7 @@
         "learn",
         "slack"
       ],
-      "last_article": "https://www.salt.security/blog/oh-auth-abusing-oauth-to-take-over-millions-of-accounts",
+      "last_article": "https://portswigger.net/research/hidden-oauth-attack-vectors",
       "learn_request": true
     },
     "oauth-2-1": {
@@ -3762,16 +3762,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 23,
+      "times_seen": 24,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://clerk.com/blog/lets-stop-arguing-about-jwts-and-just-fix-them",
+      "last_article": "https://www.pingidentity.com/en/resources/blog/post/refresh-token-rotation-spa.html",
       "learn_request": true
     },
     "oauth-response-modes": {
@@ -4693,16 +4693,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 33,
+      "times_seen": 34,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://medium.com/building-carta/authz-cartas-highly-scalable-permissions-system-782a7f2c840f",
+      "last_article": "https://calendly.com/blog/how-calendly-standardized-authorization-with-spicedb",
       "learn_request": true
     },
     "react-compiler": {
@@ -4857,14 +4857,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-10-30",
-      "last_seen": "2026-11-11",
+      "last_seen": "2026-12-10",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://osec.io/blog/2025-10-16-how-we-broke-exchanges-oauth-misconfigurations"
+      "last_article": "https://portswigger.net/research/hidden-oauth-attack-vectors"
     },
     "refresh-token-grace-period": {
       "name": "Refresh token grace period",
@@ -4929,14 +4929,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 5,
+      "times_seen": 6,
       "first_seen": "2026-11-10",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-10",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://community.shopify.dev/t/520-during-refresh-token-rotation-permanently-orphans-the-offline-access-token/35182"
+      "last_article": "https://www.pingidentity.com/en/resources/blog/post/refresh-token-rotation-spa.html"
     },
     "refresh-token-sliding-expiry": {
       "name": "Sliding refresh-token expiry",
@@ -5400,14 +5400,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-04",
-      "last_seen": "2026-11-06",
+      "last_seen": "2026-12-10",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://github.blog/engineering/engineering-principles/move-fast/"
+      "last_article": "https://www.uber.com/en-GB/blog/raising-the-bar-on-ml-model-deployment-safety/"
     },
     "shadow-traffic-testing": {
       "name": "Shadow traffic testing",
@@ -5770,16 +5770,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-02",
-      "last_seen": "2026-11-02",
+      "last_seen": "2026-12-10",
       "channels": [
         "#team-reliability"
       ],
       "origins": [
-        "slack"
+        "slack",
+        "learn"
       ],
-      "last_article": "https://fly.io/blog/practical-smokescreen-sanitizing-your-outbound-web-requests.md"
+      "last_article": "https://portswigger.net/research/hidden-oauth-attack-vectors"
     },
     "standing-privileges": {
       "name": "Standing privileges",
@@ -5886,14 +5887,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-10-30",
-      "last_seen": "2026-11-19",
+      "last_seen": "2026-12-10",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://nexo.sh/posts/building-your-own-https-tunnel"
+      "last_article": "https://dev.to/mitulshah1/from-it-just-works-to-building-a-reverse-tunnel-final-59fk"
     },
     "streaming-feature-pipelines": {
       "name": "Streaming feature pipelines",
@@ -6227,9 +6228,9 @@
       "familiarity": 2,
       "status": "gap",
       "rated_at": "2026-09-28",
-      "times_seen": 34,
+      "times_seen": 35,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "channels": [
         "#engineering",
         "#team-reliability"
@@ -6238,7 +6239,7 @@
         "slack",
         "foundations"
       ],
-      "last_article": "https://brooker.co.za/blog/2022/06/02/formal/"
+      "last_article": "https://blogs.oracle.com/cloud-infrastructure/post/sleeping-soundly-with-the-help-of-tla"
     },
     "token-exchange": {
       "name": "Token exchange (RFC 8693)",
@@ -6636,14 +6637,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-16",
-      "last_seen": "2026-11-16",
+      "last_seen": "2026-12-10",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://curity.io/blog/secure-single-page-applications-by-preventing-token-theft/"
+      "last_article": "https://www.pingidentity.com/en/resources/blog/post/refresh-token-rotation-spa.html"
     },
     "zanzibar": {
       "name": "Zanzibar",
@@ -6652,14 +6653,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-17",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://medium.com/building-carta/authz-cartas-highly-scalable-permissions-system-782a7f2c840f"
+      "last_article": "https://calendly.com/blog/how-calendly-standardized-authorization-with-spicedb"
     },
     "zksnark": {
       "name": "zkSNARK",
@@ -7628,9 +7629,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-10",
       "channels": [
         "#ai-chat"
       ],
@@ -7638,7 +7639,7 @@
         "slack",
         "alphasignal"
       ],
-      "last_article": "https://letsdatascience.com/news/freehand-agent-harness-outscores-codex-claude-code-and-gemin-ca1b204b"
+      "last_article": "https://claude.dev/blog/unhobbling-agent-harnesses"
     },
     "compile-critical-path": {
       "name": "Compile critical path",
@@ -7753,14 +7754,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-10",
       "channels": [],
       "origins": [
         "blogs"
       ],
-      "last_article": "https://monzo.com/blog/using-ai-agents-to-test-our-banks-security"
+      "last_article": "https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/"
     },
     "cube-attacks": {
       "name": "Cube attacks",
@@ -7868,14 +7869,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-09",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://medium.com/building-carta/authz-cartas-highly-scalable-permissions-system-782a7f2c840f"
+      "last_article": "https://calendly.com/blog/how-calendly-standardized-authorization-with-spicedb"
     },
     "turn-relays": {
       "name": "TURN relays",
@@ -8433,6 +8434,409 @@
         "foundations"
       ],
       "last_article": "https://brooker.co.za/blog/2022/06/02/formal/"
+    },
+    "dual-write-migration": {
+      "name": "Dual-write migration",
+      "what": "Moving a data store by writing to old and new simultaneously, backfilling history, switching reads, then retiring the old path.",
+      "aliases": [
+        "dual writes",
+        "shadow writes"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://calendly.com/blog/how-calendly-standardized-authorization-with-spicedb"
+    },
+    "backpressure": {
+      "name": "Backpressure",
+      "what": "A mechanism that lets a slow receiver signal a fast sender to stop, so buffers stay bounded instead of growing until something falls over.",
+      "aliases": [
+        "flow control"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://dev.to/mitulshah1/from-it-just-works-to-building-a-reverse-tunnel-final-59fk"
+    },
+    "harness-over-structuring": {
+      "name": "Harness over-structuring",
+      "what": "Agent harness rules, review steps and scaffolds that were added for weaker models and now raise cost without improving results.",
+      "aliases": [
+        "prompt scaffolding",
+        "boosters"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "channels": [
+        "#ai-chat"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://claude.dev/blog/unhobbling-agent-harnesses"
+    },
+    "token-budgets": {
+      "name": "Token budgets",
+      "what": "Explicit limits on how many tokens an agent may spend on a task; undersized or hidden budgets make it cut corners or stop early.",
+      "aliases": [
+        "output budget"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "channels": [
+        "#ai-chat"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://claude.dev/blog/unhobbling-agent-harnesses"
+    },
+    "synthetic-monitoring": {
+      "name": "Synthetic monitoring",
+      "what": "Continuously running scripted user journeys against production so failures are seen before real users report them.",
+      "aliases": [
+        "synthetics",
+        "heartbeat tests"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://launchdarkly.com/blog/transitioning-production-tests-into-a-synthetic-monitoring-solution/"
+    },
+    "production-smoke-tests": {
+      "name": "Production smoke tests",
+      "what": "A small set of end-to-end checks run against the live system, usually after a deploy, to confirm the critical paths still work.",
+      "aliases": [
+        "smoke tests"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://launchdarkly.com/blog/transitioning-production-tests-into-a-synthetic-monitoring-solution/"
+    },
+    "alert-tolerance-windows": {
+      "name": "Alert tolerance windows",
+      "what": "Paging only when a check fails repeatedly within a window, instead of retrying and hiding intermittent failures.",
+      "aliases": [
+        "flap suppression",
+        "N of M alerting"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://launchdarkly.com/blog/transitioning-production-tests-into-a-synthetic-monitoring-solution/"
+    },
+    "credential-rotation": {
+      "name": "Credential rotation",
+      "what": "Replacing secrets, keys and tokens on a schedule or after exposure, ideally as create new, switch over, deactivate old.",
+      "aliases": [
+        "key rotation",
+        "secret rotation",
+        "rerolling keys"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://nickjanetakis.com/blog/lessons-learned-from-rerolling-60-production-credentials"
+    },
+    "secret-sprawl": {
+      "name": "Secret sprawl",
+      "what": "The same credential copied into many places (env files, CI settings, password managers), so nobody knows everywhere it lives when it must change.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://nickjanetakis.com/blog/lessons-learned-from-rerolling-60-production-credentials"
+    },
+    "blast-radius": {
+      "name": "Blast radius",
+      "what": "How much a single failure or compromised credential can reach; used to order fixes and rotations.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://nickjanetakis.com/blog/lessons-learned-from-rerolling-60-production-credentials"
+    },
+    "image-digest-pinning": {
+      "name": "Image digest pinning",
+      "what": "Referencing a container image by its content hash (sha256 digest) so the bytes you run cannot change under you.",
+      "aliases": [
+        "pin by digest",
+        "digest pinning"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "channels": [
+        "#team-reliability"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://www.chainguard.dev/unchained/how-i-learned-to-stop-worrying-and-love-the-latest-tag"
+    },
+    "mutable-tags": {
+      "name": "Mutable tags",
+      "what": "Container image tags are labels that can be repointed to a different image at any time, so a tag is not a version.",
+      "aliases": [
+        "tag mutability",
+        "latest tag"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "channels": [
+        "#team-reliability"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://www.chainguard.dev/unchained/how-i-learned-to-stop-worrying-and-love-the-latest-tag"
+    },
+    "content-addressing": {
+      "name": "Content addressing",
+      "what": "Identifying data by a hash of its contents rather than a name, so the identifier verifies the data and never changes.",
+      "aliases": [
+        "content-addressable storage"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "channels": [
+        "#team-reliability"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://www.chainguard.dev/unchained/how-i-learned-to-stop-worrying-and-love-the-latest-tag"
+    },
+    "splash-attention": {
+      "name": "Splash attention",
+      "what": "Sparse FlashAttention: tiled attention that skips fully masked blocks, used for long sequences on TPUs.",
+      "aliases": [
+        "sparse flash attention"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://developers.googleblog.com/optimizing-splash-attention-with-jax-and-xla-on-ironwood-tpu-v7x/"
+    },
+    "block-sparse-attention": {
+      "name": "Block-sparse attention",
+      "what": "Computing attention only on blocks of the score matrix that are not fully masked, such as below the causal diagonal.",
+      "aliases": [
+        "block sparsity"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://developers.googleblog.com/optimizing-splash-attention-with-jax-and-xla-on-ironwood-tpu-v7x/"
+    },
+    "inference-energy-footprint": {
+      "name": "Inference energy footprint",
+      "what": "The electricity, water and emissions attributable to serving a model query, including cooling and spare capacity.",
+      "aliases": [
+        "energy per query",
+        "AI water use"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/"
+    },
+    "median-vs-mean-reporting": {
+      "name": "Median vs mean reporting",
+      "what": "When a long tail of expensive cases dominates, the average and the median tell different stories; report both and the 90th percentile.",
+      "aliases": [
+        "long-tail averages"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/"
+    },
+    "request-coalescing": {
+      "name": "Request coalescing",
+      "what": "Combining concurrent requests into one larger batch at a serving layer, trading a little latency for throughput.",
+      "aliases": [
+        "request batching"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/"
+    },
+    "autoscaling-calibration": {
+      "name": "Autoscaling calibration",
+      "what": "Using load tests to find the real limiting resource, then choosing the scaling metric, thresholds and scale-down window from that.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/"
+    },
+    "prediction-drift": {
+      "name": "Prediction drift",
+      "what": "A shift in the distribution of a model's outputs over time or between a candidate and production, used as an early signal of regression.",
+      "aliases": [
+        "output drift"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.uber.com/en-GB/blog/raising-the-bar-on-ml-model-deployment-safety/"
+    },
+    "safety-properties": {
+      "name": "Safety properties",
+      "what": "Invariants that must never be violated in any reachable state, such as data is never lost; the first thing to write in a TLA+ spec.",
+      "aliases": [
+        "safety invariants"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": "https://blogs.oracle.com/cloud-infrastructure/post/sleeping-soundly-with-the-help-of-tla"
     }
   }
 }

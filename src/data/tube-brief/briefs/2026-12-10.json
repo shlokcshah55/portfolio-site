@@ -1,0 +1,385 @@
+{
+  "date": "2026-12-10",
+  "through_line": "Two reads today land on the same bottleneck. Meta says its fleet-tuning agents now find efficiencies faster than anyone can prove them safe, and the harness post is about deleting checks and rules that stopped earning their cost. Either way the work moves to validation.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "work",
+      "title": "Came up at work",
+      "sub": "Ideas used this week without explanation, with the best read on each."
+    },
+    {
+      "key": "reading",
+      "title": "Worth reading",
+      "sub": "The strongest engineering write-ups from the past week."
+    },
+    {
+      "key": "foundations",
+      "title": "Foundations",
+      "sub": "Filling a gap the bank says you have."
+    }
+  ],
+  "items": [
+    {
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "Calendly moved every permission check into one relationship graph",
+      "url": "https://calendly.com/blog/how-calendly-standardized-authorization-with-spicedb",
+      "summary": "A real-world story in the arc: what it takes to move permission logic scattered across SQL, app code and service boundaries onto a Zanzibar-style store. Calendly started with one narrow feature, dual-wrote to the old source and SpiceDB, backfilled 50 million relation tuples, then flipped reads. Checks land under 40 ms at p95. The useful bit is the incident: a resource-wide delete picked a bad query plan under SERIALIZABLE isolation, serialization failures piled up and retries amplified them, and the fix was a Postgres ANALYZE rather than a model change.",
+      "also": [],
+      "provenance": "Learn box · Calendly Engineering (Oct 2026)",
+      "read_time": "~9 min",
+      "published": "2026-10-28",
+      "undated": false,
+      "concepts": [
+        "rbac",
+        "zanzibar",
+        "relation-tuples",
+        "dual-write-migration"
+      ],
+      "id": "005e6b"
+    },
+    {
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "What you learn building your own reverse tunnel",
+      "url": "https://dev.to/mitulshah1/from-it-just-works-to-building-a-reverse-tunnel-final-59fk",
+      "summary": "The hands-on step in the arc. An engineer who used ngrok for webhook testing wrote his own tunnel in Rust and reports what actually turned out to be hard: not the outbound connection, but multiplexing many streams over it. Isolating streams, flow control and backpressure, head-of-line blocking, and cleaning up streams that die mid-transfer. Also why a long-lived tunnel changes priorities to memory per tunnel, tail latency and reconnect behaviour. Treat the benchmark numbers as unverified. The HN thread is 125 practitioners arguing about who you trust to sit in the middle.",
+      "also": [
+        {
+          "title": "HN: self-hosted relay vs Cloudflare, and who sees your traffic (2025)",
+          "url": "https://news.ycombinator.com/item?id=44526015"
+        }
+      ],
+      "provenance": "Learn box · dev.to (Feb, year not shown)",
+      "read_time": "~13 min",
+      "published": null,
+      "undated": true,
+      "concepts": [
+        "connector-relays",
+        "stream-multiplexing",
+        "backpressure",
+        "head-of-line-blocking"
+      ],
+      "id": "87112c"
+    },
+    {
+      "section": "learn",
+      "concept_label": "OAuth refresh tokens",
+      "title": "Why rotating refresh tokens cannot save a browser app",
+      "url": "https://www.pingidentity.com/en/resources/blog/post/refresh-token-rotation-spa.html",
+      "summary": "How it fails: a web security researcher walks through four ways malicious JavaScript beats refresh token rotation in a single-page app. The sharpest one: the attacker stays quiet until the real client goes idle, then uses the newest refresh token, so no reuse is ever detected and access lasts until the chain's absolute lifetime, often 8 to 12 hours. Another runs a silent prompt=none flow in a hidden iframe and gets a fresh token set that rotation never sees, DPoP or not. His conclusion is a backend-for-frontend for anything sensitive, rotation for the rest.",
+      "also": [],
+      "provenance": "Learn box · Ping Identity, guest essay (Mar 2021)",
+      "read_time": "~12 min",
+      "published": "2021-03-18",
+      "undated": false,
+      "concepts": [
+        "oauth-refresh-tokens",
+        "refresh-token-rotation",
+        "backend-for-frontend",
+        "xss-token-theft"
+      ],
+      "id": "13f8b6"
+    },
+    {
+      "section": "learn",
+      "concept_label": "OAuth 2.0",
+      "title": "Three OAuth bugs that live in the endpoints nobody tests",
+      "url": "https://portswigger.net/research/hidden-oauth-attack-vectors",
+      "summary": "A research write-up on the parts of an authorization server outside the login flow. Dynamic client registration stores URLs like logo_uri and jwks_uri that the server fetches later, which turns a registration into a second-order SSRF. A redirect_uri kept in the session across steps can be overwritten by a hidden cross-site request, so the victim's consent sends the code to the attacker. And an unauthenticated WebFinger endpoint leaked password hashes through LDAP injection. Each comes with a CVE in a real server.",
+      "also": [],
+      "provenance": "Learn box · PortSwigger Research (Mar 2021)",
+      "read_time": "~11 min",
+      "published": "2021-03-24",
+      "undated": false,
+      "concepts": [
+        "oauth-2",
+        "dynamic-client-registration",
+        "ssrf",
+        "redirect-uri-validation"
+      ],
+      "id": "c61bb9"
+    },
+    {
+      "section": "learn",
+      "concept_label": "Backtest",
+      "title": "Uber makes a backtest and a shadow run mandatory before a model ships",
+      "url": "https://www.uber.com/en-GB/blog/raising-the-bar-on-ml-model-deployment-safety/",
+      "summary": "How it is used at scale: Uber's ML platform scores every model on four safety indicators and treats a backtest against historical production data as a gate, because aggregate metrics hide regressions. Shadow deployment runs the candidate on live inputs next to production and logs its outputs; one mode is fully automatic and watches prediction drift, the other lets teams write their own validation. Coverage reached 75% of critical use cases, and regressions that used to surface in days now show up in hours.",
+      "also": [],
+      "provenance": "Learn box · Uber Engineering (Oct 2025)",
+      "read_time": "~9 min",
+      "published": "2025-10-30",
+      "undated": false,
+      "concepts": [
+        "backtesting",
+        "shadow-traffic",
+        "prediction-drift"
+      ],
+      "id": "1dce36"
+    },
+    {
+      "section": "work",
+      "concept_label": "Agent harness structure",
+      "title": "The scaffolding you added for last year's model now costs you",
+      "url": "https://claude.dev/blog/unhobbling-agent-harnesses",
+      "summary": "Measured on a support-desk benchmark: a reviewer step on every tool call added 89% to cost with no accuracy gain, mandatory delegation to a specialist added 55%, emphatic words like IMPORTANT and MUST added 11%, and a 6,000-token budget left 41% of late tickets unresolved against 100% with 40,000. The argument is that the right amount of structure moves with each model generation, so state goals and completion criteria, prefer general tools like a shell or SQL, show the agent real time and token limits, and check finished work rather than every step.",
+      "also": [],
+      "provenance": "#ai-chat · Thursday · claude.dev (Dec 2026)",
+      "read_time": "~8 min",
+      "published": "2026-12-08",
+      "undated": false,
+      "concepts": [
+        "harness-over-structuring",
+        "minimal-agent-harness",
+        "token-budgets"
+      ],
+      "id": "fae2b7"
+    },
+    {
+      "section": "work",
+      "concept_label": "Smoke tests in production",
+      "title": "Running the deploy smoke tests forever, and what that broke",
+      "url": "https://launchdarkly.com/blog/transitioning-production-tests-into-a-synthetic-monitoring-solution/",
+      "summary": "A talk write-up from an engineer on a low-traffic internal tool, where passive monitoring never saw failures before users did. They took the existing post-deploy smoke tests and ran them continuously: about a thousand hidden test articles a day, each taken down 30 seconds later. The gotchas are the useful part: takedowns auto-reported to legal, test volume hit a logging rate limit, retries hid real intermittent failures and were replaced with a tolerance window (one failure warns, a second within 20 runs pages), and trust took three months of one person carrying the pager.",
+      "also": [],
+      "provenance": "#engineering · Thursday · LaunchDarkly blog, Test in Production meetup (2019)",
+      "read_time": "~13 min",
+      "published": "2019-08-01",
+      "undated": false,
+      "concepts": [
+        "synthetic-monitoring",
+        "production-smoke-tests",
+        "alert-tolerance-windows"
+      ],
+      "id": "f3da10"
+    },
+    {
+      "section": "work",
+      "concept_label": "Credential rotation",
+      "title": "Rerolling 60 production credentials without taking anything down",
+      "url": "https://nickjanetakis.com/blog/lessons-learned-from-rerolling-60-production-credentials",
+      "summary": "A field account of rotating every secret after a password-manager breach. Start with an inventory of names, never values; rotate cloud root keys first because anyone with cluster access can read the rest out of environment variables; do each one as create new, switch, deactivate old. The gotchas are specific: a monitoring agent's token needed an undocumented restart of both its Deployment and DaemonSet, a chat bot token has an unavoidable gap while a webhook URL does not, and a CI token page showed a change it had not applied.",
+      "also": [],
+      "provenance": "#engineering · Wednesday · Nick Janetakis (Feb 2023)",
+      "read_time": "~14 min",
+      "published": "2023-02-14",
+      "undated": false,
+      "concepts": [
+        "credential-rotation",
+        "secret-sprawl",
+        "blast-radius"
+      ],
+      "id": "fea7bd"
+    },
+    {
+      "section": "work",
+      "concept_label": "Image digest pinning",
+      "title": "Deploy the hash, not the tag",
+      "url": "https://www.chainguard.dev/unchained/how-i-learned-to-stop-worrying-and-love-the-latest-tag",
+      "summary": "An argument that the latest tag is not the risk, mutability is: a tag can be repointed to anything, while a digest always resolves to the same bytes and the pull fails if they differ. The practical pattern is tag plus digest (redis:8@sha256:...) with a bot that bumps the digest, which keeps intent readable and updates fast. The 2017 Remind post is the shorter why: leaked registry credentials meant any tag they deployed by name could have been swapped under them, with no way to tell.",
+      "also": [
+        {
+          "title": "Why Remind stopped deploying tags (2017, 3 min)",
+          "url": "https://engineering.remind.com/docker-image-digests"
+        }
+      ],
+      "provenance": "#team-reliability · Thursday · Chainguard (Feb 2026)",
+      "read_time": "~6 min",
+      "published": "2026-02-11",
+      "undated": false,
+      "concepts": [
+        "image-digest-pinning",
+        "mutable-tags",
+        "content-addressing"
+      ],
+      "id": "3b5da3"
+    },
+    {
+      "section": "reading",
+      "concept_label": "Block-sparse attention",
+      "title": "A JAX attention kernel taken from 0.36x to 1.10x of hand-written",
+      "url": "https://developers.googleblog.com/optimizing-splash-attention-with-jax-and-xla-on-ironwood-tpu-v7x/",
+      "summary": "An optimisation log with the runtime after each change. Splash attention skips fully masked blocks (everything above the causal diagonal) and keeps FlashAttention's online softmax. The pure-JAX version started at 8.2 ms against a 2.95 ms custom kernel; sinking dynamic slices into the loop so XLA fuses them got to 0.72x, a layout constraint that avoids cross-lane transposes 0.83x, triple buffering 0.86x, then computing QK once and special-casing the diagonal blocks pushed it past the hand-written kernel.",
+      "also": [],
+      "provenance": "Google Developers Blog (Dec 2026)",
+      "read_time": "~11 min",
+      "published": "2026-12-08",
+      "undated": false,
+      "concepts": [
+        "splash-attention",
+        "block-sparse-attention",
+        "kernel-fusion"
+      ],
+      "id": "bd005f"
+    },
+    {
+      "section": "reading",
+      "concept_label": "Inference energy footprint",
+      "title": "What a ChatGPT query costs in watt-hours and millilitres",
+      "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+      "summary": "Measured on real July traffic across about a quarter of OpenAI's inference fleet: a median query uses 0.33 Wh and 0.002 mL of data-centre water, but the average is 2.9 Wh and about 1 mL, because a small share of long agentic tasks dominates. Counting the water behind electricity generation at US sites takes it to about 11 mL on average. Worth reading for what a query includes (every step, search, cooling, spare capacity) and what it excludes (training, API traffic, chip manufacturing).",
+      "also": [],
+      "provenance": "OpenAI (Dec 2026)",
+      "read_time": "~7 min",
+      "published": "2026-12-09",
+      "undated": false,
+      "concepts": [
+        "inference-energy-footprint",
+        "median-vs-mean-reporting"
+      ],
+      "id": "a4efc9"
+    },
+    {
+      "section": "reading",
+      "concept_label": "Agent-driven capacity tuning",
+      "title": "Meta's agents tune the ads inference fleet; humans still press go",
+      "url": "https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/",
+      "summary": "An orchestrator and subagents hunt for autoscaling, load-balancing and container-sizing changes across a heterogeneous inference fleet, draft them with evidence, and hand them to engineers who approve and canary them. The encoded domain rules matter more than the agents: low CPU does not justify cutting capacity if memory bandwidth is the limit, retiring a deployment needs two telemetry sources agreeing on zero traffic for weeks, and request coalescing trades a little latency for bigger batches. Four months in, the agents found about two-thirds of the efficiency target, and the authors say validation is now the bottleneck.",
+      "also": [],
+      "provenance": "Meta Engineering (Dec 2026)",
+      "read_time": "~13 min",
+      "published": "2026-12-07",
+      "undated": false,
+      "concepts": [
+        "request-coalescing",
+        "autoscaling-calibration",
+        "pre-execution-action-review"
+      ],
+      "id": "3df183"
+    },
+    {
+      "section": "foundations",
+      "concept_label": "TLA+",
+      "title": "The removal check that looked safe and could delete every copy",
+      "url": "https://blogs.oracle.com/cloud-infrastructure/post/sleeping-soundly-with-the-help-of-tla",
+      "summary": "A worked example of why you write the safety property first. Oracle's object storage drive manager allowed a drive removal whenever enough other copies existed; the model checker showed concurrent removals could each pass that check and together lose a block. The obvious fix, no removals in progress, needs global knowledge and still lost data in a second trace. The real check has three conditions and, crucially, stays true once it becomes true, because there is a delay between checking and removing. Fourteen variables in the model, and about 20 other services done the same way.",
+      "also": [],
+      "provenance": "Foundations · Oracle Cloud Infrastructure (Aug 2022)",
+      "read_time": "~9 min",
+      "published": "2022-08-08",
+      "undated": false,
+      "concepts": [
+        "tla-plus",
+        "model-checking",
+        "safety-properties"
+      ],
+      "id": "752904"
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [],
+    "most_met_unrated": "formal-verification",
+    "learning_requests": [
+      "rbac",
+      "connector-relays",
+      "oauth-refresh-tokens",
+      "oauth-2",
+      "backtesting"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "fresh",
+      "newest": "2026-11-09",
+      "note": "Read-only fetch of the Home page. Same five topics: RBAC, connector relays, OAuth refresh tokens, OAuth 2.0, backtest. Page last edited 9 Nov."
+    },
+    "slack": {
+      "status": "fresh",
+      "newest": "2026-12-10",
+      "note": "Last 24h. All 5 core channels read; concepts lifted from #ai-chat (one), #engineering (two) and #team-reliability (one). #team-agent and #team-nexus were project and status chatter. All nine secondary channels read: six empty, and nothing in the other three was strong enough to lift."
+    },
+    "gmail": {
+      "status": "fresh",
+      "newest": "2026-12-09",
+      "note": "Search found only the 9 Dec issue (briefing@alphasignal.ai, 15:08 UTC), already read and cut yesterday. No 10 Dec issue had landed by the 17:00 UTC run."
+    },
+    "anthropic_news": {
+      "status": "fresh",
+      "newest": "2026-12-05",
+      "note": "Nothing new since the joint cryptography statement. The 4 Dec capability-pacing essay was fetched: a policy position with some numbers, cut."
+    },
+    "anthropic_engineering": {
+      "status": "fresh",
+      "newest": "2026-11-25",
+      "note": "Nothing in the last 7 days."
+    },
+    "openai": {
+      "status": "fresh",
+      "newest": "2026-12-09",
+      "note": "Energy and water per query post (9 Dec) used. Violence-intervention, Mazda and Millennium posts cut as policy or partnership news. First index page only."
+    },
+    "meta_engineering": {
+      "status": "fresh",
+      "newest": "2026-12-09",
+      "note": "Ads inference fleet agents post (7 Dec) used. The 9 Dec AI-glasses battery post is a 200-word podcast promo with no numbers, cut."
+    },
+    "google_research": {
+      "status": "fresh",
+      "newest": "2026-12-08",
+      "note": "Nothing new since the flood forecasting pilot, cut yesterday."
+    },
+    "google_developers": {
+      "status": "fresh",
+      "newest": "2026-12-09",
+      "note": "Checked this run. Splash attention optimisation post (8 Dec) used; ADK for Kotlin and TensorFlow release notes cut."
+    },
+    "google_cloud": {
+      "status": "fresh",
+      "newest": "2026-12-09",
+      "note": "Checked this run. Bigtable traffic and Delta Lake sync posts are product how-tos, cut."
+    },
+    "airbnb_engineering": {
+      "status": "fresh",
+      "newest": "2026-12-08",
+      "note": "Nothing new since the multilingual refusal post used yesterday."
+    },
+    "monzo": {
+      "status": "fresh",
+      "newest": "2026-12-07",
+      "note": "Nothing new since the AI security-testing post."
+    },
+    "elevenlabs": {
+      "status": "fresh",
+      "newest": "2026-12-09",
+      "note": "ElevenAI launch post (9 Dec) is a product announcement, cut."
+    },
+    "granola": {
+      "status": "fresh",
+      "newest": "2026-12-01",
+      "note": "Year-in-review post only, cut."
+    },
+    "meta_ai": {
+      "status": "stale",
+      "newest": "2026-07-27",
+      "note": "Rechecked: still nothing since July. Excluded."
+    },
+    "ramp": {
+      "status": "unchecked",
+      "newest": null,
+      "note": "JS-rendered; not checked."
+    },
+    "gap_search": {
+      "status": "fresh",
+      "newest": "2022-08-08",
+      "note": "TLA+: one Oracle Cloud war story not shown before."
+    },
+    "fetch_notes": {
+      "status": "ok",
+      "newest": "2026-12-10",
+      "note": "Every main link fetched and checked. The reverse-tunnel post shows a day and month but no year, so it is marked undated. Reddit threads could not be fetched this run, so the relay discussion link is a Hacker News thread instead."
+    }
+  },
+  "source_ledger_text": "Learn box: same five topics. Slack (24h): all 5 core channels read, four concepts lifted; secondaries mostly empty. AlphaSignal: no new issue by 17:00 UTC, yesterday's already cut. Blogs: OpenAI, Meta and Google Developers gave items; Google Cloud checked, nothing. Foundations: one new TLA+ story. Stale: Meta AI. Not checked: Ramp."
+}
