@@ -1,0 +1,392 @@
+{
+  "date": "2026-12-12",
+  "through_line": "A quiet Friday at work, so the brief leans on reads. Three of them circle one question: does each party in a protocol know only what it should? Meta's OHTTP splits who you are from what you asked across a relay and a gateway, the OAuth mix-up fix is one field that says which server actually replied, and the Netflix deletion talk is about the copies of data nobody remembered they had.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "work",
+      "title": "Came up at work",
+      "sub": "Ideas used this week without explanation, with the best read on each."
+    },
+    {
+      "key": "shipping",
+      "title": "Shipping now",
+      "sub": "Releases from the last few days that are worth more than the headline."
+    },
+    {
+      "key": "reading",
+      "title": "Worth reading",
+      "sub": "The strongest engineering write-ups from the past week."
+    },
+    {
+      "key": "foundations",
+      "title": "Foundations",
+      "sub": "Filling a gap the bank says you have."
+    }
+  ],
+  "items": [
+    {
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "monday.com stopped asking databases whether you're allowed in",
+      "url": "https://engineering.monday.com/?p=12269",
+      "summary": "How it actually works at scale: the authorization engine used to enrich every request from several data sources, which added around 200 ms and made it only as reliable as its slowest dependency. The rewrite pushes the data to the decision instead: a WAL-based change capture feeds DynamoDB, streams push updates into serving pods, periodic S3 snapshots let a pod load a tenant cold, and a stickiness layer keeps a tenant on the same pod so it isn't constantly evicting state. P50 went from 240 ms to 6 ms and p99 from 720 ms to 80 ms, with each data source migrated one at a time and old-versus-new decisions compared before traffic moved.",
+      "also": [],
+      "provenance": "Learn box · monday.com engineering (Apr 2026)",
+      "read_time": "~5 min",
+      "published": "2026-04-26",
+      "undated": false,
+      "concepts": [
+        "rbac",
+        "push-based-authorization",
+        "change-data-capture",
+        "tenant-sticky-routing"
+      ],
+      "id": "fb7b61"
+    },
+    {
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "What keeps a tunnel provider up when its cloud region goes down",
+      "url": "https://ngrok.com/blog/dont-use-us-east-1",
+      "summary": "A real-world story on the operator side of a relay: during the October 2025 us-east-1 outage, ngrok's agents and public endpoints kept working because the control plane (dashboard, API) is separate from a data plane of regional points of presence, each holding a local copy of account config and able to run every policy action without calling home. When a PoP is unhealthy it is pulled from DNS and traffic lands on the next nearest one. Short, opinionated about avoiding the busiest region, and a useful contrast with the connector designs you've read that route everything through one gateway.",
+      "also": [],
+      "provenance": "Learn box · ngrok blog (Oct 2025)",
+      "read_time": "~5 min",
+      "published": "2025-10-29",
+      "undated": false,
+      "concepts": [
+        "connector-relays",
+        "points-of-presence",
+        "control-plane-data-plane-split",
+        "dns-based-failover"
+      ],
+      "id": "56bfe9"
+    },
+    {
+      "section": "learn",
+      "concept_label": "OAuth refresh tokens",
+      "title": "Treat refresh tokens like money, not cache: lessons from 1,000 APIs",
+      "url": "https://nango.dev/blog/lessons-from-operating-api-auth-for-900-apis",
+      "summary": "The failure catalogue in the arc. A team that refreshes tokens for about 935 providers lists what actually goes wrong: Airtable and Atlassian kill the old refresh token the instant a new one is issued, so a bug that failed to persist refreshed credentials for under two hours still forced users to reconsent; Xero gives a 30-minute window to retry with the previous token, which is why they serialise refreshes per connection behind a lock; one provider rejects refreshes more than 30 seconds before expiry, so a blanket refresh-early rule failed every time; expires_in is optional in the spec and some providers omit it; and Zoho returns HTTP 200 with the error in the body. Ends with ten concrete asks of API providers.",
+      "also": [],
+      "provenance": "Learn box · Nango blog (Aug 2026)",
+      "read_time": "~8 min",
+      "published": "2026-08-06",
+      "undated": false,
+      "concepts": [
+        "oauth-refresh-tokens",
+        "refresh-token-rotation",
+        "token-expiry-buffers",
+        "per-connection-refresh-lock"
+      ],
+      "id": "1d77a1"
+    },
+    {
+      "section": "learn",
+      "concept_label": "OAuth 2.0",
+      "title": "The mix-up attack: your client can't tell which server replied",
+      "url": "https://workos.com/blog/oauth-mix-up-attacks-rfc-9207",
+      "summary": "One specific attack, worked through. A client that talks to more than one authorization server starts two flows, loses track of which response belongs to which, and hands a real authorization code to a server the attacker controls. The root problem is that the authorization response never says who sent it. RFC 9207 adds an iss parameter the client must compare against the server it expected, and must treat as missing-is-fatal once a server is known to support it. The second half argues the same check is absent from back-channel grants like token exchange, with a 2026 CVE where a signature matched a trusted key but nothing tied that key to the issuer in the token, so a token from one tenant matched an account in another.",
+      "also": [],
+      "provenance": "Learn box · WorkOS blog (Jul 2026)",
+      "read_time": "~9 min",
+      "published": "2026-07-20",
+      "undated": false,
+      "concepts": [
+        "oauth-2",
+        "mix-up-attack",
+        "issuer-identification",
+        "token-exchange"
+      ],
+      "id": "28a5db"
+    },
+    {
+      "section": "learn",
+      "concept_label": "Backtest",
+      "title": "Vectorised or event-driven: two ways to build a backtester",
+      "url": "https://www.interactivebrokers.com/campus/quant-news/a-practical-breakdown-of-vector-based-vs-event-based-backtesting/",
+      "summary": "The hands-on step, from the trading world where the word comes from. A vectorised backtest runs a whole strategy as array operations in pandas (500 tickers, ten years of daily bars, under a second) and is where look-ahead bias creeps in through a single off-by-one shift. An event-driven backtester feeds market, signal, order and fill events through a loop, which is slower (minutes to hours) but lets you model limit orders, partial fills and slippage honestly; the piece includes a tiered slippage model and a small Python skeleton of each. The advice is to screen ideas vectorised, then confirm survivors in the event-driven engine. The same split applies to replaying production traffic against a new model or alert rule.",
+      "also": [],
+      "provenance": "Learn box · IBKR Campus, Quant Insider (Jun 2025)",
+      "read_time": "~12 min",
+      "published": "2025-06-18",
+      "undated": false,
+      "concepts": [
+        "backtesting",
+        "event-driven-backtesting",
+        "look-ahead-bias",
+        "slippage-modelling"
+      ],
+      "id": "e245fb"
+    },
+    {
+      "section": "work",
+      "concept_label": "Agent instruction files",
+      "title": "What 285 people argued about when AGENTS.md met CLAUDE.md",
+      "url": "https://news.ycombinator.com/item?id=49760187",
+      "summary": "The precedence rule that bit this week (a root CLAUDE.md silently switches off every nested AGENTS.md) is exactly what this 741-point thread picks apart. Worth it for the practical bits: symlinks don't recurse into subdirectories; a one-line @AGENTS.md import lets you keep provider-specific steering below a shared file; harnesses inject nested files based on which paths the model touches, so the model doesn't reliably read them itself; and instructions pulled in by reference fall out of context sooner than inline ones. The second thread is the opposing camp: a good file is a model upgrade, a bad one is worse than none.",
+      "also": [
+        {
+          "title": "HN: a good AGENTS.md is a model upgrade, a bad one is worse than no docs",
+          "url": "https://news.ycombinator.com/item?id=47938417"
+        }
+      ],
+      "provenance": "#engineering · Friday · Hacker News (Sep 2026)",
+      "read_time": "~15 min skim",
+      "published": "2026-09-21",
+      "undated": false,
+      "concepts": [
+        "agent-instruction-files",
+        "token-budgets",
+        "agent-context-engineering"
+      ],
+      "id": "fe7caa"
+    },
+    {
+      "section": "work",
+      "concept_label": "Memcached vs Redis",
+      "title": "The Redis author on what memcached does better, and what it doesn't",
+      "url": "https://antirez.com/news/94",
+      "summary": "Memcached was switched off this week after a long parallel run next to its replacement, so this is the moment for the classic comparison from the Redis side. Written as a reply to a 'just use memcached for caching' post, it concedes multithreading is convenient but argues it isn't decisive (about 100k ops/s per Redis thread, half a million with pipelining, shared-nothing processes if you need more), then lists the real differences: memcached's slab allocator can fragment badly when value sizes shift and a restart is the only fix; Redis's LRU is an approximation that became close to true LRU; and data structures, Lua and replication matter even for a pure cache. Old, but the trade-offs haven't moved, and Valkey inherits all of them.",
+      "also": [],
+      "provenance": "#engineering · Friday · antirez.com (2015)",
+      "read_time": "~6 min",
+      "published": "2015-09-28",
+      "undated": false,
+      "concepts": [
+        "memcached-vs-redis",
+        "slab-allocator",
+        "valkey",
+        "single-threaded-event-loop"
+      ],
+      "id": "a81b3d"
+    },
+    {
+      "section": "work",
+      "concept_label": "Deletion fan-out",
+      "title": "Netflix built one platform so a delete reaches every copy",
+      "url": "https://infoq.com/presentations/architecting-deletion-system",
+      "summary": "A question came up about how a new table holding user content gets covered by the redaction routines, which is the small version of this talk's problem: one record ends up in the primary store, a search index, a cache and object storage, and deleting only the source leaves orphans. Netflix's answer is a central service that deletes at the source and fans the delete out asynchronously to every declared copy, with owners registering where their data lives through schema annotations, offline audit jobs over backups that find data past its retention window, a re-validation step because data can be reinserted after the backup, and a 30-day journal so a wrong delete can be undone. Transcript plus Q&A.",
+      "also": [],
+      "provenance": "#team-agent · Friday · QCon SF talk transcript on InfoQ (Jun 2026)",
+      "read_time": "~25 min transcript",
+      "published": "2026-06-04",
+      "undated": false,
+      "concepts": [
+        "data-deletion-fanout",
+        "data-lineage",
+        "deletion-auditing"
+      ],
+      "id": "f19359"
+    },
+    {
+      "section": "shipping",
+      "concept_label": "Persistent inference runs",
+      "title": "GPT-6.3 Astra: the interesting part is the day-long run",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "summary": "Dropped into #ai-chat on Friday. Skip the leaderboard and read two things. First, 'persistent mode' lets one request run for hours or more than a day, and OpenAI reports what that buys: 67.3% to 78.5% on open maths research problems and 60.8% to 76.5% on a kernel-writing benchmark when given up to 24 hours per problem. Second, audio is consumed directly as tokens rather than via transcription, and video frames are encoded jointly with the option to re-examine a segment at a higher frame rate. Pricing is unchanged at $8 per million input tokens. Benchmarks are self-reported and the page admits alignment regressions at lower severities, so read it as a spec sheet, not a result.",
+      "also": [],
+      "provenance": "#ai-chat · Friday · OpenAI (Dec 2026)",
+      "read_time": "~8 min",
+      "published": "2026-12-11",
+      "undated": false,
+      "concepts": [
+        "persistent-agent-runs",
+        "native-audio-tokenization",
+        "cost-per-task-benchmarks",
+        "long-horizon-agents"
+      ],
+      "id": "622c21"
+    },
+    {
+      "section": "reading",
+      "concept_label": "Oblivious HTTP",
+      "title": "How Meta splits who you are from what you asked",
+      "url": "https://engineering.fb.com/2026/12/10/security/oblivious-http-ohttp-raising-the-bar-for-privacy-at-meta/",
+      "summary": "Oblivious HTTP (RFC 9458) in production: the client encrypts the request body with HPKE to Meta's gateway, a third-party relay forwards it, so the relay sees your IP but not the content and the gateway sees the content but only the relay's IP. The parts worth the read are the ones that stop the server cheating: key configs come from a single third-party-hosted endpoint signed by Meta, so no individual user can be handed a unique key; anonymous credentials are fetched over an authenticated connection and spent on OHTTP requests with a limited number of uses; and one public endpoint keeps the relay from inferring which feature you used. Costs named: extra hops, latency, and the relay still sees timing and sizes. Used for WhatsApp private processing and Messenger link checks.",
+      "also": [],
+      "provenance": "Meta Engineering (Dec 2026)",
+      "read_time": "~7 min",
+      "published": "2026-12-10",
+      "undated": false,
+      "concepts": [
+        "oblivious-http",
+        "split-trust-relays",
+        "hpke",
+        "anonymous-credentials"
+      ],
+      "id": "06a2d7"
+    },
+    {
+      "section": "reading",
+      "concept_label": "Multi-agent coding guardrails",
+      "title": "27 of 37 agent runs that passed their own tests failed the hidden ones",
+      "url": "https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding/",
+      "summary": "A research write-up with real numbers rather than a how-to. Across 1,300 graded runs: 86% of runs left surviving mutants; prompt-based corner-case checks overclaimed by 8x (304 claimed, 37 actually tested); twenty identical agents caught none of twelve planted bugs; and a second reviewer from the same model family waved through 87 to 100% of what the first reviewer missed. What moved the needle was mutation testing wired into CI with surviving mutants fed back as a repair list (14% fewer weak-test gaps), a hidden answer key the agent never sees, mixing model families with a deliberately disagreeable reviewer persona (72% less rubber-stamping), and persisting constraints on disk so they survive context compaction. The authors flag that it's Python-only and the mutation result rests on six tasks.",
+      "also": [],
+      "provenance": "Google Cloud blog, developer relations research (Dec 2026)",
+      "read_time": "~10 min",
+      "published": "2026-12-12",
+      "undated": false,
+      "concepts": [
+        "mutation-testing",
+        "reviewer-model-diversity",
+        "held-out-test-oracle",
+        "context-compaction"
+      ],
+      "id": "95e198"
+    },
+    {
+      "section": "foundations",
+      "concept_label": "TLA+ · your gap",
+      "title": "A one-in-a-million bug the TLA+ spec didn't model",
+      "url": "https://www.cockroachlabs.com/blog/demonic-nondeterminism/",
+      "summary": "Useful precisely because it shows the edge of the tool. CockroachDB had crash reports from 2021 saying a transaction 'unexpectedly committed' that nobody could reproduce. The ParallelCommits TLA+ spec was clean, because a spec is an under-approximation of the implementation and this one didn't model an ambiguous write (an RPC that may or may not have landed) being retried at a higher timestamp, which broke idempotency and raced transaction recovery against the coordinator. Deterministic simulation (Antithesis, thousands of scenarios over 25 hours) finally hit it. The fix returns an ambiguous-result error to the client instead of guessing. Long, and worth it for the discussion of what nondeterminism you can and can't remove.",
+      "also": [],
+      "provenance": "Foundations · Cockroach Labs (Mar 2024)",
+      "read_time": "~17 min",
+      "published": "2024-03-21",
+      "undated": false,
+      "concepts": [
+        "tla-plus",
+        "deterministic-simulation-testing",
+        "ambiguous-rpc-results",
+        "idempotency"
+      ],
+      "id": "b26395"
+    },
+    {
+      "section": "foundations",
+      "concept_label": "Partial indexes · learning",
+      "title": "Ten million partial indexes, one per customer-defined event",
+      "url": "https://heap.io/blog/running-10-million-postgresql-indexes-in-production",
+      "summary": "You rated this a 4 and the only read so far was the Postgres manual, so here is the extreme case. Heap stores every raw event and lets customers define things like 'Login' after the fact; each definition becomes a partial index (CREATE INDEX ON events (time) WHERE type = 'click' AND text = 'login'), which is tiny because the common definitions match only a few percent of rows, and queries fall back to slower plans while an index is still building. The costs are honest: a customer with a thousand definitions means every incoming event is checked against a thousand predicates, building one large customer's indexes can take 24 hours, and CREATE INDEX CONCURRENTLY was too slow and too serialised, so they use plain CREATE INDEX and pause ingestion for that customer instead.",
+      "also": [],
+      "provenance": "Foundations · Heap engineering (Nov 2016)",
+      "read_time": "~7 min",
+      "published": "2016-11-09",
+      "undated": false,
+      "concepts": [
+        "partial-indexes",
+        "concurrent-index-builds",
+        "index-per-definition"
+      ],
+      "id": "969ac7"
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [],
+    "most_met_unrated": "formal-verification",
+    "learning_requests": [
+      "rbac",
+      "connector-relays",
+      "oauth-refresh-tokens",
+      "oauth-2",
+      "backtesting"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "fresh",
+      "newest": "2026-11-09",
+      "note": "Read-only fetch of the Home page. Same five topics: RBAC, connector relays, OAuth refresh tokens, OAuth 2.0, backtest. Page last edited 9 Nov."
+    },
+    "slack": {
+      "status": "fresh",
+      "newest": "2026-12-12",
+      "note": "This run fired on Saturday afternoon, so the window was widened to everything since Thursday 17:00 UTC (the previous run's cutoff) rather than 24h. All 5 core channels read; concepts lifted from #engineering (two), #team-agent (one) and #ai-chat (one). #team-nexus and #team-reliability were standup, demo and rota chatter. All nine secondary channels read: six empty, nothing in the other three strong enough to lift."
+    },
+    "gmail": {
+      "status": "fresh",
+      "newest": null,
+      "note": "Searched from:alphasignal.ai newer_than:3d on the personal account: zero matching threads. No permission error, so no issue has landed since 9 Dec; the weekend deep dive had not arrived by 15:10 UTC."
+    },
+    "anthropic_news": {
+      "status": "fresh",
+      "newest": "2026-12-10",
+      "note": "Risk-report update (10 Dec) fetched: governance and policy with little engineering detail, cut."
+    },
+    "anthropic_engineering": {
+      "status": "fresh",
+      "newest": "2026-11-25",
+      "note": "Nothing in the last 7 days."
+    },
+    "openai": {
+      "status": "fresh",
+      "newest": "2026-12-11",
+      "note": "GPT-6.3 Astra launch (11 Dec) used, also surfaced in #ai-chat. Cryo-EM benchmark post (10 Dec) fetched and cut as narrow science; coordinated vulnerability response post (8 Dec) fetched, ~850 words with no numbers, cut. First index page only."
+    },
+    "meta_engineering": {
+      "status": "fresh",
+      "newest": "2026-12-10",
+      "note": "OHTTP deployment post (10 Dec) used. Velox-to-Linux-Foundation (7 Dec) is org news, cut; AI-glasses battery post cut on the previous run."
+    },
+    "google_research": {
+      "status": "fresh",
+      "newest": "2026-12-11",
+      "note": "Ten-years-of-eye-screening retrospective (11 Dec) is a programme history rather than an engineering read, cut."
+    },
+    "google_developers": {
+      "status": "fresh",
+      "newest": "2026-12-10",
+      "note": "AX for agent workloads on Kubernetes (10 Dec) is a product launch, cut. Only the top three posts carry dates."
+    },
+    "google_cloud": {
+      "status": "fresh",
+      "newest": "2026-12-12",
+      "note": "Multi-agent coding guardrails research write-up (12 Dec) used. Machine-speed account takeover post (12 Dec) fetched: a 3,000-word control checklist with product links, cut. Feed is huge; first 100k characters read."
+    },
+    "airbnb_engineering": {
+      "status": "fresh",
+      "newest": "2026-12-08",
+      "note": "Nothing new since the multilingual refusal post used on 9 Dec."
+    },
+    "monzo": {
+      "status": "fresh",
+      "newest": "2026-12-07",
+      "note": "Nothing new since the AI security-testing post."
+    },
+    "elevenlabs": {
+      "status": "fresh",
+      "newest": "2026-12-09",
+      "note": "ElevenAI launch post only, cut as a product announcement."
+    },
+    "granola": {
+      "status": "fresh",
+      "newest": "2026-12-01",
+      "note": "Year-in-review post only, cut."
+    },
+    "meta_ai": {
+      "status": "stale",
+      "newest": "2026-07-27",
+      "note": "Rechecked: still nothing since July. Excluded."
+    },
+    "ramp": {
+      "status": "unchecked",
+      "newest": null,
+      "note": "JS-rendered; not checked."
+    },
+    "gap_search": {
+      "status": "fresh",
+      "newest": "2024-03-21",
+      "note": "TLA+ (only gap): Cockroach Labs story where the spec missed the bug, not shown before. Partial indexes (learning, last read was the manual): Heap's ten-million-indexes post."
+    },
+    "fetch_notes": {
+      "status": "ok",
+      "newest": "2026-12-12",
+      "note": "Every main link fetched and checked. The antirez post shows only a relative date; its year is taken from the 24 Sep 2015 post it replies to. An ngrok 'how it works' walkthrough and a Sonar AGENTS.md essay were fetched and rejected as SEO and vendor pitch respectively; an Atlassian forum thread on rotating refresh tokens was rejected as too thin. Reddit remains unfetchable, so discussion links are Hacker News."
+    }
+  },
+  "source_ledger_text": "Learn box: same five topics. Slack: widened to ~46h because the run fired late; 4 concepts from core channels, secondaries empty or weak. AlphaSignal: no issue in 3 days, no permission error. Blogs: Meta, OpenAI and Google Cloud gave items; Google Research, Developers, Anthropic, Airbnb, Monzo, ElevenLabs, Granola checked, nothing worth a slot. Foundations: new TLA+ story plus a partial-indexes read. Stale: Meta AI. Not checked: Ramp."
+}

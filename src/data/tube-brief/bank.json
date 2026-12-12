@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-12",
   "concepts": {
     "aauth": {
       "name": "AAuth",
@@ -112,12 +112,13 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-09-28",
-      "last_seen": "2026-11-17",
+      "last_seen": "2026-12-12",
       "channels": [
         "#team-ai",
-        "#team-agent"
+        "#team-agent",
+        "#engineering"
       ],
       "origins": [
         "slack"
@@ -570,16 +571,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 19,
+      "times_seen": 20,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-12",
       "channels": [
         "#team-nexus"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.uber.com/en-GB/blog/raising-the-bar-on-ml-model-deployment-safety/",
+      "last_article": "https://www.interactivebrokers.com/campus/quant-news/a-practical-breakdown-of-vector-based-vs-event-based-backtesting/",
       "learn_request": true
     },
     "backup-failure-domain": {
@@ -1072,14 +1073,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 31,
+      "times_seen": 32,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-12",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://dev.to/mitulshah1/from-it-just-works-to-building-a-reverse-tunnel-final-59fk",
+      "last_article": "https://ngrok.com/blog/dont-use-us-east-1",
       "learn_request": true
     },
     "consent-phishing": {
@@ -1150,15 +1151,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-16",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-12",
       "channels": [
         "#ai-chat"
       ],
       "origins": [
         "alphasignal",
-        "slack"
+        "slack",
+        "blogs"
       ],
       "last_article": "https://letsdatascience.com/news/freehand-agent-harness-outscores-codex-claude-code-and-gemin-ca1b204b"
     },
@@ -1246,9 +1248,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-10-26",
-      "last_seen": "2026-11-13",
+      "last_seen": "2026-12-12",
       "channels": [],
       "origins": [
         "learn",
@@ -1532,9 +1534,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-14",
-      "last_seen": "2026-11-14",
+      "last_seen": "2026-12-12",
       "channels": [],
       "origins": [
         "foundations"
@@ -2604,15 +2606,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-11-11",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-12",
       "channels": [
         "#team-reliability"
       ],
       "origins": [
         "learn",
-        "slack"
+        "slack",
+        "foundations"
       ],
       "last_article": "https://www.morling.dev/blog/building-durable-execution-engine-with-sqlite/"
     },
@@ -3108,12 +3111,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-12",
-      "last_seen": "2026-11-12",
-      "channels": [],
+      "last_seen": "2026-12-12",
+      "channels": [
+        "#ai-chat"
+      ],
       "origins": [
-        "alphasignal"
+        "alphasignal",
+        "slack"
       ],
       "last_article": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/"
     },
@@ -3528,14 +3534,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-31",
-      "last_seen": "2026-10-31",
+      "last_seen": "2026-12-12",
       "channels": [],
       "origins": [
         "blogs"
       ],
-      "last_article": "https://engineering.fb.com/2026/10/29/security/catching-bugs-before-they-land-jittestings-human-on-the-loop-approach-at-full-scale/"
+      "last_article": "https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding/"
     },
     "nat-traversal": {
       "name": "NAT traversal",
@@ -3702,9 +3708,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 24,
+      "times_seen": 25,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-12",
       "channels": [
         "#ai-chat"
       ],
@@ -3712,7 +3718,7 @@
         "learn",
         "slack"
       ],
-      "last_article": "https://portswigger.net/research/hidden-oauth-attack-vectors",
+      "last_article": "https://workos.com/blog/oauth-mix-up-attacks-rfc-9207",
       "learn_request": true
     },
     "oauth-2-1": {
@@ -3762,16 +3768,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 24,
+      "times_seen": 25,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-12",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.pingidentity.com/en/resources/blog/post/refresh-token-rotation-spa.html",
+      "last_article": "https://nango.dev/blog/lessons-from-operating-api-auth-for-900-apis",
       "learn_request": true
     },
     "oauth-response-modes": {
@@ -4084,16 +4090,17 @@
       "familiarity": 4,
       "status": "learning",
       "rated_at": "2026-09-28",
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-09-25",
+      "last_seen": "2026-12-12",
       "channels": [
         "#engineering"
       ],
       "origins": [
-        "slack"
+        "slack",
+        "foundations"
       ],
-      "last_article": "https://www.postgresql.org/docs/current/indexes-partial.html"
+      "last_article": "https://heap.io/blog/running-10-million-postgresql-indexes-in-production"
     },
     "penetration-testing": {
       "name": "Penetration testing",
@@ -4693,16 +4700,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 34,
+      "times_seen": 35,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-12",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://calendly.com/blog/how-calendly-standardized-authorization-with-spicedb",
+      "last_article": "https://engineering.monday.com/?p=12269",
       "learn_request": true
     },
     "react-compiler": {
@@ -4929,9 +4936,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 6,
+      "times_seen": 7,
       "first_seen": "2026-11-10",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-12",
       "channels": [],
       "origins": [
         "learn"
@@ -6228,9 +6235,9 @@
       "familiarity": 2,
       "status": "gap",
       "rated_at": "2026-09-28",
-      "times_seen": 35,
+      "times_seen": 36,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-12",
       "channels": [
         "#engineering",
         "#team-reliability"
@@ -6239,7 +6246,7 @@
         "slack",
         "foundations"
       ],
-      "last_article": "https://blogs.oracle.com/cloud-infrastructure/post/sleeping-soundly-with-the-help-of-tla"
+      "last_article": "https://www.cockroachlabs.com/blog/demonic-nondeterminism/"
     },
     "token-exchange": {
       "name": "Token exchange (RFC 8693)",
@@ -6248,9 +6255,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-14",
-      "last_seen": "2026-11-19",
+      "last_seen": "2026-12-12",
       "channels": [],
       "origins": [
         "learn"
@@ -8079,12 +8086,13 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-09",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-12",
       "channels": [
         "#tech-scopes",
-        "#team-reliability"
+        "#team-reliability",
+        "#engineering"
       ],
       "origins": [
         "slack"
@@ -8502,11 +8510,12 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-10",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-12",
       "channels": [
-        "#ai-chat"
+        "#ai-chat",
+        "#engineering"
       ],
       "origins": [
         "slack"
@@ -8837,6 +8846,525 @@
         "foundations"
       ],
       "last_article": "https://blogs.oracle.com/cloud-infrastructure/post/sleeping-soundly-with-the-help-of-tla"
+    },
+    "push-based-authorization": {
+      "name": "Push-based authorization",
+      "what": "Replicating the data an authorization decision needs into the deciding service ahead of time, so a permission check reads local memory instead of querying other systems per request.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": null
+    },
+    "change-data-capture": {
+      "name": "Change data capture",
+      "what": "Streaming a database's write-ahead log or row changes to other systems so they stay in sync without polling or dual writes.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": null
+    },
+    "tenant-sticky-routing": {
+      "name": "Tenant-sticky routing",
+      "what": "Routing all of one tenant's requests to the same serving pod so its in-memory state is loaded once rather than evicted and reloaded across a round-robin fleet.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": null
+    },
+    "points-of-presence": {
+      "name": "Points of presence",
+      "what": "Regional edge locations that terminate client connections and serve traffic locally, each able to operate independently of the control plane.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": null
+    },
+    "dns-based-failover": {
+      "name": "DNS-based failover",
+      "what": "Removing an unhealthy region or endpoint from DNS answers so new connections land elsewhere, bounded by TTL and client caching.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": null
+    },
+    "token-expiry-buffers": {
+      "name": "Token expiry buffers",
+      "what": "Refreshing an access token some margin before it expires, with the margin tuned per provider because some reject early refreshes and some omit expires_in.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": null
+    },
+    "per-connection-refresh-lock": {
+      "name": "Per-connection refresh lock",
+      "what": "Serialising token refreshes for one connection behind a lock so concurrent workers don't race and burn a rotating refresh token.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": null
+    },
+    "mix-up-attack": {
+      "name": "OAuth mix-up attack",
+      "what": "An attack where a client talking to several authorization servers is tricked into sending a legitimate authorization code or token to an attacker-controlled server.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": null
+    },
+    "issuer-identification": {
+      "name": "Issuer identification (RFC 9207)",
+      "what": "The iss parameter in an OAuth authorization response that tells the client which server replied, so it can reject responses from the wrong one.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": null
+    },
+    "event-driven-backtesting": {
+      "name": "Event-driven backtesting",
+      "what": "Replaying history as a stream of market, signal, order and fill events through a loop, so execution, latency and partial fills are modelled rather than assumed.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": null
+    },
+    "look-ahead-bias": {
+      "name": "Look-ahead bias",
+      "what": "A backtest accidentally using information that wasn't available at decision time, often via an off-by-one shift, which inflates results.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": null
+    },
+    "slippage-modelling": {
+      "name": "Slippage modelling",
+      "what": "Estimating the gap between the price a backtest assumes and the price a real order would get, often as a function of order size relative to volume.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": null
+    },
+    "agent-instruction-files": {
+      "name": "Agent instruction files (AGENTS.md, CLAUDE.md)",
+      "what": "Repository files that coding agents load as standing instructions, with harness-specific precedence rules for which file wins and whether nested ones are read.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://news.ycombinator.com/item?id=49760187"
+    },
+    "memcached-vs-redis": {
+      "name": "Memcached vs Redis",
+      "what": "The classic cache trade-off: memcached's multithreaded, slab-allocated string store against Redis/Valkey's single-threaded event loop with data structures, scripting and replication.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://antirez.com/news/94"
+    },
+    "slab-allocator": {
+      "name": "Slab allocator",
+      "what": "A memory allocator that carves fixed-size classes from large pages to avoid fragmentation, at the cost of waste or fragmentation when object sizes drift.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": null
+    },
+    "single-threaded-event-loop": {
+      "name": "Single-threaded event loop",
+      "what": "Serving all requests from one thread with non-blocking I/O, trading parallelism within a process for simplicity and no locks.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": null
+    },
+    "data-deletion-fanout": {
+      "name": "Deletion fan-out",
+      "what": "Deleting a record at its source and asynchronously propagating the delete to every downstream copy: caches, search indexes, replicas and object storage.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "channels": [
+        "#team-agent"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://infoq.com/presentations/architecting-deletion-system"
+    },
+    "data-lineage": {
+      "name": "Data lineage",
+      "what": "Tracking where a piece of data flows and is copied, so deletion, redaction and audits can cover every location.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "channels": [
+        "#team-agent"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": null
+    },
+    "deletion-auditing": {
+      "name": "Deletion auditing",
+      "what": "Offline jobs that scan stores and backups for data past its retention window or missed by a delete, and requeue it.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "channels": [
+        "#team-agent"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": null
+    },
+    "persistent-agent-runs": {
+      "name": "Persistent agent runs",
+      "what": "Letting a model work on a single request for hours or days with its own state, instead of a bounded response, and measuring what the extra time buys.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "channels": [
+        "#ai-chat"
+      ],
+      "origins": [
+        "slack",
+        "blogs"
+      ],
+      "last_article": "https://openai.com/index/introducing-gpt-6-3-astra/"
+    },
+    "native-audio-tokenization": {
+      "name": "Native audio tokenisation",
+      "what": "Feeding audio to a model directly as tokens rather than transcribing it to text first, preserving tone and timing.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "channels": [
+        "#ai-chat"
+      ],
+      "origins": [
+        "slack",
+        "blogs"
+      ],
+      "last_article": null
+    },
+    "cost-per-task-benchmarks": {
+      "name": "Cost-per-task benchmarks",
+      "what": "Reporting benchmark scores alongside the dollars spent per task, so capability and efficiency are compared together.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "channels": [
+        "#ai-chat"
+      ],
+      "origins": [
+        "slack",
+        "blogs"
+      ],
+      "last_article": null
+    },
+    "oblivious-http": {
+      "name": "Oblivious HTTP",
+      "what": "RFC 9458: encrypting an HTTP request to the destination and sending it via a relay, so the relay sees who but not what and the server sees what but not who.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://engineering.fb.com/2026/12/10/security/oblivious-http-ohttp-raising-the-bar-for-privacy-at-meta/"
+    },
+    "split-trust-relays": {
+      "name": "Split-trust relays",
+      "what": "A privacy design that divides knowledge between two non-colluding parties so neither can link identity to content on its own.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": null
+    },
+    "hpke": {
+      "name": "HPKE",
+      "what": "Hybrid Public Key Encryption (RFC 9180): a standard way to encrypt a message to a public key, used by OHTTP, ECH and MLS.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": null
+    },
+    "anonymous-credentials": {
+      "name": "Anonymous credentials",
+      "what": "Tokens issued to an authenticated user that can later be presented without revealing who the user is, often with a limited number of uses.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": null
+    },
+    "reviewer-model-diversity": {
+      "name": "Reviewer model diversity",
+      "what": "Using a different model family, or a deliberately disagreeable persona, for a second review so it doesn't rubber-stamp the first.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": null
+    },
+    "held-out-test-oracle": {
+      "name": "Held-out test oracle",
+      "what": "A hidden set of checks the coding agent never sees, used to grade its work independently of the tests it wrote for itself.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": null
+    },
+    "ambiguous-rpc-results": {
+      "name": "Ambiguous RPC results",
+      "what": "A call that timed out or errored after it may already have taken effect, so the caller can't safely retry or report failure without more information.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": null
+    },
+    "concurrent-index-builds": {
+      "name": "Concurrent index builds",
+      "what": "CREATE INDEX CONCURRENTLY builds without blocking writes but is slower, one per table at a time, and waits on long transactions.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": null
+    },
+    "index-per-definition": {
+      "name": "Index per definition",
+      "what": "Creating a dedicated partial index for each user-defined query shape so queries read a small index instead of scanning raw data.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": null
     }
   }
 }
