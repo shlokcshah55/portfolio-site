@@ -300,17 +300,17 @@
     "notion_learn_box": {
       "status": "fresh",
       "newest": "2026-11-09",
-      "note": "Read-only fetch of the Home page. Same five topics: RBAC, connector relays, OAuth refresh tokens, OAuth 2.0, backtest. Page last edited 9 Nov."
+      "note": "Read-only fetch of the Home page. Same five topics: RBAC, connector relays, OAuth refresh tokens, OAuth 2.0, backtest. Page last edited 9 Nov. Re-read at 17:05 UTC, unchanged."
     },
     "slack": {
       "status": "fresh",
       "newest": "2026-12-12",
-      "note": "This run fired on Saturday afternoon, so the window was widened to everything since Thursday 17:00 UTC (the previous run's cutoff) rather than 24h. All 5 core channels read; concepts lifted from #engineering (two), #team-agent (one) and #ai-chat (one). #team-nexus and #team-reliability were standup, demo and rota chatter. All nine secondary channels read: six empty, nothing in the other three strong enough to lift."
+      "note": "This run fired on Saturday afternoon, so the window was widened to everything since Thursday 17:00 UTC (the previous run's cutoff) rather than 24h. All 5 core channels read; concepts lifted from #engineering (two), #team-agent (one) and #ai-chat (one). #team-nexus and #team-reliability were standup, demo and rota chatter. All nine secondary channels read: six empty, nothing in the other three strong enough to lift. Re-checked at 17:05 UTC on a same-day re-run: all 5 core channels empty since 15:00 UTC, nothing to add."
     },
     "gmail": {
       "status": "fresh",
       "newest": null,
-      "note": "Searched from:alphasignal.ai newer_than:3d on the personal account: zero matching threads. No permission error, so no issue has landed since 9 Dec; the weekend deep dive had not arrived by 15:10 UTC."
+      "note": "Searched from:alphasignal.ai newer_than:3d on the personal account: zero matching threads. No permission error, so no issue has landed since 9 Dec; the weekend deep dive had not arrived by 15:10 UTC. Re-checked at 17:05 UTC: still no AlphaSignal issue in the last 3 days, no permission error."
     },
     "anthropic_news": {
       "status": "fresh",
@@ -388,5 +388,5 @@
       "note": "Every main link fetched and checked. The antirez post shows only a relative date; its year is taken from the 24 Sep 2015 post it replies to. An ngrok 'how it works' walkthrough and a Sonar AGENTS.md essay were fetched and rejected as SEO and vendor pitch respectively; an Atlassian forum thread on rotating refresh tokens was rejected as too thin. Reddit remains unfetchable, so discussion links are Hacker News."
     }
   },
-  "source_ledger_text": "Learn box: same five topics. Slack: widened to ~46h because the run fired late; 4 concepts from core channels, secondaries empty or weak. AlphaSignal: no issue in 3 days, no permission error. Blogs: Meta, OpenAI and Google Cloud gave items; Google Research, Developers, Anthropic, Airbnb, Monzo, ElevenLabs, Granola checked, nothing worth a slot. Foundations: new TLA+ story plus a partial-indexes read. Stale: Meta AI. Not checked: Ramp."
+  "source_ledger_text": "Learn box: same five topics. Slack: widened to ~46h because the run fired late; 4 concepts from core channels, secondaries empty or weak. AlphaSignal: no issue in 3 days, no permission error. Blogs: Meta, OpenAI and Google Cloud gave items; Google Research, Developers, Anthropic, Airbnb, Monzo, ElevenLabs, Granola checked, nothing worth a slot. Foundations: new TLA+ story plus a partial-indexes read. Stale: Meta AI. Not checked: Ramp. Re-run at 17:05 UTC: Learn box, core Slack and AlphaSignal re-checked, nothing new; items unchanged, bank not re-counted."
 }
