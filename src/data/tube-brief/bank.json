@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-12",
+  "updated_at": "2026-12-14",
   "concepts": {
     "aauth": {
       "name": "AAuth",
@@ -571,16 +571,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 20,
+      "times_seen": 21,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-12",
+      "last_seen": "2026-12-14",
       "channels": [
         "#team-nexus"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.interactivebrokers.com/campus/quant-news/a-practical-breakdown-of-vector-based-vs-event-based-backtesting/",
+      "last_article": "https://kieranduff.substack.com/p/its-overfit",
       "learn_request": true
     },
     "backup-failure-domain": {
@@ -1073,14 +1073,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 32,
+      "times_seen": 33,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-12-12",
+      "last_seen": "2026-12-14",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://ngrok.com/blog/dont-use-us-east-1",
+      "last_article": "https://depot.dev/blog/github-actions-runner-architecture-part-1-the-listener",
       "learn_request": true
     },
     "consent-phishing": {
@@ -2156,9 +2156,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 18,
+      "times_seen": 19,
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-14",
       "channels": [
         "#random-eng"
       ],
@@ -2167,7 +2167,7 @@
         "foundations",
         "alphasignal"
       ],
-      "last_article": "https://brooker.co.za/blog/2022/06/02/formal/"
+      "last_article": "https://cacm.acm.org/opinion/who-builds-a-house-without-drawing-blueprints"
     },
     "frontend-permission-gating": {
       "name": "Frontend permission gating",
@@ -2749,14 +2749,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 5,
+      "times_seen": 6,
       "first_seen": "2026-10-31",
-      "last_seen": "2026-11-22",
+      "last_seen": "2026-12-14",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://unit42.paloaltonetworks.com/third-party-supply-chain-token-management/"
+      "last_article": "https://circleci.com/blog/jan-4-2023-incident-report"
     },
     "internal-agent-platform": {
       "name": "Internal agent platforms",
@@ -2828,14 +2828,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-12",
-      "last_seen": "2026-11-12",
+      "last_seen": "2026-12-14",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://tldrsec.com/p/appsec-netflix-s-layered-approach-to-reducing-risk-of-credential-compromise"
+      "last_article": "https://hubspot.engineering/blog/building-observable-access-control-at-scale-a-rule-engine-approach-to-jita/"
     },
     "jwt-revocation": {
       "name": "JWT revocation",
@@ -3708,9 +3708,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 25,
+      "times_seen": 26,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-12",
+      "last_seen": "2026-12-14",
       "channels": [
         "#ai-chat"
       ],
@@ -3718,7 +3718,7 @@
         "learn",
         "slack"
       ],
-      "last_article": "https://workos.com/blog/oauth-mix-up-attacks-rfc-9207",
+      "last_article": "https://justinsecurity.medium.com/moving-on-from-oauth-2-629a00133ade",
       "learn_request": true
     },
     "oauth-2-1": {
@@ -3768,16 +3768,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 25,
+      "times_seen": 26,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-12",
+      "last_seen": "2026-12-14",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://nango.dev/blog/lessons-from-operating-api-auth-for-900-apis",
+      "last_article": "https://circleci.com/blog/jan-4-2023-incident-report",
       "learn_request": true
     },
     "oauth-response-modes": {
@@ -3975,14 +3975,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 6,
+      "times_seen": 7,
       "first_seen": "2026-11-11",
-      "last_seen": "2026-11-22",
+      "last_seen": "2026-12-14",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://live.paloaltonetworks.com/t5/engineering-blogs/network-channels-securely-reaching-ai-systems-behind-enterprise/ba-p/1264425"
+      "last_article": "https://depot.dev/blog/github-actions-runner-architecture-part-1-the-listener"
     },
     "outcome-level-delegation": {
       "name": "Outcome-level delegation",
@@ -4053,14 +4053,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 3,
       "first_seen": "2026-11-06",
-      "last_seen": "2026-11-06",
-      "channels": [],
-      "origins": [
-        "learn"
+      "last_seen": "2026-12-14",
+      "channels": [
+        "#engineering"
       ],
-      "last_article": "https://github.blog/engineering/engineering-principles/move-fast/"
+      "origins": [
+        "learn",
+        "slack"
+      ],
+      "last_article": "https://blog.github.com/developer-skills/application-development/scientist/"
     },
     "parallel-tool-calls": {
       "name": "Parallel tool calls",
@@ -4527,17 +4530,18 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-10-31",
+      "last_seen": "2026-12-14",
       "channels": [
         "#ai-chat",
-        "#team-nexus"
+        "#team-nexus",
+        "#team-agent"
       ],
       "origins": [
         "slack"
       ],
-      "last_article": "https://www.anthropic.com/engineering/code-execution-with-mcp"
+      "last_article": "https://anthropic.com/engineering/writing-tools-for-agents"
     },
     "prompt-caching": {
       "name": "Prompt caching",
@@ -4700,16 +4704,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 35,
+      "times_seen": 36,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-12-12",
+      "last_seen": "2026-12-14",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://engineering.monday.com/?p=12269",
+      "last_article": "https://hubspot.engineering/blog/building-observable-access-control-at-scale-a-rule-engine-approach-to-jita/",
       "learn_request": true
     },
     "react-compiler": {
@@ -6235,9 +6239,9 @@
       "familiarity": 2,
       "status": "gap",
       "rated_at": "2026-09-28",
-      "times_seen": 36,
+      "times_seen": 37,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-12-12",
+      "last_seen": "2026-12-14",
       "channels": [
         "#engineering",
         "#team-reliability"
@@ -6246,7 +6250,7 @@
         "slack",
         "foundations"
       ],
-      "last_article": "https://www.cockroachlabs.com/blog/demonic-nondeterminism/"
+      "last_article": "https://cacm.acm.org/opinion/who-builds-a-house-without-drawing-blueprints"
     },
     "token-exchange": {
       "name": "Token exchange (RFC 8693)",
@@ -8595,16 +8599,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-10",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-14",
       "channels": [
         "#engineering"
       ],
       "origins": [
-        "slack"
+        "slack",
+        "learn"
       ],
-      "last_article": "https://nickjanetakis.com/blog/lessons-learned-from-rerolling-60-production-credentials"
+      "last_article": "https://circleci.com/blog/jan-4-2023-incident-report"
     },
     "secret-sprawl": {
       "name": "Secret sprawl",
@@ -9365,6 +9370,321 @@
         "foundations"
       ],
       "last_article": null
+    },
+    "authorization-rule-engine": {
+      "name": "Authorization rule engine",
+      "what": "Expressing an access decision as a set of independent, individually observable rules (each with its own result, reason and timing) rather than one block of nested conditionals.",
+      "aliases": [
+        "rbac"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://hubspot.engineering/blog/building-observable-access-control-at-scale-a-rule-engine-approach-to-jita/"
+    },
+    "long-polling": {
+      "name": "Long polling",
+      "what": "An HTTP request the server deliberately holds open until it has something to say or a timeout passes, so a client behind a firewall can receive work without accepting inbound connections.",
+      "aliases": [
+        "long poll"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://depot.dev/blog/github-actions-runner-architecture-part-1-the-listener"
+    },
+    "job-lease-heartbeat": {
+      "name": "Job lease with heartbeat",
+      "what": "A worker claims a job for a bounded time and must keep renewing the lease; if the heartbeat stops, the server can hand the job to someone else.",
+      "aliases": [
+        "lease renewal",
+        "lockedUntil"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://depot.dev/blog/github-actions-runner-architecture-part-1-the-listener"
+    },
+    "session-cookie-theft": {
+      "name": "Session cookie theft",
+      "what": "Stealing an already-authenticated browser session (for example via malware on a laptop) so the attacker inherits the login, 2FA and all, without ever seeing a password.",
+      "aliases": [
+        "session hijacking"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://circleci.com/blog/jan-4-2023-incident-report"
+    },
+    "front-channel-vs-back-channel": {
+      "name": "Front channel vs back channel",
+      "what": "In OAuth, the front channel is anything passed through the user's browser via redirects (visible and tamperable); the back channel is direct server-to-server exchange.",
+      "aliases": [
+        "front channel",
+        "back channel"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://justinsecurity.medium.com/moving-on-from-oauth-2-629a00133ade"
+    },
+    "transactional-authorization": {
+      "name": "Transactional authorization",
+      "what": "Justin Richer's proposal, later GNAP, where a client opens a back-channel transaction describing in structure what it wants, and receives rotating single-use handles instead of redirect-carried codes.",
+      "aliases": [
+        "GNAP",
+        "XYZ"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://justinsecurity.medium.com/moving-on-from-oauth-2-629a00133ade"
+    },
+    "proof-of-possession-tokens": {
+      "name": "Proof-of-possession tokens",
+      "what": "A token bound to a key the client must prove it holds on each use, so a stolen copy of the token alone is useless; DPoP and mTLS-bound tokens are the OAuth versions.",
+      "aliases": [
+        "PoP tokens",
+        "sender-constrained tokens"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://justinsecurity.medium.com/moving-on-from-oauth-2-629a00133ade"
+    },
+    "walk-forward-analysis": {
+      "name": "Walk-forward analysis",
+      "what": "Backtesting by repeatedly optimising on one window and then testing on the following unseen window, rolling forward through history, to see whether a strategy survives data it was not fitted to.",
+      "aliases": [
+        "walk-forward optimisation",
+        "walk-forward efficiency"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://kieranduff.substack.com/p/its-overfit"
+    },
+    "parameter-sensitivity-testing": {
+      "name": "Parameter sensitivity testing",
+      "what": "Perturbing a strategy's or model's parameters slightly to check that performance degrades smoothly; a cliff at a neighbouring value is a sign of overfitting.",
+      "aliases": [
+        "parameter stability"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://kieranduff.substack.com/p/its-overfit"
+    },
+    "monte-carlo-trade-shuffling": {
+      "name": "Monte Carlo trade shuffling",
+      "what": "Randomly reordering the sequence of historical trades many times to see the distribution of drawdowns a strategy could have produced, rather than the one path it happened to take.",
+      "aliases": [
+        "trade-order Monte Carlo"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://kieranduff.substack.com/p/its-overfit"
+    },
+    "scientist-pattern": {
+      "name": "Scientist pattern",
+      "what": "Refactoring technique from GitHub: run the old (control) and new (candidate) code on the same live request, return the control's result, and record every mismatch and timing difference.",
+      "aliases": [
+        "Scientist",
+        "branch by experiment"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://blog.github.com/developer-skills/application-development/scientist/"
+    },
+    "agent-tool-design": {
+      "name": "Agent tool design",
+      "what": "Designing tools for a model rather than a programmer: consolidated operations, clear namespaces, descriptions written for a new hire, bounded and selectable response formats, and evals built from real tasks.",
+      "aliases": [
+        "tool design for LLMs",
+        "writing tools for agents"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "channels": [
+        "#team-agent"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://anthropic.com/engineering/writing-tools-for-agents"
+    },
+    "tool-consolidation": {
+      "name": "Tool consolidation",
+      "what": "Replacing several fine-grained API-shaped tools with one tool that does the whole job the agent actually wants, so it needs fewer calls and less context to get there.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "channels": [
+        "#team-agent"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://anthropic.com/engineering/writing-tools-for-agents"
+    },
+    "tool-response-formats": {
+      "name": "Tool response formats",
+      "what": "Letting an agent choose how much a tool returns (concise vs detailed) and capping the size, because every token of tool output competes for context.",
+      "aliases": [
+        "response_format"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "channels": [
+        "#team-agent"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://anthropic.com/engineering/writing-tools-for-agents"
+    },
+    "agentic-science-benchmarks": {
+      "name": "Agentic science benchmarks",
+      "what": "Benchmarks that score an AI agent on end-to-end scientific tasks with verifiable outcomes (for example reconstructing a structure to a known resolution) rather than on question answering.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://openai.com/index/reconstructing-molecular-structures-with-ai/"
+    },
+    "agent-written-tooling": {
+      "name": "Agent-written tooling",
+      "what": "An agent writing its own code for a task instead of driving the domain's standard software, which can be faster but locks in early decisions.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://openai.com/index/reconstructing-molecular-structures-with-ai/"
+    },
+    "specification-before-code": {
+      "name": "Specification before code",
+      "what": "Lamport's argument that writing down what a program should do, formally enough for a tool to check, is the software equivalent of drawing blueprints before building.",
+      "aliases": [
+        "blueprints argument"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": "https://cacm.acm.org/opinion/who-builds-a-house-without-drawing-blueprints"
     }
   }
 }

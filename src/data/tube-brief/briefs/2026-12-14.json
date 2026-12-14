@@ -1,0 +1,314 @@
+{
+  "date": "2026-12-14",
+  "through_line": "Measure twice, cut over once. The cache swap announced at work this week ran the replacement on live traffic for weeks before flipping the answers; GitHub's Scientist post is the tool that pattern became; and HubSpot's access-control rewrite ran old and new side by side until the discrepancy count hit zero. Quiet weekend otherwise, so the brief is mostly the Learn arc, which has moved on to opinion pieces and war stories.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "work",
+      "title": "Came up at work",
+      "sub": "Ideas used this week without explanation, with the best read on each."
+    },
+    {
+      "key": "reading",
+      "title": "Worth reading",
+      "sub": "The strongest engineering write-ups from the past week."
+    },
+    {
+      "key": "foundations",
+      "title": "Foundations",
+      "sub": "Filling a gap the bank says you have."
+    }
+  ],
+  "items": [
+    {
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "HubSpot swapped nested ifs for 40 rules it can watch",
+      "url": "https://hubspot.engineering/blog/building-observable-access-control-at-scale-a-rule-engine-approach-to-jita/",
+      "summary": "A real-world system, and the first read in this arc about the decision engine rather than the data model. HubSpot grants about 5,500 just-in-time access requests a business day for roughly 10,000 staff, and the logic had grown into several hundred lines of nested conditionals nobody could explain. The rewrite is 40-odd independent rules in a DAG, each logging pass/fail, a reason and its own timing; that timing exposed one rule taking around 8 seconds while the rest took under 100 ms. Old and new ran side by side for a month, discrepancies falling from 45 in week one to zero before cutover, and an annual review of each rule against real usage tightened three and deleted two. Long, but the governance half is the part most RBAC write-ups skip.",
+      "also": [],
+      "provenance": "Learn box · HubSpot engineering (Jun 2026)",
+      "read_time": "~17 min",
+      "published": "2026-06-30",
+      "undated": false,
+      "concepts": [
+        "rbac",
+        "just-in-time-access",
+        "authorization-rule-engine",
+        "parallel-run"
+      ],
+      "id": "81b4ee"
+    },
+    {
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "How a CI runner behind your firewall gets its jobs",
+      "url": "https://depot.dev/blog/github-actions-runner-architecture-part-1-the-listener",
+      "summary": "How it actually works, using a connector you rely on without thinking about it: the GitHub Actions runner. The post walks the listener's loop from the wire: a just-in-time config hands it a broker URL and an RSA key, it signs a JWT and swaps it for a bearer token, opens a session, then sits in an outbound long-poll GET that the broker holds open for up to 50 seconds and answers with an empty 202 when there is nothing to do. A job arrives as a message, the runner calls acquirejob to claim it, and a renew call every minute keeps a lock that the server extends about ten minutes ahead. Every piece is the same shape as the relays you have been reading about, with the names written down.",
+      "also": [],
+      "provenance": "Learn box · Depot blog (Aug 2025)",
+      "read_time": "~9 min",
+      "published": "2025-08-15",
+      "undated": false,
+      "concepts": [
+        "connector-relays",
+        "outbound-only-connectivity",
+        "long-polling",
+        "job-lease-heartbeat"
+      ],
+      "id": "1996ca"
+    },
+    {
+      "section": "learn",
+      "concept_label": "OAuth refresh tokens",
+      "title": "One stolen session cookie, then every OAuth token had to go",
+      "url": "https://circleci.com/blog/jan-4-2023-incident-report",
+      "summary": "A real-world story about what long-lived tokens cost you on the worst day. Malware on one engineer's laptop lifted a 2FA-backed SSO session cookie in December 2022; because that person could mint production tokens, the attacker reached customer environment variables, third-party tokens and keys, and exfiltrated them on 22 December. The clean-up is the lesson for this arc: rotating every GitHub OAuth token took from 31 December to 7 January, project and personal API tokens were revoked wholesale, and Bitbucket and AWS credentials followed. The fixes list what they wish they had already had: periodic automatic OAuth token rotation, GitHub Apps instead of OAuth apps, step-up auth and far shorter-lived production access. Read it as the argument for the five-minute tokens and rotation you read about earlier.",
+      "also": [],
+      "provenance": "Learn box · CircleCI incident report (Jan 2023)",
+      "read_time": "~12 min",
+      "published": "2023-01-12",
+      "undated": false,
+      "concepts": [
+        "oauth-refresh-tokens",
+        "session-cookie-theft",
+        "credential-rotation",
+        "integration-token-theft"
+      ],
+      "id": "1940a5"
+    },
+    {
+      "section": "learn",
+      "concept_label": "OAuth 2.0",
+      "title": "The OAuth 2 author who wants to throw out the front channel",
+      "url": "https://justinsecurity.medium.com/moving-on-from-oauth-2-629a00133ade",
+      "summary": "The opinionated read in the arc, from the author of OAuth 2 in Action. His diagnosis: the spec never pinned down its own data models, and everything sent through the browser redirect (the front channel) can be read and tampered with, which is why the fixes you have met (request objects, JARM, PKCE, mix-up defences) keep piling complexity onto developers. His proposal is to send only opaque handles through the browser and do all real exchange server-to-server, with the client opening a transaction that says in structure what it wants rather than a scope string, and single-use rotating handles bound to a key so a stolen one is useless. This essay became the GNAP working group, so it doubles as a map of where OAuth's successors went.",
+      "also": [],
+      "provenance": "Learn box · Justin Richer (Oct 2018)",
+      "read_time": "~12 min",
+      "published": "2018-10-23",
+      "undated": false,
+      "concepts": [
+        "oauth-2",
+        "front-channel-vs-back-channel",
+        "transactional-authorization",
+        "proof-of-possession-tokens"
+      ],
+      "id": "0a91da"
+    },
+    {
+      "section": "learn",
+      "concept_label": "Backtest",
+      "title": "Three checks that catch an overfit strategy before live money does",
+      "url": "https://kieranduff.substack.com/p/its-overfit",
+      "summary": "Hands-on and opinionated. The claim is that most systematic strategies are overfit and traders only find out live, so run three checks in order: walk-forward analysis with 18-month in-sample and 6-month out-of-sample windows, keeping only strategies whose walk-forward efficiency stays above 50%; parameter sensitivity, where a 20-period lookback that collapses at 21 is a tell; and Monte Carlo reshuffling of trade order, where a 95th-percentile drawdown near three times the original (4% becoming 12%) means fragility. He also gives the shape of a believable result (Sharpe between 1 and 2, 200-plus trades, round-number parameters) and a rule for going live small and checking the first 100 trades against the backtest path. The forum thread is the counterweight: shifting a walk-forward start date by a week halved one strategy's profit, and the argument about why is worth the ten minutes.",
+      "also": [
+        {
+          "title": "Why you should not trust walk-forward results (forum thread, 2019)",
+          "url": "https://forum.ninjatrader.com/forum/ninjatrader-8/strategy-development/1070183-why-you-should-not-trust-walk-forward-results"
+        }
+      ],
+      "provenance": "Learn box · Kieran Duff on Substack (Jun 2026)",
+      "read_time": "~10 min",
+      "published": "2026-06-25",
+      "undated": false,
+      "concepts": [
+        "backtesting",
+        "walk-forward-analysis",
+        "parameter-sensitivity-testing",
+        "monte-carlo-trade-shuffling"
+      ],
+      "id": "eaf502"
+    },
+    {
+      "section": "work",
+      "concept_label": "Parallel runs",
+      "title": "Scientist: run the old and new code on every request, trust only the old",
+      "url": "https://blog.github.com/developer-skills/application-development/scientist/",
+      "summary": "The cache swap announced this week was done by running the replacement alongside the incumbent on production traffic for weeks before flipping which answers were returned. This is the 2016 post from GitHub that named the pattern as a library: wrap the code you are replacing in an experiment, the control still supplies the return value, the candidate runs too in random order, and every mismatch is recorded with both results and both durations. Exceptions count as results, sampling is one line, and it is for read paths only because a candidate with side effects is dangerous. The worked example is a permissions rewrite, so it pairs with the HubSpot read above where the same idea drove discrepancies from 45 to zero.",
+      "also": [],
+      "provenance": "#engineering · Thursday · GitHub blog (Feb 2016)",
+      "read_time": "~8 min",
+      "published": "2016-02-03",
+      "undated": false,
+      "concepts": [
+        "scientist-pattern",
+        "parallel-run"
+      ],
+      "id": "5774b7"
+    },
+    {
+      "section": "work",
+      "concept_label": "Tool design for agents",
+      "title": "What makes a tool easy for a model to use well",
+      "url": "https://anthropic.com/engineering/writing-tools-for-agents",
+      "summary": "A thread this weekend floated adding an intent field to a multi-purpose tool so the agent says why it is calling it. This is the deep dive on the broader question of designing tools for a model rather than a programmer: build evals from real multi-step tasks before anything else, fold list_users plus list_events plus create_event into one schedule_event, namespace by service so the right tool is obvious, offer a response_format of concise or detailed (72 vs 206 tokens in their Slack example), cap responses, and write descriptions as you would brief a new hire. The companion post from the Claude Code team is the war-story version: a questions parameter bolted onto an existing tool confused the model, a markdown convention was followed unreliably, and a dedicated tool worked.",
+      "also": [
+        {
+          "title": "Seeing like an agent: how the Claude Code team designs tools (Apr 2026)",
+          "url": "https://claude.dev/blog/seeing-like-an-agent/"
+        }
+      ],
+      "provenance": "#team-agent · Saturday · Anthropic engineering (Sep 2025)",
+      "read_time": "~11 min",
+      "published": "2025-09-11",
+      "undated": false,
+      "concepts": [
+        "agent-tool-design",
+        "tool-consolidation",
+        "tool-response-formats",
+        "progressive-disclosure"
+      ],
+      "id": "c41605"
+    },
+    {
+      "section": "reading",
+      "concept_label": "Agents writing their own tooling",
+      "title": "An agent skipped the standard cryo-EM tools and wrote its own GPU code",
+      "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai/",
+      "summary": "Worth reading for the engineering finding rather than the biology. On a new 100-task benchmark for reconstructing molecular structures from cryo-electron microscopy data, the agent did not drive the field's standard software; it wrote its own GPU motion-correction, classification and refinement code and matched published resolutions within 0.1 Å on the easy targets, taking about half the time. The honest caveats are the useful part: results are expert-level only on simpler complexes, and decisions made early in a long run sometimes hurt the later stages, which is the same lock-in problem the agent-harness pieces you read last week were circling. Short.",
+      "also": [],
+      "provenance": "OpenAI (Dec 2026)",
+      "read_time": "~4 min",
+      "published": "2026-12-10",
+      "undated": false,
+      "concepts": [
+        "agentic-science-benchmarks",
+        "agent-written-tooling"
+      ],
+      "id": "fbc0e0"
+    },
+    {
+      "section": "foundations",
+      "concept_label": "TLA+ · your gap",
+      "title": "Lamport on why you should write the spec before the code",
+      "url": "https://cacm.acm.org/opinion/who-builds-a-house-without-drawing-blueprints",
+      "summary": "After a month of war stories, the argument from the man who built the tool. Lamport's case is that a specification is to a program what a blueprint is to a house, that writing one forces you to think clearly about what the thing should do, and that the point of making it formal is only that a tool can then check it. Two examples carry it: a full day getting a modified connected-components algorithm right in TLA+ that was still easier than debugging the Java, and a six-rule spec for a pretty-printer that was easier to debug and extend than the 850 lines of code it described. He is clear that a spec does not remove coding errors and you still test. Long and plainly written; the day shown is the issue month.",
+      "also": [],
+      "provenance": "Foundations · Communications of the ACM (Apr 2015)",
+      "read_time": "~20 min",
+      "published": "2015-04-01",
+      "undated": false,
+      "concepts": [
+        "tla-plus",
+        "formal-verification",
+        "specification-before-code"
+      ],
+      "id": "131886"
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [],
+    "most_met_unrated": "formal-verification",
+    "learning_requests": [
+      "rbac",
+      "connector-relays",
+      "oauth-refresh-tokens",
+      "oauth-2",
+      "backtesting"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "fresh",
+      "newest": "2026-11-09",
+      "note": "Read-only fetch of the Home page at 10:35 UTC. Same five bullets: RBAC, connector relays, OAuth refresh tokens, OAuth 2.0, backtest. Page last edited 9 Nov."
+    },
+    "slack": {
+      "status": "fresh",
+      "newest": "2026-12-14",
+      "note": "Monday, so the window was 72h (since Friday 10:33 UTC). All 5 core channels read. Two concepts lifted: the memcached-to-valkey parallel run in #engineering (Thursday) and the tool-intent idea in #team-agent (Saturday). #ai-chat had only the GPT-6.3 link already used on 12 Dec; #team-nexus and #team-reliability were rota, standup and sickness notes. The AGENTS.md loading note in #engineering repeats a concept shown on 12 Dec and was not re-used. All nine secondary channels read: seven empty, one flaky-test report and one 'happy monday', nothing to lift."
+    },
+    "gmail": {
+      "status": "stale",
+      "newest": "2026-12-04",
+      "note": "Searched from:news@alphasignal.ai newer_than:3d then 10d on the personal account, no permission error. Only hit in ten days is a 4 Dec promotional email, no newsletter issue since. More than 3x the daily cadence, so marked stale and excluded this run."
+    },
+    "anthropic_news": {
+      "status": "fresh",
+      "newest": "2026-12-10",
+      "note": "Risk-report update (10 Dec) is policy, cut on 12 Dec. A 14 Dec entry appeared on the index with no title or link yet; not fetched."
+    },
+    "anthropic_engineering": {
+      "status": "fresh",
+      "newest": "2026-11-25",
+      "note": "Nothing in the last 7 days. The Sep 2025 tools post was used as a Slack-prompted read, not as news."
+    },
+    "openai": {
+      "status": "fresh",
+      "newest": "2026-12-11",
+      "note": "Cryo-EM agent benchmark (10 Dec) used this time for its agent-tooling finding; the 12 Dec run had cut it as narrow science. Vulnerability-response post (8 Dec) re-fetched: still ~250 words with no numbers, cut. Astra launch already used 12 Dec. First index page only."
+    },
+    "meta_engineering": {
+      "status": "fresh",
+      "newest": "2026-12-10",
+      "note": "Nothing new since the OHTTP post used on 12 Dec. Velox-to-Linux-Foundation is org news; the glasses battery post is a podcast."
+    },
+    "google_research": {
+      "status": "fresh",
+      "newest": "2026-12-11",
+      "note": "Eye-screening retrospective (11 Dec) and flood-forecasting pilot (8 Dec) fetched; both applied-science programme write-ups, cut as on previous runs."
+    },
+    "google_developers": {
+      "status": "fresh",
+      "newest": "2026-12-10",
+      "note": "AX on Kubernetes, ADK for Kotlin 2.0 and TensorFlow 2.22 (9-10 Dec) are product posts, cut. Only the top three posts carry dates."
+    },
+    "google_cloud": {
+      "status": "fresh",
+      "newest": "2026-12-12",
+      "note": "Machine-speed account-takeover post (12 Dec) fetched again: analysis up front, then a tiered control checklist with product links, cut as on 12 Dec. Feed is huge; first 100k characters read."
+    },
+    "airbnb_engineering": {
+      "status": "fresh",
+      "newest": "2026-12-08",
+      "note": "Nothing new since the multilingual refusal post used on 9 Dec."
+    },
+    "monzo": {
+      "status": "fresh",
+      "newest": "2026-12-07",
+      "note": "Nothing new since the AI security-testing post used on 8 Dec."
+    },
+    "elevenlabs": {
+      "status": "fresh",
+      "newest": "2026-12-09",
+      "note": "ElevenAI launch only, product announcement, cut."
+    },
+    "granola": {
+      "status": "fresh",
+      "newest": "2026-12-01",
+      "note": "Year-in-review post only, cut."
+    },
+    "meta_ai": {
+      "status": "stale",
+      "newest": "2026-07-27",
+      "note": "Still nothing since July. Excluded."
+    },
+    "ramp": {
+      "status": "unchecked",
+      "newest": null,
+      "note": "JS-rendered index returns no posts to the fetcher; not checked."
+    },
+    "gap_search": {
+      "status": "fresh",
+      "newest": "2015-04-01",
+      "note": "TLA+ is the only gap (rated 2). 36 previous reads, so this one is Lamport's own CACM essay, not shown before. Partial indexes (learning) had a read on 12 Dec; nothing added today."
+    },
+    "fetch_notes": {
+      "status": "ok",
+      "newest": "2026-12-14",
+      "note": "Every main and also link fetched and checked. HubSpot and GitHub URLs recorded at their redirect targets. The CACM piece shows only its issue (April 2015), so published is set to the first of that month. Depot post word count estimated from the fetch. A Camunda forum thread and a Temporal forum thread on why workers poll were fetched and rejected as too thin; QuantStart's build-your-own-backtester essay was fetched and passed over for the Substack piece with harder numbers."
+    }
+  },
+  "source_ledger_text": "Learn box: same five topics. Slack: 72h Monday window, 2 concepts from core channels, secondaries empty. AlphaSignal: no issue in 10 days, marked stale. Blogs: OpenAI gave one item; Meta, Google Research, Developers, Cloud, Anthropic, Airbnb, Monzo, ElevenLabs, Granola checked, nothing worth a slot. Foundations: Lamport's blueprints essay for TLA+. Stale: AlphaSignal, Meta AI. Not checked: Ramp."
+}
