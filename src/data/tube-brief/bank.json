@@ -3029,15 +3029,18 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 5,
+      "times_seen": 6,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-11-17",
-      "channels": [],
+      "last_seen": "2026-12-14",
+      "channels": [
+        "#team-agent"
+      ],
       "origins": [
         "learn",
-        "alphasignal"
+        "alphasignal",
+        "slack"
       ],
-      "last_article": "https://incident.io/blog/built-our-own-ai-tooling"
+      "last_article": "https://hamel.dev/blog/posts/llm-judge/"
     },
     "load-aware-shard-placement": {
       "name": "Load-aware shard placement",
@@ -3346,14 +3349,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 6,
+      "times_seen": 7,
       "first_seen": "2026-10-14",
-      "last_seen": "2026-10-30",
+      "last_seen": "2026-12-14",
       "channels": [],
       "origins": [
         "alphasignal"
       ],
-      "last_article": "https://www.theneuron.ai/explainer-articles/deepseek-v41-flash-explained-how-it-cuts-ai-memory-8x/"
+      "last_article": "https://flaviocopes.com/qwen4-35b-a3b/"
     },
     "model-checking": {
       "name": "Model checking",
@@ -9685,6 +9688,268 @@
         "foundations"
       ],
       "last_article": "https://cacm.acm.org/opinion/who-builds-a-house-without-drawing-blueprints"
+    },
+    "critique-shadowing": {
+      "name": "Critique shadowing",
+      "what": "Hamel Husain's method for building an LLM judge: one domain expert marks real outputs pass or fail with a written critique, and the critiques become the judge's few-shot examples.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "channels": [
+        "#team-agent"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://hamel.dev/blog/posts/llm-judge/"
+    },
+    "judge-human-agreement": {
+      "name": "Judge-human agreement",
+      "what": "Validating an LLM judge as a binary classifier against human labels, reporting true positive and true negative rates rather than raw agreement, which misleads when failures are rare.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "channels": [
+        "#team-agent"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://hamel.dev/blog/posts/llm-judge/"
+    },
+    "binary-pass-fail-evals": {
+      "name": "Binary pass/fail evals",
+      "what": "Scoring AI outputs as pass or fail against the desired outcome instead of multi-dimension 1-5 scales, which are hard to act on and rarely track what experts care about.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "channels": [
+        "#team-agent"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://hamel.dev/blog/posts/llm-judge/"
+    },
+    "agent-tracing": {
+      "name": "Agent tracing",
+      "what": "Recording an agent run as a distributed trace: one trace ID with nested spans for model calls, tool calls, guardrails and retrieval, so cost, latency and failures line up per request.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "channels": [
+        "#team-agent"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://news.ycombinator.com/item?id=45398467"
+    },
+    "otel-genai-conventions": {
+      "name": "OpenTelemetry GenAI conventions",
+      "what": "OpenTelemetry's gen_ai.* semantic conventions for naming spans and attributes on model and agent calls; still evolving, and vendor UIs do not all understand each other's span kinds.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "channels": [
+        "#team-agent"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://news.ycombinator.com/item?id=45398467"
+    },
+    "tool-call-spans": {
+      "name": "Tool-call spans",
+      "what": "Emitting one span per tool or MCP call carrying arguments, duration and error type, so tool failures and latency show up in ordinary tracing tools.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "channels": [
+        "#team-agent"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://news.ycombinator.com/item?id=45398467"
+    },
+    "trace-context-propagation": {
+      "name": "Trace context propagation",
+      "what": "Passing the W3C traceparent header across process boundaries so spans from different services, and MCP servers, join one trace; frameworks often do not do this for you.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "channels": [
+        "#team-agent"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://news.ycombinator.com/item?id=45398467"
+    },
+    "database-failover-reconnection": {
+      "name": "Database failover reconnection",
+      "what": "What a client must do when the database primary changes: notice the dead connection, reconnect to the new primary, rebuild session state and decide whether to retry the interrupted transaction.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://www.citusdata.com/blog/2021/02/12/reconnecting-your-app-after-a-postgres-failover/"
+    },
+    "multi-host-connection-strings": {
+      "name": "Multi-host connection strings",
+      "what": "libpq connection strings that list several hosts with target_session_attrs=read-write, so the client tries each in turn until it finds the writable primary.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://www.citusdata.com/blog/2021/02/12/reconnecting-your-app-after-a-postgres-failover/"
+    },
+    "decorrelated-jitter-retry": {
+      "name": "Decorrelated jitter retry",
+      "what": "A backoff policy that picks each sleep at random between a base and three times the previous sleep, spreading reconnects and retries after a failover or outage.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://www.citusdata.com/blog/2021/02/12/reconnecting-your-app-after-a-postgres-failover/"
+    },
+    "session-state-loss": {
+      "name": "Session state loss",
+      "what": "Prepared statements, temporary tables, cursors and SET values vanish when a database connection drops, so reconnect logic has to rebuild them rather than assume they exist.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://www.citusdata.com/blog/2021/02/12/reconnecting-your-app-after-a-postgres-failover/"
+    },
+    "per-layer-embeddings": {
+      "name": "Per-layer embeddings",
+      "what": "A large hashed n-gram embedding table read sparsely per token at one layer, adding knowledge without growing the dense network; being sparse it can live in RAM or on SSD rather than GPU memory.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://flaviocopes.com/qwen4-35b-a3b/"
+    },
+    "hybrid-linear-attention": {
+      "name": "Hybrid linear attention",
+      "what": "Interleaving linear-attention layers that compress history into a fixed-size state with a few full or sparse attention layers that keep a KV cache, cutting long-context memory by an order of magnitude.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://flaviocopes.com/qwen4-35b-a3b/"
+    },
+    "multi-token-prediction": {
+      "name": "Multi-token prediction",
+      "what": "A small drafting head that predicts two or three tokens ahead so the main model can verify them in one pass; the built-in form of speculative decoding.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://flaviocopes.com/qwen4-35b-a3b/"
+    },
+    "local-inference": {
+      "name": "Local inference",
+      "what": "Running a model on your own workstation rather than a cloud API, where the limits are memory capacity and bandwidth rather than token price, and verbosity costs time instead of money.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://flaviocopes.com/qwen4-35b-a3b/"
     }
   }
 }

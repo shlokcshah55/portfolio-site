@@ -1,6 +1,6 @@
 {
   "date": "2026-12-14",
-  "through_line": "Measure twice, cut over once. The cache swap announced at work this week ran the replacement on live traffic for weeks before flipping the answers; GitHub's Scientist post is the tool that pattern became; and HubSpot's access-control rewrite ran old and new side by side until the discrepancy count hit zero. Quiet weekend otherwise, so the brief is mostly the Learn arc, which has moved on to opinion pieces and war stories.",
+  "through_line": "Measure twice, cut over once, and look at what you measure. The parallel-run idea from earlier in the week is GitHub's Scientist and HubSpot's access-control rewrite written down. The afternoon added a second thread: you cannot fix judgement you cannot see, whether that means tracing every agent tool call as a span or checking an automated grader against a human one. A Sunday AlphaSignal deep dive on a local 35B model, what a client sees during a database failover, and the Learn arc now into opinion pieces and war stories make up the rest.",
   "sections": [
     {
       "key": "learn",
@@ -11,6 +11,11 @@
       "key": "work",
       "title": "Came up at work",
       "sub": "Ideas used this week without explanation, with the best read on each."
+    },
+    {
+      "key": "shipping",
+      "title": "Shipping now",
+      "sub": "New this week in models and tooling, with the read behind the launch."
     },
     {
       "key": "reading",
@@ -166,6 +171,88 @@
       "id": "c41605"
     },
     {
+      "section": "work",
+      "concept_label": "LLM-as-judge calibration",
+      "title": "Stop scoring 1 to 5: one expert, pass or fail, a critique",
+      "url": "https://hamel.dev/blog/posts/llm-judge/",
+      "summary": "An automated grader that passes replies a person would fail is the commonest way an eval suite goes quietly wrong, and it came up this week. This is the practitioner essay on why it happens and what to do instead. The method is critique shadowing: pick one principal domain expert, have them mark about 30 real conversations pass or fail with a written reason, turn those critiques into the judge's few-shot examples, then validate the judge as a binary classifier against held-out human labels, reporting true positive and true negative rates rather than raw agreement, because a judge that always says pass scores 95% when errors are 5% of traffic. Honeycomb's Query Assistant reached over 90% agreement with its expert in three iterations. Long, but it is the piece most eval write-ups crib from.",
+      "also": [],
+      "provenance": "#team-agent · Monday · Hamel Husain (Oct 2024)",
+      "read_time": "~24 min",
+      "published": "2024-10-29",
+      "undated": false,
+      "concepts": [
+        "llm-as-judge",
+        "critique-shadowing",
+        "judge-human-agreement",
+        "binary-pass-fail-evals"
+      ],
+      "id": "9693f4"
+    },
+    {
+      "section": "work",
+      "concept_label": "Tracing agent tool calls",
+      "title": "Traces show what the agent did, not whether it was right",
+      "url": "https://news.ycombinator.com/item?id=45398467",
+      "summary": "Whether every tool call an agent makes should become a span in a trace came up this week. This Hacker News thread is practitioners arguing out that exact trade. One team running a multi-agent system records per-tool speed, errors and timeouts, token cost and which model the router picked, and still says the dashboard only makes sense next to LLM-judged task success; another points out that regressions arrive with no code change, so the alert has to be on completion rate, not latency. The sharpest exchange is about why OpenTelemetry spans show up as unknown in an LLM-specific UI: the vendor formats are just OTel semantic conventions, and the UI only understands its own. The Red Hat post is the hands-on companion: one trace ID across request manager, agent, model server and MCP tools, with the catch that trace context did not propagate to the MCP servers on its own, so the headers had to be injected by hand.",
+      "also": [
+        {
+          "title": "Distributed tracing for agentic workflows with OpenTelemetry (Apr 2026)",
+          "url": "https://developers.redhat.com/articles/2026/04/06/distributed-tracing-agentic-workflows-opentelemetry"
+        }
+      ],
+      "provenance": "#team-agent · Monday · Hacker News (Sep 2025)",
+      "read_time": "~11 min",
+      "published": "2025-09-27",
+      "undated": false,
+      "concepts": [
+        "agent-tracing",
+        "otel-genai-conventions",
+        "tool-call-spans",
+        "trace-context-propagation"
+      ],
+      "id": "8458ec"
+    },
+    {
+      "section": "work",
+      "concept_label": "Database failover from the client side",
+      "title": "What your app sees in the five seconds a database fails over",
+      "url": "https://www.citusdata.com/blog/2021/02/12/reconnecting-your-app-after-a-postgres-failover/",
+      "summary": "Planned database maintenance means a few seconds in which connections fail, and the interesting question is what a well-behaved client does with them. This is the clearest write-up of that window from the application's side: it only learns of the failover when it next touches a dead connection, sometimes after a TCP timeout has made it look merely slow; session state such as prepared statements and temporary tables goes with it; and an interrupted transaction is rolled back, which is why the author calls blind automatic replay dangerous and keeps the retry decision in the application. The practical parts are libpq's multi-host connection string with target_session_attrs=read-write, which loops through hosts until it finds the writable primary, and a decorrelated-jitter retry policy. His demo numbers: two failovers in 125 seconds lifted p99 connection time from 83 ms to 209 ms and the worst case to 1.7 s, under two seconds of visible impact. From 2021 and pitching his own failover tool, but the mechanics have not changed.",
+      "also": [],
+      "provenance": "#engineering · Monday · Citus Data blog (Feb 2021)",
+      "read_time": "~11 min",
+      "published": "2021-02-12",
+      "undated": false,
+      "concepts": [
+        "database-failover-reconnection",
+        "multi-host-connection-strings",
+        "decorrelated-jitter-retry",
+        "session-state-loss"
+      ],
+      "id": "38c5bf"
+    },
+    {
+      "section": "shipping",
+      "concept_label": "Small open-weight agent models",
+      "title": "What a 35B local model does on a 48 GB laptop",
+      "url": "https://flaviocopes.com/qwen4-35b-a3b/",
+      "summary": "Yesterday's AlphaSignal deep dive is on Qwen4-35B-A3B, the open-weight model released on 4 December, and the four tricks that make it fit: a 20B per-layer n-gram embedding table that is read sparsely and can live in RAM or on SSD rather than VRAM; a 3:1 mix of Gated DeltaNet linear-attention layers, which squash history into a fixed-size state, and sparse-attention layers that keep a KV cache but attend to only the 2,048 most relevant tokens, so a million-token context takes 8 GiB instead of 80; a sparse mixture of experts activating 3B of the 35B per token; and an optional 2B multi-token-prediction head for speculative decoding. The link is the practitioner write-up the issue leans on. On an M4 Pro with 48 GB the model holds steady at 24 GB of memory whatever the context setting, decodes at 63 to 77 tokens a second depending on thinking mode, passed a five-test coding fix with thinking on and missed one with it off, and beat a hosted copy of itself on a 200-post tagging task. His verdict is the useful part: the first local model worth keeping installed, and not a replacement for a cloud flagship on repo-scale work.",
+      "also": [],
+      "provenance": "AlphaSignal · Sunday deep dive · Flavio Copes (Dec 2026)",
+      "read_time": "~22 min",
+      "published": "2026-12-05",
+      "undated": false,
+      "concepts": [
+        "per-layer-embeddings",
+        "hybrid-linear-attention",
+        "mixture-of-experts",
+        "multi-token-prediction",
+        "local-inference"
+      ],
+      "id": "961378"
+    },
+    {
       "section": "reading",
       "concept_label": "Agents writing their own tooling",
       "title": "An agent skipped the standard cryo-EM tools and wrote its own GPU code",
@@ -227,17 +314,17 @@
     "slack": {
       "status": "fresh",
       "newest": "2026-12-14",
-      "note": "Monday, so the window was 72h (since Friday 10:33 UTC). All 5 core channels read. Two concepts lifted: the memcached-to-valkey parallel run in #engineering (Thursday) and the tool-intent idea in #team-agent (Saturday). #ai-chat had only the GPT-6.3 link already used on 12 Dec; #team-nexus and #team-reliability were rota, standup and sickness notes. The AGENTS.md loading note in #engineering repeats a concept shown on 12 Dec and was not re-used. All nine secondary channels read: seven empty, one flaky-test report and one 'happy monday', nothing to lift."
+      "note": "Monday, so the window was 72h (since Friday 10:33 UTC). All 5 core channels read. Two concepts lifted: the memcached-to-valkey parallel run in #engineering (Thursday) and the tool-intent idea in #team-agent (Saturday). #ai-chat had only the GPT-6.3 link already used on 12 Dec; #team-nexus and #team-reliability were rota, standup and sickness notes. The AGENTS.md loading note in #engineering repeats a concept shown on 12 Dec and was not re-used. All nine secondary channels read: seven empty, one flaky-test report and one 'happy monday', nothing to lift. Afternoon re-run re-read all five core channels since 10:30 UTC: two concepts lifted from #team-agent (agent tracing; judge calibration) and one from #engineering (client-side database failover). The other core channels had nothing new worth lifting."
     },
     "gmail": {
-      "status": "stale",
-      "newest": "2026-12-04",
-      "note": "Searched from:news@alphasignal.ai newer_than:3d then 10d on the personal account, no permission error. Only hit in ten days is a 4 Dec promotional email, no newsletter issue since. More than 3x the daily cadence, so marked stale and excluded this run."
+      "status": "fresh",
+      "newest": "2026-12-13",
+      "note": "Afternoon re-run found the newsletter under a different sender address than the one the skill names, which is why the morning search returned nothing. Sunday deep dive on Qwen4-35B-A3B landed 13 Dec and gave the shipping item. Future runs should search both sender addresses."
     },
     "anthropic_news": {
       "status": "fresh",
       "newest": "2026-12-10",
-      "note": "Risk-report update (10 Dec) is policy, cut on 12 Dec. A 14 Dec entry appeared on the index with no title or link yet; not fetched."
+      "note": "Risk-report update (10 Dec) is policy, cut on 12 Dec. A 14 Dec entry appeared on the index with no title or link yet; not fetched. Re-checked on the afternoon re-run: nothing new."
     },
     "anthropic_engineering": {
       "status": "fresh",
@@ -247,17 +334,17 @@
     "openai": {
       "status": "fresh",
       "newest": "2026-12-11",
-      "note": "Cryo-EM agent benchmark (10 Dec) used this time for its agent-tooling finding; the 12 Dec run had cut it as narrow science. Vulnerability-response post (8 Dec) re-fetched: still ~250 words with no numbers, cut. Astra launch already used 12 Dec. First index page only."
+      "note": "Cryo-EM agent benchmark (10 Dec) used this time for its agent-tooling finding; the 12 Dec run had cut it as narrow science. Vulnerability-response post (8 Dec) re-fetched: still ~250 words with no numbers, cut. Astra launch already used 12 Dec. First index page only. Re-checked on the afternoon re-run: nothing new."
     },
     "meta_engineering": {
       "status": "fresh",
       "newest": "2026-12-10",
-      "note": "Nothing new since the OHTTP post used on 12 Dec. Velox-to-Linux-Foundation is org news; the glasses battery post is a podcast."
+      "note": "Nothing new since the OHTTP post used on 12 Dec. Velox-to-Linux-Foundation is org news; the glasses battery post is a podcast. Re-checked on the afternoon re-run: nothing new."
     },
     "google_research": {
       "status": "fresh",
       "newest": "2026-12-11",
-      "note": "Eye-screening retrospective (11 Dec) and flood-forecasting pilot (8 Dec) fetched; both applied-science programme write-ups, cut as on previous runs."
+      "note": "Eye-screening retrospective (11 Dec) and flood-forecasting pilot (8 Dec) fetched; both applied-science programme write-ups, cut as on previous runs. Re-checked on the afternoon re-run: nothing new."
     },
     "google_developers": {
       "status": "fresh",
@@ -307,8 +394,13 @@
     "fetch_notes": {
       "status": "ok",
       "newest": "2026-12-14",
-      "note": "Every main and also link fetched and checked. HubSpot and GitHub URLs recorded at their redirect targets. The CACM piece shows only its issue (April 2015), so published is set to the first of that month. Depot post word count estimated from the fetch. A Camunda forum thread and a Temporal forum thread on why workers poll were fetched and rejected as too thin; QuantStart's build-your-own-backtester essay was fetched and passed over for the Substack piece with harder numbers."
+      "note": "Every main and also link fetched and checked. HubSpot and GitHub URLs recorded at their redirect targets. The CACM piece shows only its issue (April 2015), so published is set to the first of that month. Depot post word count estimated from the fetch. A Camunda forum thread and a Temporal forum thread on why workers poll were fetched and rejected as too thin; QuantStart's build-your-own-backtester essay was fetched and passed over for the Substack piece with harder numbers. Afternoon additions all fetched and checked: Hamel's judge essay, the HN observability thread and its Red Hat companion, the Citus failover post and Flavio Copes's Qwen4 write-up. The Qwen4 read is dated 5 Dec (updated 7 Dec), nine days old; it sits in Shipping because the AlphaSignal issue that led to it is from 13 Dec, and the date is shown. Honeycomb's two LLM posts were fetched and passed over as less specific to tracing. Google Developers, Cloud, Airbnb, Monzo, ElevenLabs and Granola were not re-checked in the afternoon."
+    },
+    "rerun": {
+      "status": "ok",
+      "newest": "2026-12-14",
+      "note": "Second run of the day overwrote the morning brief. The five Learn items and the four morning items were kept unchanged; four items were added. Concepts already counted in the morning were not bumped again."
     }
   },
-  "source_ledger_text": "Learn box: same five topics. Slack: 72h Monday window, 2 concepts from core channels, secondaries empty. AlphaSignal: no issue in 10 days, marked stale. Blogs: OpenAI gave one item; Meta, Google Research, Developers, Cloud, Anthropic, Airbnb, Monzo, ElevenLabs, Granola checked, nothing worth a slot. Foundations: Lamport's blueprints essay for TLA+. Stale: AlphaSignal, Meta AI. Not checked: Ramp."
+  "source_ledger_text": "Learn box: same five topics. Slack: 72h Monday window plus an afternoon re-read; 5 concepts from core channels, secondaries empty. AlphaSignal: found on the re-run under a new sender, Sunday deep dive used. Blogs: OpenAI gave one item; Meta, Google Research, Developers, Cloud, Anthropic, Airbnb, Monzo, ElevenLabs, Granola checked, nothing worth a slot. Foundations: Lamport's blueprints essay for TLA+. Stale: Meta AI. Not checked: Ramp. Afternoon re-run added four items to the morning brief."
 }
