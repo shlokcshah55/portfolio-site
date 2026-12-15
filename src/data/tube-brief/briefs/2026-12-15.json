@@ -1,0 +1,420 @@
+{
+  "date": "2026-12-15",
+  "through_line": "Three reads are about running the new thing beside the old and refusing to trust silence: Meta's shadow-and-reverse-shadow cutover, where an empty comparison is not a pass; Uber dry-running alerts against history before they may page; and a TLA+ model that found data loss in a protocol that had shipped years earlier. Around that, a quiet Tuesday at work left three good questions: when a critical connection pool is full, who may it borrow from; why ask someone to sign in again before a sensitive action; and who is allowed to release an advisory lock.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "work",
+      "title": "Came up at work",
+      "sub": "Ideas used this week without explanation, with the best read on each."
+    },
+    {
+      "key": "shipping",
+      "title": "Shipping now",
+      "sub": "New this week in models and tooling, with the read behind the launch."
+    },
+    {
+      "key": "reading",
+      "title": "Worth reading",
+      "sub": "The strongest engineering write-ups from the past week."
+    },
+    {
+      "key": "foundations",
+      "title": "Foundations",
+      "sub": "Filling a gap the bank says you have."
+    }
+  ],
+  "items": [
+    {
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "Two lint rules that make authorization bugs hard to write",
+      "url": "https://www.betterment.com/resources/finding-and-preventing-rails-authorization-bugs",
+      "summary": "Hands-on, after weeks of architecture. A security engineer at a brokerage on the two bug shapes that keep coming back: a controller that loads any record by a user-supplied ID, and one that links a record the user does not own. The fix is a rule, not a review comment: every lookup traverses from the current user, models take objects rather than IDs, and two custom RuboCop cops fail the build when code breaks either rule. The test to add is the negative request spec, where another user's resource returns a 404. Short enough to apply tomorrow.",
+      "also": [],
+      "provenance": "Learn box · Betterment engineering (May 2021)",
+      "read_time": "~11 min",
+      "published": "2021-05-27",
+      "undated": false,
+      "concepts": [
+        "rbac",
+        "idor",
+        "authorization-linting"
+      ],
+      "id": "511e48"
+    },
+    {
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "Twelve-hour streams dropped by a balancer that forgot who owned them",
+      "url": "https://www.mux.com/blog/network-virtualization-cloud-load-balancing-and-long-lived-tcp-streams",
+      "summary": "A war story for the connection-that-must-stay-up problem. Live video streams through a cloud L4 load balancer were dying mid-stream with a TCP reset the server never sent; capturing resets on every worker traced it to an unrelated worker receiving the packets. The cause is how a flow-hashing balancer with connection tracking behaves when a backend drains for hours, and the fix was to stop using it: a pool of Envoy proxies, each with its own public IP, drained over days via DNS. The same forces act on any relay that holds long-lived connections.",
+      "also": [],
+      "provenance": "Learn box · Mux engineering (Apr 2021)",
+      "read_time": "~11 min",
+      "published": "2021-04-12",
+      "undated": false,
+      "concepts": [
+        "connector-relays",
+        "l4-load-balancing",
+        "connection-draining"
+      ],
+      "id": "f20f84"
+    },
+    {
+      "section": "learn",
+      "concept_label": "OAuth refresh tokens",
+      "title": "Google only hands you the refresh token once",
+      "url": "https://medium.com/starthinker/google-oauth-2-0-access-token-and-refresh-token-explained-cccf2fc0a6d9",
+      "summary": "The hands-on gotchas, from someone inside Google writing unofficially. The first consent returns a refresh token and later logins usually do not, so you store it the first time or force it with prompt=consent. Google keeps roughly 100 live refresh tokens per user, so a fleet of workers each doing its own consent sees tokens fail at random. A stale token left over from testing blocks new access tokens until you delete it and re-consent. The linked issue is a Go developer hitting the first one and being told the full flow has to run.",
+      "also": [
+        {
+          "title": "golang/oauth2 #675: no refresh token came back",
+          "url": "https://github.com/golang/oauth2/issues/675"
+        }
+      ],
+      "provenance": "Learn box · Medium (Dec 2022)",
+      "read_time": "~5 min",
+      "published": "2022-12-20",
+      "undated": false,
+      "concepts": [
+        "oauth-refresh-tokens",
+        "offline-access",
+        "refresh-token-limits"
+      ],
+      "id": "c857be"
+    },
+    {
+      "section": "learn",
+      "concept_label": "OAuth 2.0",
+      "title": "Why an integration moved from OAuth tokens to installation tokens",
+      "url": "https://blog.github.com/news-insights/migrating-to-github-apps-code-climate-shares-their-story/",
+      "summary": "How it is used in practice, and close to home for anyone building integrations. An OAuth app acts as a user with read and write bundled together; a GitHub App acts as itself, with permissions per resource and short-lived installation tokens you mint from the app's key and cache until expiry. The migration touched only authentication, not the API calls. The number to keep: a 15-point GraphQL query every 10 minutes across 100 repos is 9,000 points an hour against a 10,000 budget, which is why webhooks carry live data and the API is only for catch-up.",
+      "also": [],
+      "provenance": "Learn box · GitHub blog (Sep 2018)",
+      "read_time": "~5 min",
+      "published": "2018-09-25",
+      "undated": false,
+      "concepts": [
+        "oauth-2",
+        "installation-tokens",
+        "github-apps-vs-oauth-apps"
+      ],
+      "id": "3cdf52"
+    },
+    {
+      "section": "learn",
+      "concept_label": "Backtest",
+      "title": "Dry-running an alert against last month before it can page anyone",
+      "url": "https://www.uber.com/en-GB/blog/observability-anomaly-detection/",
+      "summary": "A real system, and the same move as the shadow-mode decision-making that came up at work this week. Uber's dynamic-threshold alerts come from a forecasting service, so backtesting an alert means having historical forecasts for the whole range. The post is about rebuilding the forecaster as a job queue so a dry run can backfill the gaps, show where the alert would have fired, and let you tune it before saving. Pooling the data requests also cut load on the metrics store by up to 90%.",
+      "also": [],
+      "provenance": "Learn box · Uber engineering (May 2018)",
+      "read_time": "~9 min",
+      "published": "2018-05-16",
+      "undated": false,
+      "concepts": [
+        "backtesting",
+        "alert-backtesting",
+        "shadow-traffic"
+      ],
+      "id": "88413d"
+    },
+    {
+      "section": "work",
+      "concept_label": "Bulkheads and capacity borrowing",
+      "title": "When the critical pool is full, borrow from the others? Amazon's answer",
+      "url": "https://builder.aws.com/content/3Eupj3d2bo4fEvlzYbICMZNhQ3B/fairness-in-multi-tenant-systems",
+      "summary": "The question raised this week, connection pools split by criticality and whether a full pool should take from a quieter one, is the capacity-borrowing section of this essay. The rules: lend unused capacity to a bursting tenant only while the owner is not using it, give the owner priority the moment it returns, and prefer rejecting cheaply over slowing everyone down. Also the two-bucket trick for bounding burst rate, why 429 rather than 503, and how to divide a quota across servers. Long; the borrowing and load-shedding sections are the ones for the train.",
+      "also": [],
+      "provenance": "#team-reliability · Tuesday · AWS Builders' Library (Nov 2020)",
+      "read_time": "~26 min",
+      "published": "2020-11-13",
+      "undated": false,
+      "concepts": [
+        "bulkhead-pattern",
+        "capacity-borrowing",
+        "load-shedding",
+        "token-bucket"
+      ],
+      "id": "13dcec"
+    },
+    {
+      "section": "work",
+      "concept_label": "Step-up authentication",
+      "title": "Why a stolen session cookie is the case for asking again",
+      "url": "https://sec.okta.com/sessioncookietheft",
+      "summary": "Re-authentication before sensitive actions arrived at work today; this is the threat it answers. A security team on the two ways MFA gets bypassed: infostealer malware lifting browser cookies, and reverse-proxy phishing kits capturing the session, both of which hand an attacker a logged-in session and nothing else. The defences that follow are fresh authentication on sensitive resources, step-up on unusual networks or behaviour, sessions shortened by risk, and admin sessions bound to an IP or ASN. The short GitHub post is the 2013 origin of the sudo-mode pattern.",
+      "also": [
+        {
+          "title": "Introducing GitHub sudo mode (2013)",
+          "url": "https://github.blog/news-insights/introducing-github-sudo-mode/"
+        }
+      ],
+      "provenance": "#engineering · Tuesday · Okta Security (Aug 2022, updated Mar 2024)",
+      "read_time": "~9 min",
+      "published": "2024-03-08",
+      "undated": false,
+      "concepts": [
+        "step-up-authentication",
+        "session-cookie-theft",
+        "session-binding"
+      ],
+      "id": "145996"
+    },
+    {
+      "section": "work",
+      "concept_label": "Postgres advisory locks",
+      "title": "Advisory locks: only the connection that took it can let go",
+      "url": "https://news.ycombinator.com/item?id=46182496",
+      "summary": "A flaky test this week failed while taking an advisory lock on a dropped connection, which is the property people argue about here. The lock belongs to the session, so it must be released by the same connection and vanishes when that connection dies: either the feature, since a waiter takes over the moment the holder crashes, or the trap, since through a transaction-mode pooler you may not get the same connection back. Also a warning about hashtext collisions when deriving lock IDs from names. Short thread; the linked chapter is the long version with session versus transaction variants.",
+      "also": [
+        {
+          "title": "Locks in PostgreSQL 3: other locks (Postgres Pro, 2020)",
+          "url": "https://habr.com/en/companies/postgrespro/articles/504498/"
+        }
+      ],
+      "provenance": "#engineering-nits · Tuesday · Hacker News (Dec 2025)",
+      "read_time": "~4 min",
+      "published": "2025-12-07",
+      "undated": false,
+      "concepts": [
+        "postgres-advisory-locks",
+        "transaction-mode-pooling"
+      ],
+      "id": "1f94b4"
+    },
+    {
+      "section": "work",
+      "concept_label": "Technical review",
+      "title": "Review the complexity, not the diff: Oxide's rules for technical review",
+      "url": "https://rfd.shared.oxide.computer/rfd/0801",
+      "summary": "Shared in a side channel as a good read, and it is: an RFD on what review is for. The factors are complexity (Brooks's essential versus accidental), comprehensibility, risk and reversibility, robustness, and verifiability, with self-review named the most important mechanism. The anti-patterns are current: LLM-written review comments, LLM-written code comments, LLM-written replies to review, and reviews sized wrong in either direction. The best-practice section asks for a 'big theory statement' comment at the top of non-obvious code and for authors to point reviewers at the risk and at the self-review already done.",
+      "also": [],
+      "provenance": "#random-eng · Tuesday · Oxide RFD 801 (undated, in discussion)",
+      "read_time": "~13 min",
+      "published": null,
+      "undated": true,
+      "concepts": [
+        "essential-vs-accidental-complexity",
+        "self-review",
+        "risk-based-code-review"
+      ],
+      "id": "f82cca"
+    },
+    {
+      "section": "shipping",
+      "concept_label": "Computer-use agents",
+      "title": "Skydive watches a video stream of your screen instead of screenshots",
+      "url": "https://openai.com/index/meet-skydive/",
+      "summary": "The link shared at work and the top of today's newsletter. The change worth understanding is the perception loop: earlier computer use requested a screenshot, acted, requested another; this streams live video and audio to the model while actions run. OpenAI's figures are 17x faster response at the default tier, 26x at the fastest, and similar OSWorld accuracy with tasks taking about 2 minutes instead of 11. Safety is a pause before sends and deletes, and user input always wins. The paper in the also link makes the same argument independently: sampling the screen at about 3 Hz between steps and narrating new frames into text lifted several models by 17 to 48 points on dynamic tasks.",
+      "also": [
+        {
+          "title": "Agent-Computer Observation Interfaces (paper, Jun 2026)",
+          "url": "https://www.alphaxiv.org/abs/2606.29472"
+        }
+      ],
+      "provenance": "#ai-chat · Monday · AlphaSignal · Tuesday · OpenAI (14 Dec)",
+      "read_time": "~5 min",
+      "published": "2026-12-14",
+      "undated": false,
+      "concepts": [
+        "computer-use-agents",
+        "screen-streaming-perception"
+      ],
+      "id": "a05cb0"
+    },
+    {
+      "section": "reading",
+      "concept_label": "Shadow cutovers",
+      "title": "Shadow, reverse shadow, cutover: and 'no verdict' is a result",
+      "url": "https://engineering.fb.com/2026/12/14/data-infrastructure/from-batch-to-streaming-reusing-a-migration-methodology-at-meta-scale/",
+      "summary": "Hundreds of live pipelines moved their state from a remote key-value store to local RocksDB with periodic backups, each through the same lifecycle: shadow, reverse shadow, cleanup, promoted only after days of clean output. The numbers: hourly checks allow 2% of users to differ, 98.5% of hourly checks stayed under that, weekly exact matches ran at 99.8 to 100%, and the original kept running a week past cutover. The lesson that generalises is that comparing two empty datasets passes everything, so every check now needs a minimum amount of data before it is allowed to say yes.",
+      "also": [],
+      "provenance": "Meta Engineering · 14 Dec",
+      "read_time": "~16 min",
+      "published": "2026-12-14",
+      "undated": false,
+      "concepts": [
+        "shadow-traffic",
+        "reverse-shadow",
+        "no-verdict-checks"
+      ],
+      "id": "127a09"
+    },
+    {
+      "section": "reading",
+      "concept_label": "AI vulnerability discovery",
+      "title": "Privacy requirements turned into tests, with a skeptic agent on the end",
+      "url": "https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/",
+      "summary": "A pipeline that takes written privacy requirements, makes them specific enough to test, lists the ways each control could fail, searches the code for those failure modes, and then has a separate agent try to disprove every finding before a human sees it. After months of iteration they report a 76% true-positive rate. The honest parts: turning requirements into testable statements was the hardest stage and needed legal and compliance people, the failure-mode library is the weakest link, and some findings turned out to be ambiguities in the requirements themselves.",
+      "also": [],
+      "provenance": "Meta Engineering · 14 Dec",
+      "read_time": "~9 min",
+      "published": "2026-12-14",
+      "undated": false,
+      "concepts": [
+        "ai-vulnerability-discovery",
+        "skeptic-agent-validation",
+        "privacy-requirements-testing"
+      ],
+      "id": "aa8926"
+    },
+    {
+      "section": "reading",
+      "concept_label": "Streaming shuffle and state commits",
+      "title": "One long-lived stream per worker pair, and sub-shards so a slow key waits alone",
+      "url": "https://cloud.google.com/blog/products/data-analytics/how-dataflow-streaming-engine-rebuilt-shuffle-and-state-commits/",
+      "summary": "Two mechanisms, both useful beyond Dataflow. Shuffle used to be one RPC per bundle, so an overloaded receiver rejected bundles and senders retried, burning CPU and spiking memory; now it is one bidirectional stream per sender-receiver pair with flow control for backpressure, in-order arrival and out-of-order completion. State commits had one batch in flight per key range, so one hot key stalled every key in the range for seconds; each range is now split into sub-shards, 16 in the example, that commit independently and can be changed without a restart. They say tail latency improves and maximum latency does not, which is the right thing to admit.",
+      "also": [],
+      "provenance": "Google Cloud · 14 Dec",
+      "read_time": "~8 min",
+      "published": "2026-12-14",
+      "undated": false,
+      "concepts": [
+        "head-of-line-blocking",
+        "sub-sharding",
+        "long-lived-streaming-rpcs",
+        "backpressure"
+      ],
+      "id": "985921"
+    },
+    {
+      "section": "foundations",
+      "concept_label": "TLA+ · your gap",
+      "title": "A 1,000-line spec found data loss in a protocol that had run for years",
+      "url": "https://medium.com/splunk-maas/modelling-and-verifying-the-bookkeeper-protocol-tla-series-part-3-ef8a9850ad63",
+      "summary": "Back to a war story, with the shape of the spec visible. One ledger, two writers, N bookies, messages that can be lost or reordered, 25 actions, four invariants. The checker violated one: the original writer could still reach its ack quorum after a second writer had fenced enough bookies and closed the ledger, so entry 1000 was acknowledged and the ledger closed at 999. The fix was that recovery reads must fence too. Effort was about three weeks, 60% reading code and 40% writing the spec, which is the number to remember when someone says TLA+ is too expensive.",
+      "also": [],
+      "provenance": "Foundations · Splunk MaaS blog (Jun 2021)",
+      "read_time": "~8 min",
+      "published": "2021-06-03",
+      "undated": false,
+      "concepts": [
+        "tla-plus",
+        "model-checking",
+        "fencing-tokens"
+      ],
+      "id": "f03f0a"
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [],
+    "most_met_unrated": "formal-verification",
+    "learning_requests": [
+      "rbac",
+      "connector-relays",
+      "oauth-refresh-tokens",
+      "oauth-2",
+      "backtesting"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "fresh",
+      "newest": "2026-11-09",
+      "note": "Read-only fetch of the Home page at 17:03 UTC. Same five bullets: RBAC, connector relays, OAuth refresh tokens, OAuth 2.0, backtest. Page last edited 9 Nov. Do and Think ignored."
+    },
+    "slack": {
+      "status": "fresh",
+      "newest": "2026-12-15",
+      "note": "Single afternoon run, so the 24h window ran Monday 17:10 UTC to Tuesday 17:05 UTC. All 5 core channels read. Lifted from core: criticality-split connection pools and borrowing (#team-reliability, Tuesday), re-authentication before sensitive actions (#engineering, Tuesday), and a computer-use link in #ai-chat (Monday) merged with the newsletter. A shadow-mode agent rollout in #engineering repeats the shadow and parallel-run theme of 10 and 14 Dec, so it was folded into the Learn backtest item rather than given its own slot. #team-agent and #team-nexus were project, rota and sickness notes. All nine secondary channels read: six empty, #data commercial; #engineering-nits gave advisory locks (flaky-test reports) and #random-eng the Oxide review RFD, the two permitted secondary items."
+    },
+    "gmail": {
+      "status": "fresh",
+      "newest": "2026-12-15",
+      "note": "Searched from:alphasignal.ai to cover both sender addresses. Tuesday issue arrived 15:37 UTC: Skydive, Claude phone widgets, DeepSeek V4.1-Flash with parallel tool calls, Gemini as a persistent agent. Skydive merged with the #ai-chat link into the shipping item; the rest was product news and cut. No permission error."
+    },
+    "anthropic_news": {
+      "status": "fresh",
+      "newest": "2026-12-10",
+      "note": "Nothing new since the risk-report update (10 Dec), which is policy and was cut on 12 Dec."
+    },
+    "anthropic_engineering": {
+      "status": "fresh",
+      "newest": "2026-11-25",
+      "note": "Nothing in the last 7 days."
+    },
+    "openai": {
+      "status": "fresh",
+      "newest": "2026-12-15",
+      "note": "Skydive (14 Dec) used as the shipping item for its streaming perception loop. Enterprise-adoption report (15 Dec) and the human-understanding and insurance essays (14 Dec) cut as non-technical. Astra and the cryo-EM post already used."
+    },
+    "meta_engineering": {
+      "status": "fresh",
+      "newest": "2026-12-14",
+      "note": "Two 14 Dec posts used: the batch-to-streaming migration methodology and AI-assisted privacy vulnerability discovery. OHTTP, glasses battery and Velox already seen or cut."
+    },
+    "google_research": {
+      "status": "fresh",
+      "newest": "2026-12-11",
+      "note": "Eye-screening retrospective (11 Dec) and flood-forecasting pilot (8 Dec) are not engineering reads; cut. Commitment tuning already used 8 Dec."
+    },
+    "google_developers": {
+      "status": "fresh",
+      "newest": "2026-12-14",
+      "note": "Agent eval-metrics post (14 Dec) fetched: concrete numbers but a Gemini Evaluation Service tutorial, and it overlaps the judge-calibration read of 14 Dec; cut. ARD/AI Catalog and AX on Kubernetes are product launches; cut."
+    },
+    "google_cloud": {
+      "status": "fresh",
+      "newest": "2026-12-14",
+      "note": "Dataflow shuffle and state-commit rebuild (14 Dec) used. GKE granular NAT is a preview announcement and the fast-wrong-answers post is marketing; both cut."
+    },
+    "airbnb_engineering": {
+      "status": "fresh",
+      "newest": "2026-12-08",
+      "note": "Both posts in the window (refusal rates, coding-model evals) already used."
+    },
+    "monzo": {
+      "status": "fresh",
+      "newest": "2026-12-07",
+      "note": "AI security-testing post already used 8 Dec; nothing newer."
+    },
+    "elevenlabs": {
+      "status": "fresh",
+      "newest": "2026-12-09",
+      "note": "ElevenAI (9 Dec) is a product and org post; cut."
+    },
+    "granola": {
+      "status": "quiet",
+      "newest": "2026-12-01",
+      "note": "Nothing in the 7-day window; the 1 Dec year-in-review is marketing."
+    },
+    "meta_ai": {
+      "status": "stale",
+      "newest": "2026-07-27",
+      "note": "No post since July; excluded."
+    },
+    "ramp": {
+      "status": "unreadable",
+      "newest": null,
+      "note": "Index is JS-rendered and returns no posts to the fetch tool; skipped as usual."
+    },
+    "gap_search": {
+      "status": "fresh",
+      "newest": null,
+      "note": "One gap (TLA+). First search surfaced the 2019 Elasticsearch TLA+ conference talk, abstract only, no write-up; second surfaced the Splunk BookKeeper series, part 3 used. Partial indexes (learning) not searched this run."
+    },
+    "fetch_notes": {
+      "status": "fresh",
+      "newest": null,
+      "note": "Every main link fetched and checked. Oxide RFD 801 shows no date (state: discussion), marked undated. Heap permissions post redirects to Contentsquare, not used. Uber post verified under the en-GB path. The GitHub blog redirects github.blog to blog.github.com; the final URL is stored."
+    },
+    "rerun": {
+      "status": "n/a",
+      "newest": null,
+      "note": "First and only run for 15 Dec, fired at 17:02 UTC. The Mac went offline before the files could be written; the brief was held in the cloud workspace and written about 25 minutes later when the folder reconnected."
+    }
+  },
+  "source_ledger_text": "Learn box: same five topics. Slack: 24h window to 17:05 UTC, all 5 core channels read, 3 concepts from core plus 2 from secondaries; shadow-mode agent chatter folded into the backtest read. AlphaSignal: Tuesday issue read, Skydive merged into shipping. Blogs: Meta (2), Google Cloud and OpenAI gave items; Google Research, Developers, Anthropic, Airbnb, Monzo, ElevenLabs, Granola checked, nothing worth a slot. Foundations: BookKeeper data-loss bug for TLA+. Stale: Meta AI. Not readable: Ramp. Written late: the Mac was offline when the run fired."
+}

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-14",
+  "updated_at": "2026-12-15",
   "concepts": {
     "aauth": {
       "name": "AAuth",
@@ -336,9 +336,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 5,
+      "times_seen": 6,
       "first_seen": "2026-10-09",
-      "last_seen": "2026-11-06",
+      "last_seen": "2026-12-15",
       "channels": [
         "#ai-chat"
       ],
@@ -347,7 +347,7 @@
         "alphasignal",
         "slack"
       ],
-      "last_article": "https://www.helpnetsecurity.com/2026/11/06/openai-gpt-6-cyber-released/"
+      "last_article": "https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/"
     },
     "alert-backtesting": {
       "name": "Alert backtesting",
@@ -356,9 +356,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-14",
-      "last_seen": "2026-11-14",
+      "last_seen": "2026-12-15",
       "channels": [],
       "origins": [
         "learn"
@@ -571,16 +571,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 21,
+      "times_seen": 22,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-15",
       "channels": [
         "#team-nexus"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://kieranduff.substack.com/p/its-overfit",
+      "last_article": "https://www.uber.com/en-GB/blog/observability-anomaly-detection/",
       "learn_request": true
     },
     "backup-failure-domain": {
@@ -989,14 +989,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-10-27",
-      "last_seen": "2026-11-02",
-      "channels": [],
+      "last_seen": "2026-12-15",
+      "channels": [
+        "#ai-chat"
+      ],
       "origins": [
         "alphasignal"
       ],
-      "last_article": "https://dev.to/madnessbrains_i/agent-desktop-10-observe-act-verify-loops-via-windows-ui-automation-instead-of-screenshot-guessing-52ei"
+      "last_article": "https://openai.com/index/meet-skydive/"
     },
     "confidential-computing": {
       "name": "Confidential computing",
@@ -1073,14 +1075,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 33,
+      "times_seen": 34,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-15",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://depot.dev/blog/github-actions-runner-architecture-part-1-the-listener",
+      "last_article": "https://www.mux.com/blog/network-virtualization-cloud-load-balancing-and-long-lived-tcp-streams",
       "learn_request": true
     },
     "consent-phishing": {
@@ -2112,12 +2114,13 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-10",
-      "last_seen": "2026-11-10",
+      "last_seen": "2026-12-15",
       "channels": [],
       "origins": [
-        "learn"
+        "learn",
+        "foundations"
       ],
       "last_article": "https://workos.com/blog/oauth-refresh-token-race-condition"
     },
@@ -2376,14 +2379,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-10-31",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-15",
       "channels": [],
       "origins": [
-        "learn"
+        "learn",
+        "blogs"
       ],
-      "last_article": "https://dev.to/mitulshah1/from-it-just-works-to-building-a-reverse-tunnel-final-59fk"
+      "last_article": "https://cloud.google.com/blog/products/data-analytics/how-dataflow-streaming-engine-rebuilt-shuffle-and-state-commits/"
     },
     "headless-browser-detection": {
       "name": "Headless browser detection",
@@ -3072,13 +3076,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 7,
+      "times_seen": 8,
       "first_seen": "2026-10-09",
-      "last_seen": "2026-11-19",
+      "last_seen": "2026-12-15",
       "channels": [
         "#random-eng",
         "#team-nexus",
-        "#team-agent"
+        "#team-agent",
+        "#team-reliability"
       ],
       "origins": [
         "slack",
@@ -3367,9 +3372,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 7,
+      "times_seen": 8,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-15",
       "channels": [],
       "origins": [
         "foundations"
@@ -3711,9 +3716,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 26,
+      "times_seen": 27,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-15",
       "channels": [
         "#ai-chat"
       ],
@@ -3721,7 +3726,7 @@
         "learn",
         "slack"
       ],
-      "last_article": "https://justinsecurity.medium.com/moving-on-from-oauth-2-629a00133ade",
+      "last_article": "https://blog.github.com/news-insights/migrating-to-github-apps-code-climate-shares-their-story/",
       "learn_request": true
     },
     "oauth-2-1": {
@@ -3771,16 +3776,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 26,
+      "times_seen": 27,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-15",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://circleci.com/blog/jan-4-2023-incident-report",
+      "last_article": "https://medium.com/starthinker/google-oauth-2-0-access-token-and-refresh-token-explained-cccf2fc0a6d9",
       "learn_request": true
     },
     "oauth-response-modes": {
@@ -4707,16 +4712,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 36,
+      "times_seen": 37,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-15",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://hubspot.engineering/blog/building-observable-access-control-at-scale-a-rule-engine-approach-to-jita/",
+      "last_article": "https://www.betterment.com/resources/finding-and-preventing-rails-authorization-bugs",
       "learn_request": true
     },
     "react-compiler": {
@@ -5414,14 +5419,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-11-04",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-15",
       "channels": [],
       "origins": [
-        "learn"
+        "learn",
+        "blogs"
       ],
-      "last_article": "https://www.uber.com/en-GB/blog/raising-the-bar-on-ml-model-deployment-safety/"
+      "last_article": "https://engineering.fb.com/2026/12/14/data-infrastructure/from-batch-to-streaming-reusing-a-migration-methodology-at-meta-scale/"
     },
     "shadow-traffic-testing": {
       "name": "Shadow traffic testing",
@@ -5842,16 +5848,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-10-13",
-      "last_seen": "2026-10-14",
+      "last_seen": "2026-12-15",
       "channels": [
-        "#team-nexus"
+        "#team-nexus",
+        "#engineering"
       ],
       "origins": [
         "slack"
       ],
-      "last_article": "https://workos.com/blog/step-up-authentication"
+      "last_article": "https://sec.okta.com/sessioncookietheft"
     },
     "storage-compute-separation": {
       "name": "Storage–compute separation",
@@ -6242,9 +6249,9 @@
       "familiarity": 2,
       "status": "gap",
       "rated_at": "2026-09-28",
-      "times_seen": 37,
+      "times_seen": 38,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-15",
       "channels": [
         "#engineering",
         "#team-reliability"
@@ -6253,7 +6260,7 @@
         "slack",
         "foundations"
       ],
-      "last_article": "https://cacm.acm.org/opinion/who-builds-a-house-without-drawing-blueprints"
+      "last_article": "https://medium.com/splunk-maas/modelling-and-verifying-the-bookkeeper-protocol-tla-series-part-3-ef8a9850ad63"
     },
     "token-exchange": {
       "name": "Token exchange (RFC 8693)",
@@ -6376,11 +6383,12 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-11-03",
+      "last_seen": "2026-12-15",
       "channels": [
-        "#engineering"
+        "#engineering",
+        "#engineering-nits"
       ],
       "origins": [
         "slack"
@@ -6863,11 +6871,12 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-18",
-      "last_seen": "2026-11-18",
+      "last_seen": "2026-12-15",
       "channels": [
-        "#engineering"
+        "#engineering",
+        "#random-eng"
       ],
       "origins": [
         "slack"
@@ -7273,11 +7282,12 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-20",
-      "last_seen": "2026-11-20",
+      "last_seen": "2026-12-15",
       "channels": [
-        "#engineering"
+        "#engineering",
+        "#team-reliability"
       ],
       "origins": [
         "slack"
@@ -8478,12 +8488,13 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-10",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-15",
       "channels": [],
       "origins": [
-        "learn"
+        "learn",
+        "blogs"
       ],
       "last_article": "https://dev.to/mitulshah1/from-it-just-works-to-building-a-reverse-tunnel-final-59fk"
     },
@@ -9438,12 +9449,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14",
-      "channels": [],
+      "last_seen": "2026-12-15",
+      "channels": [
+        "#engineering"
+      ],
       "origins": [
-        "learn"
+        "learn",
+        "slack"
       ],
       "last_article": "https://circleci.com/blog/jan-4-2023-incident-report"
     },
@@ -9950,6 +9964,356 @@
         "alphasignal"
       ],
       "last_article": "https://flaviocopes.com/qwen4-35b-a3b/"
+    },
+    "idor": {
+      "name": "IDOR",
+      "what": "Insecure direct object reference: a handler loads or links a record by a user-supplied ID without checking the caller owns it.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.betterment.com/resources/finding-and-preventing-rails-authorization-bugs"
+    },
+    "authorization-linting": {
+      "name": "Authorization linting",
+      "what": "Static checks (custom lint rules) that fail the build when a lookup or model creation is not scoped to the current user.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.betterment.com/resources/finding-and-preventing-rails-authorization-bugs"
+    },
+    "l4-load-balancing": {
+      "name": "L4 load balancing",
+      "what": "Packet-level load balancers that route each TCP flow by hashing plus connection tracking, without terminating the connection.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.mux.com/blog/network-virtualization-cloud-load-balancing-and-long-lived-tcp-streams"
+    },
+    "connection-draining": {
+      "name": "Connection draining",
+      "what": "Letting a backend finish its existing connections before removal; long-lived connections make drains last hours and expose balancer edge cases.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.mux.com/blog/network-virtualization-cloud-load-balancing-and-long-lived-tcp-streams"
+    },
+    "offline-access": {
+      "name": "Offline access",
+      "what": "Requesting a refresh token so an app can act without the user present; many providers only issue it on the first consent.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://medium.com/starthinker/google-oauth-2-0-access-token-and-refresh-token-explained-cccf2fc0a6d9"
+    },
+    "refresh-token-limits": {
+      "name": "Refresh token limits",
+      "what": "Per-user caps on live refresh tokens (about 100 at Google) that silently invalidate the oldest when a fleet keeps re-consenting.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://medium.com/starthinker/google-oauth-2-0-access-token-and-refresh-token-explained-cccf2fc0a6d9"
+    },
+    "installation-tokens": {
+      "name": "Installation tokens",
+      "what": "Short-lived tokens an app mints from its own key for one installation, so it acts as itself rather than as a user.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://blog.github.com/news-insights/migrating-to-github-apps-code-climate-shares-their-story/"
+    },
+    "github-apps-vs-oauth-apps": {
+      "name": "GitHub Apps vs OAuth apps",
+      "what": "Two integration models: user-delegated OAuth tokens with bundled scopes versus an app identity with per-resource permissions and installation tokens.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://blog.github.com/news-insights/migrating-to-github-apps-code-climate-shares-their-story/"
+    },
+    "bulkhead-pattern": {
+      "name": "Bulkhead pattern",
+      "what": "Partitioning a shared resource such as a connection pool by tenant or criticality so one class of work cannot exhaust it for the others.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "channels": [
+        "#team-reliability"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://builder.aws.com/content/3Eupj3d2bo4fEvlzYbICMZNhQ3B/fairness-in-multi-tenant-systems"
+    },
+    "capacity-borrowing": {
+      "name": "Capacity borrowing",
+      "what": "Lending a partition's unused capacity to a bursting neighbour while giving the owner priority the moment it returns.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "channels": [
+        "#team-reliability"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://builder.aws.com/content/3Eupj3d2bo4fEvlzYbICMZNhQ3B/fairness-in-multi-tenant-systems"
+    },
+    "session-binding": {
+      "name": "Session binding",
+      "what": "Tying a session to a device, IP or network so a copied cookie is useless elsewhere.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://sec.okta.com/sessioncookietheft"
+    },
+    "postgres-advisory-locks": {
+      "name": "Postgres advisory locks",
+      "what": "Application-defined locks keyed by a number, held by a session or transaction and released only by the connection that took them.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "channels": [
+        "#engineering-nits"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://news.ycombinator.com/item?id=46182496"
+    },
+    "essential-vs-accidental-complexity": {
+      "name": "Essential vs accidental complexity",
+      "what": "Brooks's split between complexity inherent in the problem and complexity introduced by the solution; review should target the second.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "channels": [
+        "#random-eng"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://rfd.shared.oxide.computer/rfd/0801"
+    },
+    "self-review": {
+      "name": "Self-review",
+      "what": "The author reading their own change as a reviewer would before asking anyone else to.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "channels": [
+        "#random-eng"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://rfd.shared.oxide.computer/rfd/0801"
+    },
+    "screen-streaming-perception": {
+      "name": "Screen-streaming perception",
+      "what": "Feeding a computer-use agent continuous video and audio of the screen instead of a screenshot per step.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "channels": [
+        "#ai-chat"
+      ],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://openai.com/index/meet-skydive/"
+    },
+    "reverse-shadow": {
+      "name": "Reverse shadow",
+      "what": "Migration stage where the new system serves and the old one runs beside it for comparison, before the old one is retired.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://engineering.fb.com/2026/12/14/data-infrastructure/from-batch-to-streaming-reusing-a-migration-methodology-at-meta-scale/"
+    },
+    "no-verdict-checks": {
+      "name": "No-verdict checks",
+      "what": "A comparison check that requires a minimum amount of data before it may pass, so an empty-versus-empty comparison is not a success.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://engineering.fb.com/2026/12/14/data-infrastructure/from-batch-to-streaming-reusing-a-migration-methodology-at-meta-scale/"
+    },
+    "skeptic-agent-validation": {
+      "name": "Skeptic agent validation",
+      "what": "A separate agent that tries to disprove each candidate finding before it reaches a human.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/"
+    },
+    "privacy-requirements-testing": {
+      "name": "Privacy requirements testing",
+      "what": "Turning written privacy requirements into testable, product-specific statements and checking code against them.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/"
+    },
+    "sub-sharding": {
+      "name": "Sub-sharding",
+      "what": "Splitting a key range into independent sub-shards so one slow key only blocks commits in its own sub-shard.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://cloud.google.com/blog/products/data-analytics/how-dataflow-streaming-engine-rebuilt-shuffle-and-state-commits/"
+    },
+    "long-lived-streaming-rpcs": {
+      "name": "Long-lived streaming RPCs",
+      "what": "One bidirectional stream per pair of workers with flow control, replacing a connection per message.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://cloud.google.com/blog/products/data-analytics/how-dataflow-streaming-engine-rebuilt-shuffle-and-state-commits/"
     }
   }
 }
