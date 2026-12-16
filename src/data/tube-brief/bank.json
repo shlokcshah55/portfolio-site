@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15",
+  "updated_at": "2026-12-16",
   "concepts": {
     "aauth": {
       "name": "AAuth",
@@ -136,15 +136,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 7,
+      "times_seen": 8,
       "first_seen": "2026-10-18",
-      "last_seen": "2026-11-22",
+      "last_seen": "2026-12-16",
       "channels": [],
       "origins": [
         "blogs",
         "learn"
       ],
-      "last_article": "https://engineering.fb.com/2026/11/18/ml-applications/ai-agents-to-scale-ml-innovations-across-ads-ranking-models/"
+      "last_article": "https://anthropic.com/engineering/demystifying-evals-for-ai-agents"
     },
     "agent-hooks": {
       "name": "Agent hooks",
@@ -571,16 +571,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 22,
+      "times_seen": 23,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-15",
+      "last_seen": "2026-12-16",
       "channels": [
         "#team-nexus"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.uber.com/en-GB/blog/observability-anomaly-detection/",
+      "last_article": "https://anthropic.com/engineering/demystifying-evals-for-ai-agents",
       "learn_request": true
     },
     "backup-failure-domain": {
@@ -1032,14 +1032,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-01",
-      "last_seen": "2026-11-11",
+      "last_seen": "2026-12-16",
       "channels": [],
       "origins": [
         "foundations"
       ],
-      "last_article": "https://emptysqua.re/blog/mongodb-conformance-checking/"
+      "last_article": "https://antithesis.com/blog/2026/verifying-formal-models/"
     },
     "confused-deputy": {
       "name": "Confused deputy",
@@ -1075,14 +1075,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 34,
+      "times_seen": 35,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-12-15",
+      "last_seen": "2026-12-16",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.mux.com/blog/network-virtualization-cloud-load-balancing-and-long-lived-tcp-streams",
+      "last_article": "https://fly.io/blog/our-user-mode-wireguard-year/",
       "learn_request": true
     },
     "consent-phishing": {
@@ -1555,14 +1555,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-11-03",
+      "last_seen": "2026-12-16",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.okta.com/blog/threat-intelligence/device-code-phishing--it-s-phishing-with-dynamite/"
+      "last_article": "https://workos.com/blog/pkce-vs-device-flow-cli-auth"
     },
     "device-bound-session-credentials": {
       "name": "Device Bound Session Credentials",
@@ -1592,14 +1592,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-13",
-      "last_seen": "2026-11-13",
+      "last_seen": "2026-12-16",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://payatu.ai/blog/microsofts-family-of-client-ids-foci-convenience-vs-compromise"
+      "last_article": "https://workos.com/blog/pkce-vs-device-flow-cli-auth"
     },
     "differential-testing": {
       "name": "Differential testing",
@@ -2159,9 +2159,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 19,
+      "times_seen": 20,
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "channels": [
         "#random-eng"
       ],
@@ -2170,7 +2170,7 @@
         "foundations",
         "alphasignal"
       ],
-      "last_article": "https://cacm.acm.org/opinion/who-builds-a-house-without-drawing-blueprints"
+      "last_article": "https://cloud.google.com/blog/topics/developers-practitioners/from-lean-to-everyday-qa-formal-methods-for-technical-docs/"
     },
     "frontend-permission-gating": {
       "name": "Frontend permission gating",
@@ -2300,9 +2300,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-28",
-      "last_seen": "2026-10-28",
+      "last_seen": "2026-12-16",
       "channels": [
         "#team-reliability",
         "#team-nexus"
@@ -2310,7 +2310,7 @@
       "origins": [
         "slack"
       ],
-      "last_article": "https://hackernoon.com/your-pods-are-not-draining-i-checked"
+      "last_article": "https://sre.google/sre-book/load-balancing-datacenter/"
     },
     "grey-failure": {
       "name": "Grey failure",
@@ -3033,9 +3033,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 6,
+      "times_seen": 7,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "channels": [
         "#team-agent"
       ],
@@ -3044,7 +3044,7 @@
         "alphasignal",
         "slack"
       ],
-      "last_article": "https://hamel.dev/blog/posts/llm-judge/"
+      "last_article": "https://anthropic.com/engineering/demystifying-evals-for-ai-agents"
     },
     "load-aware-shard-placement": {
       "name": "Load-aware shard placement",
@@ -3716,9 +3716,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 27,
+      "times_seen": 28,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-15",
+      "last_seen": "2026-12-16",
       "channels": [
         "#ai-chat"
       ],
@@ -3726,7 +3726,7 @@
         "learn",
         "slack"
       ],
-      "last_article": "https://blog.github.com/news-insights/migrating-to-github-apps-code-climate-shares-their-story/",
+      "last_article": "https://workos.com/blog/pkce-vs-device-flow-cli-auth",
       "learn_request": true
     },
     "oauth-2-1": {
@@ -3776,16 +3776,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 27,
+      "times_seen": 28,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-15",
+      "last_seen": "2026-12-16",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://medium.com/starthinker/google-oauth-2-0-access-token-and-refresh-token-explained-cccf2fc0a6d9",
+      "last_article": "https://mailarchive.ietf.org/arch/msg/oauth/K6iAHWLppBFQMmYR0Nh0U4DoAvg/",
       "learn_request": true
     },
     "oauth-response-modes": {
@@ -4243,14 +4243,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 5,
+      "times_seen": 6,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-11-22",
+      "last_seen": "2026-12-16",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.hexclave.com/blog/oauth-from-first-principles",
+      "last_article": "https://workos.com/blog/pkce-vs-device-flow-cli-auth",
       "learn_request": false
     },
     "policy-as-code": {
@@ -4263,14 +4263,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 4,
+      "times_seen": 5,
       "first_seen": "2026-10-31",
-      "last_seen": "2026-11-18",
+      "last_seen": "2026-12-16",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.vanta.com/resources/how-we-built-authorization-as-a-platform-lessons-from-scaling-fine-grained-access-controls-at-vanta"
+      "last_article": "https://miro.com/careers/life-at-miro/tech/how-miro-leverages-open-policy-agent-to-implement-authorization-as-a-service/"
     },
     "policy-decision-point": {
       "name": "Policy decision point",
@@ -4283,14 +4283,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-13",
-      "last_seen": "2026-11-13",
+      "last_seen": "2026-12-16",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.uber.com/us/en/blog/securing-ai-agents/"
+      "last_article": "https://miro.com/careers/life-at-miro/tech/how-miro-leverages-open-policy-agent-to-implement-authorization-as-a-service/"
     },
     "pooler-session-state": {
       "name": "Pooler session state",
@@ -4712,16 +4712,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 37,
+      "times_seen": 38,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-12-15",
+      "last_seen": "2026-12-16",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.betterment.com/resources/finding-and-preventing-rails-authorization-bugs",
+      "last_article": "https://miro.com/careers/life-at-miro/tech/how-miro-leverages-open-policy-agent-to-implement-authorization-as-a-service/",
       "learn_request": true
     },
     "react-compiler": {
@@ -4895,14 +4895,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-11",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-16",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://community.shopify.dev/t/520-during-refresh-token-rotation-permanently-orphans-the-offline-access-token/35182"
+      "last_article": "https://mailarchive.ietf.org/arch/msg/oauth/K6iAHWLppBFQMmYR0Nh0U4DoAvg/"
     },
     "refresh-token-lifetimes": {
       "name": "Refresh token lifetimes",
@@ -4948,14 +4948,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 7,
+      "times_seen": 8,
       "first_seen": "2026-11-10",
-      "last_seen": "2026-12-12",
+      "last_seen": "2026-12-16",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.pingidentity.com/en/resources/blog/post/refresh-token-rotation-spa.html"
+      "last_article": "https://mailarchive.ietf.org/arch/msg/oauth/K6iAHWLppBFQMmYR0Nh0U4DoAvg/"
     },
     "refresh-token-sliding-expiry": {
       "name": "Sliding refresh-token expiry",
@@ -6249,9 +6249,9 @@
       "familiarity": 2,
       "status": "gap",
       "rated_at": "2026-09-28",
-      "times_seen": 38,
+      "times_seen": 39,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-12-15",
+      "last_seen": "2026-12-16",
       "channels": [
         "#engineering",
         "#team-reliability"
@@ -6260,7 +6260,7 @@
         "slack",
         "foundations"
       ],
-      "last_article": "https://medium.com/splunk-maas/modelling-and-verifying-the-bookkeeper-protocol-tla-series-part-3-ef8a9850ad63"
+      "last_article": "https://antithesis.com/blog/2026/verifying-formal-models/"
     },
     "token-exchange": {
       "name": "Token exchange (RFC 8693)",
@@ -7054,14 +7054,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-19",
-      "last_seen": "2026-11-19",
+      "last_seen": "2026-12-16",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://tianpan.co/blog/2026/07/03/your-eval-suite-is-overfit-to-your-incumbent-model"
+      "last_article": "https://anthropic.com/engineering/demystifying-evals-for-ai-agents"
     },
     "self-improving-agents": {
       "name": "Self-improving agents",
@@ -7374,14 +7374,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-22",
-      "last_seen": "2026-11-22",
+      "last_seen": "2026-12-16",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://live.paloaltonetworks.com/t5/engineering-blogs/network-channels-securely-reaching-ai-systems-behind-enterprise/ba-p/1264425"
+      "last_article": "https://fly.io/blog/our-user-mode-wireguard-year/"
     },
     "token-inventory": {
       "name": "Token inventory",
@@ -8873,14 +8873,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-12",
-      "last_seen": "2026-12-12",
+      "last_seen": "2026-12-16",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": null
+      "last_article": "https://miro.com/careers/life-at-miro/tech/how-miro-leverages-open-policy-agent-to-implement-authorization-as-a-service/"
     },
     "change-data-capture": {
       "name": "Change data capture",
@@ -9509,14 +9509,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://justinsecurity.medium.com/moving-on-from-oauth-2-629a00133ade"
+      "last_article": "https://mailarchive.ietf.org/arch/msg/oauth/K6iAHWLppBFQMmYR0Nh0U4DoAvg/"
     },
     "walk-forward-analysis": {
       "name": "Walk-forward analysis",
@@ -10020,14 +10020,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-15",
-      "last_seen": "2026-12-15",
-      "channels": [],
-      "origins": [
-        "learn"
+      "last_seen": "2026-12-16",
+      "channels": [
+        "#team-reliability"
       ],
-      "last_article": "https://www.mux.com/blog/network-virtualization-cloud-load-balancing-and-long-lived-tcp-streams"
+      "origins": [
+        "learn",
+        "slack"
+      ],
+      "last_article": "https://sre.google/sre-book/load-balancing-datacenter/"
     },
     "offline-access": {
       "name": "Offline access",
@@ -10314,6 +10317,420 @@
         "blogs"
       ],
       "last_article": "https://cloud.google.com/blog/products/data-analytics/how-dataflow-streaming-engine-rebuilt-shuffle-and-state-commits/"
+    },
+    "userspace-networking": {
+      "name": "Userspace networking",
+      "what": "Running a network protocol and even a TCP/IP stack inside an ordinary process instead of the kernel, so a client tool can tunnel without root.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://fly.io/blog/our-user-mode-wireguard-year/"
+    },
+    "control-plane-propagation-delay": {
+      "name": "Control-plane propagation delay",
+      "what": "The time between creating a config record (a peer, a route, a key) and every node acting on it; often the slowest part of a first connection.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://fly.io/blog/our-user-mode-wireguard-year/"
+    },
+    "confidential-vs-public-clients": {
+      "name": "Confidential vs public clients",
+      "what": "OAuth's split between clients that can keep a secret (servers) and those that cannot (SPAs, native apps); it decides which protections, like rotation, buy anything.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://mailarchive.ietf.org/arch/msg/oauth/K6iAHWLppBFQMmYR0Nh0U4DoAvg/"
+    },
+    "loopback-redirect": {
+      "name": "Loopback redirect",
+      "what": "An OAuth redirect to a server the client briefly runs on 127.0.0.1, used by CLIs and native apps so the authorization code never leaves the machine.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://workos.com/blog/pkce-vs-device-flow-cli-auth"
+    },
+    "pass-at-k": {
+      "name": "pass@k vs pass^k",
+      "what": "Two ways to summarise flaky agents: pass@k is any success in k tries, pass^k is all k succeed; the second falls fast as k grows.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://anthropic.com/engineering/demystifying-evals-for-ai-agents"
+    },
+    "eval-saturation": {
+      "name": "Eval saturation",
+      "what": "When an agent passes every solvable task in a suite, so the suite stops measuring progress and must be retired or hardened.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://anthropic.com/engineering/demystifying-evals-for-ai-agents"
+    },
+    "lame-duck-mode": {
+      "name": "Lame duck mode",
+      "what": "A server state between healthy and down: still serving in-flight work but telling clients to send new requests elsewhere, so it can drain and exit cleanly.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "channels": [
+        "#team-reliability"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://sre.google/sre-book/load-balancing-datacenter/"
+    },
+    "deterministic-subsetting": {
+      "name": "Deterministic subsetting",
+      "what": "Each client connects to a limited, deterministically shuffled subset of backends so connection counts stay bounded and load stays even.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "channels": [
+        "#team-reliability"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://sre.google/sre-book/load-balancing-datacenter/"
+    },
+    "incremental-merge-cost": {
+      "name": "Incremental MERGE cost",
+      "what": "Why an upsert of a small delta can scan the whole target table: the join predicate is not pushed into partition pruning unless it is static.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "channels": [
+        "#data"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://cloud.google.com/blog/products/data-analytics/optimizing-your-bigquery-incremental-data-ingestion-pipelines"
+    },
+    "partition-pruning": {
+      "name": "Partition pruning",
+      "what": "A query engine skipping partitions whose range cannot match a filter; it only works when the filter is known before the scan starts.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "channels": [
+        "#data"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://cloud.google.com/blog/products/data-analytics/optimizing-your-bigquery-incremental-data-ingestion-pipelines"
+    },
+    "weird-machines": {
+      "name": "Weird machines",
+      "what": "The unintended computer an attacker programs out of a bug's primitives, such as heap layout and leaked pointers, to turn memory corruption into code execution.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://openai.com/index/dynamic-weird-machine-programming/"
+    },
+    "exploit-reliability": {
+      "name": "Exploit reliability",
+      "what": "How often an exploit succeeds against a live target; historically low for memory bugs, which defenders have leaned on when scoring risk.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://openai.com/index/dynamic-weird-machine-programming/"
+    },
+    "heap-nondeterminism": {
+      "name": "Heap nondeterminism",
+      "what": "Allocator state on a busy process differs run to run, which is what makes scripted heap exploits fail and adaptive ones succeed.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://openai.com/index/dynamic-weird-machine-programming/"
+    },
+    "smt-solvers": {
+      "name": "SMT solvers",
+      "what": "Tools like Z3 that decide whether a set of logical constraints can all hold, returning a satisfying example or a proof that none exists.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://cloud.google.com/blog/topics/developers-practitioners/from-lean-to-everyday-qa-formal-methods-for-technical-docs/"
+    },
+    "unsat-cores": {
+      "name": "Unsat cores",
+      "what": "The minimal subset of constraints a solver reports as jointly impossible, which points at the conflicting claims.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://cloud.google.com/blog/topics/developers-practitioners/from-lean-to-everyday-qa-formal-methods-for-technical-docs/"
+    },
+    "grpo": {
+      "name": "GRPO",
+      "what": "Group Relative Policy Optimisation: an RL fine-tuning method that scores a group of sampled outputs against each other instead of using a separate value model.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://cloud.google.com/blog/products/media-entertainment/same-gpus-27x-faster-how-snap-accelerated-recommendation-rl-with-gke/"
+    },
+    "prefix-sharing": {
+      "name": "Prefix sharing",
+      "what": "Computing a shared prompt prefix once across many candidate continuations instead of once per candidate; a large win when groups share long context.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://cloud.google.com/blog/products/media-entertainment/same-gpus-27x-faster-how-snap-accelerated-recommendation-rl-with-gke/"
+    },
+    "ray-scheduling": {
+      "name": "Ray scheduling",
+      "what": "How Ray places tasks across head and worker nodes; a head node with schedulable CPUs quietly becomes a bottleneck.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://cloud.google.com/blog/products/media-entertainment/same-gpus-27x-faster-how-snap-accelerated-recommendation-rl-with-gke/"
+    },
+    "sequence-modelling-user-history": {
+      "name": "Sequence modelling over user history",
+      "what": "Feeding raw event sequences into a transformer instead of hand-aggregated features, usually with an offline encoder and light online heads.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://airbnb.tech/ai-ml/beyond-the-mlp-sequence-modeling-for-search-filter-ranking/"
+    },
+    "position-bias": {
+      "name": "Position bias",
+      "what": "Items shown higher get more clicks regardless of quality, so training on raw clicks needs a correction for where the item appeared.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://airbnb.tech/ai-ml/beyond-the-mlp-sequence-modeling-for-search-filter-ranking/"
+    },
+    "ordinal-regression": {
+      "name": "Ordinal regression",
+      "what": "Predicting an ordered category (a price band, a guest count) with a loss that knows the classes have an order.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://airbnb.tech/ai-ml/beyond-the-mlp-sequence-modeling-for-search-filter-ranking/"
+    },
+    "mobile-spyware-static-analysis": {
+      "name": "Mobile spyware static analysis",
+      "what": "Reading an app's manifest, permissions and code without running it to establish what it can collect and how it resists removal.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "channels": [
+        "#ai-chat"
+      ],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+    },
+    "infrastructure-attribution": {
+      "name": "Infrastructure attribution",
+      "what": "Linking operations to an operator through shared hosting, registrars, certificates and reused assets.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "channels": [
+        "#ai-chat"
+      ],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+    },
+    "yara-rules": {
+      "name": "YARA rules",
+      "what": "Pattern-matching rules for identifying malware families or artefacts, shared so other defenders can scan for the same thing.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "channels": [
+        "#ai-chat"
+      ],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+    },
+    "machine-checked-proofs": {
+      "name": "Machine-checked proofs",
+      "what": "Proofs of a specification's properties checked by a tool such as TLAPS or Lean, as opposed to model checking a bounded instance.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": "https://antithesis.com/blog/2026/verifying-formal-models/"
     }
   }
 }

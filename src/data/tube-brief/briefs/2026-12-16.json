@@ -1,0 +1,396 @@
+{
+  "date": "2026-12-16",
+  "through_line": "Three reads today are about holding a model up against the real thing: Antithesis trace-validating two Raft libraries against TLA+ specs until seven bugs fell out, a docs team handing a solver the claims a language model extracted so it could refute them, and an agent-evals guide whose loudest advice is to read the transcripts rather than trust the score. At work a messaging server's lame-duck handling was under test, which is a good excuse to learn where the term comes from, and a cost note explained why an incremental sync reads the whole table. Shipping is empty on purpose: the day's launches were product news without a read behind them.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "work",
+      "title": "Came up at work",
+      "sub": "Ideas used this week without explanation, with the best read on each."
+    },
+    {
+      "key": "reading",
+      "title": "Worth reading",
+      "sub": "The strongest engineering write-ups from the past week."
+    },
+    {
+      "key": "foundations",
+      "title": "Foundations",
+      "sub": "Filling a gap the bank says you have."
+    }
+  ],
+  "items": [
+    {
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "Authorization as a service: policies in Git, decisions pushed to clients",
+      "url": "https://miro.com/careers/life-at-miro/tech/how-miro-leverages-open-policy-agent-to-implement-authorization-as-a-service/",
+      "summary": "The architecture angle, after yesterday's lint rules. A whiteboard product pulled authorization out of its monolith into a service built on Open Policy Agent: rules live as Rego files in their own repo, ship as versioned bundles to object storage, and roll back by republishing an older bundle. The interesting part is the two decision paths. Service-to-service checks post all the needed facts to OPA as input; but a board with hundreds of users cannot afford a round trip per check, so a Go engine subscribes to data-change events from Kafka, keeps them in memory, and streams allowed-action updates to clients over one long-lived gRPC connection. Worth reading for the argument about why batching was rejected in favour of streaming.",
+      "also": [],
+      "provenance": "Learn box · Miro engineering (Sep 2024)",
+      "read_time": "~13 min",
+      "published": "2024-09-09",
+      "undated": false,
+      "concepts": [
+        "rbac",
+        "policy-as-code",
+        "policy-decision-point",
+        "push-based-authorization"
+      ],
+      "id": "c8f3e0"
+    },
+    {
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "A year of tunnelling a CLI into private networks without root",
+      "url": "https://fly.io/blog/our-user-mode-wireguard-year/",
+      "summary": "A story about every way a client-to-private-network tunnel goes wrong. The CLI speaks WireGuard from userspace with a borrowed TCP/IP stack so users need no root, then runs SSH over it to reach private addresses. What broke: each new session displaced the last one because WireGuard follows the newest source address, so a background agent now owns the sessions; first-time peer provisioning took 45 to 95 seconds through the config-propagation chain and new users timed out, until a push over NATS cut it to a couple of dozen milliseconds; and corporate networks that block UDP forced a WireGuard-over-WebSockets fallback on port 443. Three lessons any relay design inherits: measure the first-connection path, treat propagation delay as a design constraint, and plan the TCP fallback early.",
+      "also": [],
+      "provenance": "Learn box · Fly.io (c. 2022, undated on the page)",
+      "read_time": "~10 min",
+      "published": null,
+      "undated": true,
+      "concepts": [
+        "connector-relays",
+        "userspace-networking",
+        "websocket-tunnels",
+        "control-plane-propagation-delay"
+      ],
+      "id": "498dea"
+    },
+    {
+      "section": "learn",
+      "concept_label": "OAuth refresh tokens",
+      "title": "The spec authors argue about what rotation is actually for",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/K6iAHWLppBFQMmYR0Nh0U4DoAvg/",
+      "summary": "A different kind of read: the OAuth working group list in October 2020, when an editor of the browser-apps BCP asked implementers how they really handle refresh-token rotation. Engineers from Auth0 and Google answer with their production designs: a configurable grace window in which the old token still works, the view that rotation should survive a lost response rather than a concurrent refresh, and why a time-based window is weak for offline clients that retry hours later. Then the pushback: rotation mostly protects tokens kept in insecure client storage, XSS defeats it anyway, and for a confidential client with real client authentication it adds friction for no gain; if replay is the worry, sender-constrained tokens are the better tool. One page quoting the whole exchange; follow the links for the rest.",
+      "also": [],
+      "provenance": "Learn box · IETF OAuth WG mail archive (Oct 2020)",
+      "read_time": "~7 min",
+      "published": "2020-10-12",
+      "undated": false,
+      "concepts": [
+        "oauth-refresh-tokens",
+        "refresh-token-rotation",
+        "refresh-token-grace-period",
+        "proof-of-possession-tokens",
+        "confidential-vs-public-clients"
+      ],
+      "id": "3c4505"
+    },
+    {
+      "section": "learn",
+      "concept_label": "OAuth 2.0",
+      "title": "Loopback redirect or device code: picking a flow for a CLI",
+      "url": "https://workos.com/blog/pkce-vs-device-flow-cli-auth",
+      "summary": "Hands-on: the one place most engineers actually implement OAuth is a command-line tool. The two options are the authorization-code flow with PKCE redirecting to a server the CLI starts on 127.0.0.1, or the device grant where the CLI shows a short code and polls. The piece lays out why loopback is safer (the code only ever reaches a process on the user's own machine, so device-code phishing does not apply) and why device code still exists (SSH sessions, containers and CI have nowhere to redirect to). It ends with what real CLIs chose and a checklist if you must ship device code: short user-code lifetimes, show the app and org on the consent screen, alert on device grants server-side. The short dev.to post argues the opposite default and is worth five minutes as a counterweight.",
+      "also": [
+        {
+          "title": "Stop spawning localhost servers from your CLI (dev.to)",
+          "url": "https://dev.to/abgeo/stop-spawning-localhost-servers-from-your-cli-3l9a"
+        }
+      ],
+      "provenance": "Learn box · WorkOS blog (May 2026)",
+      "read_time": "~13 min",
+      "published": "2026-05-08",
+      "undated": false,
+      "concepts": [
+        "oauth-2",
+        "pkce",
+        "loopback-redirect",
+        "device-authorization-grant",
+        "device-code-phishing"
+      ],
+      "id": "da454a"
+    },
+    {
+      "section": "learn",
+      "concept_label": "Backtest",
+      "title": "Building an eval suite for agents, and why you must read the transcripts",
+      "url": "https://anthropic.com/engineering/demystifying-evals-for-ai-agents",
+      "summary": "The job-relevant read: this is the vocabulary behind re-running an agent against past cases. Start with 20 to 50 tasks drawn from real failures, each with a reference solution that passes every grader; mix code graders (cheap, brittle), model graders (flexible, need calibrating against people) and humans (the calibration source). Two numbers to keep: pass@k is the chance of one success in k tries, pass^k the chance all k succeed, so a 75 percent per-run agent passes three in a row only 42 percent of the time. Capability evals should start low and graduate into a regression suite that sits near 100 percent. The cautionary example is a benchmark score that went from 42 to 95 percent after fixing grading bugs, not the model. A 0 percent task is usually a broken task.",
+      "also": [],
+      "provenance": "Learn box · Anthropic engineering (Jan 2026)",
+      "read_time": "~22 min",
+      "published": "2026-01-09",
+      "undated": false,
+      "concepts": [
+        "backtesting",
+        "agent-evaluation",
+        "pass-at-k",
+        "regression-vs-capability-evals",
+        "eval-saturation",
+        "llm-as-judge"
+      ],
+      "id": "5ca70c"
+    },
+    {
+      "section": "work",
+      "concept_label": "Lame duck mode",
+      "title": "The third health state: still serving, but asking you to leave",
+      "url": "https://sre.google/sre-book/load-balancing-datacenter/",
+      "summary": "A messaging server's lame-duck handling was being tested this week, so here is where the term comes from. Healthy and refusing-connections are not enough states for a clean shutdown; lame duck is a backend that still answers but tells its clients to send new work elsewhere. It broadcasts the state to active clients, the rest learn it from health checks within a round trip or two, in-flight requests finish, and the task exits after a configured wait of roughly 10 to 150 seconds. The chapter around it covers client-side subsetting (20 to 100 backends per client, shuffled deterministically so load is even) and why plain round robin leaves a 2x CPU spread. The NATS creator's short post is the client-side mirror: drain, then close.",
+      "also": [
+        {
+          "title": "NATS, resilient systems and drain mode (Derek Collison, 2018)",
+          "url": "https://medium.com/@derekcollison/nats-resilient-systems-and-drain-mode-a764d4968711"
+        }
+      ],
+      "provenance": "#team-reliability · Wednesday · Google SRE book, ch. 20 (2016)",
+      "read_time": "~26 min for the chapter; the lame-duck section is ~5",
+      "published": "2016-04-16",
+      "undated": false,
+      "concepts": [
+        "lame-duck-mode",
+        "connection-draining",
+        "graceful-shutdown",
+        "deterministic-subsetting"
+      ],
+      "id": "5133fa"
+    },
+    {
+      "section": "work",
+      "concept_label": "Incremental MERGE cost",
+      "title": "Why an incremental sync scans the whole destination table",
+      "url": "https://cloud.google.com/blog/products/data-analytics/optimizing-your-bigquery-incremental-data-ingestion-pipelines",
+      "summary": "A monthly cost note said each warehouse sync scans the destination table, so cost grows as the table grows. This is the mechanism: a MERGE whose join condition on the partition column is dynamic (target.ts = staging.ts) does not get the predicate pushed down, so every partition of the target is read even when the delta covers a few days. In the worked example the merge processed 161 GB; computing MIN and MAX of the partition column from the 115 MB staging table and passing them as a static BETWEEN filter cut it to 41 GB. Two SQL variants are given, plus the rule that automatic pruning only kicks in for SELECT joins against a small side under about 100 MB.",
+      "also": [],
+      "provenance": "#data · Wednesday · Google Cloud blog (Sep 2021)",
+      "read_time": "~5 min",
+      "published": "2021-09-08",
+      "undated": false,
+      "concepts": [
+        "incremental-merge-cost",
+        "partition-pruning"
+      ],
+      "id": "bce79b"
+    },
+    {
+      "section": "reading",
+      "concept_label": "Exploit reliability",
+      "title": "When the exploit adapts to the target instead of running a script",
+      "url": "https://openai.com/index/dynamic-weird-machine-programming/",
+      "summary": "A veteran exploit developer on why defenders' quiet assumption, that memory-corruption bugs are hard to exploit reliably, is eroding. On an HTTP/2 heap overflow in a web server, a scripted exploit kept failing on a heavily loaded box because the heap state never matched; a model-driven loop that read the live state and recomposed its primitives got code execution in every trial. The useful ideas are the framing of an exploit as a programme for a weird machine built from leaked primitives, and the argument that exploitability should be re-scored in triage once reliability is no longer the attacker's problem. Short, concrete, and a strong case for memory-safe languages without saying so loudly.",
+      "also": [],
+      "provenance": "OpenAI (15 Dec)",
+      "read_time": "~9 min",
+      "published": "2026-12-15",
+      "undated": false,
+      "concepts": [
+        "weird-machines",
+        "exploit-reliability",
+        "heap-nondeterminism"
+      ],
+      "id": "16dc4b"
+    },
+    {
+      "section": "reading",
+      "concept_label": "SMT solvers",
+      "title": "Turning documentation claims into constraints a solver can refute",
+      "url": "https://cloud.google.com/blog/topics/developers-practitioners/from-lean-to-everyday-qa-formal-methods-for-technical-docs/",
+      "summary": "Adjacent to your TLA+ gap, from the other end of formal methods. A docs team has a model extract typed claims from tables and YAML, then hands them to the Z3 SMT solver to check invariants the model alone kept missing: a greater-of cap written as lesser-of, a 7-day lookback that matched two alerting rows, a rate limit that had silently tripled. It walks through the parts you would reuse anywhere: sat versus unsat with a counterexample, unsat cores to isolate the conflicting claims, and an optimiser that shrank a 12,000-permission role to 22. A readable introduction to what a solver gives you that a proof assistant does not.",
+      "also": [],
+      "provenance": "Google Cloud blog (15 Dec)",
+      "read_time": "~11 min",
+      "published": "2026-12-15",
+      "undated": false,
+      "concepts": [
+        "smt-solvers",
+        "unsat-cores",
+        "formal-verification"
+      ],
+      "id": "e7bc74"
+    },
+    {
+      "section": "reading",
+      "concept_label": "Prefix sharing in RL",
+      "title": "Same GPUs, 2.7x faster RL: two bottlenecks that were not the model",
+      "url": "https://cloud.google.com/blog/products/media-entertainment/same-gpus-27x-faster-how-snap-accelerated-recommendation-rl-with-gke/",
+      "summary": "A recommendation team training a small model with GRPO on one 8-GPU node cut step time from 53 to 20 seconds without touching hardware. First fix: the 32 candidates per prompt shared an 800-token prefix that was being recomputed 32 times; grouping on the prefix let micro-batches grow eightfold and took the training phase from 29.5 to 5.8 seconds. Second fix: beam-search workers were landing on the Ray head pod and being CPU-throttled, so setting the head to zero CPUs for scheduling halved generation time. The lesson is to profile before scaling, and to check numerical parity before swapping inference engines, since off-policy drift hides in a faster sampler.",
+      "also": [],
+      "provenance": "Google Cloud blog (15 Dec)",
+      "read_time": "~5 min",
+      "published": "2026-12-15",
+      "undated": false,
+      "concepts": [
+        "grpo",
+        "prefix-sharing",
+        "ray-scheduling"
+      ],
+      "id": "fc2bee"
+    },
+    {
+      "section": "reading",
+      "concept_label": "Sequence models over user history",
+      "title": "Replacing a feature-engineered ranker with a transformer over raw events",
+      "url": "https://airbnb.tech/ai-ml/beyond-the-mlp-sequence-modeling-for-search-filter-ranking/",
+      "summary": "A tidy before-and-after. Version one ranked search filters with a two-layer MLP over aggregated features, scored as engagement times booking probability, and lifted uncancelled bookings by 0.28 percent. Version two feeds each guest's raw search and booking history into a multi-task transformer; the heavy encoder runs offline with cached embeddings so only light heads sit inside a sub-10 ms serving budget, and a single new intent head added another 0.76 percent. Along the way: correcting for position bias, ordinal regression for numeric filters, and a learned unknown token for cold start. Good for seeing where the offline-online split actually goes.",
+      "also": [],
+      "provenance": "Airbnb engineering (15 Dec)",
+      "read_time": "~7 min",
+      "published": "2026-12-15",
+      "undated": false,
+      "concepts": [
+        "sequence-modelling-user-history",
+        "position-bias",
+        "ordinal-regression"
+      ],
+      "id": "0cc885"
+    },
+    {
+      "section": "reading",
+      "concept_label": "Threat-intel write-ups",
+      "title": "Reading a threat report: from a sideloaded app to its operators",
+      "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+      "summary": "Shared in #ai-chat. Long, and the first half is the human story, but the back half is a worked example of how an abuse investigation is written up: static analysis of a sideloaded Android app showing what it can read and how it resists removal, attribution from shared hosting and domain registration, the operational tooling (anti-detect browsers, rented messaging numbers), and a closing section of indicators plus a YARA rule other defenders can run. Skim the narrative, read the technical annex for the shape of the work.",
+      "also": [],
+      "provenance": "Anthropic (15 Dec) · shared in #ai-chat · Wednesday",
+      "read_time": "~28 min",
+      "published": "2026-12-15",
+      "undated": false,
+      "concepts": [
+        "mobile-spyware-static-analysis",
+        "infrastructure-attribution",
+        "yara-rules"
+      ],
+      "id": "12a1b3"
+    },
+    {
+      "section": "foundations",
+      "concept_label": "TLA+ · your gap",
+      "title": "Modelling two production Raft libraries, then checking the code kept its word",
+      "url": "https://antithesis.com/blog/2026/verifying-formal-models/",
+      "summary": "New angle on your gap: not writing a spec, but tying one to real code. An agent inferred TLA+ models of etcd-raft and HashiCorp Raft, humans reviewed the safety properties, TLC checked three-node instances past 1.6 million states, and then trace validation ran test logs from the implementations against the model and flagged every divergence. Closing those gaps fixed seven bugs, some new. Machine-checked proofs in Lean and TLAPS finish the safety argument for the designs as modelled, with honest caveats: no liveness, no torn writes assumed, membership changes left out. Under 1,200 dollars of tokens per library, which is the number people will quote.",
+      "also": [],
+      "provenance": "Foundations · Antithesis blog (Nov 2026)",
+      "read_time": "~15 min",
+      "published": "2026-11-19",
+      "undated": false,
+      "concepts": [
+        "tla-plus",
+        "conformance-checking",
+        "machine-checked-proofs"
+      ],
+      "id": "49ec7b"
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [],
+    "most_met_unrated": "formal-verification",
+    "learning_requests": [
+      "rbac",
+      "connector-relays",
+      "oauth-refresh-tokens",
+      "oauth-2",
+      "backtesting"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "fresh",
+      "newest": "2026-11-09",
+      "note": "Read-only fetch of the Home page at 17:03 UTC. Same five bullets: RBAC, connector relays, OAuth refresh tokens, OAuth 2.0, backtest. Page last edited 9 Nov. Do and Think ignored."
+    },
+    "slack": {
+      "status": "fresh",
+      "newest": "2026-12-16",
+      "note": "24h window, Tuesday 17:00 UTC to Wednesday 17:05 UTC. All 5 core channels read. #team-reliability gave lame-duck mode (a messaging server's drain handling under test) and a note that an upstream vendor is narrowing support for older versions, which is licensing news and was cut; #ai-chat shared the Anthropic threat report, used in reading; #engineering was empty; #team-agent and #team-nexus were retro, rota and changelog chatter. All nine secondary channels read: four empty; #data gave the incremental-sync scan cost, the one secondary item; #tech-scopes mentioned a permissions-to-features view, adjacent to the RBAC request but with no concept to lift; #engineering-nits had a flaky test from a per-spec time limit (skipped); #random-eng and #toolshed were links and layoffs."
+    },
+    "gmail": {
+      "status": "fresh",
+      "newest": "2026-12-16",
+      "note": "Searched from:alphasignal.ai newer_than:2d. Wednesday issue arrived 15:16 UTC: a free DeepSeek V4.1 Flash tier in an open-source coding agent, the Google Research and ETH Zurich proof that constant-time dictionaries need randomness (Lean-verified), and voice chat in Claude Code. The hash-table result is the one worth a read, but only the arXiv paper (2612.15100) and aggregator rewrites exist so far; held for a proper write-up. Product items cut. No permission error."
+    },
+    "anthropic_news": {
+      "status": "fresh",
+      "newest": "2026-12-16",
+      "note": "Deceptive-recruitment threat report (15 Dec) used in reading since it was also shared in #ai-chat. Arm hardware-standard partnership (16 Dec) and the embedded-evaluators policy piece (15 Dec) cut as non-technical."
+    },
+    "anthropic_engineering": {
+      "status": "quiet",
+      "newest": "2026-11-25",
+      "note": "Nothing in the last 7 days. The January agent-evals guide was used as today's Learn read for backtesting, which is exempt from the date gate."
+    },
+    "openai": {
+      "status": "fresh",
+      "newest": "2026-12-15",
+      "note": "Dynamic weird-machine programming (15 Dec) used. Judgement-bubble and enterprise-adoption essays (15 Dec), human-understanding and insurance pieces (14 Dec) cut as non-technical. Index is not date-ordered; dates read per post."
+    },
+    "meta_engineering": {
+      "status": "fresh",
+      "newest": "2026-12-14",
+      "note": "Nothing new since the two 14 Dec posts used yesterday; the 9 Dec glasses battery item is a podcast blurb."
+    },
+    "google_research": {
+      "status": "fresh",
+      "newest": "2026-12-15",
+      "note": "Year-in-review (15 Dec) and eye-screening retrospective (11 Dec) are overviews; cut. The hash-table randomness proof is not on the blog yet."
+    },
+    "google_developers": {
+      "status": "fresh",
+      "newest": "2026-12-15",
+      "note": "Agent eval-metrics post (14 Dec) still cut as a Vertex tutorial overlapping the 14 Dec judge read; ARD/AI Catalog and AX-on-Kubernetes are launches; AI Studio, ADK for Kotlin and TensorFlow release notes cut."
+    },
+    "google_cloud": {
+      "status": "fresh",
+      "newest": "2026-12-15",
+      "note": "Two posts used: formal methods for docs with Z3 (15 Dec) and the Snap RL speed-up (RSS 15 Dec, page prints 16 Dec). Machine-speed ATO checklist (11 Dec) is product-heavy, semantic caching is a single-run benchmark, the rest are launches and case studies; cut. The 2021 incremental-MERGE post was used as the #data work item, where the Slack mention supplies the freshness."
+    },
+    "airbnb_engineering": {
+      "status": "fresh",
+      "newest": "2026-12-15",
+      "note": "Sequence modelling for filter ranking (15 Dec) used."
+    },
+    "monzo": {
+      "status": "quiet",
+      "newest": "2026-12-07",
+      "note": "Nothing since the AI security-testing post used 8 Dec."
+    },
+    "elevenlabs": {
+      "status": "fresh",
+      "newest": "2026-12-09",
+      "note": "ElevenAI (9 Dec) is a product launch; cut."
+    },
+    "granola": {
+      "status": "quiet",
+      "newest": "2026-12-01",
+      "note": "Nothing in the 7-day window; the 1 Dec year-in-review is marketing."
+    },
+    "meta_ai": {
+      "status": "stale",
+      "newest": "2026-07-27",
+      "note": "No post since July; excluded."
+    },
+    "ramp": {
+      "status": "unreadable",
+      "newest": null,
+      "note": "Index is JS-rendered and returns no posts to the fetch tool; a site-restricted search surfaced no dated posts either. Skipped as usual."
+    },
+    "gap_search": {
+      "status": "fresh",
+      "newest": null,
+      "note": "One gap (TLA+). Candidates already used this autumn were skipped (MongoDB conformance checking, the BookKeeper series, Antithesis's Raft bug-finding post); the Antithesis follow-up on verifying formal models (19 Nov) is new and was used. Partial indexes (learning) not searched this run."
+    },
+    "fetch_notes": {
+      "status": "fresh",
+      "newest": null,
+      "note": "Every main link fetched and checked against all prior briefs, not just 14 days; six first-choice Learn candidates (Zulip permissions, Infisical folder RBAC, Nutanix reverse tunnels, Twingate BYOC patterns, the Elixir Forum refresh-token thread, Evil Martians connection avalanche) turned out to be used in October or November and were dropped. The Fly.io post shows no date and is marked undated. The IETF archive page shows one message with the earlier ones quoted. The SRE book chapter date is the book's 2016 publication. The Snap post carries the RSS date."
+    },
+    "rerun": {
+      "status": "n/a",
+      "newest": null,
+      "note": "First and only run for 16 Dec, fired at 17:02 UTC."
+    }
+  },
+  "source_ledger_text": "Learn box: same five topics. Slack: 24h window to 17:05 UTC, all 5 core channels read, 1 concept from core (lame-duck mode) plus 1 from #data; the Anthropic report shared in #ai-chat went to reading. AlphaSignal: Wednesday issue read; hash-table proof held until there is a readable write-up, product news cut. Blogs: Google Cloud (2), OpenAI, Airbnb and Anthropic gave items; Meta, Google Research, Developers, Monzo, ElevenLabs, Granola checked, nothing worth a slot. Shipping empty. Foundations: Antithesis verifying Raft models for TLA+. Stale: Meta AI. Not readable: Ramp."
+}
