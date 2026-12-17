@@ -1,0 +1,402 @@
+{
+  "date": "2026-12-17",
+  "through_line": "Four reads today are about whether a check actually checks anything: Anthropic's error bars ask whether a backtest delta is bigger than its noise, a TLA+ diary ends on a green run not being proof, a second model-checking write-up finds its own bug configs passing for the wrong reason, and Meta's anonymisation framework refuses to stop at 'we ran the scrubber' and measures what identifiability is left. On the other side of the day, a periodic sync is being spread over a window at work and a flaky test came down to a Go timeout that silently included the TLS handshake, both small and both worth knowing cold. Shipping has one entry: a robot model launch whose write-up earns the slot.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "work",
+      "title": "Came up at work",
+      "sub": "Ideas used this week without explanation, with the best read on each."
+    },
+    {
+      "key": "shipping",
+      "title": "Shipping now",
+      "sub": "Launches from the last week that came with a real write-up."
+    },
+    {
+      "key": "reading",
+      "title": "Worth reading",
+      "sub": "The strongest engineering write-ups from the past week."
+    },
+    {
+      "key": "foundations",
+      "title": "Foundations",
+      "sub": "Filling a gap the bank says you have."
+    }
+  ],
+  "items": [
+    {
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "Why authorization stays hard: enforcement, data, and the model",
+      "url": "https://osohq.com/post/why-authorization-is-hard",
+      "summary": "The opinionated angle, after a run of architecture case studies. The argument is that authorization is three problems wearing one name: enforcement (the check has to run in controllers, data layers and the UI, and filtering a list is a different job from checking one row), decision architecture (the decision needs application data, which gets awkward once that data lives in other services, the trap Airbnb and Carta both hit) and modelling (everyone starts with an is_admin column and rewrites it three times; Carta ended up running five systems). Written by a vendor's CTO and it ends with a pitch, but the framing is the useful bit: when a permissions design feels wrong, ask which of the three it is failing at.",
+      "also": [],
+      "provenance": "Learn box · Oso blog (Feb 2023, updated Jun 2025)",
+      "read_time": "~17 min",
+      "published": "2023-02-01",
+      "undated": false,
+      "concepts": [
+        "rbac",
+        "list-filtering-authorization",
+        "policy-decision-point"
+      ],
+      "id": "803a56"
+    },
+    {
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "Flat mesh or outbound tunnels: practitioners argue over Tailscale",
+      "url": "https://news.ycombinator.com/item?id=43270835",
+      "summary": "The debate angle. 404 comments under a 'Tailscale is pretty useful' post, and the top thread is the one worth the time: a compromised node on a flat mesh can reach every service, which is the exact thing zero trust was meant to stop, against replies that ACLs scope each device to ports and that most teams just want a convenient VPN. Underneath it is the relay question I have been circling for weeks: DERP is a fallback, CGNAT is spreading faster than IPv6 so fewer peer-to-peer paths will succeed over time, and an overlay maintainer argues outbound-only designs age better. Read the first thirty comments and stop.",
+      "also": [],
+      "provenance": "Learn box · Hacker News thread (Mar 2025)",
+      "read_time": "~20 min, skim the top threads",
+      "published": "2025-03-05",
+      "undated": false,
+      "concepts": [
+        "connector-relays",
+        "nat-traversal",
+        "derp-relay",
+        "mesh-vs-outbound-only"
+      ],
+      "id": "c25161"
+    },
+    {
+      "section": "learn",
+      "concept_label": "OAuth refresh tokens",
+      "title": "After rotation: bind the credential to the device it lives on",
+      "url": "https://blog.google/chromium/fighting-cookie-theft-using-device/",
+      "summary": "Where the arc goes after rotation and theft detection. Chrome's answer to stolen session cookies is to have the browser mint a key pair in the TPM, register the public key with the site, and keep the site's cookies short-lived by calling a dedicated refresh endpoint that proves possession of the private key. It is the refresh-token shape exactly (a long-lived secret stays put, a short-lived credential is renewed), except the long-lived secret cannot leave the machine, which is what DPoP tries to give OAuth. The also link is from this month: an auth vendor adding a 30-second grace window so a lost refresh response is not mistaken for theft, the trade the IETF thread was arguing yesterday.",
+      "also": [
+        {
+          "title": "Grace period for OAuth refresh token retries (Clerk changelog, Dec 2026)",
+          "url": "https://clerk.com/changelog/2026-12-04-oauth-refresh-token-grace-period"
+        }
+      ],
+      "provenance": "Learn box · Chromium blog (Apr 2024)",
+      "read_time": "~5 min",
+      "published": "2024-04-02",
+      "undated": false,
+      "concepts": [
+        "oauth-refresh-tokens",
+        "device-bound-session-credentials",
+        "proof-of-possession-tokens",
+        "refresh-token-grace-period"
+      ],
+      "id": "3a17d0"
+    },
+    {
+      "section": "learn",
+      "concept_label": "OAuth 2.0",
+      "title": "Why the implicit flow died, and what replaced it in browsers",
+      "url": "https://developer.okta.com/blog/2019/05/01/is-the-oauth-implicit-flow-dead",
+      "summary": "The history angle. The implicit flow existed because JavaScript could not call a token endpoint on another origin, so the token came back in the URL fragment where anything on the page could read it. CORS removed that constraint and PKCE removed the need for a client secret, so the working group's advice flipped to authorization code with PKCE for single-page apps. The piece is careful that nothing new was broken, which is why so many apps still run it, and it ends on the option I keep coming back to: keep tokens on a backend so the browser never holds one at all.",
+      "also": [],
+      "provenance": "Learn box · Aaron Parecki on the Okta developer blog (May 2019)",
+      "read_time": "~8 min",
+      "published": "2019-05-01",
+      "undated": false,
+      "concepts": [
+        "oauth-2",
+        "implicit-flow",
+        "pkce"
+      ],
+      "id": "a9ec70"
+    },
+    {
+      "section": "learn",
+      "concept_label": "Backtest",
+      "title": "Is the backtest delta real? Putting error bars on evals",
+      "url": "https://www.anthropic.com/engineering/statistical-approach-to-model-evals",
+      "summary": "The statistics angle: how to tell a 3-point improvement from noise. Treat each eval score as a sample mean and report its standard error; cluster the errors when questions share a source (clustered errors came out over 3x larger than naive ones on popular benchmarks); resample several answers per question to cut variance; compare two variants with paired differences, which is nearly free because the same questions correlate 0.3 to 0.7 across models; and run a power analysis so you know how many cases a backtest needs before it can see the effect you care about. Directly usable the next time two prompt variants are a few points apart.",
+      "also": [],
+      "provenance": "Learn box · Anthropic engineering (Nov 2024)",
+      "read_time": "~9 min",
+      "published": "2024-11-19",
+      "undated": false,
+      "concepts": [
+        "backtesting",
+        "eval-error-bars",
+        "paired-differences",
+        "clustered-standard-errors",
+        "power-analysis"
+      ],
+      "id": "dc7730"
+    },
+    {
+      "section": "work",
+      "concept_label": "Cron jitter",
+      "title": "Spread the sync across a window, not the top of the hour",
+      "url": "https://devcenter.upsun.com/posts/increasing-cron-jitter",
+      "summary": "A periodic sync is being spread over a window this week instead of fired all at once, so here is a hosting platform making the same call for every customer: each scheduled job sleeps a random 0 to N seconds first, and they raised N from 5 to 20 minutes because the peak-hour pile-up of everyone's crons was the load problem, not any single job. Short and concrete about the trade (a 2pm job now runs any time before 2:20). The also link is the older trick for when you cannot add randomness: run jobs on prime-number intervals, 7, 11 and 23 minutes, so they coincide as rarely as cicadas and their predators.",
+      "also": [
+        {
+          "title": "Of cicadas and cron jobs (Platform.sh, undated)",
+          "url": "https://developer.upsun.com/posts/unknown/of-cicadas-and-cron-jobs"
+        }
+      ],
+      "provenance": "#team-reliability · Thursday · Platform.sh blog (Jul 2022)",
+      "read_time": "~3 min",
+      "published": "2022-07-07",
+      "undated": false,
+      "concepts": [
+        "cron-jitter",
+        "thundering-herd"
+      ],
+      "id": "6b5af5"
+    },
+    {
+      "section": "work",
+      "concept_label": "Usage metering",
+      "title": "Billing from events: dedupe, deltas and gauges at 300M a day",
+      "url": "https://www.atlassian.com/blog/atlassian-engineering/engineering-the-forge-billing-platform-for-reliability-and-scale",
+      "summary": "Tagging AI spend by feature and adding a new usage event kind came up today, with the note that once a kind is emitted it is forever, so this is how a marketplace billing platform treats the same stream. Every billable action emits an event with a unique ID; counters are summed as deltas and replays are dropped on that ID; gauges such as stored bytes are turned into GB-hours with a deterministic last-write-wins per window; only usage above each app's free allowance is forwarded to commerce, which rolls it into one invoice. About 300M events a day and heading for a billion, with alerts at 50, 75, 90 and 100% of allowance. Long; the counter-versus-gauge section alone is worth the slot.",
+      "also": [],
+      "provenance": "#team-agent · Thursday · Atlassian engineering (Apr 2026)",
+      "read_time": "~13 min",
+      "published": "2026-04-12",
+      "undated": false,
+      "concepts": [
+        "usage-metering",
+        "idempotent-usage-events",
+        "counter-vs-gauge-metering"
+      ],
+      "id": "e9f8ec"
+    },
+    {
+      "section": "work",
+      "concept_label": "Go net/http timeouts",
+      "title": "Which Go timeout covers the TLS handshake? Not the one you think",
+      "url": "https://blog.cloudflare.com/the-complete-guide-to-golang-net-http-timeouts",
+      "summary": "A flaky test today came down to a 500 ms forwarding timeout that also had to cover the TLS handshake and the response headers, so a loaded CI agent tripped it. This is the reference I would have wanted open: on the server, ReadTimeout runs from accept to the end of the body, and WriteTimeout on HTTPS starts at accept, so it silently includes the handshake; on the client, Client.Timeout covers the whole exchange including redirects, while the transport knobs each target one phase. The gotcha that bites streaming is that these are absolute deadlines, not idle timeouts, so they never reset when bytes move. Ten years old and still what people link.",
+      "also": [],
+      "provenance": "#engineering-nits · Thursday · Cloudflare blog (Jun 2016)",
+      "read_time": "~7 min",
+      "published": "2016-06-29",
+      "undated": false,
+      "concepts": [
+        "go-http-timeouts",
+        "deadlines-vs-idle-timeouts",
+        "timeout-tuning"
+      ],
+      "id": "8c073a"
+    },
+    {
+      "section": "shipping",
+      "concept_label": "Vision-language-action models",
+      "title": "A robot model's task horizon: 39 seconds to 7 minutes",
+      "url": "https://www.pi.website/blog/pi1",
+      "summary": "A new generalist robot model, and the write-up is a proper one rather than a launch page. Actions are a first-class training modality next to images and text, in a mixture-of-transformers layout: an 8B vision-language backbone, a generation expert that produces action chunks and future video frames with flow matching, and a value expert for advantage-conditioned RL. The number to keep is the physical task horizon, borrowed from the time-horizon idea for coding agents: the task length at which the model still reaches 50% progress, now just under 7 minutes against 39 seconds for the previous version, measured over 300 prompts and 10,000 episodes in rooms it had not seen. Skim the charts, read the limitations.",
+      "also": [],
+      "provenance": "AlphaSignal · Thursday · Physical Intelligence (16 Dec)",
+      "read_time": "~20 min, skim the charts",
+      "published": "2026-12-16",
+      "undated": false,
+      "concepts": [
+        "vision-language-action-models",
+        "physical-task-horizon",
+        "mixture-of-transformers",
+        "flow-matching"
+      ],
+      "id": "1b66b2"
+    },
+    {
+      "section": "reading",
+      "concept_label": "k-anonymity for text",
+      "title": "Anonymising free text: a 100-person rule and a leftover-risk score",
+      "url": "https://engineering.fb.com/2026/12/16/security/a-framework-for-anonymizing-unstructured-data/",
+      "summary": "How a social network scrubs posts before they become training data. Six steps, two of them new to me: a removal rule that says an identifier must go if the combination of identifiers present would narrow a person to fewer than 100 people (their k-anonymity threshold), and a Residual Identifiability Risk score that plays a motivated intruder against the cleaned text and demands a 1% pass rate, which at high prevalence forces 95%+ recall from the detector. Detection is a fine-tuned NER model over 31 identifier types and 63 languages; replacements are synthetic values rather than blanks. Honest that over-correction damages the data and that 100% is unreachable. Long; the two risk sections are the half to read.",
+      "also": [],
+      "provenance": "Meta engineering (16 Dec)",
+      "read_time": "~20 min",
+      "published": "2026-12-16",
+      "undated": false,
+      "concepts": [
+        "k-anonymity",
+        "residual-identifiability-risk",
+        "motivated-intruder-test",
+        "pii-de-identification"
+      ],
+      "id": "361ad9"
+    },
+    {
+      "section": "reading",
+      "concept_label": "Sensor side channels",
+      "title": "Your laptop's motion sensor can read what you type",
+      "url": "https://github.com/ds-kimi/keytremor",
+      "summary": "A side channel I had not considered: on Apple Silicon MacBooks any app can sample the accelerometer and gyroscope at 800 Hz with no permission prompt, and a small residual network can classify a keystroke from about 130 ms of chassis vibration, with a language model cleaning the guesses into words. Given a few minutes of the target's own typing it recovers 87.9% of characters (91.5% in a later update) against a 3.2% chance baseline. The write-up is the repository README, and it is a real one: method, result tables, the caveat that keystroke timing in the evaluation came from the keyboard rather than the permission-free source, and two defences, a tool listing which processes hold the sensor open and an experimental jammer that buzzes the trackpad motor. An independent reimplementation of a recent paper, so the numbers can be checked against it.",
+      "also": [],
+      "provenance": "AlphaSignal · Thursday · keytremor write-up (Dec 2026, no date on the page)",
+      "read_time": "~16 min",
+      "published": null,
+      "undated": true,
+      "concepts": [
+        "sensor-side-channels",
+        "keystroke-inference"
+      ],
+      "id": "a93e48"
+    },
+    {
+      "section": "reading",
+      "concept_label": "Idempotent partition overwrites",
+      "title": "Hourly jobs that overwrite one partition, so retries are free",
+      "url": "https://cloud.google.com/blog/products/data-analytics/moloco-scales-data-pipelines-with-borderless-lakehouse/",
+      "summary": "A customer story on a cloud blog, so discount the speed claims (65% faster, out-of-memory failures gone) and keep the patterns: each hourly Spark job atomically overwrites exactly one time-aligned Iceberg partition, so a retry replaces rather than duplicates and nobody writes cleanup code; tables that join often are bucketed on the shared key so Spark's storage-partitioned join skips the shuffle; CPU-heavy row transforms moved from Python to Java UDFs to escape serialisation cost. The scale is a trillion bid requests a day, which is why those three choices matter more than the product names.",
+      "also": [],
+      "provenance": "Google Cloud blog (16 Dec)",
+      "read_time": "~7 min",
+      "published": "2026-12-16",
+      "undated": false,
+      "concepts": [
+        "idempotent-partition-overwrite",
+        "storage-partitioned-join",
+        "apache-iceberg"
+      ],
+      "id": "443a44"
+    },
+    {
+      "section": "foundations",
+      "concept_label": "TLA+ · your gap",
+      "title": "Twelve days of model-checking your own scripts, bug by bug",
+      "url": "https://turva.dev/blog/twelve-days-of-tla-plus",
+      "summary": "The hands-on angle, after weeks of big-company stories. One engineer put TLA+ on his own tooling because several coding-agent sessions and a sync service ran it concurrently: the model of a conflict-copy cleanup script found a run that deleted the newest file, and the fix had its own gap; other models found four ways to send an email twice and a ship script that pushed another session's undeployed work. 23 models and 21 fix rounds, with every claim checked against the code before a fix and several downgraded. The lesson I want to keep is the limit: a model covers only what you wrote into it, so a green run is not proof. The also link is the same lesson from the other side, a write-up where several 'bug' configurations passed for the wrong reason because the ghost variable only moved in the buggy branch.",
+      "also": [
+        {
+          "title": "Model-checking a credential lifecycle with TLA+ (dev.to, Dec 2026)",
+          "url": "https://dev.to/puritanic/model-checking-a-credential-lifecycle-with-tla-349j"
+        }
+      ],
+      "provenance": "Foundations · turva.dev (Oct 2026)",
+      "read_time": "~8 min",
+      "published": "2026-10-09",
+      "undated": false,
+      "concepts": [
+        "tla-plus",
+        "model-checking",
+        "spec-coverage-limits",
+        "ghost-variables"
+      ],
+      "id": "35db6a"
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [],
+    "most_met_unrated": "rbac",
+    "learning_requests": [
+      "rbac",
+      "connector-relays",
+      "oauth-refresh-tokens",
+      "oauth-2",
+      "backtesting"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "fresh",
+      "newest": "2026-11-09",
+      "note": "Read-only fetch of the Home page at 17:03 UTC. Same five bullets: RBAC, connector relays, OAuth refresh tokens, OAuth 2.0, backtest. Page last edited 9 Nov. Do and Think ignored."
+    },
+    "slack": {
+      "status": "fresh",
+      "newest": "2026-12-17",
+      "note": "24h window, Wednesday 17:00 UTC to Thursday 17:05 UTC. All 5 core channels read (a first read with a time filter returned old history; re-read without the filter and cut by timestamp). #team-reliability gave spreading a periodic sync over a window (cron jitter), the one core item used; #team-agent gave tagging AI spend by feature and adding a usage event kind (usage metering), used; #team-nexus raised whether replays should run with the requester's permissions rather than defaults, which sits next to two Learn requests but no narrative read on execution identity for batch jobs turned up in three searches, so it was dropped rather than linked to docs; #ai-chat had one tool link (an open-source voice-to-computer-use agent) under a concept shown on each of the last two days, skipped; #engineering was cover rotas, a product announcement and praise, nothing to lift. All nine secondary channels read: #engineering-nits gave a flaky test from a forwarding timeout covering the TLS handshake (used, the one secondary item); #tech-scopes had an agent-drafts-then-human-approves design and a permissions-to-features view, neither with a concept to lift; #random-eng, #toolshed, #data were links, tools and dashboards; #ai-tooling, #observability-chat, #database-questions, #pointless-debates had nothing in the window."
+    },
+    "gmail": {
+      "status": "fresh",
+      "newest": "2026-12-17",
+      "note": "Searched from:alphasignal.ai newer_than:3d (the newer_than:2d query returned nothing). Thursday issue arrived 15:24 UTC: a phone app for remotely approving an agent's tool calls, a gated cybersecurity model claiming 5x more verified bugs, a robot model with a 7-minute task horizon, and signals on a motion-sensor keystroke side channel and a refusal-stripping fine-tune. The robot post (shipping) and the side-channel write-up (reading) were used. The cyber model was cut: the only reads are the launch page and a partner's vendor post with self-built benchmarks, and the underlying concept has been shown six times this fortnight. The tool-call approval app and the fine-tune have no read behind them. No permission error."
+    },
+    "anthropic_news": {
+      "status": "fresh",
+      "newest": "2026-12-16",
+      "note": "Nothing new since yesterday; the Arm hardware-standard partnership (16 Dec) is non-technical, cut."
+    },
+    "anthropic_engineering": {
+      "status": "quiet",
+      "newest": "2026-11-25",
+      "note": "Nothing in the last 7 days. The Nov 2024 statistics-for-evals post was used as today's Learn read for backtesting, which is exempt from the date gate."
+    },
+    "openai": {
+      "status": "fresh",
+      "newest": "2026-12-15",
+      "note": "Nothing new since the 15 Dec posts; the weird-machine piece was used yesterday. Index is not date-ordered; dates read per post."
+    },
+    "meta_engineering": {
+      "status": "fresh",
+      "newest": "2026-12-16",
+      "note": "Anonymising unstructured data (16 Dec) used in reading. Nothing else new."
+    },
+    "google_research": {
+      "status": "fresh",
+      "newest": "2026-12-16",
+      "note": "Disease-outbreak resilience (16 Dec) is a programme overview; cut."
+    },
+    "google_developers": {
+      "status": "fresh",
+      "newest": "2026-12-16",
+      "note": "Harbor sandbox-agent evaluation (16 Dec) is a Public Preview tutorial, cut as product-led despite a useful outcome-check-plus-trajectory-judge framing; ADK for Java 2.0 is a launch. The massive-Git-repositories post is strong but dated 17 Nov, outside the 7-day gate."
+    },
+    "google_cloud": {
+      "status": "fresh",
+      "newest": "2026-12-16",
+      "note": "RSS read (first 5 items). Moloco Iceberg lakehouse (16 Dec) used in reading with the case-study caveat stated; one-semantic-model, Oracle-ADK tutorial, Dataflow autoscaling and Antigravity swarm are launches or tutorials, cut."
+    },
+    "airbnb_engineering": {
+      "status": "fresh",
+      "newest": "2026-12-15",
+      "note": "Nothing since the 15 Dec filter-ranking post used yesterday."
+    },
+    "monzo": {
+      "status": "quiet",
+      "newest": "2026-12-07",
+      "note": "Nothing since the AI security-testing post used 8 Dec."
+    },
+    "elevenlabs": {
+      "status": "fresh",
+      "newest": "2026-12-15",
+      "note": "Dubbing v2.5 (15 Dec) is a product launch without a technical read; cut."
+    },
+    "granola": {
+      "status": "quiet",
+      "newest": "2026-12-01",
+      "note": "Nothing in the 7-day window."
+    },
+    "meta_ai": {
+      "status": "stale",
+      "newest": "2026-07-27",
+      "note": "No post since July; excluded."
+    },
+    "ramp": {
+      "status": "unreadable",
+      "newest": null,
+      "note": "Index is JS-rendered and returns no posts to the fetch tool. Skipped as usual."
+    },
+    "gap_search": {
+      "status": "fresh",
+      "newest": null,
+      "note": "One gap (TLA+). Candidates already used this autumn were excluded by checking every prior brief; a practitioner's twelve-day diary (turva.dev, Oct 2026) is new and was used, with a Dec 2026 credential-lifecycle model-checking write-up as the also link. Partial indexes (learning) not searched this run."
+    },
+    "fetch_notes": {
+      "status": "fresh",
+      "newest": null,
+      "note": "Every main and also link fetched and checked against all prior briefs, not just 14 days. The keytremor write-up is a repository README with no date on the page, so it is marked undated and placed by today's newsletter mention, not claimed as today's. The cicadas post has no date on its page and is used only as an also link. Two pages (turva.dev, the cicadas post) carry embedded instructions aimed at automated readers; ignored as data. A search-engine hit for a piece on execution-time authorization did not load (sign-in wall), which is why that work concept was dropped."
+    },
+    "rerun": {
+      "status": "n/a",
+      "newest": null,
+      "note": "First and only run for 17 Dec, fired at 17:02 UTC."
+    }
+  },
+  "source_ledger_text": "Learn box: same five topics. Slack: 24h window to 17:05 UTC, all 5 core channels read, 2 concepts from core (cron jitter, usage metering) plus 1 from #engineering-nits (Go HTTP timeouts); a permissions-for-replays question was dropped for want of a real read. AlphaSignal: Thursday issue read; robot model to shipping, motion-sensor side channel to reading, cyber model and approval app cut. Blogs: Meta and Google Cloud gave items; Google Research, Developers, OpenAI, Anthropic, Airbnb, Monzo, ElevenLabs, Granola checked, nothing worth a slot. Foundations: a TLA+ diary. Stale: Meta AI. Not readable: Ramp."
+}

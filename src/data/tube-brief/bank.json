@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16",
+  "updated_at": "2026-12-17",
   "concepts": {
     "aauth": {
       "name": "AAuth",
@@ -571,16 +571,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 23,
+      "times_seen": 24,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-17",
       "channels": [
         "#team-nexus"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://anthropic.com/engineering/demystifying-evals-for-ai-agents",
+      "last_article": "https://www.anthropic.com/engineering/statistical-approach-to-model-evals",
       "learn_request": true
     },
     "backup-failure-domain": {
@@ -1075,14 +1075,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 35,
+      "times_seen": 36,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-17",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://fly.io/blog/our-user-mode-wireguard-year/",
+      "last_article": "https://news.ycombinator.com/item?id=43270835",
       "learn_request": true
     },
     "consent-phishing": {
@@ -1504,14 +1504,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-16",
-      "last_seen": "2026-11-16",
+      "last_seen": "2026-12-17",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://tailscale.com/blog/nat-traversal-improvements-pt-1"
+      "last_article": "https://news.ycombinator.com/item?id=43270835"
     },
     "deterministic-replay": {
       "name": "Deterministic replay",
@@ -1574,14 +1574,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-06",
-      "last_seen": "2026-11-06",
+      "last_seen": "2026-12-17",
       "channels": [],
       "origins": [
-        "blogs"
+        "blogs",
+        "learn"
       ],
-      "last_article": "https://www.helpnetsecurity.com/2026/11/05/vercel-security-review-session-hijacking/"
+      "last_article": "https://blog.google/chromium/fighting-cookie-theft-using-device/"
     },
     "device-code-phishing": {
       "name": "Device code phishing",
@@ -3372,14 +3373,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 8,
+      "times_seen": 9,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-15",
+      "last_seen": "2026-12-17",
       "channels": [],
       "origins": [
         "foundations"
       ],
-      "last_article": "https://blogs.oracle.com/cloud-infrastructure/post/sleeping-soundly-with-the-help-of-tla"
+      "last_article": "https://turva.dev/blog/twelve-days-of-tla-plus"
     },
     "model-context-protocol": {
       "name": "Model Context Protocol",
@@ -3563,14 +3564,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 6,
+      "times_seen": 7,
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-17",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://bloggeek.me/webrtc-turn/"
+      "last_article": "https://news.ycombinator.com/item?id=43270835"
     },
     "nats": {
       "name": "NATS",
@@ -3716,9 +3717,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 28,
+      "times_seen": 29,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-17",
       "channels": [
         "#ai-chat"
       ],
@@ -3726,7 +3727,7 @@
         "learn",
         "slack"
       ],
-      "last_article": "https://workos.com/blog/pkce-vs-device-flow-cli-auth",
+      "last_article": "https://developer.okta.com/blog/2019/05/01/is-the-oauth-implicit-flow-dead",
       "learn_request": true
     },
     "oauth-2-1": {
@@ -3776,16 +3777,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 28,
+      "times_seen": 29,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-17",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://mailarchive.ietf.org/arch/msg/oauth/K6iAHWLppBFQMmYR0Nh0U4DoAvg/",
+      "last_article": "https://blog.google/chromium/fighting-cookie-theft-using-device/",
       "learn_request": true
     },
     "oauth-response-modes": {
@@ -4243,14 +4244,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 6,
+      "times_seen": 7,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-17",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://workos.com/blog/pkce-vs-device-flow-cli-auth",
+      "last_article": "https://developer.okta.com/blog/2019/05/01/is-the-oauth-implicit-flow-dead",
       "learn_request": false
     },
     "policy-as-code": {
@@ -4283,14 +4284,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-13",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-17",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://miro.com/careers/life-at-miro/tech/how-miro-leverages-open-policy-agent-to-implement-authorization-as-a-service/"
+      "last_article": "https://osohq.com/post/why-authorization-is-hard"
     },
     "pooler-session-state": {
       "name": "Pooler session state",
@@ -4712,16 +4713,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 38,
+      "times_seen": 39,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-17",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://miro.com/careers/life-at-miro/tech/how-miro-leverages-open-policy-agent-to-implement-authorization-as-a-service/",
+      "last_article": "https://osohq.com/post/why-authorization-is-hard",
       "learn_request": true
     },
     "react-compiler": {
@@ -4895,14 +4896,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-11-11",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-17",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://mailarchive.ietf.org/arch/msg/oauth/K6iAHWLppBFQMmYR0Nh0U4DoAvg/"
+      "last_article": "https://blog.google/chromium/fighting-cookie-theft-using-device/"
     },
     "refresh-token-lifetimes": {
       "name": "Refresh token lifetimes",
@@ -6150,14 +6151,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-12",
-      "last_seen": "2026-11-12",
-      "channels": [],
-      "origins": [
-        "learn"
+      "last_seen": "2026-12-17",
+      "channels": [
+        "#team-reliability"
       ],
-      "last_article": "https://evilmartians.com/chronicles/connection-avalanche-safety-tips-and-prepping-for-realtime-applications"
+      "origins": [
+        "learn",
+        "slack"
+      ],
+      "last_article": "https://devcenter.upsun.com/posts/increasing-cron-jitter"
     },
     "time-of-check-time-of-use": {
       "name": "Time-of-check to time-of-use",
@@ -6227,16 +6231,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-06",
-      "last_seen": "2026-11-06",
+      "last_seen": "2026-12-17",
       "channels": [
-        "#team-nexus"
+        "#team-nexus",
+        "#engineering-nits"
       ],
       "origins": [
         "slack"
       ],
-      "last_article": "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter"
+      "last_article": "https://blog.cloudflare.com/the-complete-guide-to-golang-net-http-timeouts"
     },
     "tla-plus": {
       "name": "TLA+",
@@ -6249,9 +6254,9 @@
       "familiarity": 2,
       "status": "gap",
       "rated_at": "2026-09-28",
-      "times_seen": 39,
+      "times_seen": 40,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-17",
       "channels": [
         "#engineering",
         "#team-reliability"
@@ -6260,7 +6265,7 @@
         "slack",
         "foundations"
       ],
-      "last_article": "https://antithesis.com/blog/2026/verifying-formal-models/"
+      "last_article": "https://turva.dev/blog/twelve-days-of-tla-plus"
     },
     "token-exchange": {
       "name": "Token exchange (RFC 8693)",
@@ -7521,14 +7526,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-22",
-      "last_seen": "2026-11-22",
+      "last_seen": "2026-12-17",
       "channels": [],
       "origins": [
         "blogs"
       ],
-      "last_article": "https://airbnb.tech/infrastructure/de-identifying-text-at-scale-how-airbnb-protects-personal-data-in-ai-training/"
+      "last_article": "https://engineering.fb.com/2026/12/16/security/a-framework-for-anonymizing-unstructured-data/"
     },
     "keyed-pseudonymization": {
       "name": "Keyed pseudonymization",
@@ -9509,14 +9514,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-17",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://mailarchive.ietf.org/arch/msg/oauth/K6iAHWLppBFQMmYR0Nh0U4DoAvg/"
+      "last_article": "https://blog.google/chromium/fighting-cookie-theft-using-device/"
     },
     "walk-forward-analysis": {
       "name": "Walk-forward analysis",
@@ -10731,6 +10736,492 @@
         "foundations"
       ],
       "last_article": "https://antithesis.com/blog/2026/verifying-formal-models/"
+    },
+    "list-filtering-authorization": {
+      "name": "List filtering authorization",
+      "what": "Authorizing a collection (\"which of these may I see\") is a different problem from a per-row yes/no check: the permission logic has to be pushed into the query as a filter.",
+      "aliases": [
+        "bulk authorization",
+        "authorized scopes"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://osohq.com/post/why-authorization-is-hard"
+    },
+    "mesh-vs-outbound-only": {
+      "name": "Mesh vs outbound-only overlays",
+      "what": "The design choice between a flat peer mesh, where any node can dial any other once admitted, and an outbound-only overlay where each connector exposes only named services and nothing can dial it back.",
+      "aliases": [
+        "flat network vs zero trust"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://news.ycombinator.com/item?id=43270835"
+    },
+    "implicit-flow": {
+      "name": "OAuth implicit flow",
+      "what": "The original OAuth 2.0 flow for browser apps that returned the access token directly in the redirect URL fragment; deprecated once CORS and PKCE made the authorization code flow usable from JavaScript.",
+      "aliases": [
+        "implicit grant"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://developer.okta.com/blog/2019/05/01/is-the-oauth-implicit-flow-dead"
+    },
+    "eval-error-bars": {
+      "name": "Error bars on evals",
+      "what": "Treating an eval or backtest score as a sample mean with a standard error and confidence interval, so a change can be told apart from noise.",
+      "aliases": [
+        "statistical evals",
+        "standard error of the mean"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.anthropic.com/engineering/statistical-approach-to-model-evals"
+    },
+    "paired-differences": {
+      "name": "Paired differences",
+      "what": "Comparing two systems on the same questions by taking per-question score differences; correlation between the systems makes this far more sensitive than comparing two independent means.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.anthropic.com/engineering/statistical-approach-to-model-evals"
+    },
+    "clustered-standard-errors": {
+      "name": "Clustered standard errors",
+      "what": "Widening a standard error when observations are not independent, e.g. eval questions that share one source passage, which otherwise makes results look more certain than they are.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.anthropic.com/engineering/statistical-approach-to-model-evals"
+    },
+    "power-analysis": {
+      "name": "Power analysis",
+      "what": "Working out how many samples a test needs to detect an effect of a given size at a given false-positive rate, before running it.",
+      "aliases": [
+        "statistical power"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.anthropic.com/engineering/statistical-approach-to-model-evals"
+    },
+    "cron-jitter": {
+      "name": "Cron jitter",
+      "what": "A random delay added before each scheduled job so many jobs on the same schedule do not all start at the same instant and pile load onto one moment.",
+      "aliases": [
+        "schedule spreading",
+        "randomised delay",
+        "RandomizedDelaySec"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "channels": [
+        "#team-reliability"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://devcenter.upsun.com/posts/increasing-cron-jitter"
+    },
+    "usage-metering": {
+      "name": "Usage metering",
+      "what": "Turning product activity into billable usage: emitting events for each billable action, deduplicating and aggregating them per customer and window, and handing only the chargeable remainder to billing.",
+      "aliases": [
+        "usage-based billing",
+        "metering pipeline"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "channels": [
+        "#team-agent"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://www.atlassian.com/blog/atlassian-engineering/engineering-the-forge-billing-platform-for-reliability-and-scale"
+    },
+    "idempotent-usage-events": {
+      "name": "Idempotent usage events",
+      "what": "Giving every usage event a unique ID so retries and replays are dropped at ingestion and a customer is never billed twice for one action.",
+      "aliases": [
+        "exactly-once billing"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "channels": [
+        "#team-agent"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://www.atlassian.com/blog/atlassian-engineering/engineering-the-forge-billing-platform-for-reliability-and-scale"
+    },
+    "counter-vs-gauge-metering": {
+      "name": "Counter vs gauge metering",
+      "what": "Counters (invocations) are summed as deltas; gauges (bytes stored) are point samples that must be converted into time-weighted quantities such as GB-hours before they can be billed.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "channels": [
+        "#team-agent"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://www.atlassian.com/blog/atlassian-engineering/engineering-the-forge-billing-platform-for-reliability-and-scale"
+    },
+    "go-http-timeouts": {
+      "name": "Go net/http timeouts",
+      "what": "The server and client timeout fields in Go's net/http and which phase of a request each one covers, including the trap that WriteTimeout on HTTPS starts before the TLS handshake.",
+      "aliases": [
+        "ReadTimeout",
+        "WriteTimeout",
+        "ReadHeaderTimeout"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "channels": [
+        "#engineering-nits"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://blog.cloudflare.com/the-complete-guide-to-golang-net-http-timeouts"
+    },
+    "deadlines-vs-idle-timeouts": {
+      "name": "Deadlines vs idle timeouts",
+      "what": "A deadline is an absolute point in time that does not move when bytes flow; an idle timeout resets on activity. Streaming connections need the second but most APIs give you the first.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "channels": [
+        "#engineering-nits"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://blog.cloudflare.com/the-complete-guide-to-golang-net-http-timeouts"
+    },
+    "vision-language-action-models": {
+      "name": "Vision-language-action models",
+      "what": "Robot foundation models that take camera images and language and output motor actions, trained so that actions are a first-class modality alongside text and vision.",
+      "aliases": [
+        "VLA",
+        "robot foundation models"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://www.pi.website/blog/pi1"
+    },
+    "physical-task-horizon": {
+      "name": "Physical task horizon",
+      "what": "A robot-model metric borrowed from the time-horizon idea for coding agents: the task duration (in expert teleoperation time) at which the model still reaches 50% task progress.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://www.pi.website/blog/pi1"
+    },
+    "mixture-of-transformers": {
+      "name": "Mixture of transformers",
+      "what": "A model layout with one shared backbone and several specialised transformer \"experts\" (e.g. for action generation or value prediction) that attend to the backbone but have their own weights.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://www.pi.website/blog/pi1"
+    },
+    "flow-matching": {
+      "name": "Flow matching",
+      "what": "A generative-modelling technique that learns a velocity field transporting noise to data along straight-ish paths; used for continuous outputs such as robot action chunks and video frames.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://www.pi.website/blog/pi1"
+    },
+    "k-anonymity": {
+      "name": "k-anonymity",
+      "what": "A privacy standard: a record is k-anonymous if the identifying attributes it reveals are shared by at least k people, so no one can be narrowed down below a group of k.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://engineering.fb.com/2026/12/16/security/a-framework-for-anonymizing-unstructured-data/"
+    },
+    "residual-identifiability-risk": {
+      "name": "Residual identifiability risk",
+      "what": "A measurement of how much identifying information survives an anonymisation pass, estimated by playing a motivated intruder against the cleaned data.",
+      "aliases": [
+        "RIDR"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://engineering.fb.com/2026/12/16/security/a-framework-for-anonymizing-unstructured-data/"
+    },
+    "motivated-intruder-test": {
+      "name": "Motivated intruder test",
+      "what": "A privacy test that asks whether a determined person with ordinary resources could re-identify someone from a dataset; used to set pass/fail thresholds for anonymisation.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://engineering.fb.com/2026/12/16/security/a-framework-for-anonymizing-unstructured-data/"
+    },
+    "sensor-side-channels": {
+      "name": "Sensor side channels",
+      "what": "Leaking secrets through sensors never meant to observe them, such as a laptop accelerometer picking up the vibration of keystrokes, usually with no permission prompt in the way.",
+      "aliases": [
+        "side-channel attacks"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://github.com/ds-kimi/keytremor"
+    },
+    "keystroke-inference": {
+      "name": "Keystroke inference",
+      "what": "Recovering what was typed from indirect signals (vibration, sound, timing) with a per-key classifier plus a language model to clean the guesses into words.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://github.com/ds-kimi/keytremor"
+    },
+    "idempotent-partition-overwrite": {
+      "name": "Idempotent partition overwrite",
+      "what": "Having each scheduled batch job atomically replace exactly one time-aligned partition, so a retry overwrites the same slice instead of appending duplicates.",
+      "aliases": [
+        "insert overwrite"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://cloud.google.com/blog/products/data-analytics/moloco-scales-data-pipelines-with-borderless-lakehouse/"
+    },
+    "storage-partitioned-join": {
+      "name": "Storage-partitioned join",
+      "what": "A join that skips the network shuffle because both tables were bucketed on the join key when written, so matching rows already live in the same bucket.",
+      "aliases": [
+        "bucketed join"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://cloud.google.com/blog/products/data-analytics/moloco-scales-data-pipelines-with-borderless-lakehouse/"
+    },
+    "apache-iceberg": {
+      "name": "Apache Iceberg",
+      "what": "An open table format for data lakes that adds snapshots, atomic commits, schema evolution and hidden partitioning on top of files in object storage, queryable by several engines.",
+      "aliases": [
+        "Iceberg"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://cloud.google.com/blog/products/data-analytics/moloco-scales-data-pipelines-with-borderless-lakehouse/"
+    },
+    "spec-coverage-limits": {
+      "name": "Spec coverage limits",
+      "what": "A model checker only explores the behaviour the spec encodes within its bounds, so a passing run proves nothing about what was left out or what changed in the code afterwards.",
+      "aliases": [
+        "green run is not proof"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": "https://turva.dev/blog/twelve-days-of-tla-plus"
+    },
+    "ghost-variables": {
+      "name": "Ghost variables",
+      "what": "Auxiliary variables added to a formal model purely so an invariant can be stated; if they only move in the branch being tested, the check can pass for the wrong reason.",
+      "aliases": [
+        "auxiliary variables"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": "https://turva.dev/blog/twelve-days-of-tla-plus"
     }
   }
 }
