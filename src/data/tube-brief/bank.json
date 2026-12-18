@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-17",
+  "updated_at": "2026-12-18",
   "concepts": {
     "aauth": {
       "name": "AAuth",
@@ -176,14 +176,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-16",
-      "last_seen": "2026-11-16",
-      "channels": [],
-      "origins": [
-        "learn"
+      "last_seen": "2026-12-18",
+      "channels": [
+        "#random-eng"
       ],
-      "last_article": "https://aembit.io/blog/how-aauth-brings-human-approval-into-ai-agent-authorization/"
+      "origins": [
+        "learn",
+        "slack"
+      ],
+      "last_article": "https://tailscale.com/blog/ai-agents-tailscale-identity-tags-policy"
     },
     "agent-least-privilege": {
       "name": "Least privilege for agents",
@@ -571,16 +574,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 24,
+      "times_seen": 25,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-18",
       "channels": [
         "#team-nexus"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.anthropic.com/engineering/statistical-approach-to-model-evals",
+      "last_article": "https://dev.to/matthieu_david_9bfe2b8e4f/your-backtest-is-lying-to-you-6-ways-future-data-leaks-in-5d9m",
       "learn_request": true
     },
     "backup-failure-domain": {
@@ -1075,14 +1078,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 36,
+      "times_seen": 37,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-18",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://news.ycombinator.com/item?id=43270835",
+      "last_article": "https://medium.com/manta-engineering-blog/hybrid-cloud-on-premise-deployment-using-controller-agent-architecture-to-enable-communication-5eccad56aca0",
       "learn_request": true
     },
     "consent-phishing": {
@@ -1153,18 +1156,19 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-11-16",
-      "last_seen": "2026-12-12",
+      "last_seen": "2026-12-18",
       "channels": [
-        "#ai-chat"
+        "#ai-chat",
+        "#team-agent"
       ],
       "origins": [
         "alphasignal",
         "slack",
         "blogs"
       ],
-      "last_article": "https://letsdatascience.com/news/freehand-agent-harness-outscores-codex-claude-code-and-gemin-ca1b204b"
+      "last_article": "https://flaviocopes.com/context-degradation/"
     },
     "context-offloading": {
       "name": "Context offloading",
@@ -1212,14 +1216,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-15",
-      "last_seen": "2026-10-15",
-      "channels": [],
-      "origins": [
-        "alphasignal"
+      "last_seen": "2026-12-18",
+      "channels": [
+        "#ai-chat"
       ],
-      "last_article": "https://vincentvandeth.nl/blog/context-compaction-vs-clear-fork-and-flush"
+      "origins": [
+        "alphasignal",
+        "slack"
+      ],
+      "last_article": "https://flaviocopes.com/context-degradation/"
     },
     "contextual-integrity": {
       "name": "Contextual integrity",
@@ -1743,14 +1750,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-10-31",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-18",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://portswigger.net/research/hidden-oauth-attack-vectors"
+      "last_article": "https://upstash.com/blog/mcp-oauth-implementation"
     },
     "e-means": {
       "name": "e-means",
@@ -2136,16 +2143,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-28",
-      "last_seen": "2026-10-28",
+      "last_seen": "2026-12-18",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "slack"
       ],
-      "last_article": "https://slack.engineering/handling-flaky-tests-at-scale-auto-detection-suppression/"
+      "last_article": "https://blog.github.com/engineering/engineering-principles/reducing-flaky-builds-by-18x/"
     },
     "formal-verification": {
       "name": "Formal verification",
@@ -2654,14 +2661,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-14",
-      "last_seen": "2026-11-14",
-      "channels": [],
-      "origins": [
-        "learn"
+      "last_seen": "2026-12-18",
+      "channels": [
+        "#random-eng"
       ],
-      "last_article": "https://tailscale.com/blog/cleric-tsnet-automate-software-operations"
+      "origins": [
+        "learn",
+        "slack"
+      ],
+      "last_article": "https://tailscale.com/blog/ai-agents-tailscale-identity-tags-policy"
     },
     "identity-propagation": {
       "name": "Identity propagation",
@@ -3236,14 +3246,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-04",
-      "last_seen": "2026-11-04",
+      "last_seen": "2026-12-18",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.arcade.dev/blog/mcp-refresh-token-gap/"
+      "last_article": "https://upstash.com/blog/mcp-oauth-implementation"
     },
     "mcp-skills-extension": {
       "name": "Skills over MCP (SEP-2640)",
@@ -3717,9 +3727,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 29,
+      "times_seen": 30,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-18",
       "channels": [
         "#ai-chat"
       ],
@@ -3727,7 +3737,7 @@
         "learn",
         "slack"
       ],
-      "last_article": "https://developer.okta.com/blog/2019/05/01/is-the-oauth-implicit-flow-dead",
+      "last_article": "https://upstash.com/blog/mcp-oauth-implementation",
       "learn_request": true
     },
     "oauth-2-1": {
@@ -3777,16 +3787,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 29,
+      "times_seen": 30,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-18",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://blog.google/chromium/fighting-cookie-theft-using-device/",
+      "last_article": "https://www.whatnot.com/engineering/refactoring-authentication-at-whatnot",
       "learn_request": true
     },
     "oauth-response-modes": {
@@ -3984,14 +3994,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 7,
+      "times_seen": 8,
       "first_seen": "2026-11-11",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-18",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://depot.dev/blog/github-actions-runner-architecture-part-1-the-listener"
+      "last_article": "https://medium.com/manta-engineering-blog/hybrid-cloud-on-premise-deployment-using-controller-agent-architecture-to-enable-communication-5eccad56aca0"
     },
     "outcome-level-delegation": {
       "name": "Outcome-level delegation",
@@ -4244,14 +4254,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 7,
+      "times_seen": 8,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-18",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://developer.okta.com/blog/2019/05/01/is-the-oauth-implicit-flow-dead",
+      "last_article": "https://upstash.com/blog/mcp-oauth-implementation",
       "learn_request": false
     },
     "policy-as-code": {
@@ -4563,15 +4573,18 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-11-16",
-      "channels": [],
+      "last_seen": "2026-12-18",
+      "channels": [
+        "#team-agent"
+      ],
       "origins": [
         "blogs",
-        "alphasignal"
+        "alphasignal",
+        "slack"
       ],
-      "last_article": "https://aiweekly.co/alerts/anthropic-opens-message-threads-beta-35-faster-first-token"
+      "last_article": "https://claude.dev/blog/lessons-from-building-claude-code-prompt-caching-is-everything/"
     },
     "prompt-leaderboards": {
       "name": "Prompt leaderboards",
@@ -4619,14 +4632,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-31",
-      "last_seen": "2026-10-31",
+      "last_seen": "2026-12-18",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://aaronparecki.com/2025/04/03/15/oauth-for-model-context-protocol"
+      "last_article": "https://upstash.com/blog/mcp-oauth-implementation"
     },
     "prototype-pollution": {
       "name": "Prototype pollution",
@@ -4693,14 +4706,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-14",
-      "last_seen": "2026-11-14",
+      "last_seen": "2026-12-18",
       "channels": [],
       "origins": [
         "foundations"
       ],
-      "last_article": "https://antithesis.com/blog/2026/finding-bugs-in-raft-implementations/"
+      "last_article": "https://mongodb.com/blog/post/technical/rapid-prototyping-safe-logless-reconfiguration-protocol-mongodb-tla-plus"
     },
     "rbac": {
       "name": "RBAC",
@@ -4713,16 +4726,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 39,
+      "times_seen": 40,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-18",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://osohq.com/post/why-authorization-is-hard",
+      "last_article": "https://www.doss.com/eng-blog/ai-native-rbac",
       "learn_request": true
     },
     "react-compiler": {
@@ -4949,14 +4962,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 8,
+      "times_seen": 9,
       "first_seen": "2026-11-10",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-18",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://mailarchive.ietf.org/arch/msg/oauth/K6iAHWLppBFQMmYR0Nh0U4DoAvg/"
+      "last_article": "https://www.whatnot.com/engineering/refactoring-authentication-at-whatnot"
     },
     "refresh-token-sliding-expiry": {
       "name": "Sliding refresh-token expiry",
@@ -5153,14 +5166,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-27",
-      "last_seen": "2026-10-27",
+      "last_seen": "2026-12-18",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.thenile.dev/blog/multi-tenant-rls"
+      "last_article": "https://www.doss.com/eng-blog/ai-native-rbac"
     },
     "runtime-verification": {
       "name": "Runtime verification",
@@ -5495,14 +5508,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-11-03",
+      "last_seen": "2026-12-18",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://truto.one/blog/handling-oauth-token-refresh-failures-in-production-for-third-party-integrations/"
+      "last_article": "https://www.whatnot.com/engineering/refactoring-authentication-at-whatnot"
     },
     "skill-prompt-injection": {
       "name": "Skill-file prompt injection",
@@ -6254,9 +6267,9 @@
       "familiarity": 2,
       "status": "gap",
       "rated_at": "2026-09-28",
-      "times_seen": 40,
+      "times_seen": 41,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-18",
       "channels": [
         "#engineering",
         "#team-reliability"
@@ -6265,7 +6278,7 @@
         "slack",
         "foundations"
       ],
-      "last_article": "https://turva.dev/blog/twelve-days-of-tla-plus"
+      "last_article": "https://mongodb.com/blog/post/technical/rapid-prototyping-safe-logless-reconfiguration-protocol-mongodb-tla-plus"
     },
     "token-exchange": {
       "name": "Token exchange (RFC 8693)",
@@ -6388,17 +6401,18 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-15",
+      "last_seen": "2026-12-18",
       "channels": [
         "#engineering",
         "#engineering-nits"
       ],
       "origins": [
-        "slack"
+        "slack",
+        "learn"
       ],
-      "last_article": "https://jpcamara.com/2023/04/12/pgbouncer-is-useful.html"
+      "last_article": "https://www.doss.com/eng-blog/ai-native-rbac"
     },
     "tree-shaking": {
       "name": "Tree shaking",
@@ -7253,14 +7267,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-20",
-      "last_seen": "2026-11-20",
-      "channels": [],
-      "origins": [
-        "learn"
+      "last_seen": "2026-12-18",
+      "channels": [
+        "#random-eng"
       ],
-      "last_article": "https://tailscale.com/blog/rbac-like-it-was-meant-to-be"
+      "origins": [
+        "learn",
+        "slack"
+      ],
+      "last_article": "https://tailscale.com/blog/ai-agents-tailscale-identity-tags-policy"
     },
     "multi-tenant-fairness": {
       "name": "Multi-tenant fairness",
@@ -7416,14 +7433,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-22",
-      "last_seen": "2026-11-22",
+      "last_seen": "2026-12-18",
       "channels": [],
       "origins": [
-        "learn"
+        "learn",
+        "alphasignal"
       ],
-      "last_article": "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/"
+      "last_article": "https://www.anthropic.com/conjectures"
     },
     "agent-task-state-machines": {
       "name": "Agent task state machines",
@@ -7954,14 +7972,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-09",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-18",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://clerk.com/blog/lets-stop-arguing-about-jwts-and-just-fix-them"
+      "last_article": "https://www.whatnot.com/engineering/refactoring-authentication-at-whatnot"
     },
     "access-token-audience-validation": {
       "name": "Access token audience validation",
@@ -8012,14 +8030,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-09",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-18",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://aravinds-kannappan.github.io/posts/2025/08/temporal-leakage-postmortem/"
+      "last_article": "https://dev.to/matthieu_david_9bfe2b8e4f/your-backtest-is-lying-to-you-6-ways-future-data-leaks-in-5d9m"
     },
     "temporal-holdout": {
       "name": "Temporal holdout",
@@ -8359,9 +8377,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-09",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-18",
       "channels": [
         "#random-eng"
       ],
@@ -8369,7 +8387,7 @@
         "slack",
         "blogs"
       ],
-      "last_article": "https://shopify.engineering/rust"
+      "last_article": "https://cloud.google.com/blog/products/devops-sre/automate-fault-experiments-with-cloud-workflows/"
     },
     "global-vm-lock": {
       "name": "Global VM lock",
@@ -9038,14 +9056,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-12",
-      "last_seen": "2026-12-12",
+      "last_seen": "2026-12-18",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": null
+      "last_article": "https://dev.to/matthieu_david_9bfe2b8e4f/your-backtest-is-lying-to-you-6-ways-future-data-leaks-in-5d9m"
     },
     "slippage-modelling": {
       "name": "Slippage modelling",
@@ -9533,14 +9551,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-18",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://kieranduff.substack.com/p/its-overfit"
+      "last_article": "https://dev.to/matthieu_david_9bfe2b8e4f/your-backtest-is-lying-to-you-6-ways-future-data-leaks-in-5d9m"
     },
     "parameter-sensitivity-testing": {
       "name": "Parameter sensitivity testing",
@@ -10378,14 +10396,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-16",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-18",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://workos.com/blog/pkce-vs-device-flow-cli-auth"
+      "last_article": "https://upstash.com/blog/mcp-oauth-implementation"
     },
     "pass-at-k": {
       "name": "pass@k vs pass^k",
@@ -11222,6 +11240,359 @@
         "foundations"
       ],
       "last_article": "https://turva.dev/blog/twelve-days-of-tla-plus"
+    },
+    "thick-agent-architecture": {
+      "name": "Thick agent architecture",
+      "what": "A connectivity design where the on-prem component does the full job locally and only ships results up, instead of a thin client that relays every protocol call to the cloud over a slow link.",
+      "aliases": [
+        "thick vs thin agent",
+        "on-prem agent"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://medium.com/manta-engineering-blog/hybrid-cloud-on-premise-deployment-using-controller-agent-architecture-to-enable-communication-5eccad56aca0"
+    },
+    "repainting-indicators": {
+      "name": "Repainting indicators",
+      "what": "Indicators that revise their past values as new data arrives, so a backtest run on their final values sees signals that never existed live.",
+      "aliases": [
+        "repainting",
+        "close[1]"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://dev.to/matthieu_david_9bfe2b8e4f/your-backtest-is-lying-to-you-6-ways-future-data-leaks-in-5d9m"
+    },
+    "survivorship-bias": {
+      "name": "Survivorship bias",
+      "what": "Testing only on instruments, customers or records that still exist today, which drops the failures and inflates every historical result.",
+      "aliases": [
+        "point-in-time universe"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://dev.to/matthieu_david_9bfe2b8e4f/your-backtest-is-lying-to-you-6-ways-future-data-leaks-in-5d9m"
+    },
+    "cache-safe-compaction": {
+      "name": "Cache-safe compaction",
+      "what": "Summarising a long agent context with a request that forks the parent's exact system prompt, tools and messages, so the summarisation call hits the prompt cache instead of re-billing the whole conversation.",
+      "aliases": [
+        "compaction buffer",
+        "forked side operation"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "channels": [
+        "#team-agent"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://claude.dev/blog/lessons-from-building-claude-code-prompt-caching-is-everything/"
+    },
+    "transactional-test-isolation": {
+      "name": "Transactional test isolation",
+      "what": "Running each test inside a database transaction (or savepoint) that is rolled back afterwards, trading rebuild time for never seeing commit-time behaviour.",
+      "aliases": [
+        "transactional fixtures",
+        "rollback per test"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://spin.atomicobject.com/transactional-test-isolation-problems/"
+    },
+    "savepoints": {
+      "name": "Savepoints",
+      "what": "Named points inside a SQL transaction you can roll back to without ending the transaction; the closest SQL gets to nested transactions.",
+      "aliases": [
+        "SAVEPOINT",
+        "nested transactions"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://spin.atomicobject.com/transactional-test-isolation-problems/"
+    },
+    "deferred-constraints": {
+      "name": "Deferred constraints",
+      "what": "Database constraints checked at commit rather than per statement, which means a test that never commits never sees them fail.",
+      "aliases": [
+        "DEFERRABLE INITIALLY DEFERRED"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://spin.atomicobject.com/transactional-test-isolation-problems/"
+    },
+    "flaky-test-classification": {
+      "name": "Flaky test classification",
+      "what": "Rerunning a failed test under deliberately different conditions (same process, shifted clock, fresh host) so the pattern of passes points at the cause: race, time assumption, or shared state.",
+      "aliases": [
+        "flake rerun strategies"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://blog.github.com/engineering/engineering-principles/reducing-flaky-builds-by-18x/"
+    },
+    "test-impact-scoring": {
+      "name": "Test impact scoring",
+      "what": "Ranking flaky tests by the failures, branches, developers and deploys they have disrupted, and routing the top ones to whoever last touched them.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://blog.github.com/engineering/engineering-principles/reducing-flaky-builds-by-18x/"
+    },
+    "context-rot": {
+      "name": "Context rot",
+      "what": "The slow loss of accuracy, speed and cost-efficiency as an agent's context fills with stale turns, wrong theories and raw tool output.",
+      "aliases": [
+        "context degradation",
+        "long-context degradation"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "channels": [
+        "#ai-chat"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://flaviocopes.com/context-degradation/"
+    },
+    "email-deliverability": {
+      "name": "Email deliverability",
+      "what": "Whether sent mail lands in the inbox at all, decided by receivers from authentication (SPF, DKIM, DMARC), the reputations of the sending domain and IP, and complaint rates.",
+      "aliases": [
+        "inbox placement"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "channels": [
+        "#team-reliability"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://dev.to/jtorchia/gmail-spf-dkim-dmarc-and-3-weeks-of-hell-99-reputation-isnt-enough-256b"
+    },
+    "sender-reputation": {
+      "name": "Sender reputation",
+      "what": "Receivers' separate scores for a sending domain and a sending IP; a clean domain on a shared, mediocre IP pool still lands in spam.",
+      "aliases": [
+        "domain reputation",
+        "IP reputation",
+        "Postmaster Tools"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "channels": [
+        "#team-reliability"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://dev.to/jtorchia/gmail-spf-dkim-dmarc-and-3-weeks-of-hell-99-reputation-isnt-enough-256b"
+    },
+    "dmarc": {
+      "name": "DMARC",
+      "what": "A DNS policy telling receivers what to do with mail that fails SPF/DKIM alignment with the From domain (none, quarantine, reject) and where to send reports.",
+      "aliases": [
+        "DMARC alignment",
+        "p=reject"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "channels": [
+        "#team-reliability"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://dev.to/jtorchia/gmail-spf-dkim-dmarc-and-3-weeks-of-hell-99-reputation-isnt-enough-256b"
+    },
+    "lethal-trifecta": {
+      "name": "Lethal trifecta",
+      "what": "Simon Willison's test for a dangerous agent setup: access to private data, exposure to untrusted input, and a way to send data out; remove one leg and prompt injection cannot exfiltrate.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "channels": [
+        "#random-eng"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://tailscale.com/blog/ai-agents-tailscale-identity-tags-policy"
+    },
+    "agent-generated-hypotheses": {
+      "name": "Agent-generated hypotheses",
+      "what": "Using fleets of agents to mine public data for candidate findings, then having other agents critique, reproduce and grade them before humans review the survivors.",
+      "aliases": [
+        "conjecture catalogues",
+        "AI for science pipelines"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "channels": [],
+      "origins": [
+        "alphasignal",
+        "blogs"
+      ],
+      "last_article": "https://www.anthropic.com/conjectures"
+    },
+    "chaos-experiment-circuit-breaker": {
+      "name": "Chaos experiment circuit breaker",
+      "what": "Automated abort logic around an unattended fault experiment: fail closed if the steady state is already off, poll an SLO metric during the fault, and roll back on a breach or on missing telemetry.",
+      "aliases": [
+        "SLO-gated chaos",
+        "automated abort conditions"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://cloud.google.com/blog/products/devops-sre/automate-fault-experiments-with-cloud-workflows/"
+    },
+    "resilience-drift": {
+      "name": "Resilience drift",
+      "what": "The way a system's tolerance to a fault quietly decays between one-off game days as code, config and dependencies change, which is the case for running chaos experiments on a schedule.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://cloud.google.com/blog/products/devops-sre/automate-fault-experiments-with-cloud-workflows/"
+    },
+    "logless-reconfiguration": {
+      "name": "Logless reconfiguration",
+      "what": "Changing a replica set's membership by gossiping versioned config objects outside the replicated log, which needs its own commitment rules to stay safe.",
+      "aliases": [
+        "membership change",
+        "reconfig protocol"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": "https://mongodb.com/blog/post/technical/rapid-prototyping-safe-logless-reconfiguration-protocol-mongodb-tla-plus"
     }
   }
 }

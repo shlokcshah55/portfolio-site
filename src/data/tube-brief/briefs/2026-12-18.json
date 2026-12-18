@@ -1,0 +1,427 @@
+{
+  "date": "2026-12-18",
+  "through_line": "Several reads today are about a check that has to be designed rather than assumed: a test that runs inside a rolled-back transaction never sees the failures that only happen at commit; a flaky test is only understood once you rerun it three different ways; chaos on a cron needs its abort logic built in because nobody is watching; and a prompt-cache hit rate is a metric to alarm on, not a side effect. The Learn arc turns hands-on at the end of the week: OAuth for an MCP server with the author's own bugs listed, a backtest leakage checklist, permissions pushed down into the database, a thick on-prem agent chosen over a VPN, and refresh tokens debugged with ten tabs and a one-second timer.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "work",
+      "title": "Came up at work",
+      "sub": "Ideas used this week without explanation, with the best read on each."
+    },
+    {
+      "key": "shipping",
+      "title": "Shipping now",
+      "sub": "Launches from the last week that came with a real write-up."
+    },
+    {
+      "key": "reading",
+      "title": "Worth reading",
+      "sub": "The strongest engineering write-ups from the past week."
+    },
+    {
+      "key": "foundations",
+      "title": "Foundations",
+      "sub": "Filling a gap the bank says you have."
+    }
+  ],
+  "items": [
+    {
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "Stop trusting the app layer: permissions enforced inside Postgres",
+      "url": "https://www.doss.com/eng-blog/ai-native-rbac",
+      "summary": "The hands-on build, after weeks of architecture case studies: a small team puts every permission check in the database as row-level security, sets the acting user per transaction with set_config so it survives a shared PgBouncer connection, and gives the API a non-superuser role so nothing bypasses the policies by accident. The expensive detail is that wrapping every query in its own transaction broke the ORM's batching and brought back N+1s, fixed by generating DataLoaders from the schema; Elasticsearch gets the same treatment with document- and field-level security, and writes are denied by default behind generated stubs that security signs off. Their reason for going this far is that an AI agent will not politely stop at a row it should not see. Undated on the page and it ends with a product pitch.",
+      "also": [],
+      "provenance": "Learn box · Doss engineering blog (undated)",
+      "read_time": "~8 min",
+      "published": null,
+      "undated": true,
+      "concepts": [
+        "rbac",
+        "row-level-security",
+        "transaction-mode-pooling"
+      ],
+      "id": "d26f6b"
+    },
+    {
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "Why one vendor put a thick agent behind the customer's firewall",
+      "url": "https://medium.com/manta-engineering-blog/hybrid-cloud-on-premise-deployment-using-controller-agent-architecture-to-enable-communication-5eccad56aca0",
+      "summary": "A design-decision story, short and from 2022: a data-lineage vendor moving to SaaS still has to pull metadata from fifty-odd systems that stay on-prem behind customer firewalls. A VPN lost on round-trip latency across thousands of extraction calls, a thin client would have needed one per protocol, and a Kubernetes-hosted agent asked too much of customer IT, so they shipped a thick agent that does the whole extraction locally and only sends results up. The relay is their existing message broker: the agent dials out and subscribes, so no inbound port, and the cloud side can push it commands without polling. Clean on the arguments; what it skips is what happens when the agent or the broker fails.",
+      "also": [],
+      "provenance": "Learn box · MANTA engineering blog (Aug 2022)",
+      "read_time": "~5 min",
+      "published": "2022-08-01",
+      "undated": false,
+      "concepts": [
+        "connector-relays",
+        "outbound-only-connectivity",
+        "thick-agent-architecture"
+      ],
+      "id": "497e38"
+    },
+    {
+      "section": "learn",
+      "concept_label": "OAuth refresh tokens",
+      "title": "Random logouts, ten tabs and a one-second refresh: debugging refresh tokens",
+      "url": "https://www.whatnot.com/engineering/refactoring-authentication-at-whatnot",
+      "summary": "How it fails in production, after yesterday's device-binding piece. Whatnot moved from 30-day JWTs to short access tokens plus refresh tokens, then spent months on the bugs that followed. Two browser tabs refreshing at once invalidated each other and logged people out; the fix was a localStorage lock, and to reproduce it they ran ten tabs on a one-second refresh schedule. iOS added two more: keychain writes that half-persisted while the device was locked (fix: one atomic blob, discarded on failure) and iOS 15 prewarming the app before the keychain was readable. The also link is a short list of lessons from implementing OAuth for Zapier, whose parallel requests on expiry meant that revoking the old access token on refresh broke accounts; the fix was to let old tokens expire on their own.",
+      "also": [
+        {
+          "title": "5 hard lessons from implementing Zapier OAuth in Spring Boot (Mar 2026)",
+          "url": "https://dev.to/anand_rathnas_d5b608cc3de/5-hard-lessons-from-implementing-zapier-oauth-in-spring-boot-hfo"
+        }
+      ],
+      "provenance": "Learn box · Whatnot engineering (Dec 2022)",
+      "read_time": "~9 min, also ~4 min",
+      "published": "2022-12-09",
+      "undated": false,
+      "concepts": [
+        "oauth-refresh-tokens",
+        "single-flight-refresh",
+        "short-lived-access-tokens",
+        "refresh-token-rotation"
+      ],
+      "id": "242bfa"
+    },
+    {
+      "section": "learn",
+      "concept_label": "OAuth 2.0",
+      "title": "Two weeks and three PKCE attempts: OAuth for an MCP server, hands-on",
+      "url": "https://upstash.com/blog/mcp-oauth-implementation",
+      "summary": "The hands-on instalment, and close to home: an engineer builds OAuth 2.1 for a remote MCP server, then swaps the home-grown server for a hosted one. Discovery is a 401 carrying protected-resource metadata that points at the authorization server; dynamic client registration is unauthenticated; PKCE and state on the authorize call; a consent page with an extra project-picker step; token exchange that checks single use, exact redirect_uri and client binding. The gotchas are the value: clients register 127.0.0.1 then send localhost, so loopback is normalised at three points; some public clients demand a client secret; a first version waved any non-JWT string through as an API key; and PKCE challenges were not bound to the client or invalidated after use until the third attempt. Candid about its own bugs, with a product pitch at the end.",
+      "also": [],
+      "provenance": "Learn box · Upstash engineering (Jan 2026)",
+      "read_time": "~17 min",
+      "published": "2026-01-15",
+      "undated": false,
+      "concepts": [
+        "oauth-2",
+        "mcp-authorization",
+        "dynamic-client-registration",
+        "pkce",
+        "loopback-redirect",
+        "protected-resource-metadata"
+      ],
+      "id": "d1e0c7"
+    },
+    {
+      "section": "learn",
+      "concept_label": "Backtest",
+      "title": "Six ways tomorrow's data sneaks into a backtest, and the fixes",
+      "url": "https://dev.to/matthieu_david_9bfe2b8e4f/your-backtest-is-lying-to-you-6-ways-future-data-leaks-in-5d9m",
+      "summary": "A practitioner's checklist, after the statistics piece: signalling on the bar that has not closed yet, filling inside the decision bar as if you knew the candle's path, indicators that repaint their own history (ZigZag, pivot detectors), z-scoring with whole-series statistics, reporting the best of 500 parameter sets over one window, and testing only on instruments that still exist. Each comes with its fix (decide on close[1] and fill on the next open, rolling statistics, walk-forward with out-of-sample data, point-in-time universes) and the closing argument that discipline does not scale: the engine should only hand a strategy the data that existed at that timestamp. The also link is the same author's short note on repainting and why he chose bar-by-bar evaluation over vectorised despite the speed cost.",
+      "also": [
+        {
+          "title": "Why I built a no-code backtesting engine, and what I learned about anti-repainting (Apr 2026)",
+          "url": "https://dev.to/matthieu_david_9bfe2b8e4f/why-i-built-a-no-code-backtesting-engine-and-what-i-learned-about-anti-repainting-3n9b"
+        }
+      ],
+      "provenance": "Learn box · Matthieu David on DEV (May 2026)",
+      "read_time": "~4 min, also ~3 min",
+      "published": "2026-05-22",
+      "undated": false,
+      "concepts": [
+        "backtesting",
+        "look-ahead-bias",
+        "repainting-indicators",
+        "survivorship-bias",
+        "walk-forward-analysis",
+        "point-in-time-correctness"
+      ],
+      "id": "2b0030"
+    },
+    {
+      "section": "work",
+      "concept_label": "Prompt cache invalidation",
+      "title": "Claude Code treats its prompt-cache hit rate like uptime",
+      "url": "https://claude.dev/blog/lessons-from-building-claude-code-prompt-caching-is-everything/",
+      "summary": "A thread this week found an AI provider's prompt cache being busted by things nobody thinks of as prompt changes: a reaction on a message, an edit, an expiring image URL swapped for a placeholder. Here is the team behind Claude Code explaining why they alert on cache hit rate and declare incidents when it drops: caching is a prefix match, so anything that changes early bytes re-bills everything after it at roughly ten times the cached price. Their own past misses (a timestamp in the system prompt, shuffled tool definitions, a tool parameter that changed) and the rules that followed: put changing facts in messages rather than the system prompt, never add or remove tools mid-session (send deferred stubs instead), never switch models mid-conversation, and make side operations like compaction fork the parent's exact prefix so they hit the cache too.",
+      "also": [],
+      "provenance": "#team-agent · Friday · Claude Code team blog (Apr 2026)",
+      "read_time": "~9 min",
+      "published": "2026-04-30",
+      "undated": false,
+      "concepts": [
+        "prompt-caching",
+        "context-compaction",
+        "cache-safe-compaction"
+      ],
+      "id": "4b5655"
+    },
+    {
+      "section": "work",
+      "concept_label": "Transactional test isolation",
+      "title": "Run every test inside a rolled-back transaction, and what that hides",
+      "url": "https://spin.atomicobject.com/transactional-test-isolation-problems/",
+      "summary": "The server test suite got about 40% faster this week by sharing one test organisation per process and running each spec inside a savepoint that is rolled back afterwards. This short 2019 piece is the bill for that trade: application code has to learn to use savepoints because SQL has no nested transactions; two serializable transactions never conflict in a test because nothing ever commits, so that error path goes untested; and deferred constraints are only checked at commit, so violations never show. The author's team hit all three and went back to a slower setup. The also link is a Go engineer's 2021 survey of the alternatives (truncate before, truncate after, a schema per test at about 200 ms a clone, or never truncate and scope every assertion to data the test created).",
+      "also": [
+        {
+          "title": "Fast, parallel database tests (Kevin Burke, Oct 2021)",
+          "url": "https://kevin.burke.dev/kevin/fast-parallel-database-tests/"
+        }
+      ],
+      "provenance": "#engineering · Friday · Atomic Spin (Aug 2019)",
+      "read_time": "~3 min, also ~6 min",
+      "published": "2019-08-13",
+      "undated": false,
+      "concepts": [
+        "transactional-test-isolation",
+        "savepoints",
+        "deferred-constraints"
+      ],
+      "id": "54464a"
+    },
+    {
+      "section": "work",
+      "concept_label": "Flaky test triage",
+      "title": "GitHub reran each flaky failure three ways to name its cause",
+      "url": "https://blog.github.com/engineering/engineering-principles/reducing-flaky-builds-by-18x/",
+      "summary": "Flaky tests came up as a daily drag this week, with the wish to catch flake-prone tests before they merge. GitHub's 2020 fix went the other way: accept that flakes will land, then make them cheap and owned. Every failing test is rerun in the same process (a pass means randomness or a race), in the same process with the clock moved forward (a time assumption), and on a different host with a fresh database (order dependence or shared state), which classified about 90% of flakes against 25% before. A confirmed flake keeps the build green, gets an impact score from failures, branches and deploys affected, and above a threshold an issue is opened on whoever last touched the test, with the blamed commit linked. Red builds from flakes went from 1 in 11 commits to 1 in 200 in six weeks.",
+      "also": [],
+      "provenance": "#engineering · Friday · GitHub blog (Dec 2020)",
+      "read_time": "~6 min",
+      "published": "2020-12-16",
+      "undated": false,
+      "concepts": [
+        "flaky-test-quarantine",
+        "flaky-test-classification",
+        "test-impact-scoring"
+      ],
+      "id": "7c736f"
+    },
+    {
+      "section": "work",
+      "concept_label": "Context compaction thresholds",
+      "title": "Measuring context rot: accuracy held, cost went 25x, compaction lost the specifics",
+      "url": "https://flaviocopes.com/context-degradation/",
+      "summary": "Someone noticed their coding agent got slower and dumber once its compaction threshold dropped from about 1M to 400k tokens, so here is a practitioner measuring long-context degradation instead of arguing about it: buried config lookups on a small model stayed accurate from 2k to 52k tokens, but response time doubled and input cost reached 25x; a debugging session polluted by a wrong theory used twice the tokens of a fresh one; a 40-turn thread squashed to 600 tokens lost header names, config values and the list of rejected approaches. The advice is to stop relying on auto-compaction at 85% full and compact deliberately at milestones, prune huge tool outputs to a file plus the failing lines, and start fresh with a written handoff (goal, hard rules, confirmed facts, dead ends) once a chat passes roughly 35-45k tokens.",
+      "also": [],
+      "provenance": "#ai-chat · Friday · flaviocopes.com (Nov 2026, updated Dec 2026)",
+      "read_time": "~13 min",
+      "published": "2026-11-30",
+      "undated": false,
+      "concepts": [
+        "context-compaction",
+        "context-rot",
+        "context-resets"
+      ],
+      "id": "6ced14"
+    },
+    {
+      "section": "work",
+      "concept_label": "Email sender reputation",
+      "title": "99% domain reputation, still 15% in spam: blame the shared IP",
+      "url": "https://dev.to/jtorchia/gmail-spf-dkim-dmarc-and-3-weeks-of-hell-99-reputation-isnt-enough-256b",
+      "summary": "A question this week was whether letting customers send from their own domain exposes our sending IPs. This is the mechanism from the sender's side: SPF, DKIM and DMARC all passing, domain reputation at 99% in Postmaster Tools, and still 15% of a 300-person newsletter in spam because the shared IP pool's reputation sat at medium. Along the way a 0.8% spam-complaint rate against Google's roughly 0.1% line, a DMARC policy tightened too fast that silently bounced a transactional sender with a mismatched From, and the fix of splitting marketing and transactional mail onto separate subdomains. The also link is last month's HN argument when Outlook started rejecting mail from domains without DMARC: who is supposed to know this, when a small sender needs a policy at all, and why Microsoft is the hard inbox.",
+      "also": [
+        {
+          "title": "HN: Outlook.com is rejecting email from domains without DMARC (Nov 2026)",
+          "url": "https://news.ycombinator.com/item?id=50416675"
+        }
+      ],
+      "provenance": "#team-reliability · Friday · juanchi.dev via DEV (Apr 2025)",
+      "read_time": "~9 min, also ~6 min",
+      "published": "2025-04-17",
+      "undated": false,
+      "concepts": [
+        "email-deliverability",
+        "sender-reputation",
+        "dmarc"
+      ],
+      "id": "444ec4"
+    },
+    {
+      "section": "work",
+      "concept_label": "Agent network identity",
+      "title": "An AI agent on your network should not be you",
+      "url": "https://tailscale.com/blog/ai-agents-tailscale-identity-tags-policy",
+      "summary": "A link shared this week, as a mesh network rolls out: a Tailscale engineer wires a logging probe into his own tailnet and finds a vendor's AI agent arriving as him, with all his permissions and his name in the audit log, because the connector reuses the user's login. The argument is that the network is the one layer you still control, so the agent gets its own identity: a tag only admins can apply, a grant that opens one port to one service, an allowlist of two tools, policy tests the control plane refuses to let you break, and device approval as the checkpoint, since re-authenticating produced a fresh untagged node owned by the user. Vendor blog, but concrete and opinionated, and it leans on Simon Willison's lethal trifecta to say why the default is dangerous.",
+      "also": [],
+      "provenance": "#random-eng · Friday · Tailscale blog (Dec 2026)",
+      "read_time": "~9 min",
+      "published": "2026-12-14",
+      "undated": false,
+      "concepts": [
+        "agent-identity",
+        "tag-based-entitlements",
+        "identity-based-connectivity",
+        "lethal-trifecta"
+      ],
+      "id": "5f43a0"
+    },
+    {
+      "section": "shipping",
+      "concept_label": "Agent-generated hypotheses",
+      "title": "Tens of thousands of biology leads from agents, a few hundred published",
+      "url": "https://www.anthropic.com/conjectures",
+      "summary": "The launch every newsletter led with, and the page has enough method to earn the slot: teams of agents spent about two months on public genome and protein-structure data, including a pass over raw DNA windows of up to 64,000 letters, then other agents critiqued each lead, checked it against the literature, tried to reproduce the analysis and graded its importance before human scientists refined the survivors. Several hundred of tens of thousands made the catalogue; four have preliminary lab evidence in a preprint; grants of $120k plus $100k in credits go one per conjecture. Read it for the pipeline (generate, adversarially verify, grade, human review) and keep the scepticism the page itself invites: validation so far is mostly internal, and it says some will be wrong.",
+      "also": [],
+      "provenance": "Anthropic news · 17 Dec 2026 · led the AlphaSignal Friday issue",
+      "read_time": "~10 min",
+      "published": "2026-12-17",
+      "undated": false,
+      "concepts": [
+        "agent-generated-hypotheses",
+        "adversarial-verification"
+      ],
+      "id": "98485e"
+    },
+    {
+      "section": "reading",
+      "concept_label": "Scheduled chaos with a circuit breaker",
+      "title": "Chaos experiments on a cron, with an SLO check that aborts them",
+      "url": "https://cloud.google.com/blog/products/devops-sre/automate-fault-experiments-with-cloud-workflows/",
+      "summary": "The one reading item this week that cleared the bar, with a caveat: it is a Google Cloud post built around four of its products. The idea underneath is sound for anyone running fault experiments unattended. Resilience drifts between one-off game days, so experiments run on a schedule, and because nobody is watching a dashboard at 02:00 the workflow itself is the circuit breaker: fail closed before injecting if the steady-state query is empty or already breaching; poll the SLO metric during the fault and roll back on a threshold or on consecutive telemetry failures; wait for reversion and confirm recovery afterwards. Concrete scenarios include a weekly zone-failure test that aborts if surviving-zone CPU passes 80%, and a post-release latency injection that aborts above 5% 5xx.",
+      "also": [],
+      "provenance": "Google Cloud blog · 18 Dec 2026",
+      "read_time": "~9 min",
+      "published": "2026-12-18",
+      "undated": false,
+      "concepts": [
+        "chaos-experiment-circuit-breaker",
+        "resilience-drift",
+        "circuit-breakers"
+      ],
+      "id": "6debb0"
+    },
+    {
+      "section": "foundations",
+      "concept_label": "TLA+ · your gap",
+      "title": "TLC found two primaries in one term seconds into the first design",
+      "url": "https://mongodb.com/blog/post/technical/rapid-prototyping-safe-logless-reconfiguration-protocol-mongodb-tla-plus",
+      "summary": "A design-time story to set beside this week's conformance-checking reads: MongoDB needed to make its gossip-based, logless replica-set reconfiguration protocol safe without replacing it. They extended an existing TLA+ replication spec with Reconfig and SendConfig actions, stated LeaderCompleteness and ElectionSafety, and let TLC drive the design. The first rule (adjacent configs must share a majority) fell within seconds to a chain of locally safe changes ending in two primaries; quorum-check preconditions closed that but not a case where an entry committed under an old config was never carried forward; the final design orders configs by (version, term) and commits them like log entries, which a bigger run found only after hours. Two weeks to a checked design, three months to implement, 800 million states explored, and no significant protocol bug reported since it shipped in 4.4.",
+      "also": [],
+      "provenance": "Foundations · MongoDB engineering (Jul 2025)",
+      "read_time": "~13 min",
+      "published": "2025-07-02",
+      "undated": false,
+      "concepts": [
+        "tla-plus",
+        "raft",
+        "logless-reconfiguration"
+      ],
+      "id": "fe4b6c"
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [],
+    "most_met_unrated": "rbac",
+    "learning_requests": [
+      "rbac",
+      "connector-relays",
+      "oauth-refresh-tokens",
+      "oauth-2",
+      "backtesting"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "fresh",
+      "newest": "2026-11-09",
+      "note": "Read-only fetch of the Home page at 17:50 UTC. Same five bullets: RBAC, connector relays, OAuth refresh tokens, OAuth 2.0, backtest. Page last edited 9 Nov (the connector served a copy stamped 10 Nov, consistent with that). Do and Think ignored. No request retired."
+    },
+    "slack": {
+      "status": "fresh",
+      "newest": "2026-12-18",
+      "note": "24h window, Thursday 17:00 UTC to Friday 17:50 UTC, read without a time filter and cut by timestamp. All 5 core channels read. #team-agent gave prompt-cache invalidation from retroactive message changes (used); #engineering gave savepoint-per-spec test isolation and flaky tests as a daily drag (both used), plus a security update mentioning a mesh-network rollout and step-up auth (step-up shown 15 Dec), an analysis-notebook launch and agent watches (internal products, no concept to lift) and merge-queue chatter; #ai-chat gave compaction thresholds making an agent slower and dumber (used) and a bare tweet link; #team-reliability gave a question on letting customers send mail from their own domain (used as email sender reputation); #team-nexus was backfill logistics and feature gating, nothing to lift. All nine secondary channels read: #random-eng gave the Tailscale agent-identity post (used, the one secondary item) and Go 1.28 early-export build notes (release notes, and the build critical path was shown 8 Dec, cut); #engineering-nits was a dozen flaky-test reports that reinforced the #engineering item; #toolshed, #data had links and dashboards; #ai-tooling, #observability-chat, #tech-scopes, #database-questions, #pointless-debates had nothing in the window."
+    },
+    "gmail": {
+      "status": "fresh",
+      "newest": "2026-12-18",
+      "note": "Searched from:alphasignal.ai newer_than:3d. Friday issue arrived 14:56 UTC: Claude Conjectures with $100M in grants, Mistral 5 Nano/Flash MoE models, Claude voice features, and signals on a desktop voice agent, a 27B model compressed to 6 GB, faster GGUFs and synthetic X-ray data. Conjectures used in shipping. Mistral cut: mixture of experts has been shown seven times and is still unrated. The sponsored 'why coding agents burn tokens' piece is a vendor report, cut. Voice features are product news with no read behind them. No permission error."
+    },
+    "anthropic_news": {
+      "status": "fresh",
+      "newest": "2026-12-17",
+      "note": "Claude Conjectures (17 Dec) used in shipping, with the caveat that it is a launch page with methods rather than a paper. Nothing else new."
+    },
+    "anthropic_engineering": {
+      "status": "quiet",
+      "newest": "2026-11-25",
+      "note": "Nothing in the last 7 days. A separate Claude Code team post (claude.dev, Apr 2026) was used as the work read on prompt caching; it is not on this index."
+    },
+    "openai": {
+      "status": "fresh",
+      "newest": "2026-12-15",
+      "note": "Nothing new since 15 Dec; the judgement-bubble essay is non-technical, cut."
+    },
+    "meta_engineering": {
+      "status": "fresh",
+      "newest": "2026-12-16",
+      "note": "Nothing new since the anonymisation framework used 17 Dec."
+    },
+    "google_research": {
+      "status": "fresh",
+      "newest": "2026-12-16",
+      "note": "Disease-outbreak resilience (16 Dec) and a year-in-review (15 Dec) are programme overviews; cut."
+    },
+    "google_developers": {
+      "status": "fresh",
+      "newest": "2026-12-17",
+      "note": "Gemma 4 LiteRT accelerators and an A2A tutorial (17 Dec) are launch or how-to content; cut."
+    },
+    "google_cloud": {
+      "status": "fresh",
+      "newest": "2026-12-18",
+      "note": "RSS read (first 4 items). Scheduled fault experiments with an SLO circuit breaker (18 Dec) used in reading with the product-led caveat stated; a support-agent ADK tutorial, a startups partnership and a PostgreSQL 19 availability post cut."
+    },
+    "airbnb_engineering": {
+      "status": "fresh",
+      "newest": "2026-12-15",
+      "note": "Nothing since the 15 Dec filter-ranking post used 16 Dec."
+    },
+    "monzo": {
+      "status": "quiet",
+      "newest": "2026-12-07",
+      "note": "Nothing since the AI security-testing post used 8 Dec."
+    },
+    "elevenlabs": {
+      "status": "fresh",
+      "newest": "2026-12-15",
+      "note": "Nothing new; the dubbing launch was cut yesterday."
+    },
+    "granola": {
+      "status": "quiet",
+      "newest": "2026-12-01",
+      "note": "Nothing in the 7-day window."
+    },
+    "meta_ai": {
+      "status": "stale",
+      "newest": "2026-07-27",
+      "note": "No post since July; excluded."
+    },
+    "ramp": {
+      "status": "unreadable",
+      "newest": null,
+      "note": "Index is JS-rendered and returns no posts to the fetch tool. Skipped as usual."
+    },
+    "gap_search": {
+      "status": "fresh",
+      "newest": null,
+      "note": "One gap (TLA+). Every TLA+ read from prior briefs was excluded by URL; MongoDB's 2025 design-time write-up on the logless reconfiguration protocol is new and was used. Partial indexes (learning) not searched this run."
+    },
+    "fetch_notes": {
+      "status": "fresh",
+      "newest": null,
+      "note": "Every main and also link fetched and checked against all prior briefs, not just 14 days. Two first-choice Learn reads were dropped for repetition: Figma's permissions DSL post (already used 18 Oct and 6 Nov) and the Twingate BYOC connectivity piece (10 Nov). A Coinbase post on backtesting fraud rules failed to load and was replaced. The Doss RBAC post and the Figma-era pages carry no date, so Doss is marked undated. The Upstash and Doss pages end with product pitches, and the Upstash page carries text addressed to automated readers; ignored as data. Two HN hits for Claude Conjectures turned out to be other stories, so the shipping item has no also link."
+    },
+    "rerun": {
+      "status": "n/a",
+      "newest": null,
+      "note": "First and only run for 18 Dec, fired at 17:49 UTC (scheduled 17:02)."
+    }
+  },
+  "source_ledger_text": "Learn box: same five topics. Slack: 24h window to 17:50 UTC, all 5 core channels read, 4 concepts from core (prompt-cache invalidation, savepoint test isolation, flaky test triage, email sender reputation) plus compaction thresholds from #ai-chat and 1 from #random-eng (agent network identity). AlphaSignal: Friday issue read; Claude Conjectures to shipping, Mistral MoE and sponsored content cut. Blogs: Google Cloud gave one reading item with a product caveat; Anthropic, OpenAI, Meta, Google Research, Developers, Airbnb, Monzo, ElevenLabs, Granola checked, nothing else worth a slot. Foundations: MongoDB's TLA+ reconfiguration design. Stale: Meta AI. Not readable: Ramp."
+}
