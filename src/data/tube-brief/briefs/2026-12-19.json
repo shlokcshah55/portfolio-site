@@ -1,0 +1,419 @@
+{
+  "date": "2026-12-19",
+  "through_line": "Saturday, and the office had already gone quiet, so the brief leans on reads. Three of them are about making a model say less: the assistant's chat replies at work were switched to a tone guide that wants two or three plain sentences, Google trained Gemma 4 with a reward that cut thinking tokens 44% without losing accuracy, and a short essay plus a benchmark put names on the house style and the padding that make model prose tiring. The Learn section is weekend-shaped: the Zanzibar paper itself after two months of case studies, 150 lines of Go that implement the reverse tunnel every connector is built on, a token-family trick for catching refresh-token theft, an eleven-month diary of getting an OAuth app through Google's verification, and the story of a backtest that worked until real money met the order book.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "work",
+      "title": "Came up at work",
+      "sub": "Ideas used this week without explanation, with the best read on each."
+    },
+    {
+      "key": "shipping",
+      "title": "Shipping now",
+      "sub": "Launches from the last week that came with a real write-up."
+    },
+    {
+      "key": "reading",
+      "title": "Worth reading",
+      "sub": "The strongest engineering write-ups from the past week."
+    },
+    {
+      "key": "foundations",
+      "title": "Foundations",
+      "sub": "Filling a gap the bank says you have."
+    }
+  ],
+  "items": [
+    {
+      "id": "3c1b8b",
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "The Zanzibar paper, annotated: the system behind half the posts you read",
+      "url": "https://authzed.com/zanzibar",
+      "summary": "The canonical text, for a weekend rather than a commute: after two months of Carta, Calendly, Airbnb and Gojek building Zanzibar-style systems, this is Google's own 2019 USENIX paper with AuthZed's commentary alongside. Everything is a relation tuple (object#relation@user), namespaces declare how relations rewrite into one another, and Check walks that graph. The parts worth slowing down for are the zookie, an opaque timestamp a client stores with each content version so a later check cannot read an older ACL than the content it protects, and the Leopard index, which flattens deep group nesting into sorted integer sets built offline and patched live from the Watch stream. The experience section has the numbers: over 2 trillion tuples, more than 10 million checks a second across hundreds of services, 95th-percentile latency in single-digit milliseconds, and better than 99.999% availability over three years. About 14 pages; read the model, the consistency section and the experience section and skim the rest.",
+      "also": [],
+      "provenance": "Learn box · Google, USENIX ATC 2019, annotated by AuthZed",
+      "read_time": "~35 min for the whole paper, ~15 min for the three sections that matter",
+      "published": "2019-07-10",
+      "undated": false,
+      "concepts": [
+        "rbac",
+        "zanzibar",
+        "rebac",
+        "consistency-tokens"
+      ]
+    },
+    {
+      "id": "90fd80",
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "Remote port forwarding in 150 lines of Go: the relay primitive, by hand",
+      "url": "https://eli.thegreenplace.net/2022/ssh-port-forwarding-with-go/",
+      "summary": "Hands-on, after weeks of vendor architectures: every connector relay you have read about is a dressed-up remote port forward, and this 2022 walkthrough builds one with golang.org/x/crypto/ssh. Local forwarding is the easy half (accept locally, dial through the SSH client, copy bytes both ways in two goroutines). Remote forwarding is the connector pattern: the machine inside the network dials out, asks the far server to listen on a port, and every connection that arrives there comes back down the same encrypted TCP connection as a new channel, which the inside end then dials onward to the local service. The piece is worth it for the channel model alone, since SSH multiplexes many flow-controlled streams over one connection, which is exactly what tunnel vendors rebuild over WebSockets or QUIC. The also link is a vendor's account of surviving the June 2025 cloud outage; it is marketing-flavoured and gives no incident data, but the one idea to take is dual-expiry tokens, a short expiry for normal operation and a long one that only applies when the control plane is unreachable, so clients keep working while the control plane is down.",
+      "also": [
+        {
+          "title": "How did Twingate stay up when the cloud broke? (Jul 2025)",
+          "url": "https://www.twingate.com/blog/june-2025-cloud-outage"
+        }
+      ],
+      "provenance": "Learn box · Eli Bendersky (Nov 2022)",
+      "read_time": "~13 min, also ~8 min",
+      "published": "2022-11-19",
+      "undated": false,
+      "concepts": [
+        "connector-relays",
+        "reverse-tunnels",
+        "ssh-port-forwarding",
+        "stream-multiplexing",
+        "control-plane-data-plane-split"
+      ]
+    },
+    {
+      "id": "101644",
+      "section": "learn",
+      "concept_label": "OAuth refresh tokens",
+      "title": "Catching a stolen refresh token without storing every token you ever issued",
+      "url": "https://dev.to/alvaromrveiga/implement-refresh-token-automatic-reuse-detection-without-cluttering-your-database-lb",
+      "summary": "A small hands-on piece for the end of the arc. Reuse detection usually means keeping every rotated token so you can recognise a spent one; this 2022 post keeps only the current token per session and adds a family id, a UUID minted at login and copied into each refresh token's payload. On refresh the server looks the presented token up: found means rotate as normal; not found but the family still has a live row means a descendant of this chain has already been used, so the whole family is deleted and the user logs in again. Read it critically: the Prisma schema marks family as unique, which the rotation it describes would violate, and the comments are the useful part, where one reader asks whether the family should live in the token with a family-to-latest-token map in Redis instead of the database. Compare with the Lucid false-positive post from November if you want the operational side.",
+      "also": [],
+      "provenance": "Learn box · DEV Community (Jun 2022)",
+      "read_time": "~4 min with the comments",
+      "published": "2022-06-07",
+      "undated": false,
+      "concepts": [
+        "oauth-refresh-tokens",
+        "refresh-token-reuse-detection",
+        "refresh-token-rotation",
+        "token-families"
+      ]
+    },
+    {
+      "id": "66c656",
+      "section": "learn",
+      "concept_label": "OAuth 2.0",
+      "title": "Eleven months and a security audit to keep reading Gmail: an OAuth verification diary",
+      "url": "https://www.gmass.co/blog/?p=9205",
+      "summary": "The opinionated war story for the weekend, and the side of OAuth the spec never mentions: what the provider demands before it will let your app ask for a sensitive scope. A mail-merge extension needed Gmail's restricted scopes, so from February 2019 its founder kept a dated diary of Google's verification: the request to skip the third-party security assessment refused, a self-assessment questionnaire approved in June, an outside firm engaged in August whose testers found a critical SQL injection on day one, the assessment letter in October and approval after that, plus a vulnerability disclosure programme as a final condition. Along the way you get the 100-user cap for unverified apps, the published 15,000 to 75,000 dollar assessment range, and his view that the documentation was obtuse and the token counting wrong. It is the context for every scope and consent-screen post you have read: restricted scopes are a business process, not just a string in the authorize URL.",
+      "also": [],
+      "provenance": "Learn box · GMass blog (May 2019, updated to Jan 2020)",
+      "read_time": "~10 min",
+      "published": "2019-05-13",
+      "undated": false,
+      "concepts": [
+        "oauth-2",
+        "oauth-scopes",
+        "oauth-app-verification",
+        "third-party-oauth-apps"
+      ]
+    },
+    {
+      "id": "bbf74d",
+      "section": "learn",
+      "concept_label": "Backtest",
+      "title": "The pairs strategy that backtested beautifully and lost the family's money",
+      "url": "https://ninjaquant.substack.com/p/your-backtest-is-probably-wrong",
+      "summary": "A story rather than a checklist, told by a quant on Substack in 2024: a beginner finds a crypto pairs trade, tunes it on ten-minute bars until the curve is smooth, raises money from friends and family, and watches it bleed. The post-mortem is the useful part, and it is about the order book rather than the statistics. The backtest assumed market orders filled at the last traded price, so a 1% predicted edge was eaten by a 2% spread; a 200,000-dollar order against 100,000 of liquidity at the best ask walked the price; maker rebates and taker fees were ignored; and being the last of a thousand traders to act on the same signal adds 200 ms of latency and the worst price. Then the usual suspects: parameters tuned after the first run, leverage, and no monitoring of signal counts, turnover and fees once live. Where it sits in the arc: after leakage and overfitting, this is the third failure mode, execution.",
+      "also": [],
+      "provenance": "Learn box · Diary of a Quant, Substack (Jan 2024)",
+      "read_time": "~8 min",
+      "published": "2024-01-28",
+      "undated": false,
+      "concepts": [
+        "backtesting",
+        "slippage-modelling",
+        "order-fill-assumptions"
+      ]
+    },
+    {
+      "id": "57ca12",
+      "section": "work",
+      "concept_label": "Assistant house style",
+      "title": "Why model prose reads as model prose, and what a tone guide is fighting",
+      "url": "https://seangoedecke.com/chatgpt-house-style/",
+      "summary": "On Friday the assistant's chat replies were switched to a new tone guide: plain paragraphs, two or three sentences, a link to the evidence rather than a tour of how it was found, no closing summary. This short 2025 essay names the thing that guide is pushing against. The author takes a Reddit comment everyone could tell was machine-written and shows the tics: short punchy sentence, antithesis, one-line kicker, bold fragments, repeated until it feels like someone jangling keys. His theories for where it comes from are worth having in your head when you write guidance: raters who reward punched-up answers, tuning for head-to-head arena votes, or plain taste. The also link is the length side of the same problem, a January 2026 benchmark of 76 assistants that measures excess characters over a minimal sufficient answer on 300 prompts where brevity is obviously right, and finds a tenfold spread between models, with vacuum-filling on ambiguous inputs and explanation overhead on one-line coding tasks as the two failure modes.",
+      "also": [
+        {
+          "title": "Do chatbot LLMs talk too much? The YapBench benchmark (Jan 2026)",
+          "url": "https://arxiv.org/abs/2601.00624"
+        }
+      ],
+      "provenance": "#engineering · Friday · Sean Goedecke (Apr 2025)",
+      "read_time": "~4 min, also ~3 min for the abstract",
+      "published": "2025-04-25",
+      "undated": false,
+      "concepts": [
+        "assistant-house-style",
+        "verbosity-bias"
+      ]
+    },
+    {
+      "id": "4c890c",
+      "section": "work",
+      "concept_label": "Orphaned pipes in os/exec",
+      "title": "Why Cmd.Wait hangs after the child exits, and the five-year argument about it",
+      "url": "https://github.com/golang/go/issues/23019",
+      "summary": "A CI step failed this weekend with the Go runtime's WaitDelay expired before I/O complete error, the second lint harness to hit it this month. This is the thread where the problem was first laid out in 2017: when you give exec.Cmd a non-file for stdout, Go creates a pipe and a copying goroutine, and Wait blocks until the pipe closes; if the child forks a grandchild that inherits the descriptor and then exits, Wait hangs until the grandchild is done. The argument runs for five years and sixty comments, between people who want Wait to return when the child exits (you lose the grandchild's output, and cannot tell whose output you kept) and people who think a hang is better than silently leaving processes behind. The practical workarounds are in there too: hand the child a real file so no goroutine exists, or put the child in its own process group and kill the group on cancel. The also link is the proposal that settled it for Go 1.20: WaitDelay, a deadline for the pipes after the process exits, after which they are forced closed and Wait returns ErrWaitDelay, plus a Cancel hook to send a gentle signal before the kill. The error you saw is that deadline firing on a loaded agent, not the lint itself.",
+      "also": [
+        {
+          "title": "os/exec: add fields for managing termination signals and pipes (proposal, Go 1.20)",
+          "url": "https://github.com/golang/go/issues/50436"
+        }
+      ],
+      "provenance": "#engineering-nits · Saturday · golang/go issue (2017 to 2022)",
+      "read_time": "~10 min, also ~8 min",
+      "published": "2017-12-06",
+      "undated": false,
+      "concepts": [
+        "os-exec-pipe-inheritance",
+        "process-groups",
+        "goroutine-leaks"
+      ]
+    },
+    {
+      "id": "7807c3",
+      "section": "work",
+      "concept_label": "Stacked diffs",
+      "title": "Stacked diffs: why Big Tech reviews in chains and GitHub still fights it",
+      "url": "https://newsletter.pragmaticengineer.com/p/stacked-diffs",
+      "summary": "The PR-watching tool was taught this weekend to treat a whole stack as one thing, which assumes you know why people stack in the first place. This 2023 Pragmatic Engineer issue, paywall since removed, is the long version: split a 1,000-line feature into 800 lines of scaffolding, 150 of core logic and 50 of edge cases, send each for review on top of the last, and keep building on unmerged work instead of waiting. The history explains the tooling gap, with Phabricator at Meta from 2011 and Gerrit at Google, Wikimedia and Arm, while GitHub's branch-per-PR model makes rebasing a stack painful enough that most teams outside Big Tech never adopt it. The numbers to keep: an analysis of 15 million pull requests found some waiting years to merge, and engineers describe stacks of 5, 10 or 20 changes. Long, with diagrams; a train read if the train is slow.",
+      "also": [],
+      "provenance": "#toolshed · Saturday · The Pragmatic Engineer (Oct 2023)",
+      "read_time": "~24 min",
+      "published": "2023-10-17",
+      "undated": false,
+      "concepts": [
+        "stacked-diffs",
+        "merge-queues"
+      ]
+    },
+    {
+      "id": "278b0c",
+      "section": "shipping",
+      "concept_label": "Generative UI",
+      "title": "ChatGPT now writes a UI per answer: a streaming compiler and a sandbox",
+      "url": "https://openai.com/index/how-we-built-intelligent-ui/",
+      "summary": "A launch with a real build story behind it. The model now answers in a format of Markdown plus JSX-style components plus JavaScript, a server-side compiler turns that into a program as tokens stream in, and a sandboxed client runtime runs it, keeps state and reconciles updates, with native renderers on mobile. The engineering is in the streaming: tags are auto-closed so partial output renders, async work like an image search starts the moment its tag completes and patches in later, and component identity survives updates so a slider you moved stays moved. Sandboxing means a limited host API, no direct network, and a honeypot endpoint used in automated red-teaming for exfiltration. The honest numbers: turning it on more than doubled server CPU in early load tests, and a few days of profiling by parallel coding agents brought the increment down to low single digits. The paths they tried and dropped (raw HTML too slow to generate and crashy in mobile WebViews, prebuilt cards too rigid) are the useful part if you are building anything like MCP Apps.",
+      "also": [],
+      "provenance": "OpenAI (18 Dec 2026)",
+      "read_time": "~10 min",
+      "published": "2026-12-18",
+      "undated": false,
+      "concepts": [
+        "generative-ui",
+        "streaming-compilation",
+        "sandboxed-iframe-ui",
+        "mcp-apps"
+      ]
+    },
+    {
+      "id": "1886c0",
+      "section": "reading",
+      "concept_label": "Agent decision disclosure",
+      "title": "Researchers objected to 6% of their agent's design decisions, hours later",
+      "url": "https://openai.com/index/human-oversight-of-ai-research/",
+      "summary": "A measurement, not a position paper. A classifier ran over about 150,000 internal coding-agent sessions from April to November and tagged the research design decisions the agent made on its own, graded from local judgement calls to research direction. Decisions grew 16x while traffic grew 8x; a fifth of research conversations contained at least one. Researchers later objected to about 6%, the agent disclosed just under half of its decisions in its final message, the median objection came 1.5 hours later and a third came after six hours. Then they quizzed 94 researchers on their own recent sessions: unsure what the agent had done 43% of the time, 45% accurate when they did answer, and even on decisions they rated most important, only 51% accurate against a 33% guess rate. The number to carry into your own agent work is the disclosure rate, because an undisclosed decision is one nobody can object to.",
+      "also": [],
+      "provenance": "OpenAI (18 Dec 2026)",
+      "read_time": "~10 min",
+      "published": "2026-12-18",
+      "undated": false,
+      "concepts": [
+        "agent-decision-disclosure",
+        "agent-evaluation"
+      ]
+    },
+    {
+      "id": "622e0c",
+      "section": "reading",
+      "concept_label": "Reasoning-length rewards",
+      "title": "A reward that cut thinking tokens 44% and raised accuracy, and the shortcut it had to block",
+      "url": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/",
+      "summary": "An RL case study with its mistakes left in. A text-to-SQL agent spent most of its latency on long thinking chains before every tool call, so the team fine-tuned Gemma 4 31B with GRPO on a proxy workload. The first reward, correctness minus length, taught the model to trade accuracy for brevity. The one that worked splits each group of eight rollouts into two pools: correct answers ranked by total token overhead (thinking, tool calls, SQL retries), with weights set so every correct rollout beats every incorrect one, and incorrect answers given partial credit for format and SQL similarity but penalised for extra queries and for thinking past 200 tokens, plus a waiver on the first failed SQL turn and a floor on group variance. After 102 steps: thinking tokens down 44%, non-tool turns down 75%, single-shot solve rate up about four points, execution accuracy up 2.5 points on BIRD-dev and latency down 26% at matched hardware. Read it next to the house-style item above: the same problem, solved in the weights instead of the prompt.",
+      "also": [],
+      "provenance": "Google for Developers (18 Dec 2026)",
+      "read_time": "~12 min",
+      "published": "2026-12-18",
+      "undated": false,
+      "concepts": [
+        "reasoning-length-rewards",
+        "grpo",
+        "reward-hacking",
+        "rl-post-training"
+      ]
+    },
+    {
+      "id": "7ce523",
+      "section": "reading",
+      "concept_label": "Machine-checked discovery",
+      "title": "Eight maths results from a multi-agent system, each either refereed or checked in Lean",
+      "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/",
+      "summary": "A results summary rather than a method paper, but the method is the point. A multi-agent system splits discovery, stress-testing, refinement and formalisation across specialised agents, and nothing counts unless human experts verify it or the proof is machine-checked end to end in Lean 4. The results span number theory (an exact average in the Cohen-Lenstra heuristics, the first new case since 1971), a proven factoring exponent matching L[1/3] that is far slower than practical methods, a polynomial-time 1/5-approximate Nash equilibrium, the Erdős-Hajnal conjecture for all paths, proved concurrently with a human proof, and small-epsilon progress on the log-rank conjecture. The post is candid about which gains are marginal and which were shared with humans working at the same time. The thing to take is the shape of the loop: separate the agent that proposes from the agent that tries to break it, and make a checker the final judge.",
+      "also": [],
+      "provenance": "Google Research (18 Dec 2026)",
+      "read_time": "~8 min",
+      "published": "2026-12-18",
+      "undated": false,
+      "concepts": [
+        "autoformalization",
+        "machine-checked-proofs",
+        "adversarial-verification"
+      ]
+    },
+    {
+      "id": "b14cd5",
+      "section": "reading",
+      "concept_label": "Auditor agents",
+      "title": "An agent that fine-tunes your model, and a second one that can veto its numbers",
+      "url": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/",
+      "summary": "A research prototype write-up, with a paper behind it, about letting domain experts adapt a model to their own data without an ML team. The interesting design is less the automation than the checks around it: a hierarchy of Processor, Researcher, Coder and Auditor agents runs a state machine in a sandbox, routes between fine-tuning, prompt optimisation and plain ML baselines, and the Auditor reconciles every claimed metric against the sandbox's execution records and can veto a run. Data hygiene is built in rather than hoped for: duplicates removed, splits grouped by patient or document so nothing leaks across them, and macro-F1 chosen over accuracy on skewed data. Simulated evaluations over 13 datasets report sound practice 98% of the time, gains in 76% of runs averaging about 12 points for open-weight models, and 150 stress-test runs where failures fell from 14.7% to 5.3%. The grouped-split rule and the metric veto are both transferable to any eval pipeline you own.",
+      "also": [],
+      "provenance": "Google Research (18 Dec 2026)",
+      "read_time": "~10 min",
+      "published": "2026-12-18",
+      "undated": false,
+      "concepts": [
+        "auditor-agents",
+        "grouped-data-splits",
+        "temporal-leakage"
+      ]
+    },
+    {
+      "id": "7cb217",
+      "section": "foundations",
+      "concept_label": "TLA+ · your gap",
+      "title": "What TLA+ cannot say: two-step properties, reachability and the 95th percentile",
+      "url": "https://buttondown.com/hillelwayne/archive/what-tla-can-and-cant-check/",
+      "summary": "A corrective after two weeks of success stories. Hillel Wayne, who teaches TLA+ for a living, lists what the language is good at (invariants, properties of single steps, liveness) and then the properties you cannot write at all. Delete-then-undo restores the original state is a two-step property; the game is winnable needs there exists a behaviour rather than every behaviour; energy-saving mode never draws more than normal mode compares two runs, a hyperproperty; a 5 ms 95th-percentile latency is a property of the whole state space, not any one state. Each has a workaround (auxiliary variables, self-composition, TLC's REACHABLE) and he is honest that every one makes the model uglier. It is written against the idea that formal methods will save us from AI-generated code; the deeper lesson is that the first job in any spec is deciding whether your property is even expressible before you start modelling.",
+      "also": [],
+      "provenance": "Foundations · Computer Things newsletter (Sep 2026)",
+      "read_time": "~9 min",
+      "published": "2026-09-30",
+      "undated": false,
+      "concepts": [
+        "tla-plus",
+        "hyperproperties",
+        "spec-coverage-limits"
+      ]
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [],
+    "most_met_unrated": "rbac",
+    "learning_requests": [
+      "rbac",
+      "connector-relays",
+      "oauth-refresh-tokens",
+      "oauth-2",
+      "backtesting"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "fresh",
+      "newest": "2026-11-09",
+      "note": "Read-only fetch of the Home page at 23:10 UTC. Same five bullets: RBAC, connector relays, OAuth refresh tokens, OAuth 2.0, backtest. Page last edited 9 Nov; the connector served a copy stamped 10 Nov. Do and Think ignored. No request retired."
+    },
+    "slack": {
+      "status": "quiet",
+      "newest": "2026-12-19",
+      "note": "This run fired at 23:09 UTC, six hours late, so the window was widened to Friday 17:50 UTC (where yesterday's read stopped) through Saturday 23:09 UTC, about 29 hours. All 5 core channels read: #engineering gave the switch to a new tone guide for assistant chat replies (used as assistant house style, the one core item); #ai-chat had a GPU water-heater link (gossip, cut); #team-nexus was end-of-year sign-offs; #team-agent and #team-reliability were empty. All nine secondary channels read: #engineering-nits had four flaky-test reports, one with a Go WaitDelay error that recurred from a 1 Dec fix (used, with the caveat that it was one reporter); #toolshed announced PR-watching that now understands stacks (used as stacked diffs); #random-eng had a link to a database vendor's September announcement that it is closing its source repositories, a policy post with no engineering content, cut; #ai-tooling, #observability-chat, #tech-scopes, #database-questions, #data and #pointless-debates had nothing in the window. Two secondary items is the cap; both came from a single poster each, which is below the usual bar, and are flagged here."
+    },
+    "gmail": {
+      "status": "quiet",
+      "newest": "2026-12-18",
+      "note": "Searched from:alphasignal.ai newer_than:3d at 23:10 UTC. No Saturday issue had arrived; the newest is Friday's 14:56 UTC roundup, which yesterday's brief already read (Conjectures used, Mistral and sponsored content cut). Nothing new taken. No permission error."
+    },
+    "anthropic_news": {
+      "status": "fresh",
+      "newest": "2026-12-18",
+      "note": "Expanding safeguards on AI research (18 Dec) is a policy post; cut. Conjectures already used 18 Dec."
+    },
+    "anthropic_engineering": {
+      "status": "quiet",
+      "newest": "2026-11-25",
+      "note": "Nothing in the last 7 days."
+    },
+    "openai": {
+      "status": "fresh",
+      "newest": "2026-12-18",
+      "note": "Four posts on 18 Dec. How we built Intelligent UI used in shipping; the human-oversight measurement used in reading; GPT-Live-1.2 is a launch page that explains full-duplex video only conceptually, cut; Market beyond your means is non-technical, cut."
+    },
+    "meta_engineering": {
+      "status": "fresh",
+      "newest": "2026-12-16",
+      "note": "Nothing new since the anonymisation framework used 17 Dec."
+    },
+    "google_research": {
+      "status": "fresh",
+      "newest": "2026-12-18",
+      "note": "Three posts on 18 Dec: the Cogentic proof-discovery results and Model Specializer both used in reading; the search-data-sharing policy piece cut."
+    },
+    "google_developers": {
+      "status": "fresh",
+      "newest": "2026-12-18",
+      "note": "Three dated posts on 18 Dec. The Gemma 4 RL fine-tuning case study used in reading; the self-evolving-AI patterns post is a listicle and the LiteRT migration is a how-to, cut."
+    },
+    "google_cloud": {
+      "status": "fresh",
+      "newest": "2026-12-19",
+      "note": "RSS read (first 6 items). A Spanner code-graph post for coding agents (19 Dec) explains the mechanism but its 50% token-saving claim comes from undescribed internal A/B tests and the page is product-led; cut. Real-time agent evaluation for field engineers and the startups piece cut."
+    },
+    "airbnb_engineering": {
+      "status": "fresh",
+      "newest": "2026-12-15",
+      "note": "Nothing since the filter-ranking post used 16 Dec."
+    },
+    "monzo": {
+      "status": "quiet",
+      "newest": "2026-12-07",
+      "note": "Nothing since the AI security-testing post used 8 Dec."
+    },
+    "elevenlabs": {
+      "status": "fresh",
+      "newest": "2026-12-15",
+      "note": "Nothing new; the dubbing launch was cut earlier in the week."
+    },
+    "granola": {
+      "status": "quiet",
+      "newest": "2026-12-01",
+      "note": "Nothing in the 7-day window."
+    },
+    "meta_ai": {
+      "status": "stale",
+      "newest": "2026-07-27",
+      "note": "No post since July; excluded."
+    },
+    "ramp": {
+      "status": "unreadable",
+      "newest": null,
+      "note": "Index is JS-rendered and returns no posts to the fetch tool. Skipped as usual."
+    },
+    "gap_search": {
+      "status": "fresh",
+      "newest": null,
+      "note": "One gap (TLA+). Every TLA+ read from prior briefs was excluded by URL; Hillel Wayne's September 2026 piece on what TLA+ cannot express is new and was used. Partial indexes (learning) not searched this run; it had a Foundations item on 12 Dec."
+    },
+    "fetch_notes": {
+      "status": "fresh",
+      "newest": null,
+      "note": "Every main and also link fetched and checked against all prior briefs, not just 14 days. Dropped for repetition: Eran Hammer's OAuth resignation essay (used 1 Nov and 20 Nov) and the HN reverse-tunnel thread 44526015 (10 Dec). Dropped as weak: a short tunnelto complaint post with no debugging, an AWS inverting-proxy how-to, a 2016 refresh-token basics post, a Fast Company piece on chatbot chattiness written by a screenwriter, and Lilian Weng's reward-hacking post, which turned out not to cover length bias. One HN thread (49958569) failed to load twice. The two Go items are GitHub issue threads rather than articles, chosen because the problem statement and the proposal discussion are the best narrative on the topic; the Zanzibar item is a paper, chosen deliberately as the weekend read. The gmass page shows a 2026 updated stamp but its latest diary entry is January 2020."
+    },
+    "rerun": {
+      "status": "n/a",
+      "newest": null,
+      "note": "First and only run for 19 Dec, fired at 23:09 UTC (scheduled 17:02)."
+    }
+  },
+  "source_ledger_text": "Learn box: same five topics. Slack: quiet pre-holiday Saturday; window widened to 29h because the run fired six hours late; all 5 core channels read, 1 concept from core (assistant house style, #engineering) and 2 from secondary (orphaned pipes in os/exec from #engineering-nits, stacked diffs from #toolshed), both single-poster and flagged. AlphaSignal: no Saturday issue yet; Friday's already read. Blogs: OpenAI gave the shipping item (Intelligent UI) and one reading item (agent oversight); Google Research two reading items; Google for Developers one; Google Cloud's Spanner code-graph post cut as product-led; Anthropic, Meta, Airbnb, Monzo, ElevenLabs, Granola checked, nothing new. Foundations: Hillel Wayne on what TLA+ cannot express. Stale: Meta AI. Not readable: Ramp."
+}

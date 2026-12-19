@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-19",
   "concepts": {
     "aauth": {
       "name": "AAuth",
@@ -136,15 +136,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 8,
+      "times_seen": 9,
       "first_seen": "2026-10-18",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-19",
       "channels": [],
       "origins": [
         "blogs",
         "learn"
       ],
-      "last_article": "https://anthropic.com/engineering/demystifying-evals-for-ai-agents"
+      "last_article": "https://openai.com/index/human-oversight-of-ai-research/"
     },
     "agent-hooks": {
       "name": "Agent hooks",
@@ -493,17 +493,18 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-10",
-      "last_seen": "2026-11-10",
+      "last_seen": "2026-12-19",
       "channels": [
         "#ai-chat"
       ],
       "origins": [
         "slack",
-        "alphasignal"
+        "alphasignal",
+        "blogs"
       ],
-      "last_article": "https://thenextweb.com/news/claude-fable-5-2-mythos-5-2-anthropic-launch-price"
+      "last_article": "https://research.google/blog/mathematical-proof-discovery-with-gemini/"
     },
     "automation-bias": {
       "name": "Automation bias",
@@ -574,16 +575,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 25,
+      "times_seen": 26,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "channels": [
         "#team-nexus"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://dev.to/matthieu_david_9bfe2b8e4f/your-backtest-is-lying-to-you-6-ways-future-data-leaks-in-5d9m",
+      "last_article": "https://ninjaquant.substack.com/p/your-backtest-is-probably-wrong",
       "learn_request": true
     },
     "backup-failure-domain": {
@@ -1078,14 +1079,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 37,
+      "times_seen": 38,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://medium.com/manta-engineering-blog/hybrid-cloud-on-premise-deployment-using-controller-agent-architecture-to-enable-communication-5eccad56aca0",
+      "last_article": "https://eli.thegreenplace.net/2022/ssh-port-forwarding-with-go/",
       "learn_request": true
     },
     "consent-phishing": {
@@ -1257,15 +1258,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 4,
+      "times_seen": 5,
       "first_seen": "2026-10-26",
-      "last_seen": "2026-12-12",
+      "last_seen": "2026-12-19",
       "channels": [],
       "origins": [
         "learn",
         "blogs"
       ],
-      "last_article": "https://www.uber.com/us/en/blog/introducing-shard-manager/"
+      "last_article": "https://eli.thegreenplace.net/2022/ssh-port-forwarding-with-go/"
     },
     "cors-misconfiguration": {
       "name": "CORS misconfiguration",
@@ -2266,16 +2267,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-17",
-      "last_seen": "2026-11-17",
+      "last_seen": "2026-12-19",
       "channels": [
-        "#engineering"
+        "#engineering",
+        "#engineering-nits"
       ],
       "origins": [
         "slack"
       ],
-      "last_article": "https://dev.to/gabrielanhaia/why-your-team-should-stop-reaching-for-errgroup-by-default-53f4"
+      "last_article": "https://github.com/golang/go/issues/23019"
     },
     "gpu-debugging": {
       "name": "GPU debugging",
@@ -3324,16 +3326,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-10-27",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-19",
       "channels": [
-        "#engineering"
+        "#engineering",
+        "#toolshed"
       ],
       "origins": [
         "slack"
       ],
-      "last_article": "https://blog.acolyer.org/2019/04/18/keeping-master-green-at-scale/"
+      "last_article": "https://newsletter.pragmaticengineer.com/p/stacked-diffs"
     },
     "mini-batch-k-means": {
       "name": "Mini-batch k-means",
@@ -3727,9 +3730,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 30,
+      "times_seen": 31,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "channels": [
         "#ai-chat"
       ],
@@ -3737,7 +3740,7 @@
         "learn",
         "slack"
       ],
-      "last_article": "https://upstash.com/blog/mcp-oauth-implementation",
+      "last_article": "https://www.gmass.co/blog/?p=9205",
       "learn_request": true
     },
     "oauth-2-1": {
@@ -3787,16 +3790,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 30,
+      "times_seen": 31,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.whatnot.com/engineering/refactoring-authentication-at-whatnot",
+      "last_article": "https://dev.to/alvaromrveiga/implement-refresh-token-automatic-reuse-detection-without-cluttering-your-database-lb",
       "learn_request": true
     },
     "oauth-response-modes": {
@@ -3825,14 +3828,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-17",
-      "last_seen": "2026-11-17",
+      "last_seen": "2026-12-19",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.aserto.com/blog/oauth2-scopes-are-not-permissions"
+      "last_article": "https://www.gmass.co/blog/?p=9205"
     },
     "oauth-state-parameter": {
       "name": "OAuth state parameter",
@@ -4726,16 +4729,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 40,
+      "times_seen": 41,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.doss.com/eng-blog/ai-native-rbac",
+      "last_article": "https://authzed.com/zanzibar",
       "learn_request": true
     },
     "react-compiler": {
@@ -4813,14 +4816,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 5,
+      "times_seen": 6,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-11-09",
+      "last_seen": "2026-12-19",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://workos.com/blog/rbac-role-explosion-what-comes-after"
+      "last_article": "https://authzed.com/zanzibar"
     },
     "reconnect-backoff-jitter": {
       "name": "Reconnect backoff with jitter",
@@ -4944,14 +4947,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 4,
+      "times_seen": 5,
       "first_seen": "2026-10-30",
-      "last_seen": "2026-11-11",
+      "last_seen": "2026-12-19",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://lucid.co/techblog/2023/09/18/avoiding-false-positives-in-oauth-2-0-refresh-token-theft-detection"
+      "last_article": "https://dev.to/alvaromrveiga/implement-refresh-token-automatic-reuse-detection-without-cluttering-your-database-lb"
     },
     "refresh-token-rotation": {
       "name": "Refresh token rotation",
@@ -4962,14 +4965,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 9,
+      "times_seen": 10,
       "first_seen": "2026-11-10",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.whatnot.com/engineering/refactoring-authentication-at-whatnot"
+      "last_article": "https://dev.to/alvaromrveiga/implement-refresh-token-automatic-reuse-detection-without-cluttering-your-database-lb"
     },
     "refresh-token-sliding-expiry": {
       "name": "Sliding refresh-token expiry",
@@ -5043,14 +5046,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 8,
+      "times_seen": 9,
       "first_seen": "2026-11-02",
-      "last_seen": "2026-11-19",
+      "last_seen": "2026-12-19",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://nexo.sh/posts/building-your-own-https-tunnel"
+      "last_article": "https://eli.thegreenplace.net/2022/ssh-port-forwarding-with-go/"
     },
     "review-precision-calibration": {
       "name": "Precision calibration for AI suggestions",
@@ -5082,14 +5085,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-10-16",
+      "last_seen": "2026-12-19",
       "channels": [],
       "origins": [
         "blogs"
       ],
-      "last_article": null
+      "last_article": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/"
     },
     "rich-text-editor-models": {
       "name": "Rich-text editor document models",
@@ -5126,9 +5129,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-19",
       "channels": [
         "#ai-chat"
       ],
@@ -5136,7 +5139,7 @@
         "slack",
         "blogs"
       ],
-      "last_article": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/"
+      "last_article": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/"
     },
     "role-explosion": {
       "name": "Role explosion",
@@ -5922,14 +5925,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-10-30",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-19",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://dev.to/mitulshah1/from-it-just-works-to-building-a-reverse-tunnel-final-59fk"
+      "last_article": "https://eli.thegreenplace.net/2022/ssh-port-forwarding-with-go/"
     },
     "streaming-feature-pipelines": {
       "name": "Streaming feature pipelines",
@@ -6126,14 +6129,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 4,
+      "times_seen": 5,
       "first_seen": "2026-11-13",
-      "last_seen": "2026-11-22",
+      "last_seen": "2026-12-19",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://unit42.paloaltonetworks.com/third-party-supply-chain-token-management/"
+      "last_article": "https://www.gmass.co/blog/?p=9205"
     },
     "threat-modeling": {
       "name": "Threat modeling",
@@ -6267,9 +6270,9 @@
       "familiarity": 2,
       "status": "gap",
       "rated_at": "2026-09-28",
-      "times_seen": 41,
+      "times_seen": 42,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "channels": [
         "#engineering",
         "#team-reliability"
@@ -6278,7 +6281,7 @@
         "slack",
         "foundations"
       ],
-      "last_article": "https://mongodb.com/blog/post/technical/rapid-prototyping-safe-logless-reconfiguration-protocol-mongodb-tla-plus"
+      "last_article": "https://buttondown.com/hillelwayne/archive/what-tla-can-and-cant-check/"
     },
     "token-exchange": {
       "name": "Token exchange (RFC 8693)",
@@ -6694,14 +6697,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-11-17",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-19",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://calendly.com/blog/how-calendly-standardized-authorization-with-spicedb"
+      "last_article": "https://authzed.com/zanzibar"
     },
     "zksnark": {
       "name": "zkSNARK",
@@ -7433,15 +7436,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-22",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "channels": [],
       "origins": [
         "learn",
-        "alphasignal"
+        "alphasignal",
+        "blogs"
       ],
-      "last_article": "https://www.anthropic.com/conjectures"
+      "last_article": "https://research.google/blog/mathematical-proof-discovery-with-gemini/"
     },
     "agent-task-state-machines": {
       "name": "Agent task state machines",
@@ -8011,14 +8015,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-09",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-19",
       "channels": [],
       "origins": [
-        "learn"
+        "learn",
+        "blogs"
       ],
-      "last_article": "https://aravinds-kannappan.github.io/posts/2025/08/temporal-leakage-postmortem/"
+      "last_article": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/"
     },
     "point-in-time-correctness": {
       "name": "Point-in-time correctness",
@@ -8274,16 +8279,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-09",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-19",
       "channels": [
         "#team-agent"
       ],
       "origins": [
-        "slack"
+        "slack",
+        "blogs"
       ],
-      "last_article": "https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/"
+      "last_article": "https://openai.com/index/how-we-built-intelligent-ui/"
     },
     "sandboxed-iframe-ui": {
       "name": "Sandboxed iframe UI",
@@ -8294,16 +8300,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-09",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-19",
       "channels": [
         "#team-agent"
       ],
       "origins": [
-        "slack"
+        "slack",
+        "blogs"
       ],
-      "last_article": "https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/"
+      "last_article": "https://openai.com/index/how-we-built-intelligent-ui/"
     },
     "postmessage-json-rpc": {
       "name": "JSON-RPC over postMessage",
@@ -9072,14 +9079,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-12",
-      "last_seen": "2026-12-12",
+      "last_seen": "2026-12-19",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": null
+      "last_article": "https://ninjaquant.substack.com/p/your-backtest-is-probably-wrong"
     },
     "agent-instruction-files": {
       "name": "Agent instruction files (AGENTS.md, CLAUDE.md)",
@@ -10596,14 +10603,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-16",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-19",
       "channels": [],
       "origins": [
         "blogs"
       ],
-      "last_article": "https://cloud.google.com/blog/products/media-entertainment/same-gpus-27x-faster-how-snap-accelerated-recommendation-rl-with-gke/"
+      "last_article": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/"
     },
     "prefix-sharing": {
       "name": "Prefix sharing",
@@ -10746,14 +10753,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-16",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-19",
       "channels": [],
       "origins": [
-        "foundations"
+        "foundations",
+        "blogs"
       ],
-      "last_article": "https://antithesis.com/blog/2026/verifying-formal-models/"
+      "last_article": "https://research.google/blog/mathematical-proof-discovery-with-gemini/"
     },
     "list-filtering-authorization": {
       "name": "List filtering authorization",
@@ -11214,14 +11222,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-19",
       "channels": [],
       "origins": [
         "foundations"
       ],
-      "last_article": "https://turva.dev/blog/twelve-days-of-tla-plus"
+      "last_article": "https://buttondown.com/hillelwayne/archive/what-tla-can-and-cant-check/"
     },
     "ghost-variables": {
       "name": "Ghost variables",
@@ -11593,6 +11601,348 @@
         "foundations"
       ],
       "last_article": "https://mongodb.com/blog/post/technical/rapid-prototyping-safe-logless-reconfiguration-protocol-mongodb-tla-plus"
+    },
+    "consistency-tokens": {
+      "name": "Consistency tokens (zookies)",
+      "what": "An opaque timestamp a client stores alongside a content version and hands back on later checks, so an authorization lookup is evaluated at a snapshot at least as fresh as the content it protects, avoiding the new-enemy problem.",
+      "aliases": [
+        "zookies",
+        "new enemy problem"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://authzed.com/zanzibar"
+    },
+    "ssh-port-forwarding": {
+      "name": "SSH port forwarding",
+      "what": "Local forwarding tunnels a local port to a remote host through an SSH connection; remote (reverse) forwarding has the SSH server listen and send connections back down the same connection, each as its own flow-controlled channel.",
+      "aliases": [
+        "remote port forwarding",
+        "ssh -R",
+        "ssh -L"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://eli.thegreenplace.net/2022/ssh-port-forwarding-with-go/"
+    },
+    "token-families": {
+      "name": "Refresh token families",
+      "what": "Tagging every refresh token descended from one login with a family id, so a presented token that is unknown but whose family is still live reveals reuse and the whole family can be revoked without storing every rotated token.",
+      "aliases": [
+        "token family id",
+        "family-based reuse detection"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://dev.to/alvaromrveiga/implement-refresh-token-automatic-reuse-detection-without-cluttering-your-database-lb"
+    },
+    "oauth-app-verification": {
+      "name": "OAuth app verification",
+      "what": "The provider-side review an app must pass before it may request sensitive or restricted scopes: consent-screen review, a privacy policy, user caps while unverified, and for restricted data a paid third-party security assessment.",
+      "aliases": [
+        "restricted scopes",
+        "consent screen verification",
+        "security assessment"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.gmass.co/blog/?p=9205"
+    },
+    "order-fill-assumptions": {
+      "name": "Order fill assumptions",
+      "what": "What a backtest assumes about execution: that market orders fill at the last price, that limit orders fill when touched, and that size never moves the book; each assumption flatters the result when liquidity is thin.",
+      "aliases": [
+        "market impact",
+        "fill simulation",
+        "maker-taker fees"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://ninjaquant.substack.com/p/your-backtest-is-probably-wrong"
+    },
+    "assistant-house-style": {
+      "name": "Assistant house style",
+      "what": "The recognisable rhetorical habits of a tuned chat model (punchy fragments, antithesis, one-line kickers, heavy bold and lists) that make its prose read as machine-written, and that tone guidance in a system prompt tries to suppress.",
+      "aliases": [
+        "tone guidance",
+        "AI-sounding prose",
+        "formatting guidance"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://seangoedecke.com/chatgpt-house-style/"
+    },
+    "verbosity-bias": {
+      "name": "Verbosity bias",
+      "what": "The tendency of preference-trained models and LLM judges to favour longer answers at equal quality, producing padding on simple requests; measured as excess length over a minimal sufficient answer.",
+      "aliases": [
+        "length bias",
+        "YapBench",
+        "yapping"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://seangoedecke.com/chatgpt-house-style/"
+    },
+    "os-exec-pipe-inheritance": {
+      "name": "Orphaned pipes in os/exec",
+      "what": "When a Go program gives a child process a pipe for stdout, Wait blocks until the pipe closes; a grandchild that inherited the descriptor keeps it open after the child exits, so Wait hangs until Go 1.20's WaitDelay forces the pipes shut.",
+      "aliases": [
+        "WaitDelay",
+        "exec.Cmd.Wait hang",
+        "ErrWaitDelay"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
+      "channels": [
+        "#engineering-nits"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://github.com/golang/go/issues/23019"
+    },
+    "process-groups": {
+      "name": "Process groups",
+      "what": "A Unix grouping of a process and its descendants (set with Setpgid) so a signal can be sent to the whole tree at once, the usual way to stop a child's grandchildren on cancel.",
+      "aliases": [
+        "Setpgid",
+        "kill process group",
+        "pgid"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
+      "channels": [
+        "#engineering-nits"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://github.com/golang/go/issues/23019"
+    },
+    "stacked-diffs": {
+      "name": "Stacked diffs",
+      "what": "Splitting a feature into a chain of small dependent changes, each reviewed and merged separately while the author keeps building on the unmerged ones; native in Phabricator and Gerrit, bolted onto GitHub by tools.",
+      "aliases": [
+        "stacked PRs",
+        "stacked pull requests",
+        "gh stack"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
+      "channels": [
+        "#toolshed"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://newsletter.pragmaticengineer.com/p/stacked-diffs"
+    },
+    "generative-ui": {
+      "name": "Generative UI",
+      "what": "Having a model emit an interface per answer, as components plus logic that a runtime renders and keeps stateful, instead of prose or fixed cards.",
+      "aliases": [
+        "intelligent UI",
+        "model-authored UI"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://openai.com/index/how-we-built-intelligent-ui/"
+    },
+    "streaming-compilation": {
+      "name": "Streaming compilation of model output",
+      "what": "Compiling a model's response into a runnable program as tokens arrive, auto-closing open tags and starting async work as soon as a tag completes, so a UI renders before the answer is finished.",
+      "aliases": [
+        "incremental parsing of model output",
+        "auto-closing tags"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://openai.com/index/how-we-built-intelligent-ui/"
+    },
+    "agent-decision-disclosure": {
+      "name": "Agent decision disclosure",
+      "what": "Whether an agent reports, in its final answer, the judgement calls it made on the way; an undisclosed decision cannot be reviewed or objected to.",
+      "aliases": [
+        "human oversight of agents",
+        "agent design decisions"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://openai.com/index/human-oversight-of-ai-research/"
+    },
+    "reasoning-length-rewards": {
+      "name": "Reasoning-length rewards",
+      "what": "RL reward shaping that penalises thinking tokens and extra turns while guaranteeing every correct rollout outranks every incorrect one, so the model learns to think less without trading away accuracy.",
+      "aliases": [
+        "thinking budget",
+        "overthinking",
+        "token-efficiency reward"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/"
+    },
+    "auditor-agents": {
+      "name": "Auditor agents",
+      "what": "A separate agent whose only job is to reconcile another agent's claimed results against execution records and veto runs that do not match.",
+      "aliases": [
+        "metric auditing",
+        "veto agent"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/"
+    },
+    "grouped-data-splits": {
+      "name": "Grouped data splits",
+      "what": "Splitting train and test by the entity rows belong to (a patient, a document, a user) rather than by row, so near-duplicates of a test example cannot sit in training.",
+      "aliases": [
+        "group k-fold",
+        "split leakage"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/"
+    },
+    "hyperproperties": {
+      "name": "Hyperproperties",
+      "what": "Properties that compare two or more executions of a system (this mode never uses more than that mode; non-interference) rather than judging one trace, so a plain model checker cannot state them without self-composition.",
+      "aliases": [
+        "self-composition",
+        "two-trace properties"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": "https://buttondown.com/hillelwayne/archive/what-tla-can-and-cant-check/"
     }
   }
 }
