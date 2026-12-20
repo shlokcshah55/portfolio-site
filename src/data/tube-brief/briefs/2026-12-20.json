@@ -1,0 +1,326 @@
+{
+  "date": "2026-12-20",
+  "through_line": "A Sunday with the office silent and no new posts on any blog, so the brief leans on the Learn box and one newsletter deep dive. Four reads share a theme: the gap between the proxy you measured and the thing you cared about. 888 trading strategies whose backtest Sharpe explained almost none of their live results; an LLM judge that agreed with experts until you counted failures caught and passes kept separately; a TLA+ spec that turned out too abstract to match its own implementation; and fourteen OAuth providers whose expires_in means fourteen different things. The one work item is persistent mode in a coding agent, which someone in #ai-chat wished they had known about sooner.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "work",
+      "title": "Came up at work",
+      "sub": "Ideas used this week without explanation, with the best read on each."
+    },
+    {
+      "key": "reading",
+      "title": "Worth reading",
+      "sub": "The strongest engineering write-ups from the past week."
+    },
+    {
+      "key": "foundations",
+      "title": "Foundations",
+      "sub": "Filling a gap the bank says you have."
+    }
+  ],
+  "items": [
+    {
+      "id": "ee6373",
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "Five fixed roles to custom roles: a build story and its regrets",
+      "url": "https://www.assembled.com/blog/building-customizable-roles-at-assembled",
+      "summary": "The hands-on turn in the arc: a mid-sized SaaS outgrowing five hard-coded roles, where an audit found 42 feature flags quietly modifying role behaviour and some checks that existed only in the frontend. The team built an IAM-style policy engine: a policy is a set of rules with effect, actions, resources and conditions; deny beats allow; conditions are only attribute-to-constant or attribute-to-attribute comparisons; most policies live in code with a single user-tunable 'template condition' such as which roles a role may assign. Numbers worth keeping: tens to hundreds of millions of checks a day, about 150 ms to load a user's policies once per request, about 7 microseconds per check after that. The honest part is the lessons: fully custom policies were designed and never used, migrating the legacy permissions took longer than writing the engine, and shipping before every permission had moved was what made the project land. Casbin, AuthZed, Auth0 and Verified Permissions were all evaluated and turned down, with reasons.",
+      "also": [],
+      "provenance": "Learn box · Assembled engineering (Aug 2024)",
+      "read_time": "~12 min",
+      "published": "2024-08-19",
+      "undated": false,
+      "concepts": [
+        "rbac",
+        "custom-roles",
+        "deny-overrides",
+        "policy-as-code",
+        "frontend-permission-gating"
+      ]
+    },
+    {
+      "id": "8d340a",
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "Orchestration in our cloud, execution in yours: the hybrid model",
+      "url": "https://medium.com/the-prefect-blog/the-prefect-hybrid-model-1b70c7fd296",
+      "summary": "Back to the why after two weeks of tunnels and relays: the clearest statement of the architecture every connector agent is a special case of. The vendor keeps the control plane (UI, scheduler, state database, permissions) and never receives the customer's code or data; the customer runs an open-source agent that watches the cloud for scheduled work, launches it on their own infrastructure, and reports back only state transitions such as running, failed or retrying. The framing is a trust problem in both directions: managed execution asks the customer to trust the vendor with code, on-prem asks the vendor to trust customer code, and the hybrid split avoids both. It is written by a founder in 2020 and reads like a pitch in places, but the healthcare customer with HIPAA requirements and the note that the company later made hybrid the only way it ships its cloud explain why this pattern became the default for data tooling. Read it asking which direction each connection opens and what crosses it; that question is most of connector design.",
+      "also": [],
+      "provenance": "Learn box · The Prefect Blog (Feb 2020)",
+      "read_time": "~8 min",
+      "published": "2020-02-10",
+      "undated": false,
+      "concepts": [
+        "connector-relays",
+        "hybrid-execution-model",
+        "control-plane-data-plane-split",
+        "outbound-only-connectivity"
+      ]
+    },
+    {
+      "id": "fbc87e",
+      "section": "learn",
+      "concept_label": "OAuth refresh tokens",
+      "title": "Fourteen providers, fourteen refresh-token rulebooks",
+      "url": "https://workos.com/blog/refresh-token-behavior-across-fourteen-providers",
+      "summary": "The hands-on survey the arc has been building towards: one table row per provider and five questions of each. Does the refresh token rotate, is the access-token lifetime published, is there a grace window after use, what invalidates it, and does a crash between refreshing and saving lose the whole connection. Eight of fifteen rows rotate on every refresh, four never do, two issue no refresh token at all, and one makes it a per-app setting. Only three publish a grace window and one of those will not say how long it is. expires_in is unreliable: a constant in some places, missing in others. The rules that fall out: persist the new pair before making the API call you fetched it for, keep the old refresh token as a fallback only where rotation is off, and write a per-provider runbook for invalid_grant because transient and permanent failures arrive as the same error. The author sells a managed version, so discount the closing pitch; the table is the value.",
+      "also": [],
+      "provenance": "Learn box · WorkOS blog (Aug 2026)",
+      "read_time": "~11 min",
+      "published": "2026-08-31",
+      "undated": false,
+      "concepts": [
+        "oauth-refresh-tokens",
+        "oauth-provider-quirks",
+        "refresh-token-rotation",
+        "refresh-token-grace-period",
+        "invalid-grant"
+      ]
+    },
+    {
+      "id": "9e4400",
+      "section": "learn",
+      "concept_label": "OAuth 2.0",
+      "title": "One click, zero permission: when the state check goes missing",
+      "url": "https://labs.snyk.io/resources/OAuth-mistake-takeover-part-one/",
+      "summary": "A 2026 failure story for the security side of the arc. A researcher found at least ten OAuth bugs across open-source projects and four got CVEs. The headline case is a configuration option that defaulted to undefined, which silently dropped the state check from the sign-in flow. From there the takeover is four steps: the attacker starts a login and stops before the callback, keeping the authorization code; a logged-in victim is lured into loading the callback URL carrying that code; the server reads the victim's session cookie; the attacker's identity gets linked to the victim's account, so the attacker can now sign in as them. That is login CSRF turned into account linking, and it is exactly what the state parameter exists to prevent. The other bugs are the same family: a library that generated a state value but never validated it, and a product signing JWTs with a hard-coded key pair. Ten minutes is the maximum lifetime the spec allows an authorization code, which is why the attacker has to move fast. Part two is promised on predictable and interchangeable state values.",
+      "also": [],
+      "provenance": "Learn box · Snyk Labs (Mar 2026)",
+      "read_time": "~10 min",
+      "published": "2026-03-26",
+      "undated": false,
+      "concepts": [
+        "oauth-2",
+        "oauth-state-parameter",
+        "login-csrf",
+        "account-linking-takeover"
+      ]
+    },
+    {
+      "id": "9480cf",
+      "section": "learn",
+      "concept_label": "Backtest",
+      "title": "888 strategies: backtest Sharpe explained under 2.5% of live results",
+      "url": "https://quantopian-archive.netlify.app/forum/threads/q-paper-all-that-glitters-is-not-gold-comparing-backtest-and-out-of-sample-performance-on-a-large-cohort-of-trading-algorithms",
+      "summary": "The real-world-numbers stop on the arc, and the paper people cite when they say backtests lie. A platform with thousands of users looked at 888 trading algorithms that each had at least six months of genuinely out-of-sample performance after their backtest. Backtest Sharpe ratio explained less than 2.5% of the variance in out-of-sample Sharpe. What did carry information: volatility, maximum drawdown, whether the strategy was hedged, and, damningly, how many backtests the author had run, which predicted a bigger gap between backtest and reality. A classifier trained on backtest-behaviour features reached an R-squared of 0.17, and a portfolio built from its picks beat one built from the top backtest Sharpes. The link is the community thread where the paper was argued over: read the opening post and the first screen of replies, where one of the authors defends what a backtest is still for (checking the strategy is built correctly) against users who concluded it is worthless for selection. The abstract is the also link; the full paper is not free.",
+      "also": [
+        {
+          "title": "All that glitters is not gold: the paper's abstract on SSRN (2016)",
+          "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2745220"
+        }
+      ],
+      "provenance": "Learn box · Quantopian community thread (2016), paper by Wiecki, Campbell, Lent and Stauth",
+      "read_time": "~12 min for the opener and first replies",
+      "published": "2016-03-09",
+      "undated": false,
+      "concepts": [
+        "backtesting",
+        "out-of-sample-testing",
+        "backtest-overfitting"
+      ]
+    },
+    {
+      "id": "81b5f5",
+      "section": "work",
+      "concept_label": "Persistent agent mode",
+      "title": "An agent that sets its own alarm: what persistent mode changes",
+      "url": "https://codex.danielvaughan.com/2026/08/28/codex-cli-persistent-mode-proactivity-always-on-agent-wired-discovery-codebase-analysis/",
+      "summary": "Persistent mode in a coding agent came up in #ai-chat this weekend as something everyone should have been told about. It is a reasoning-effort setting rather than a new runtime: the agent gets a deadline that renews, a user-messaging tool it is told to use sparingly, and permission to create follow-up tasks for itself; after a burst of work it sleeps and wakes on a timer to check status, with sandbox permissions and approval policy unchanged. This write-up came from reading the open-source CLI when the feature first leaked, and its argument is that always-on agents need governance before they need privileges: a budget cap per rollout, cost telemetry, a tight compaction threshold, and a well-specified instructions file so that proactive has something to be proactive about. The also link is the one hands-on test I could find: on a toy repo, a task with a clear stop condition ran the same under persistent and high effort; an open-ended improve-this-file prompt took twice as long, produced three times the output and edited a test file nobody mentioned. Four runs, so a sketch rather than a result, but it is the failure mode to expect.",
+      "also": [
+        {
+          "title": "Persistent mode, tested on a toy repo: tokens, time and what it touched (Dec 2026)",
+          "url": "https://docs.kanaries.net/topics/AICoding/codex-persistent-mode"
+        }
+      ],
+      "provenance": "#ai-chat · Sunday · Daniel Vaughan (Aug 2026, updated Dec 2026)",
+      "read_time": "~9 min, also ~6 min if you skip the setup",
+      "published": "2026-08-28",
+      "undated": false,
+      "concepts": [
+        "persistent-agent-runs",
+        "self-waking-agents",
+        "agent-proactivity",
+        "long-horizon-agents"
+      ]
+    },
+    {
+      "id": "440842",
+      "section": "reading",
+      "concept_label": "Looped transformers",
+      "title": "Looped transformers: more depth from the same weights, and what it costs",
+      "url": "https://magazine.sebastianraschka.com/p/gpt-6-astra-looped-transformers-and",
+      "summary": "Today's AlphaSignal Sunday deep dive was looped transformers, the architecture behind the small local models that have been beating larger ones on coding this autumn. Rather than link the newsletter, this is the best practitioner explainer: a token passes through the same middle blocks several times, so effective depth grows without more weights and without more memory for weights. The costs are spelled out: compute scales with passes, the KV cache does too unless you keep only the last loop, and some reasoning that would have appeared as chain-of-thought tokens moves into hidden activations. Section 2 is the one to read: the 2018 Universal Transformer with adaptive halting, a 3B model that runs 22 blocks twice, a 2.6B one that runs 48 blocks four times, Mixture-of-Recursions with a learned router choosing a loop count per token, and a September paper reporting 7 to 18% less training compute to the same loss. His conclusion is sceptical in a useful way: most of the gains in the headline models probably come from training recipe and data, not the loop. The also link argues the term covers three unrelated mechanisms (depth, time, flow) and that you should ask which one before reading a benchmark.",
+      "also": [
+        {
+          "title": "Looped transformers: three different machines (Oct 2026)",
+          "url": "https://alphasignal.ai/news/looped-transformers-three-different-machines"
+        }
+      ],
+      "provenance": "AlphaSignal Sunday deep dive · Ahead of AI, Sebastian Raschka (Sep 2026)",
+      "read_time": "~11 min for section 2, ~25 min for the whole piece",
+      "published": "2026-09-09",
+      "undated": false,
+      "concepts": [
+        "looped-transformers",
+        "recurrent-depth",
+        "latent-reasoning"
+      ]
+    },
+    {
+      "id": "6287ce",
+      "section": "reading",
+      "concept_label": "LLM-as-judge calibration",
+      "title": "Calibrating an LLM judge: count failures caught and passes kept separately",
+      "url": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/",
+      "summary": "A product how-to wrapped around a method worth stealing whatever your tooling. The test agent is a travel planner with 24 simulated bookings, 19 of them broken in known ways. The generic judge caught 13 to 18 of the 19 across three identical runs and kept missing one rule about split flights. The fix is a process, not a better prompt: write deterministic code checks wherever a rule is checkable, use fixed yes/no rubrics that must quote evidence, use two-step judges that extract a checklist before grading, and calibrate against expert labels by scoring failures-caught and passes-kept as two numbers rather than one agreement rate. Rubric revisions moved payment-failure catches from one of two to two of two while keeping all 17 passes; verdict flips between identical runs fell from seven sessions to one. The graders were then used to hill-climb prompt fixes, and runs passing all four checks went from 21% to 72% across 13 scenarios. Small numbers, flagged as such by the authors. Skip the SDK setup; the calibration loop is the read.",
+      "also": [],
+      "provenance": "Google for Developers (14 Dec)",
+      "read_time": "~12 min, skimming the code",
+      "published": "2026-12-14",
+      "undated": false,
+      "concepts": [
+        "llm-as-judge",
+        "judge-calibration",
+        "agent-evaluation"
+      ]
+    },
+    {
+      "id": "ec6434",
+      "section": "foundations",
+      "concept_label": "TLA+ · your gap",
+      "title": "Does the code match the spec? One method failed, one won",
+      "url": "https://mongodb.com/blog/post/engineering/conformance-checking-at-mongodb-testing-our-code-matches-our-tla-specs",
+      "summary": "Filling your TLA+ gap from the other end: after last week's piece on checking formal models against real Raft libraries, this is the earlier and more candid story of trying it at a database company. Two techniques. Trace-checking records what the implementation did and asks whether the spec allows it; here it was run against about 300 integration tests and a rollback fuzzer on three-node replica sets, took a month just to instrument a multithreaded server for consistent snapshots, and was abandoned after ten weeks because the spec abstracted away too much of the election protocol to line up. Test-case generation goes the other way: hand-translate the C++ rules of an operational-transformation engine into TLA+, model-check them (which exposed an infinite recursion the C++ shared), then turn the spec's state graph of 30,184 states and 4,913 behaviours into 4,913 unit tests. Those hit 100% branch coverage against 21% for the handwritten tests and 92% for fuzzing. The takeaway for any spec you might write: log the events that are cheap to observe, such as network messages, and write the spec alongside the code rather than after it.",
+      "also": [],
+      "provenance": "Foundations · MongoDB engineering (Jun 2025)",
+      "read_time": "~13 min",
+      "published": "2025-06-02",
+      "undated": false,
+      "concepts": [
+        "tla-plus",
+        "conformance-checking"
+      ]
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [],
+    "most_met_unrated": "rbac",
+    "learning_requests": [
+      "rbac",
+      "connector-relays",
+      "oauth-refresh-tokens",
+      "oauth-2",
+      "backtesting"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "fresh",
+      "newest": "2026-11-09",
+      "note": "Read-only fetch of the Home page at 22:06 UTC. Same five bullets: RBAC, connector relays, OAuth refresh tokens, OAuth 2.0, backtest. Page last edited 9 Nov; the connector again served a copy stamped 10 Nov. Do and Think ignored. No request retired."
+    },
+    "slack": {
+      "status": "quiet",
+      "newest": "2026-12-20",
+      "note": "Run fired at 22:05 UTC, five hours after its 17:02 schedule. Window Saturday 23:09 UTC (where yesterday's read stopped) to Sunday 22:05 UTC, about 23 hours. All 5 core channels read: #ai-chat had one message about persistent mode in a coding agent (used, the only work item); #team-reliability had a social-planning message (cut); #engineering, #team-agent and #team-nexus were empty. All nine secondary channels read: #engineering-nits had one automated flaky-spec report attributing an 11.7 s spec to a saturated CI queue (cut: single automated report, and flaky-test triage ran on 18 Dec); #toolshed had a channel join; the other seven were empty. No secondary items."
+    },
+    "gmail": {
+      "status": "fresh",
+      "newest": "2026-12-20",
+      "note": "Searched from:alphasignal.ai newer_than:3d at 22:06 UTC. Sunday's deep dive arrived 16:18 UTC on looped transformers and was read in full. The newsletter's own web copy of the piece could not be surfaced by search, so the reading item links the best practitioner explainer on the topic (Sep 2026) with the newsletter named in provenance, and the newsletter's earlier October piece as the also link. Friday's roundup was already read on 18 and 19 Dec. No permission error."
+    },
+    "anthropic_news": {
+      "status": "fresh",
+      "newest": "2026-12-18",
+      "note": "Nothing new since the safeguards policy post (18 Dec), cut yesterday."
+    },
+    "anthropic_engineering": {
+      "status": "quiet",
+      "newest": "2026-11-25",
+      "note": "Nothing in the last 7 days."
+    },
+    "openai": {
+      "status": "fresh",
+      "newest": "2026-12-18",
+      "note": "Nothing new since 18 Dec. The judgement bubble (15 Dec) was checked and cut: a 1,600-word economics essay, not engineering."
+    },
+    "meta_engineering": {
+      "status": "fresh",
+      "newest": "2026-12-16",
+      "note": "Nothing new since the anonymisation framework used 17 Dec."
+    },
+    "google_research": {
+      "status": "fresh",
+      "newest": "2026-12-18",
+      "note": "Nothing new since the two posts used 19 Dec."
+    },
+    "google_developers": {
+      "status": "fresh",
+      "newest": "2026-12-18",
+      "note": "No new dated posts. Tuning evaluation metrics to your agent's domain (14 Dec, in the featured list) fetched and used in reading: product-centred, but the judge-calibration numbers are real and flagged as small by the authors. The Harbor sandbox-evaluation post is undated and product-led; cut."
+    },
+    "google_cloud": {
+      "status": "fresh",
+      "newest": "2026-12-18",
+      "note": "RSS read (first 6 items). Nothing new since 18 Dec; the Spanner code-graph post was cut yesterday as product-led. Two undated air-gap DevX posts are product announcements; cut."
+    },
+    "airbnb_engineering": {
+      "status": "fresh",
+      "newest": "2026-12-15",
+      "note": "Nothing since the filter-ranking post used 16 Dec."
+    },
+    "monzo": {
+      "status": "quiet",
+      "newest": "2026-12-07",
+      "note": "Nothing since the AI security-testing post used 8 Dec."
+    },
+    "elevenlabs": {
+      "status": "fresh",
+      "newest": "2026-12-15",
+      "note": "Nothing new."
+    },
+    "granola": {
+      "status": "quiet",
+      "newest": "2026-12-01",
+      "note": "Nothing in the 7-day window."
+    },
+    "meta_ai": {
+      "status": "stale",
+      "newest": "2026-07-27",
+      "note": "No post since July; excluded."
+    },
+    "ramp": {
+      "status": "unreadable",
+      "newest": null,
+      "note": "Index is JS-rendered and returns no posts to the fetch tool. Skipped as usual."
+    },
+    "gap_search": {
+      "status": "fresh",
+      "newest": null,
+      "note": "One gap (TLA+). The MongoDB conformance-checking write-up (Jun 2025) is new to the briefs and complements the 16 Dec Antithesis item from the failure side. Partial indexes (learning) not searched; it had a Foundations item on 12 Dec."
+    },
+    "fetch_notes": {
+      "status": "fresh",
+      "newest": null,
+      "note": "Every main and also link fetched and checked against all 20 prior briefs by URL. Dropped: a 500-word Substack on designing an authorization server (no lessons, no depth); a GitHub spec-issue thread on refresh tokens that returned only its title; a dev.to VS Code OAuth write-up that never covered rotation or races; ngrok and Fivetran results that were all documentation; an AI-generated article on persistent mode (not written by a person). The Quantopian link is a mirror of a shut-down forum; the SSRN also-link has the abstract only. The Prefect post shows Feb 2020 with 2023 metadata; dated 2020. The Daniel Vaughan post was updated 20 Dec; its Kanaries also-link leans SEO but the test numbers are its own. Raschka's September piece is older than the 7-day gate; it is the read behind today's newsletter deep dive, which is the fresh source, and the date is shown."
+    },
+    "rerun": {
+      "status": "n/a",
+      "newest": null,
+      "note": "First and only run for 20 Dec, fired at 22:05 UTC (scheduled 17:02)."
+    }
+  },
+  "source_ledger_text": "Learn box: same five topics. Slack: Sunday, all 5 core and 9 secondary channels read; one concept from #ai-chat (persistent agent mode), nothing from secondary. AlphaSignal: Sunday deep dive on looped transformers read; linked via the best practitioner explainer (Sep 2026) since the newsletter's web copy could not be found. Blogs: nothing new since Thursday anywhere; one Google for Developers post from 14 Dec used for judge calibration; OpenAI's judgement-bubble essay cut. Foundations: MongoDB on conformance checking. Stale: Meta AI. Not readable: Ramp. Shipping section empty today."
+}

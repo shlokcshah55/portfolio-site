@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-20",
   "concepts": {
     "aauth": {
       "name": "AAuth",
@@ -136,15 +136,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 9,
+      "times_seen": 10,
       "first_seen": "2026-10-18",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "channels": [],
       "origins": [
         "blogs",
         "learn"
       ],
-      "last_article": "https://openai.com/index/human-oversight-of-ai-research/"
+      "last_article": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/"
     },
     "agent-hooks": {
       "name": "Agent hooks",
@@ -575,16 +575,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 26,
+      "times_seen": 27,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "channels": [
         "#team-nexus"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://ninjaquant.substack.com/p/your-backtest-is-probably-wrong",
+      "last_article": "https://quantopian-archive.netlify.app/forum/threads/q-paper-all-that-glitters-is-not-gold-comparing-backtest-and-out-of-sample-performance-on-a-large-cohort-of-trading-algorithms",
       "learn_request": true
     },
     "backup-failure-domain": {
@@ -1036,14 +1036,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-11-01",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-20",
       "channels": [],
       "origins": [
         "foundations"
       ],
-      "last_article": "https://antithesis.com/blog/2026/verifying-formal-models/"
+      "last_article": "https://mongodb.com/blog/post/engineering/conformance-checking-at-mongodb-testing-our-code-matches-our-tla-specs"
     },
     "confused-deputy": {
       "name": "Confused deputy",
@@ -1079,14 +1079,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 38,
+      "times_seen": 39,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://eli.thegreenplace.net/2022/ssh-port-forwarding-with-go/",
+      "last_article": "https://medium.com/the-prefect-blog/the-prefect-hybrid-model-1b70c7fd296",
       "learn_request": true
     },
     "consent-phishing": {
@@ -1258,15 +1258,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 5,
+      "times_seen": 6,
       "first_seen": "2026-10-26",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "channels": [],
       "origins": [
         "learn",
         "blogs"
       ],
-      "last_article": "https://eli.thegreenplace.net/2022/ssh-port-forwarding-with-go/"
+      "last_article": "https://medium.com/the-prefect-blog/the-prefect-hybrid-model-1b70c7fd296"
     },
     "cors-misconfiguration": {
       "name": "CORS misconfiguration",
@@ -1493,14 +1493,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-06",
-      "last_seen": "2026-11-19",
+      "last_seen": "2026-12-20",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://aws.amazon.com/blogs/security/how-we-designed-cedar-to-be-intuitive-to-use-fast-and-safe"
+      "last_article": "https://www.assembled.com/blog/building-customizable-roles-at-assembled"
     },
     "derp-relay": {
       "name": "DERP relay",
@@ -2191,14 +2191,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-07",
-      "last_seen": "2026-11-07",
+      "last_seen": "2026-12-20",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://medium.com/kustomerengineering/frontend-engineers-checklist-for-implementing-rbac-in-an-enterprise-saas-application-c9c24b0ac6ab"
+      "last_article": "https://www.assembled.com/blog/building-customizable-roles-at-assembled"
     },
     "gated-rollout": {
       "name": "Gated rollout",
@@ -2803,14 +2803,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-11-07",
+      "last_seen": "2026-12-20",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://nango.dev/blog/google-oauth-invalid-grant-token-has-been-expired-or-revoked"
+      "last_article": "https://workos.com/blog/refresh-token-behavior-across-fourteen-providers"
     },
     "jepsen-testing": {
       "name": "Jepsen testing",
@@ -3046,18 +3046,19 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 7,
+      "times_seen": 8,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-20",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn",
         "alphasignal",
-        "slack"
+        "slack",
+        "blogs"
       ],
-      "last_article": "https://anthropic.com/engineering/demystifying-evals-for-ai-agents"
+      "last_article": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/"
     },
     "load-aware-shard-placement": {
       "name": "Load-aware shard placement",
@@ -3132,9 +3133,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-12",
-      "last_seen": "2026-12-12",
+      "last_seen": "2026-12-20",
       "channels": [
         "#ai-chat"
       ],
@@ -3142,7 +3143,7 @@
         "alphasignal",
         "slack"
       ],
-      "last_article": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/"
+      "last_article": "https://codex.danielvaughan.com/2026/08/28/codex-cli-persistent-mode-proactivity-always-on-agent-wired-discovery-codebase-analysis/"
     },
     "long-polling-backpressure": {
       "name": "Long-polling as backpressure",
@@ -3189,14 +3190,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-17",
-      "last_seen": "2026-11-17",
+      "last_seen": "2026-12-20",
       "channels": [],
       "origins": [
         "alphasignal"
       ],
-      "last_article": "https://kenashe.ai/blog/2026-11-13-cram-makes-sudoku-reasoning-look-too-easy"
+      "last_article": "https://magazine.sebastianraschka.com/p/gpt-6-astra-looped-transformers-and"
     },
     "lost-update": {
       "name": "Lost update",
@@ -3730,9 +3731,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 31,
+      "times_seen": 32,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "channels": [
         "#ai-chat"
       ],
@@ -3740,7 +3741,7 @@
         "learn",
         "slack"
       ],
-      "last_article": "https://www.gmass.co/blog/?p=9205",
+      "last_article": "https://labs.snyk.io/resources/OAuth-mistake-takeover-part-one/",
       "learn_request": true
     },
     "oauth-2-1": {
@@ -3790,16 +3791,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 31,
+      "times_seen": 32,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://dev.to/alvaromrveiga/implement-refresh-token-automatic-reuse-detection-without-cluttering-your-database-lb",
+      "last_article": "https://workos.com/blog/refresh-token-behavior-across-fourteen-providers",
       "learn_request": true
     },
     "oauth-response-modes": {
@@ -3846,14 +3847,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-10",
-      "last_seen": "2026-11-22",
+      "last_seen": "2026-12-20",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.hexclave.com/blog/oauth-from-first-principles"
+      "last_article": "https://labs.snyk.io/resources/OAuth-mistake-takeover-part-one/"
     },
     "observability-as-code": {
       "name": "Observability as code",
@@ -3997,14 +3998,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 8,
+      "times_seen": 9,
       "first_seen": "2026-11-11",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-20",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://medium.com/manta-engineering-blog/hybrid-cloud-on-premise-deployment-using-controller-agent-architecture-to-enable-communication-5eccad56aca0"
+      "last_article": "https://medium.com/the-prefect-blog/the-prefect-hybrid-model-1b70c7fd296"
     },
     "outcome-level-delegation": {
       "name": "Outcome-level delegation",
@@ -4277,14 +4278,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 5,
+      "times_seen": 6,
       "first_seen": "2026-10-31",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-20",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://miro.com/careers/life-at-miro/tech/how-miro-leverages-open-policy-agent-to-implement-authorization-as-a-service/"
+      "last_article": "https://www.assembled.com/blog/building-customizable-roles-at-assembled"
     },
     "policy-decision-point": {
       "name": "Policy decision point",
@@ -4729,16 +4730,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 41,
+      "times_seen": 42,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://authzed.com/zanzibar",
+      "last_article": "https://www.assembled.com/blog/building-customizable-roles-at-assembled",
       "learn_request": true
     },
     "react-compiler": {
@@ -4912,14 +4913,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 4,
+      "times_seen": 5,
       "first_seen": "2026-11-11",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-20",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://blog.google/chromium/fighting-cookie-theft-using-device/"
+      "last_article": "https://workos.com/blog/refresh-token-behavior-across-fourteen-providers"
     },
     "refresh-token-lifetimes": {
       "name": "Refresh token lifetimes",
@@ -4965,14 +4966,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 10,
+      "times_seen": 11,
       "first_seen": "2026-11-10",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://dev.to/alvaromrveiga/implement-refresh-token-automatic-reuse-detection-without-cluttering-your-database-lb"
+      "last_article": "https://workos.com/blog/refresh-token-behavior-across-fourteen-providers"
     },
     "refresh-token-sliding-expiry": {
       "name": "Sliding refresh-token expiry",
@@ -6270,9 +6271,9 @@
       "familiarity": 2,
       "status": "gap",
       "rated_at": "2026-09-28",
-      "times_seen": 42,
+      "times_seen": 43,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "channels": [
         "#engineering",
         "#team-reliability"
@@ -6281,7 +6282,7 @@
         "slack",
         "foundations"
       ],
-      "last_article": "https://buttondown.com/hillelwayne/archive/what-tla-can-and-cant-check/"
+      "last_article": "https://mongodb.com/blog/post/engineering/conformance-checking-at-mongodb-testing-our-code-matches-our-tla-specs"
     },
     "token-exchange": {
       "name": "Token exchange (RFC 8693)",
@@ -6811,14 +6812,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-18",
-      "last_seen": "2026-11-18",
+      "last_seen": "2026-12-20",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://nango.dev/blog/why-is-oauth-still-hard"
+      "last_article": "https://workos.com/blog/refresh-token-behavior-across-fourteen-providers"
     },
     "golden-datasets": {
       "name": "Golden datasets",
@@ -9221,9 +9222,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-12",
-      "last_seen": "2026-12-12",
+      "last_seen": "2026-12-20",
       "channels": [
         "#ai-chat"
       ],
@@ -9231,7 +9232,7 @@
         "slack",
         "blogs"
       ],
-      "last_article": "https://openai.com/index/introducing-gpt-6-3-astra/"
+      "last_article": "https://codex.danielvaughan.com/2026/08/28/codex-cli-persistent-mode-proactivity-always-on-agent-wired-discovery-codebase-analysis/"
     },
     "native-audio-tokenization": {
       "name": "Native audio tokenisation",
@@ -11943,6 +11944,219 @@
         "foundations"
       ],
       "last_article": "https://buttondown.com/hillelwayne/archive/what-tla-can-and-cant-check/"
+    },
+    "custom-roles": {
+      "name": "Custom roles",
+      "what": "Letting customers define their own roles from a permission catalogue instead of picking from a fixed set, which forces permissions to become first-class data rather than code paths.",
+      "aliases": [
+        "customisable roles",
+        "user-defined roles"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.assembled.com/blog/building-customizable-roles-at-assembled"
+    },
+    "hybrid-execution-model": {
+      "name": "Hybrid execution model",
+      "what": "A vendor hosts orchestration and state while an agent inside the customer's network pulls work and runs it there, so code and data never leave the customer.",
+      "aliases": [
+        "hybrid deployment",
+        "execution in your cloud, orchestration in ours"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://medium.com/the-prefect-blog/the-prefect-hybrid-model-1b70c7fd296"
+    },
+    "login-csrf": {
+      "name": "Login CSRF",
+      "what": "Tricking a victim's browser into completing a sign-in or account-link flow the attacker started, so the attacker's identity ends up attached to the victim's session or account.",
+      "aliases": [
+        "session fixation via OAuth callback",
+        "forced login"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://labs.snyk.io/resources/OAuth-mistake-takeover-part-one/"
+    },
+    "account-linking-takeover": {
+      "name": "Account-linking takeover",
+      "what": "An account takeover where an attacker's external identity gets linked to a victim's existing account because the callback trusted the victim's session instead of the flow's state.",
+      "aliases": [
+        "OAuth account linking attack"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://labs.snyk.io/resources/OAuth-mistake-takeover-part-one/"
+    },
+    "out-of-sample-testing": {
+      "name": "Out-of-sample testing",
+      "what": "Judging a strategy or model only on data it never touched during development, usually a later time period held back from every fitting and selection step.",
+      "aliases": [
+        "OOS",
+        "holdout period"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://quantopian-archive.netlify.app/forum/threads/q-paper-all-that-glitters-is-not-gold-comparing-backtest-and-out-of-sample-performance-on-a-large-cohort-of-trading-algorithms"
+    },
+    "backtest-overfitting": {
+      "name": "Backtest overfitting",
+      "what": "A backtest that looks good because its author searched many variants against the same history, so the result measures the search rather than the strategy.",
+      "aliases": [
+        "selection bias in strategy search",
+        "p-hacking a backtest"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://quantopian-archive.netlify.app/forum/threads/q-paper-all-that-glitters-is-not-gold-comparing-backtest-and-out-of-sample-performance-on-a-large-cohort-of-trading-algorithms"
+    },
+    "self-waking-agents": {
+      "name": "Self-waking agents",
+      "what": "An agent that saves a checkpoint, sleeps, and wakes on its own timer to check status and decide whether to act, instead of ending when a response ends.",
+      "aliases": [
+        "self-scheduling agents",
+        "always-on agents",
+        "persistent mode"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20",
+      "channels": [
+        "#ai-chat"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://codex.danielvaughan.com/2026/08/28/codex-cli-persistent-mode-proactivity-always-on-agent-wired-discovery-codebase-analysis/"
+    },
+    "agent-proactivity": {
+      "name": "Agent proactivity",
+      "what": "Letting an agent create follow-up tasks for itself or act without a fresh user prompt, and the governance (budgets, scope, instructions) that keeps that bounded.",
+      "aliases": [
+        "proactive agents"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20",
+      "channels": [
+        "#ai-chat"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://codex.danielvaughan.com/2026/08/28/codex-cli-persistent-mode-proactivity-always-on-agent-wired-discovery-codebase-analysis/"
+    },
+    "recurrent-depth": {
+      "name": "Recurrent depth",
+      "what": "Growing a model's effective depth by running the same transformer blocks more than once per token, trading compute and KV cache for parameters.",
+      "aliases": [
+        "depth recurrence",
+        "layer reuse",
+        "Universal Transformer"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://magazine.sebastianraschka.com/p/gpt-6-astra-looped-transformers-and"
+    },
+    "latent-reasoning": {
+      "name": "Latent reasoning",
+      "what": "Reasoning that happens inside hidden activations across extra passes rather than as visible chain-of-thought tokens, which saves tokens but reduces what you can inspect.",
+      "aliases": [
+        "hidden chain of thought",
+        "reasoning in activation space"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://magazine.sebastianraschka.com/p/gpt-6-astra-looped-transformers-and"
+    },
+    "judge-calibration": {
+      "name": "Judge calibration",
+      "what": "Checking an LLM judge against expert labels and tracking failures caught and passes kept as separate numbers, then revising the rubric until both hold across repeated runs.",
+      "aliases": [
+        "grader calibration",
+        "rubric calibration"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/"
     }
   }
 }
