@@ -1,10 +1,53 @@
 {
-  "synced_at": "2026-10-10",
-  "source": "collection://9135eac4-5c71-4d53-9ea6-385c63843d5a",
+  "synced_at": "2026-12-20",
+  "source": "collection://9be491b6-05bb-8277-84f6-87ca6e8fa76e",
   "entries": [
     {
+      "id": "why-do-we-celebrate-diwali",
+      "notion_id": "02d491b605bb82b4914301c6938ac59e",
+      "title": "Why do we celebrate diwali",
+      "date": "Nov 2026",
+      "added": "2026-11-09T11:06:11.332Z",
+      "notion_edited": "2026-11-09T11:06:11.332Z",
+      "blurb": "",
+      "body": [
+        "Growing up I always went through the motions of diwali, doing the laxmi pooja on dhanteras, doing rangoli, eating sweets and spending time with family. It is my favourite festival of the year but having realised that I have spent pretty much every year celebrating it culturally rather than relgiously, I decided to understand exactly why we celebrate each festival that we do across the 4 days, what it teaches and what my interpretation of each is.",
+        "Dhanteras",
+        "The first day on the diwali celebrations and the day that growing up had the most festivities. Dhan means wealth and teras comes from the sanskrit trayodashi for the 13th lunar day before Diwali’s full moon. Dhanteras is celebrating wealth and health",
+        "The origin"
+      ],
+      "style": {
+        "spine": "book3",
+        "n": 18,
+        "lean": "-4.5deg",
+        "tint": "hue-rotate(14deg) saturate(0.9)",
+        "bg": "#243230",
+        "ink": "#cfe6dd"
+      }
+    },
+    {
+      "id": "git-in-the-sandbox-project",
+      "notion_id": "103491b605bb82f8b7f101111a581ab6",
+      "title": "git in the sandbox project",
+      "date": "Nov 2026",
+      "added": "2026-11-09T11:06:11.286Z",
+      "notion_edited": "2026-11-09T11:06:11.286Z",
+      "blurb": "",
+      "body": [
+        "I have just come up to 2 months back at incident. Whilst being here, the scope of the projects that I have worked on have been fairly narrow. Things that are highly claudable and the difficulty is figuring out the product direction in that . Code sandboxes is the first time I worked on something extremely technical and complicated like this. The first couple of days I felt extremely extremely dumb. I was asking very silly questions, not understanding the fundamentals and trying to be useful here when it was incredibly difficult to do so."
+      ],
+      "style": {
+        "spine": "book2",
+        "n": 20,
+        "lean": "0deg",
+        "tint": "hue-rotate(112deg) saturate(0.72) brightness(0.96)",
+        "bg": "#1b1b2c",
+        "ink": "#d2cfe8"
+      }
+    },
+    {
       "id": "my-first-working-day",
-      "notion_id": "3f5a92bc4fe5808bafd3d82738466551",
+      "notion_id": "679491b605bb82f2889c0114d9cb37df",
       "title": "My first working day",
       "date": "Oct 2026",
       "added": "2026-10-10T14:53:23.964Z",
@@ -21,7 +64,7 @@
     },
     {
       "id": "why-has-pinit-taken-so-long-to-build",
-      "notion_id": "3f5a92bc4fe5805090d3f71c75672aa2",
+      "notion_id": "974491b605bb835e979a019781e2e5a6",
       "title": "Why has pinit taken so long to build",
       "date": "Oct 2026",
       "added": "2026-10-10T14:52:39.460Z",
@@ -38,7 +81,7 @@
     },
     {
       "id": "why-i-want-to-do-hyrox",
-      "notion_id": "3f5a92bc4fe5800490c7ed4f8b2d911b",
+      "notion_id": "2dd491b605bb82fc94ab8136924ddffc",
       "title": "Why I want to do Hyrox",
       "date": "Oct 2026",
       "added": "2026-10-10T14:50:33.659Z",
