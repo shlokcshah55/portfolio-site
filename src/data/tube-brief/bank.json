@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20",
+  "updated_at": "2026-12-21",
   "concepts": {
     "aauth": {
       "name": "AAuth",
@@ -575,16 +575,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 27,
+      "times_seen": 28,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-21",
       "channels": [
         "#team-nexus"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://quantopian-archive.netlify.app/forum/threads/q-paper-all-that-glitters-is-not-gold-comparing-backtest-and-out-of-sample-performance-on-a-large-cohort-of-trading-algorithms",
+      "last_article": "https://victoriametrics.com/blog/rules-replay/",
       "learn_request": true
     },
     "backup-failure-domain": {
@@ -993,16 +993,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-10-27",
-      "last_seen": "2026-12-15",
+      "last_seen": "2026-12-21",
       "channels": [
         "#ai-chat"
       ],
       "origins": [
         "alphasignal"
       ],
-      "last_article": "https://openai.com/index/meet-skydive/"
+      "last_article": "https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope"
     },
     "confidential-computing": {
       "name": "Confidential computing",
@@ -1079,14 +1079,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 39,
+      "times_seen": 40,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-21",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://medium.com/the-prefect-blog/the-prefect-hybrid-model-1b70c7fd296",
+      "last_article": "https://temporal.io/blog/i-spent-two-months-screen-sharing-to-ship-one-integration-so-i-rebuilt-it-on-temporal",
       "learn_request": true
     },
     "consent-phishing": {
@@ -1707,9 +1707,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 6,
+      "times_seen": 7,
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-21",
       "channels": [
         "#team-reliability",
         "#engineering"
@@ -1718,7 +1718,7 @@
         "slack",
         "blogs"
       ],
-      "last_article": "https://www.morling.dev/blog/building-durable-execution-engine-with-sqlite/"
+      "last_article": "https://temporal.io/blog/i-spent-two-months-screen-sharing-to-ship-one-integration-so-i-rebuilt-it-on-temporal"
     },
     "durable-timers": {
       "name": "Durable timers",
@@ -1789,16 +1789,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-02",
-      "last_seen": "2026-11-02",
+      "last_seen": "2026-12-21",
       "channels": [
         "#team-reliability"
       ],
       "origins": [
-        "slack"
+        "slack",
+        "blogs"
       ],
-      "last_article": "https://fly.io/blog/practical-smokescreen-sanitizing-your-outbound-web-requests.md"
+      "last_article": "https://temporal.io/blog/i-spent-two-months-screen-sharing-to-ship-one-integration-so-i-rebuilt-it-on-temporal"
     },
     "elastic-inference-capacity": {
       "name": "Elastic inference capacity",
@@ -2332,14 +2333,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-04",
-      "last_seen": "2026-11-04",
+      "last_seen": "2026-12-21",
       "channels": [],
       "origins": [
         "foundations"
       ],
-      "last_article": "https://muratbuffalo.blogspot.com/2023/08/going-beyond-incident-report-with-tla.html"
+      "last_article": "https://www.usenix.org/publications/loginonline/going-beyond-incident-report-tla"
     },
     "group-based-permissions": {
       "name": "Group-based permissions",
@@ -2620,18 +2621,19 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 4,
+      "times_seen": 5,
       "first_seen": "2026-11-11",
-      "last_seen": "2026-12-12",
+      "last_seen": "2026-12-21",
       "channels": [
         "#team-reliability"
       ],
       "origins": [
         "learn",
         "slack",
-        "foundations"
+        "foundations",
+        "blogs"
       ],
-      "last_article": "https://www.morling.dev/blog/building-durable-execution-engine-with-sqlite/"
+      "last_article": "https://cloud.google.com/blog/topics/consulting/fix-production-issues-faster-with-real-time-agent-evaluation/"
     },
     "idempotent-consumer": {
       "name": "Idempotent consumer",
@@ -3387,14 +3389,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 9,
+      "times_seen": 10,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-21",
       "channels": [],
       "origins": [
         "foundations"
       ],
-      "last_article": "https://turva.dev/blog/twelve-days-of-tla-plus"
+      "last_article": "https://www.usenix.org/publications/loginonline/going-beyond-incident-report-tla"
     },
     "model-context-protocol": {
       "name": "Model Context Protocol",
@@ -3497,15 +3499,18 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 5,
+      "times_seen": 6,
       "first_seen": "2026-09-28",
-      "last_seen": "2026-11-14",
-      "channels": [],
+      "last_seen": "2026-12-21",
+      "channels": [
+        "#ai-chat"
+      ],
       "origins": [
         "blogs",
-        "alphasignal"
+        "alphasignal",
+        "slack"
       ],
-      "last_article": "https://research.google/blog/advancing-science-engineering-with-antigravitys-teamwork-feature/"
+      "last_article": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
     },
     "multiplane-network-fabrics": {
       "name": "Multiplane network fabrics",
@@ -3731,9 +3736,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 32,
+      "times_seen": 33,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-21",
       "channels": [
         "#ai-chat"
       ],
@@ -3741,7 +3746,7 @@
         "learn",
         "slack"
       ],
-      "last_article": "https://labs.snyk.io/resources/OAuth-mistake-takeover-part-one/",
+      "last_article": "https://auth0.com/blog/on-behalf-of-is-a-pattern-token-exchange-is-the-standard",
       "learn_request": true
     },
     "oauth-2-1": {
@@ -3791,16 +3796,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 32,
+      "times_seen": 33,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-21",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://workos.com/blog/refresh-token-behavior-across-fourteen-providers",
+      "last_article": "https://optimism.io/blog/stop-rotating-npm-tokens-delete-them",
       "learn_request": true
     },
     "oauth-response-modes": {
@@ -3897,14 +3902,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-14",
-      "last_seen": "2026-11-14",
+      "last_seen": "2026-12-21",
       "channels": [],
       "origins": [
-        "learn"
+        "learn",
+        "blogs"
       ],
-      "last_article": "https://workos.com/blog/oauth-on-behalf-of-ai-agents"
+      "last_article": "https://auth0.com/blog/on-behalf-of-is-a-pattern-token-exchange-is-the-standard"
     },
     "on-demand-tool-loading": {
       "name": "On-demand tool loading",
@@ -3998,14 +4004,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 9,
+      "times_seen": 10,
       "first_seen": "2026-11-11",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-21",
       "channels": [],
       "origins": [
-        "learn"
+        "learn",
+        "blogs"
       ],
-      "last_article": "https://medium.com/the-prefect-blog/the-prefect-hybrid-model-1b70c7fd296"
+      "last_article": "https://temporal.io/blog/i-spent-two-months-screen-sharing-to-ship-one-integration-so-i-rebuilt-it-on-temporal"
     },
     "outcome-level-delegation": {
       "name": "Outcome-level delegation",
@@ -4730,16 +4737,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 42,
+      "times_seen": 43,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-21",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.assembled.com/blog/building-customizable-roles-at-assembled",
+      "last_article": "https://dev.to/anusha_mukka/access-control-doesnt-scale-linearly-part-3-33h6",
       "learn_request": true
     },
     "react-compiler": {
@@ -5024,17 +5031,18 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-06",
-      "last_seen": "2026-11-20",
+      "last_seen": "2026-12-21",
       "channels": [
         "#team-nexus",
         "#engineering"
       ],
       "origins": [
-        "slack"
+        "slack",
+        "blogs"
       ],
-      "last_article": "https://infoq.com/articles/capacity-planning-queue-recovery"
+      "last_article": "https://cloud.google.com/blog/topics/consulting/fix-production-issues-faster-with-real-time-agent-evaluation/"
     },
     "reverse-tunnels": {
       "name": "Reverse tunnels",
@@ -5151,14 +5159,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-09",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-21",
       "channels": [],
       "origins": [
-        "learn"
+        "learn",
+        "blogs"
       ],
-      "last_article": "https://medium.com/building-carta/authz-cartas-highly-scalable-permissions-system-782a7f2c840f"
+      "last_article": "https://dev.to/anusha_mukka/access-control-doesnt-scale-linearly-part-3-33h6"
     },
     "row-level-security": {
       "name": "Row-level security",
@@ -5398,14 +5407,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-04",
-      "last_seen": "2026-11-04",
+      "last_seen": "2026-12-21",
       "channels": [],
       "origins": [
         "foundations"
       ],
-      "last_article": "https://muratbuffalo.blogspot.com/2023/08/going-beyond-incident-report-with-tla.html"
+      "last_article": "https://www.usenix.org/publications/loginonline/going-beyond-incident-report-tla"
     },
     "session-resumption": {
       "name": "Session resumption",
@@ -5591,9 +5600,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-10-16",
+      "last_seen": "2026-12-21",
       "channels": [
         "#random-eng"
       ],
@@ -5601,7 +5610,7 @@
         "slack",
         "blogs"
       ],
-      "last_article": "https://cloud.google.com/blog/products/devops-sre/sre-book-second-edition"
+      "last_article": "https://victoriametrics.com/blog/rules-replay/"
     },
     "slsa": {
       "name": "SLSA (supply-chain provenance)",
@@ -6248,17 +6257,18 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-06",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-21",
       "channels": [
         "#team-nexus",
         "#engineering-nits"
       ],
       "origins": [
-        "slack"
+        "slack",
+        "blogs"
       ],
-      "last_article": "https://blog.cloudflare.com/the-complete-guide-to-golang-net-http-timeouts"
+      "last_article": "https://cloud.google.com/blog/topics/consulting/fix-production-issues-faster-with-real-time-agent-evaluation/"
     },
     "tla-plus": {
       "name": "TLA+",
@@ -6271,9 +6281,9 @@
       "familiarity": 2,
       "status": "gap",
       "rated_at": "2026-09-28",
-      "times_seen": 43,
+      "times_seen": 44,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-21",
       "channels": [
         "#engineering",
         "#team-reliability"
@@ -6282,7 +6292,7 @@
         "slack",
         "foundations"
       ],
-      "last_article": "https://mongodb.com/blog/post/engineering/conformance-checking-at-mongodb-testing-our-code-matches-our-tla-specs"
+      "last_article": "https://www.usenix.org/publications/loginonline/going-beyond-incident-report-tla"
     },
     "token-exchange": {
       "name": "Token exchange (RFC 8693)",
@@ -6291,14 +6301,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-11-14",
-      "last_seen": "2026-12-12",
+      "last_seen": "2026-12-21",
       "channels": [],
       "origins": [
-        "learn"
+        "learn",
+        "blogs"
       ],
-      "last_article": "https://cloud.google.com/blog/products/identity-security/enabling-keyless-authentication-from-github-actions"
+      "last_article": "https://auth0.com/blog/on-behalf-of-is-a-pattern-token-exchange-is-the-standard"
     },
     "token-introspection": {
       "name": "Token introspection",
@@ -7045,14 +7056,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-19",
-      "last_seen": "2026-11-19",
+      "last_seen": "2026-12-21",
       "channels": [],
       "origins": [
-        "learn"
+        "learn",
+        "blogs"
       ],
-      "last_article": "https://cloud.google.com/blog/products/identity-security/enabling-keyless-authentication-from-github-actions"
+      "last_article": "https://optimism.io/blog/stop-rotating-npm-tokens-delete-them"
     },
     "eval-overfitting": {
       "name": "Eval overfitting",
@@ -7977,14 +7989,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-12-09",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-21",
       "channels": [],
       "origins": [
-        "learn"
+        "learn",
+        "blogs"
       ],
-      "last_article": "https://www.whatnot.com/engineering/refactoring-authentication-at-whatnot"
+      "last_article": "https://optimism.io/blog/stop-rotating-npm-tokens-delete-them"
     },
     "access-token-audience-validation": {
       "name": "Access token audience validation",
@@ -12157,6 +12170,300 @@
         "blogs"
       ],
       "last_article": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/"
+    },
+    "trusted-publishing": {
+      "name": "Trusted publishing",
+      "what": "Publishing packages from CI by exchanging the job's OIDC identity for a short-lived, single-package token instead of storing a long-lived publish secret.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://optimism.io/blog/stop-rotating-npm-tokens-delete-them"
+    },
+    "static-credential-deletion": {
+      "name": "Deleting static credentials",
+      "what": "Removing long-lived secrets entirely rather than rotating them, so there is no window in which a stolen one still works.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://optimism.io/blog/stop-rotating-npm-tokens-delete-them"
+    },
+    "act-claim": {
+      "name": "act claim (token exchange)",
+      "what": "A JWT claim from RFC 8693 that records who is acting on the subject's behalf, nesting once per delegation hop.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://auth0.com/blog/on-behalf-of-is-a-pattern-token-exchange-is-the-standard"
+    },
+    "permission-cache-staleness": {
+      "name": "Permission cache staleness",
+      "what": "The gap between a permission change and the moment cached authorization decisions reflect it.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://dev.to/anusha_mukka/access-control-doesnt-scale-linearly-part-3-33h6"
+    },
+    "revocation-latency": {
+      "name": "Revocation latency",
+      "what": "How long revoked access keeps working because caches, replicas or long-running jobs still hold the old grant.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://dev.to/anusha_mukka/access-control-doesnt-scale-linearly-part-3-33h6"
+    },
+    "rule-replay": {
+      "name": "Rule replay",
+      "what": "Re-running alerting or recording rules over historical metrics to see when they would have fired, before trusting them live.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://victoriametrics.com/blog/rules-replay/"
+    },
+    "recording-rules": {
+      "name": "Recording rules",
+      "what": "Monitoring rules that precompute a query on a schedule and store the result as a new time series.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://victoriametrics.com/blog/rules-replay/"
+    },
+    "agent-goal-drift": {
+      "name": "Agent goal drift",
+      "what": "Long-running agents gradually pursuing aims other than the task they were given.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "channels": [
+        "#ai-chat"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
+    },
+    "safety-case": {
+      "name": "Safety case",
+      "what": "A documented argument, with evidence, for why a system is acceptably safe in a stated set of conditions; use outside those conditions is unassessed.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "channels": [
+        "#ai-chat"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
+    },
+    "monitor-escalation-gaps": {
+      "name": "Monitor escalation gaps",
+      "what": "Cases where a monitor detects a risky action but does not route it to a human, for example because the user requested it.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "channels": [
+        "#ai-chat"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
+    },
+    "gemini-helium": {
+      "name": "Gemini Helium",
+      "what": "Google's December 2026 fast, lower-cost model for coding and agent work, built to run as a parallel subagent.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+    },
+    "output-token-efficiency": {
+      "name": "Output-token efficiency",
+      "what": "Reaching the same answer quality with fewer generated tokens, which cuts latency and cost.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+    },
+    "parallel-subagents": {
+      "name": "Parallel subagents",
+      "what": "Smaller models handling scoped subtasks concurrently under a larger planning model.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+    },
+    "observation-bound-actions": {
+      "name": "Observation-bound actions",
+      "what": "Tying each agent action to the exact screen or state it observed, and refusing it if that state has since changed.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope"
+    },
+    "exact-call-approvals": {
+      "name": "Exact-call approvals",
+      "what": "Human approvals bound to one specific call and its arguments, invalidated if anything changes.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope"
+    },
+    "evidence-gated-completion": {
+      "name": "Evidence-gated completion",
+      "what": "Only marking an agent task done when each requirement cites a recorded observation.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope"
+    },
+    "optimistic-concurrency-control": {
+      "name": "Optimistic concurrency control",
+      "what": "Letting writers proceed without locks and rejecting a write if the data changed since it was read, usually via a version check.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope"
+    },
+    "online-agent-evaluation": {
+      "name": "Online agent evaluation",
+      "what": "Scoring an agent's production turns continuously as they happen, rather than in offline batch evals.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://cloud.google.com/blog/topics/consulting/fix-production-issues-faster-with-real-time-agent-evaluation/"
     }
   }
 }
