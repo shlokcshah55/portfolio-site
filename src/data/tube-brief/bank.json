@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-22",
   "concepts": {
     "aauth": {
       "name": "AAuth",
@@ -575,16 +575,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 28,
+      "times_seen": 29,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "channels": [
         "#team-nexus"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://victoriametrics.com/blog/rules-replay/",
+      "last_article": "https://towardsdatascience.com/a-complete-tutorial-on-off-policy-evaluation-for-recommender-systems-e92085018afe/",
       "learn_request": true
     },
     "backup-failure-domain": {
@@ -850,12 +850,13 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-25",
-      "last_seen": "2026-10-25",
+      "last_seen": "2026-12-22",
       "channels": [],
       "origins": [
-        "blogs"
+        "blogs",
+        "learn"
       ],
       "last_article": "https://openai.com/index/scaling-storage-one-billion-users-part-two/"
     },
@@ -1036,9 +1037,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 4,
+      "times_seen": 5,
       "first_seen": "2026-11-01",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-22",
       "channels": [],
       "origins": [
         "foundations"
@@ -1079,14 +1080,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 40,
+      "times_seen": 41,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://temporal.io/blog/i-spent-two-months-screen-sharing-to-ship-one-integration-so-i-rebuilt-it-on-temporal",
+      "last_article": "https://medium.com/expedia-group-tech/lesson-learned-from-a-nlb-connection-timeout-2c672e59e197",
       "learn_request": true
     },
     "consent-phishing": {
@@ -1099,9 +1100,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-11-03",
+      "last_seen": "2026-12-22",
       "channels": [],
       "origins": [
         "learn"
@@ -1528,12 +1529,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-14",
-      "last_seen": "2026-11-14",
-      "channels": [],
+      "last_seen": "2026-12-22",
+      "channels": [
+        "#engineering-nits"
+      ],
       "origins": [
-        "blogs"
+        "blogs",
+        "slack"
       ],
       "last_article": "https://airbnb.tech/open-source/skipper-airbnbs-embedded-workflow-engine-is-now-open-source/"
     },
@@ -1707,12 +1711,13 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 7,
+      "times_seen": 8,
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "channels": [
         "#team-reliability",
-        "#engineering"
+        "#engineering",
+        "#engineering-nits"
       ],
       "origins": [
         "slack",
@@ -2805,9 +2810,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-22",
       "channels": [],
       "origins": [
         "learn"
@@ -3389,9 +3394,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 10,
+      "times_seen": 11,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "channels": [],
       "origins": [
         "foundations"
@@ -3736,9 +3741,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 33,
+      "times_seen": 34,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "channels": [
         "#ai-chat"
       ],
@@ -3746,7 +3751,7 @@
         "learn",
         "slack"
       ],
-      "last_article": "https://auth0.com/blog/on-behalf-of-is-a-pattern-token-exchange-is-the-standard",
+      "last_article": "https://microsoft.com/en-us/security/blog/2023/12/12/threat-actors-misuse-oauth-applications-to-automate-financially-driven-attacks/",
       "learn_request": true
     },
     "oauth-2-1": {
@@ -3796,16 +3801,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 33,
+      "times_seen": 34,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://optimism.io/blog/stop-rotating-npm-tokens-delete-them",
+      "last_article": "https://www.scalekit.com/blog/oauth-token-refresh-long-running-agents",
       "learn_request": true
     },
     "oauth-response-modes": {
@@ -4348,14 +4353,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-10-22",
+      "last_seen": "2026-12-22",
       "channels": [
         "#team-reliability"
       ],
       "origins": [
-        "slack"
+        "slack",
+        "blogs"
       ],
       "last_article": "https://blog.cloudflare.com/automatic-key-exchange-for-origins/"
     },
@@ -4737,16 +4743,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 43,
+      "times_seen": 44,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://dev.to/anusha_mukka/access-control-doesnt-scale-linearly-part-3-33h6",
+      "last_article": "https://medium.com/airbnb-engineering/himeji-a-scalable-centralized-system-for-authorization-at-airbnb-341664924574",
       "learn_request": true
     },
     "react-compiler": {
@@ -5220,9 +5226,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 5,
+      "times_seen": 6,
       "first_seen": "2026-10-24",
-      "last_seen": "2026-11-22",
+      "last_seen": "2026-12-22",
       "channels": [
         "#team-nexus",
         "#ai-chat"
@@ -5232,7 +5238,7 @@
         "slack",
         "alphasignal"
       ],
-      "last_article": "https://openai.com/index/inside-the-codex-sandbox/"
+      "last_article": "https://cloud.google.com/blog/topics/ai-infrastructure/scaling-agent-substrate-on-gke-1m-rl-sandboxes-in-28s"
     },
     "scope-explosion": {
       "name": "Scope explosion",
@@ -5521,9 +5527,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-22",
       "channels": [],
       "origins": [
         "learn"
@@ -6281,9 +6287,9 @@
       "familiarity": 2,
       "status": "gap",
       "rated_at": "2026-09-28",
-      "times_seen": 44,
+      "times_seen": 45,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "channels": [
         "#engineering",
         "#team-reliability"
@@ -6292,7 +6298,7 @@
         "slack",
         "foundations"
       ],
-      "last_article": "https://www.usenix.org/publications/loginonline/going-beyond-incident-report-tla"
+      "last_article": "https://cacm.acm.org/magazines/2015/4/184701-how-amazon-web-services-uses-formal-methods/fulltext"
     },
     "token-exchange": {
       "name": "Token exchange (RFC 8693)",
@@ -6709,9 +6715,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 4,
+      "times_seen": 5,
       "first_seen": "2026-11-17",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-22",
       "channels": [],
       "origins": [
         "learn"
@@ -7661,9 +7667,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-22",
       "channels": [],
       "origins": [
         "learn"
@@ -7933,9 +7939,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-12-09",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-22",
       "channels": [],
       "origins": [
         "learn"
@@ -10553,14 +10559,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-16",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-22",
       "channels": [],
       "origins": [
         "blogs"
       ],
-      "last_article": "https://openai.com/index/dynamic-weird-machine-programming/"
+      "last_article": "https://openai.com/index/introducing-gpt-6-2-cyber/"
     },
     "heap-nondeterminism": {
       "name": "Heap nondeterminism",
@@ -11096,9 +11102,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-22",
       "channels": [],
       "origins": [
         "blogs"
@@ -12464,6 +12470,581 @@
         "blogs"
       ],
       "last_article": "https://cloud.google.com/blog/topics/consulting/fix-production-issues-faster-with-real-time-agent-evaluation/"
+    },
+    "write-time-permission-materialisation": {
+      "name": "Write time permission materialisation",
+      "what": "Computing and storing the effective permission tuples when a resource changes, so authorization checks are lookups rather than read-time fan-out over the resource hierarchy.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://medium.com/airbnb-engineering/himeji-a-scalable-centralized-system-for-authorization-at-airbnb-341664924574"
+    },
+    "load-balancer-idle-timeout": {
+      "name": "Load balancer idle timeout",
+      "what": "The period after which a load balancer or NAT silently drops a TCP connection with no traffic, often without notifying either end, so the next send fails or stalls.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://medium.com/expedia-group-tech/lesson-learned-from-a-nlb-connection-timeout-2c672e59e197"
+    },
+    "tcp-keepalive": {
+      "name": "Tcp keepalive",
+      "what": "Periodic empty probes on an idle TCP connection that keep middlebox state alive and detect a dead peer; OS defaults are often far longer than cloud idle timeouts.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://medium.com/expedia-group-tech/lesson-learned-from-a-nlb-connection-timeout-2c672e59e197"
+    },
+    "silent-connection-drops": {
+      "name": "Silent connection drops",
+      "what": "A connection closed by an intermediary without a FIN or RST reaching the client, so failures appear only on the next write as timeouts or resets, while health checks stay green.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://medium.com/expedia-group-tech/lesson-learned-from-a-nlb-connection-timeout-2c672e59e197"
+    },
+    "swallowed-auth-errors": {
+      "name": "Swallowed auth errors",
+      "what": "An authentication failure (typically a 401) caught by a wrapper and returned as an empty or default result, so a caller such as an LLM agent proceeds as if the data did not exist.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.scalekit.com/blog/oauth-token-refresh-long-running-agents"
+    },
+    "proactive-token-refresh": {
+      "name": "Proactive token refresh",
+      "what": "Refreshing an access token shortly before its known expiry, with jitter, instead of waiting for a 401 mid-operation.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.scalekit.com/blog/oauth-token-refresh-long-running-agents"
+    },
+    "oauth-app-credential-persistence": {
+      "name": "Oauth app credential persistence",
+      "what": "An attacker adding secrets or certificates to a new or existing OAuth app registration so their access survives password resets and session revocation.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://microsoft.com/en-us/security/blog/2023/12/12/threat-actors-misuse-oauth-applications-to-automate-financially-driven-attacks/"
+    },
+    "adversary-in-the-middle-phishing": {
+      "name": "Adversary in the middle phishing",
+      "what": "A phishing proxy that relays the real login page to the victim, captures the resulting session cookie or token, and replays it, defeating most MFA.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://microsoft.com/en-us/security/blog/2023/12/12/threat-actors-misuse-oauth-applications-to-automate-financially-driven-attacks/"
+    },
+    "off-policy-evaluation": {
+      "name": "Off policy evaluation",
+      "what": "Estimating how a new decision policy would have performed using only data logged under an old policy, without running the new one live.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://towardsdatascience.com/a-complete-tutorial-on-off-policy-evaluation-for-recommender-systems-e92085018afe/"
+    },
+    "inverse-propensity-scoring": {
+      "name": "Inverse propensity scoring",
+      "what": "Reweighting each logged outcome by the new policy's probability of that action divided by the old policy's, so the logs look as if the new policy had produced them; clipped and self-normalised variants reduce variance.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://towardsdatascience.com/a-complete-tutorial-on-off-policy-evaluation-for-recommender-systems-e92085018afe/"
+    },
+    "propensity-estimation": {
+      "name": "Propensity estimation",
+      "what": "Estimating the probability with which the logging system took each action, the input every importance-weighted off-policy estimator depends on.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://towardsdatascience.com/a-complete-tutorial-on-off-policy-evaluation-for-recommender-systems-e92085018afe/"
+    },
+    "logged-bandit-feedback": {
+      "name": "Logged bandit feedback",
+      "what": "Historical data where you only observe the reward for the one action that was taken, never the counterfactual rewards of alternatives.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://towardsdatascience.com/a-complete-tutorial-on-off-policy-evaluation-for-recommender-systems-e92085018afe/"
+    },
+    "workflow-determinism": {
+      "name": "Workflow determinism",
+      "what": "The requirement that durable-workflow code produce the same sequence of commands every time it is replayed against the same event history, so anything environment-dependent must live in an activity.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [
+        "#engineering-nits"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://temporal.io/blog/the-workflow-activity-boundary-explained-through-trial-and-error"
+    },
+    "workflow-activity-boundary": {
+      "name": "Workflow activity boundary",
+      "what": "The split in a durable-execution system between workflow code (replayed, must be deterministic) and activities (run once, results recorded in history).",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [
+        "#engineering-nits"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://temporal.io/blog/the-workflow-activity-boundary-explained-through-trial-and-error"
+    },
+    "workflow-patching": {
+      "name": "Workflow patching",
+      "what": "Marking a code change with a version or patch check so that in-flight workflow runs replay the old branch while new runs take the new one.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [
+        "#engineering-nits"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://temporal.io/blog/the-workflow-activity-boundary-explained-through-trial-and-error"
+    },
+    "classifier-gated-model-fallback": {
+      "name": "Classifier gated model fallback",
+      "what": "Routing a request to an older or more restricted model when a safety classifier flags it, so the newest model is not exposed for certain categories of work.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [
+        "#ai-chat"
+      ],
+      "origins": [
+        "blogs",
+        "slack"
+      ],
+      "last_article": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    },
+    "reasoning-effort-levels": {
+      "name": "Reasoning effort levels",
+      "what": "A request-level setting that trades reasoning tokens, latency and cost against answer quality, replacing a simple on/off toggle for extended thinking.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [
+        "#ai-chat"
+      ],
+      "origins": [
+        "blogs",
+        "slack"
+      ],
+      "last_article": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    },
+    "always-on-reasoning": {
+      "name": "Always on reasoning",
+      "what": "A model configuration where hidden reasoning cannot be disabled, so cost and latency control shifts to effort levels and output limits.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [
+        "#ai-chat"
+      ],
+      "origins": [
+        "blogs",
+        "slack"
+      ],
+      "last_article": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    },
+    "binary-patching": {
+      "name": "Binary patching",
+      "what": "Modifying a compiled executable or firmware image directly to fix a vulnerability when the source code is unavailable.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://openai.com/index/introducing-gpt-6-2-cyber/"
+    },
+    "tiered-model-access": {
+      "name": "Tiered model access",
+      "what": "Releasing a capable model only to vetted customers through an application process, with different tiers receiving different capabilities and refusal thresholds.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://openai.com/index/introducing-gpt-6-2-cyber/"
+    },
+    "exploit-mitigation-resilience": {
+      "name": "Exploit mitigation resilience",
+      "what": "How much an attacker's exploit success rate falls when defences like ASLR and stack canaries are enabled; a measure of whether mitigations still bite.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://openai.com/index/introducing-gpt-6-2-cyber/"
+    },
+    "post-quantum-cryptography": {
+      "name": "Post quantum cryptography",
+      "what": "Public-key algorithms (ML-KEM, ML-DSA, HQC, SLH-DSA) designed to resist quantum attacks, and the migration programme needed to move a large codebase onto them.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/"
+    },
+    "crypto-agility": {
+      "name": "Crypto agility",
+      "what": "Designing systems so an algorithm can be swapped or run in hybrid with another without re-architecting, so protection survives one algorithm weakening.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/"
+    },
+    "cryptographic-inventory": {
+      "name": "Cryptographic inventory",
+      "what": "A continuously updated catalogue of where and how cryptography is used in a codebase and in production, used to drive and track a migration.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/"
+    },
+    "hybrid-key-exchange": {
+      "name": "Hybrid key exchange",
+      "what": "Combining a classical key exchange (X25519 or P-256) with a post-quantum one (ML-KEM) so the session is safe if either holds.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/"
+    },
+    "container-image-streaming": {
+      "name": "Container image streaming",
+      "what": "Lazily fetching only the blocks of a container image that a process actually reads, instead of pulling whole layers before start.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://cloud.google.com/blog/topics/ai-infrastructure/scaling-agent-substrate-on-gke-1m-rl-sandboxes-in-28s"
+    },
+    "sandbox-snapshotting": {
+      "name": "Sandbox snapshotting",
+      "what": "Freezing an idle sandbox's memory and state to storage so the host can hold far more resident sandboxes than active ones, and resuming it on demand.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://cloud.google.com/blog/topics/ai-infrastructure/scaling-agent-substrate-on-gke-1m-rl-sandboxes-in-28s"
+    },
+    "cold-start-latency": {
+      "name": "Cold start latency",
+      "what": "The time from requesting a fresh sandbox, container or function to it being ready to execute, usually reported as P50/P95/P99.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://cloud.google.com/blog/topics/ai-infrastructure/scaling-agent-substrate-on-gke-1m-rl-sandboxes-in-28s"
+    },
+    "re-identification": {
+      "name": "Re identification",
+      "what": "Recovering who an 'anonymised' record belongs to by combining quasi-identifiers, rare values and external datasets.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk/"
+    },
+    "sessionization-linkage": {
+      "name": "Sessionization linkage",
+      "what": "Reconstructing one person's activity across records that have had identifiers removed, using recurring phrases, device traits or timing.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk/"
+    },
+    "differential-privacy": {
+      "name": "Differential privacy",
+      "what": "A formal guarantee that a released statistic changes only negligibly whether or not any one person's data is included, achieved by calibrated noise.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk/"
+    },
+    "capability-research-moratorium": {
+      "name": "Capability research moratorium",
+      "what": "A time-boxed rule that a new model may be used for safety work but not for research whose main goal is making future models more capable.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://www.anthropic.com/news/piloting-a-speed-limit"
+    },
+    "attestation-based-compliance": {
+      "name": "Attestation based compliance",
+      "what": "Requiring people to sign a statement that their use of a resource fits a policy before access, creating an auditable record rather than a technical block.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://www.anthropic.com/news/piloting-a-speed-limit"
+    },
+    "agent-compliance-auditing": {
+      "name": "Agent compliance auditing",
+      "what": "Using automated agents to scan logs and artefacts for policy violations that a small human team then investigates.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://www.anthropic.com/news/piloting-a-speed-limit"
+    },
+    "counterexample-traces": {
+      "name": "Counterexample traces",
+      "what": "The step-by-step execution a model checker produces to show how a specification can violate a property; the artefact that makes a formal-methods bug concrete.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": "https://cacm.acm.org/magazines/2015/4/184701-how-amazon-web-services-uses-formal-methods/fulltext"
     }
   }
 }

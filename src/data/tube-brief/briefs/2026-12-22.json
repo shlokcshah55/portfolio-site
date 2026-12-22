@@ -1,0 +1,404 @@
+{
+  "date": "2026-12-22",
+  "through_line": "A Tuesday with the office nearly empty, so the brief leans on the Learn box and the blogs. Four of the reads are about failures that produce no error: a load balancer that silently drops idle connections while health checks stay green; a token refresh whose 401 gets swallowed into 'no results' so the agent finishes with missing data; a consent screen that is completely genuine, which is exactly why consent phishing works; and a research-pause rule whose compliance was measured rather than assumed. The Temporal piece and the TLA+ classic are the constructive side: decide in advance what is allowed to vary, then check it.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "work",
+      "title": "Came up at work",
+      "sub": "Ideas used this week without explanation, with the best read on each."
+    },
+    {
+      "key": "shipping",
+      "title": "Shipping now",
+      "sub": "New releases from the past week worth knowing about."
+    },
+    {
+      "key": "reading",
+      "title": "Worth reading",
+      "sub": "The strongest engineering write-ups from the past week."
+    },
+    {
+      "key": "foundations",
+      "title": "Foundations",
+      "sub": "Filling a gap the bank says you have."
+    }
+  ],
+  "items": [
+    {
+      "id": "534fb3",
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "How Airbnb runs 850k permission checks a second",
+      "url": "https://medium.com/airbnb-engineering/himeji-a-scalable-centralized-system-for-authorization-at-airbnb-341664924574",
+      "summary": "The 'how it actually works at scale' step. Himeji stores permissions as entity#relation@principal tuples, where a principal can itself be a reference to another entity, so one tuple grants access across a tree of resources; a YAML config defines set operations like 'WRITE is satisfied by OWNER'. The decision worth remembering is writes over reads: permissions are materialised when a resource changes instead of fanned out at check time, because the workload is read-heavy and read-time fan-out was slow and flaky. Checks go through a sharded cache targeting ~98% hits, invalidated from database mutation events. Numbers: ~850k entity checks/s, P50/P95/P99 of 1.8/7/12 ms, storage on Aurora rather than Spanner. The migration section (generated clients, config-driven backfills, a debugging UI) is the practical bit.",
+      "also": [],
+      "provenance": "Learn box · Airbnb Engineering (Apr 2021)",
+      "read_time": "~7 min",
+      "published": "2021-04-20",
+      "undated": false,
+      "concepts": [
+        "rbac",
+        "zanzibar",
+        "relation-tuples",
+        "write-time-permission-materialisation",
+        "cdc-cache-invalidation"
+      ]
+    },
+    {
+      "id": "e4a442",
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "The load balancer that killed idle connections and told nobody",
+      "url": "https://medium.com/expedia-group-tech/lesson-learned-from-a-nlb-connection-timeout-2c672e59e197",
+      "summary": "The failure story for the arc. A relay is only as good as the long-lived connection underneath it, and this is what happens when a middlebox has opinions about idleness. Clients through an API gateway and a network load balancer saw timeouts and 502s while the service's health checks and metrics looked perfect. Root cause: the NLB silently closed any TCP connection idle for 350 seconds, the gateway kept sending on the dead connection, and the resets surfaced as timeouts two hops away. The fix was to make the service close idle connections itself, before the balancer's limit, since OS keepalive settings weren't theirs to change; adding the idle handler then quietly replaced the TLS handler, which is its own lesson. No date on the page; the references are from April 2021. The Mattermost piece is the heavier companion: WebSocket broadcast microbursts overflowing a NIC ring buffer, found with bpftrace and ethtool.",
+      "also": [
+        {
+          "title": "Mattermost: investigating TCP timeouts at scale (Sep 2024)",
+          "url": "https://mattermost.com/blog/investigating-tcp-timeouts-at-scale/"
+        }
+      ],
+      "provenance": "Learn box · Expedia Group Technology (c. 2021)",
+      "read_time": "~6 min",
+      "published": null,
+      "undated": true,
+      "concepts": [
+        "connector-relays",
+        "load-balancer-idle-timeout",
+        "tcp-keepalive",
+        "silent-connection-drops"
+      ]
+    },
+    {
+      "id": "4d7c7d",
+      "section": "learn",
+      "concept_label": "OAuth refresh tokens",
+      "title": "Agents don't crash when a token expires, they drift",
+      "url": "https://www.scalekit.com/blog/oauth-token-refresh-long-running-agents",
+      "summary": "The arc applied to the thing you build: what token expiry looks like inside a multi-hour agent run. The sharp observation is that a 401 rarely surfaces as an error; a tool wrapper catches it, returns an empty list, and the model reads 'no results' and carries on, so the run completes with data missing. From there it walks the practical set: provider access-token lifetimes (15 min to a few hours, Slack unbounded unless rotation is on), the check-then-act race when two tool calls refresh at once and the second burns an already-used rotating token, and the fixes of proactive refresh, a per-account lock and jitter. Its reading of invalid_grant (7-day testing-mode expiry, a rotation conflict after a failed write, revocation) is a good checklist. The back third is a product pitch with unverified claims; stop when it starts selling.",
+      "also": [],
+      "provenance": "Learn box · Scalekit blog (May 2026)",
+      "read_time": "~10 min",
+      "published": "2026-05-26",
+      "undated": false,
+      "concepts": [
+        "oauth-refresh-tokens",
+        "swallowed-auth-errors",
+        "single-flight-refresh",
+        "proactive-token-refresh",
+        "invalid-grant"
+      ]
+    },
+    {
+      "id": "af9e04",
+      "section": "learn",
+      "concept_label": "OAuth 2.0",
+      "title": "Three real campaigns that ran on OAuth apps instead of passwords",
+      "url": "https://microsoft.com/en-us/security/blog/2023/12/12/threat-actors-misuse-oauth-applications-to-automate-financially-driven-attacks/",
+      "summary": "How it fails in the wild, with numbers. One actor took over an account that had an Azure ownership role, registered a single-tenant OAuth app, gave it a secret and Contributor rights, and used it to deploy crypto-mining VMs; victims' bills ran from about $10k to $1.5M. Another phished session cookies through an adversary-in-the-middle proxy, then created apps and added credentials to them so access survived a password reset. A third registered around 17,000 multi-tenant apps with mail-read or mail-send scopes and pushed over 927,000 phishing emails in five months, hiding the activity with inbox rules. The thread through all three is that an app registration is a credential that nobody rotates and few people audit. The mitigations list (restrict user consent, review admin-consent requests, watch for VM writes by apps) is the part to carry into your own tenant.",
+      "also": [],
+      "provenance": "Learn box · Microsoft Threat Intelligence (Dec 2023)",
+      "read_time": "~12 min",
+      "published": "2023-12-12",
+      "undated": false,
+      "concepts": [
+        "oauth-2",
+        "consent-phishing",
+        "oauth-app-credential-persistence",
+        "adversary-in-the-middle-phishing",
+        "admin-consent"
+      ]
+    },
+    {
+      "id": "969546",
+      "section": "learn",
+      "concept_label": "Backtest",
+      "title": "Scoring a policy you never ran, from the logs of the one you did",
+      "url": "https://towardsdatascience.com/a-complete-tutorial-on-off-policy-evaluation-for-recommender-systems-e92085018afe/",
+      "summary": "A new angle for the arc: off-policy evaluation, which is what a backtest becomes when the historical data only shows outcomes for the choices the old system made. The direct method trains a reward model to fill in the missing outcomes and extrapolates badly; inverse propensity scoring reweights each logged outcome by new-policy probability over old-policy probability, and clipped or self-normalised variants trade a little bias for a lot less variance. The practical lesson is that the hard part is estimating the old policy's display probabilities, and the author's simple frequentist counts beat a deep model that gave badly calibrated numbers. Long for a train, but the first half is the core. Worth reading with your own replays in mind: if the new agent would have taken an action the old one never did, the logs cannot score it.",
+      "also": [],
+      "provenance": "Learn box · Towards Data Science, Adrien Biarnes (Mar 2023)",
+      "read_time": "~20 min",
+      "published": "2023-03-11",
+      "undated": false,
+      "concepts": [
+        "backtesting",
+        "off-policy-evaluation",
+        "inverse-propensity-scoring",
+        "propensity-estimation",
+        "logged-bandit-feedback"
+      ]
+    },
+    {
+      "id": "db76a5",
+      "section": "work",
+      "concept_label": "Workflow determinism",
+      "title": "Why a timezone check broke a durable workflow on replay",
+      "url": "https://temporal.io/blog/the-workflow-activity-boundary-explained-through-trial-and-error",
+      "summary": "A Temporal deadlock-detector error in a flaky test is the hint; the general idea is that durable-workflow code is replayed from an event history, so every decision it makes must come out the same on any worker. The post builds the lesson from mistakes: a getHours() call reads the worker's timezone, which history never records, so the same history produces different commands on a UTC box and the task fails with a nondeterminism error. The fix is to push anything environment-dependent, even a cheap config read, into an activity (or a local activity) whose result gets recorded, and to guard any such change with a patch marker so in-flight runs keep their old path. Ends with the replay test under a different timezone that would have caught it.",
+      "also": [],
+      "provenance": "#engineering-nits · Tuesday · Temporal blog (Dec 2026)",
+      "read_time": "~9 min",
+      "published": "2026-12-09",
+      "undated": false,
+      "concepts": [
+        "workflow-determinism",
+        "deterministic-replay",
+        "workflow-activity-boundary",
+        "workflow-patching",
+        "durable-execution"
+      ]
+    },
+    {
+      "id": "945597",
+      "section": "shipping",
+      "concept_label": "Claude Opus 5.6 and Sonnet 5.6",
+      "title": "Always-on thinking, effort levels and classifier-triggered fallback",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "summary": "Shared in #ai-chat on Monday. The engineering-relevant parts are not the benchmark table: thinking is always on and a request that disables it errors, so the knob is now an effort level plus max_tokens; a fast mode runs ~2.5x quicker at double the price; and classifiers for biology, cyber, cryptanalysis and pretraining research can redirect a request to an older model, with fallback something you opt into via the API. Vendor-reported numbers: Opus 5.6 at 57.6% on FrontierCode 2.0 and 73.0% on Terminal-Bench 4.1, Sonnet 5.6 at 52.1% and 67.9%, with Sonnet costing ~10% more per default-effort run because it pulls more tools into context. Long page; skim for the migration notes.",
+      "also": [],
+      "provenance": "#ai-chat · Monday · Anthropic (Dec 2026)",
+      "read_time": "~26 min",
+      "published": "2026-12-21",
+      "undated": false,
+      "concepts": [
+        "classifier-gated-model-fallback",
+        "reasoning-effort-levels",
+        "always-on-reasoning"
+      ]
+    },
+    {
+      "id": "b29dcd",
+      "section": "shipping",
+      "concept_label": "Gated offensive-security models",
+      "title": "A model that patches binaries without source, behind an application form",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber/",
+      "summary": "GPT-6.2 Cyber is built to find exploits, write patches and then try to bypass its own patches, including on compiled binaries and firmware with no source. The numbers worth noting are about mitigations: vendor-reported exploit success dropped only 2.9 points when ASLR and stack canaries were turned on (78.3% to 75.4%), where the previous generation dropped 13.7. Access is the other story: it ships only through an application-gated programme with red and blue tiers, cryptography tasks carry extra safeguards, and account security and misuse monitoring are part of the product. Read alongside Monday's Anthropic launch, where the same pressure shows up as classifiers redirecting requests to older models.",
+      "also": [],
+      "provenance": "OpenAI (Dec 2026)",
+      "read_time": "~8 min",
+      "published": "2026-12-21",
+      "undated": false,
+      "concepts": [
+        "exploit-reliability",
+        "binary-patching",
+        "tiered-model-access",
+        "exploit-mitigation-resilience"
+      ]
+    },
+    {
+      "id": "fcc183",
+      "section": "reading",
+      "concept_label": "Post-quantum migration",
+      "title": "How Meta is swapping its cryptography by the end of 2027",
+      "url": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/",
+      "summary": "The useful content is the programme, not the algorithms. A daily scan of the codebase inventories every RSA and elliptic-curve use and turns new ones into migration tasks; production monitoring shows which cryptography is actually exercised. New asymmetric keys in the internal key store default to a reviewed hybrid; where a hybrid is not yet possible, systems step up from P-256 to P-384 as a stopgap. The point the post is careful about is that encrypting a connection with a hybrid key exchange does nothing if the certificate chain behind it is still classical, and hardware trust anchors are the slowest piece to move. Names ML-KEM and ML-DSA as the main picks, with HQC and SLH-DSA held as alternatives for agility.",
+      "also": [],
+      "provenance": "Meta Engineering (Dec 2026)",
+      "read_time": "~7 min",
+      "published": "2026-12-21",
+      "undated": false,
+      "concepts": [
+        "post-quantum-cryptography",
+        "post-quantum-tls",
+        "crypto-agility",
+        "cryptographic-inventory",
+        "hybrid-key-exchange"
+      ]
+    },
+    {
+      "id": "4fdb5b",
+      "section": "reading",
+      "concept_label": "Sandbox fleets",
+      "title": "A million agent sandboxes started in 28 seconds, and the trade-off they admit",
+      "url": "https://cloud.google.com/blog/topics/ai-infrastructure/scaling-agent-substrate-on-gke-1m-rl-sandboxes-in-28s",
+      "summary": "A benchmark post that is honest about what it measures. One GKE cluster launched a million concurrent sandboxes in under 28 seconds with no failures; the bottleneck they had to remove was image distribution, since 36,840 distinct images (55 TB) cannot be pre-pulled onto every node, so a streaming plugin fetches only the blocks a task reads. Density comes from dozens of gVisor or microVM sandboxes per host with idle sessions snapshotted out of memory: over 85 active sandboxes per vCPU on multi-turn workloads with think time, cold-start P95 of 0.68s, resume P99 of 0.59s. The paragraph worth keeping is the disclosure that the 28-second run used ephemeral database settings while the 55 TB run used durable state commits, because durability and stronger isolation both cost launch throughput.",
+      "also": [],
+      "provenance": "Google Cloud (Dec 2026)",
+      "read_time": "~6 min",
+      "published": "2026-12-18",
+      "undated": false,
+      "concepts": [
+        "sandbox-isolation",
+        "container-image-streaming",
+        "sandbox-snapshotting",
+        "cold-start-latency"
+      ]
+    },
+    {
+      "id": "7adb1b",
+      "section": "reading",
+      "concept_label": "Re-identification",
+      "title": "How 'anonymised' search logs re-identify people, with numbers",
+      "url": "https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk/",
+      "summary": "Skip the policy argument and read it as a privacy-engineering case study. Popularity thresholds applied word by word let names through verbatim, so an estimated 4.1 million people in France could have their full name released. Raw queries plus coarse location collapse a group of 1,000 searchers to one person; an off-the-shelf model placed 79% of local-intent Irish queries within a median of 2.9 km. Removing account IDs does not stop linking: pregnancy-week phrases stitched one user's searches across 104 days, and rare language-plus-tab combinations linked sessions with 84% accuracy; 29.8% of external clicks were unique within country and day, which is enough to join against commercial clickstream data. The closing point is that ad-hoc thresholds have none of the guarantees of k-anonymity or differential privacy. Pairs with last week's k-anonymity read.",
+      "also": [],
+      "provenance": "Google Research (Dec 2026)",
+      "read_time": "~8 min",
+      "published": "2026-12-18",
+      "undated": false,
+      "concepts": [
+        "re-identification",
+        "sessionization-linkage",
+        "k-anonymity",
+        "differential-privacy"
+      ]
+    },
+    {
+      "id": "02568e",
+      "section": "reading",
+      "concept_label": "Enforcing a research pause",
+      "title": "A 14-day capabilities pause, and how they checked anyone obeyed it",
+      "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+      "summary": "Read it as a process-engineering case study. For 14 days after a frontier model finished training, staff could use it for safety work but not for capabilities research, with four categories paused: compute-multiplier research, faster training such as kernel work, building capabilities environments and data, and directing other models to do any of that. Gray areas (fixing reward hacking, code review, interpretability) were allowed if capability gains were a side effect. Enforcement was attestations before use, a small team answering 95% of policy questions within a day, and agents scanning for violations for humans to investigate. The measured result is the point: about 0.3% of the model's compute went to paused work versus roughly 12% for the previous model's first 14 days. They also dropped a rule they could not enforce, which is the honest part.",
+      "also": [],
+      "provenance": "Anthropic (Dec 2026)",
+      "read_time": "~10 min",
+      "published": "2026-12-21",
+      "undated": false,
+      "concepts": [
+        "capability-research-moratorium",
+        "attestation-based-compliance",
+        "agent-compliance-auditing"
+      ]
+    },
+    {
+      "id": "ed624b",
+      "section": "foundations",
+      "concept_label": "TLA+ · your gap",
+      "title": "The 2015 paper that made TLA+ respectable: ten AWS systems, real bugs",
+      "url": "https://cacm.acm.org/magazines/2015/4/184701-how-amazon-web-services-uses-formal-methods/fulltext",
+      "summary": "After six weeks of case studies, the source most of them cite. Amazon engineers applied TLA+ to ten large systems including DynamoDB and S3; the model checker found a DynamoDB bug that lost data after a specific sequence of failures and recoveries, with a shortest trace of 35 steps, and two subtle bugs in an S3 network algorithm. The claims that matter for you: engineers from new grad to principal got useful results in two to three weeks, the internal pitch was 'exhaustively testable pseudo-code', and they tried Alloy first and found it too limited for rich data structures. Equally useful is what they say it cannot do: confirm the code matches the spec, or catch emergent slowdowns like retry storms. Long, but the arguments are front-loaded.",
+      "also": [],
+      "provenance": "Foundations · Communications of the ACM (Apr 2015)",
+      "read_time": "~17 min",
+      "published": "2015-04-01",
+      "undated": false,
+      "concepts": [
+        "tla-plus",
+        "model-checking",
+        "counterexample-traces",
+        "conformance-checking"
+      ]
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [],
+    "most_met_unrated": "formal-verification",
+    "learning_requests": [
+      "rbac",
+      "connector-relays",
+      "oauth-refresh-tokens",
+      "oauth-2",
+      "backtesting"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "fresh",
+      "newest": "2026-11-09",
+      "note": "Read-only fetch of the Home page at 17:03 UTC. Same five bullets: RBAC, connector relays, OAuth refresh tokens, OAuth 2.0, backtest. Page last edited 9 Nov; the connector again served a copy stamped 10 Nov. Do and Think ignored. No request retired."
+    },
+    "slack": {
+      "status": "fresh",
+      "newest": "2026-12-22",
+      "note": "Tuesday run at 17:03 UTC, 24-hour window from 17:03 Monday. All 5 core channels read: #ai-chat had one link, Monday's Anthropic model launch (used as a shipping item); #engineering had one cross-post link; #team-agent was stand-up and office logistics; #team-nexus empty; #team-reliability was reminders, a bot stand-up and a social booking. Nothing lifted from core beyond the launch. All nine secondary channels read: #engineering-nits had four automated flaky-test reports, one of which named a durable-workflow deadlock detector (lifted as the work concept, since the team runs on it); the same-start-time ordering report and the aborted-transaction report were cut as single automated reports; #ai-tooling had an internal plugin for watching backtests (fed nothing, internal tooling); #random-eng one emoji reaction; the other six empty."
+    },
+    "gmail": {
+      "status": "quiet",
+      "newest": null,
+      "note": "Searched from:news@alphasignal.ai newer_than:2d at 17:03 UTC: no issue found. Monday's issue was read by yesterday's run; today's had not landed by run time or did not arrive. No permissions error. Nothing used."
+    },
+    "anthropic_news": {
+      "status": "fresh",
+      "newest": "2026-12-21",
+      "note": "Three posts on 21 Dec. Used: the Opus 5.6 / Sonnet 5.6 launch (also shared in #ai-chat) and the research speed-limit pilot. Cut: the constitution update (policy, not engineering)."
+    },
+    "anthropic_engineering": {
+      "status": "quiet",
+      "newest": "2026-11-25",
+      "note": "Nothing in the last 7 days; 27 days since the last post, within the roughly monthly cadence."
+    },
+    "openai": {
+      "status": "fresh",
+      "newest": "2026-12-21",
+      "note": "Four posts on 21 Dec. Used: the gated cyber model launch. Cut: the physics preprint write-up (not engineering), the system-card addendum, and the Voyager launch already used as an also-link on 21 Dec."
+    },
+    "meta_engineering": {
+      "status": "fresh",
+      "newest": "2026-12-21",
+      "note": "One new post, the post-quantum migration programme (21 Dec); used. The 16 Dec anonymisation post was used on 17 Dec."
+    },
+    "google_research": {
+      "status": "fresh",
+      "newest": "2026-12-18",
+      "note": "Nothing new since 18 Dec. The search-data re-identification post, cut on 21 Dec as policy, was re-read and used today for its measurements; the other 18 Dec posts were used earlier."
+    },
+    "google_developers": {
+      "status": "fresh",
+      "newest": "2026-12-21",
+      "note": "Mostly undated. A decision-models post (21 Dec) and a six-patterns listicle (18 Dec) cut as tutorial and listicle; a sandbox-agent evaluation post (16 Dec) read and cut as a product walkthrough; a connector-auth post is docs-shaped; cut."
+    },
+    "google_cloud": {
+      "status": "fresh",
+      "newest": "2026-12-18",
+      "note": "RSS read (first item only, the December roundup). Followed to the 1M-sandbox benchmark (18 Dec); used. The 5,000-node scaling post is 4 Dec, outside the 7-day gate; the agent-topology post not fetched."
+    },
+    "airbnb_engineering": {
+      "status": "fresh",
+      "newest": "2026-12-15",
+      "note": "Nothing since the filter-ranking post used 16 Dec."
+    },
+    "monzo": {
+      "status": "quiet",
+      "newest": "2026-12-07",
+      "note": "Nothing since 7 Dec; within cadence."
+    },
+    "elevenlabs": {
+      "status": "fresh",
+      "newest": "2026-12-15",
+      "note": "Nothing new; the 15 Dec post is a product launch."
+    },
+    "granola": {
+      "status": "quiet",
+      "newest": "2026-12-01",
+      "note": "Nothing in the 7-day window."
+    },
+    "meta_ai": {
+      "status": "stale",
+      "newest": "2026-07-27",
+      "note": "Index fetched but unreadable (dates without titles); newest visible date July. Excluded."
+    },
+    "ramp": {
+      "status": "unreadable",
+      "newest": null,
+      "note": "Index is JS-rendered; skipped as usual."
+    },
+    "gap_search": {
+      "status": "fresh",
+      "newest": null,
+      "note": "One gap (TLA+). Went to the 2015 CACM article on formal methods at Amazon, cited by several earlier case studies but not yet linked. A 2025 follow-up on systems-correctness practices failed to load, so no also-link. Partial indexes (learning) not searched today."
+    },
+    "fetch_notes": {
+      "status": "fresh",
+      "newest": null,
+      "note": "Every main and also link fetched and checked by URL against all prior briefs. Dropped: a GitHub bug thread on refresh-token thundering herds (fetch service rate-limited twice), a protocol-design issue on refresh tokens (page returned only its title), and a 2016 'refresh token surprises' post (too thin). The refresh-token read is a vendor blog whose first two thirds are substantive; the summary says where to stop. The connector-relay read carries no date and is marked undated."
+    },
+    "rerun": {
+      "status": "n/a",
+      "newest": null,
+      "note": "First run for 22 Dec, fired on schedule at 17:02 UTC."
+    }
+  },
+  "source_ledger_text": "Learn box: same five topics. Slack: all 5 core and 9 secondary channels read; core had only Monday's model launch (shipping), one work concept lifted from an automated test report in #engineering-nits. AlphaSignal: no issue in the last 2 days, nothing used. Blogs: new posts at Anthropic (two used), OpenAI (one used), Meta Engineering (one used), Google Cloud (one used), Google Research (one used); nothing new at Airbnb, Monzo, ElevenLabs or Granola. Foundations: TLA+ via the 2015 Amazon paper. Stale: Meta AI. Not readable: Ramp."
+}
