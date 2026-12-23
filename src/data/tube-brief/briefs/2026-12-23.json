@@ -1,0 +1,363 @@
+{
+  "date": "2026-12-23",
+  "through_line": "The day before Christmas Eve, and the office has gone home: one link in the core channels and no shipping news, so this is a short brief and no section has been padded. The thread that runs through it is where a rule should live. The agent-instructions piece says a rule that must never break does not belong in prose; make it a deny rule, a hook or a CI check. Gusto hid dashboard items by default and wrote a test that fails when a permission is forgotten. OpenAI's safety cases only matter because a control system refuses the job and pauses output within 30 minutes. Google's supply-chain agent is not trusted to remember a filter, so the filter sits in a versioned contract checked against the parsed query. The detection-rule read is the same instinct applied to alerts: count what a rule would have done before it is allowed to act.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "work",
+      "title": "Came up at work",
+      "sub": "Ideas used this week without explanation, with the best read on each."
+    },
+    {
+      "key": "reading",
+      "title": "Worth reading",
+      "sub": "The strongest engineering write-ups from the past week."
+    },
+    {
+      "key": "foundations",
+      "title": "Foundations",
+      "sub": "Filling a gap the bank says you have."
+    }
+  ],
+  "items": [
+    {
+      "id": "d876f9",
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "Retrofitting permissions onto an app that only had admins",
+      "url": "https://engineering.gusto.com/layering-authorization-into-a-web-application/amp/",
+      "summary": "The hands-on step: what the work looks like when one-size-fits-all admin access has to become real permissions, a ten-month project. Three decisions are worth stealing. Controllers never check the eight user-facing permissions directly; those map onto a layer of granular permissions, so when Pay People and View Financial Reports both need payroll read, or a permission later gets split, no call site changes. Rollout skipped a giant feature flag: every existing admin was migrated to a Full Access permission that grants everything, and only the editing screen was flagged. And they assumed engineers would forget: dashboard items are hidden unless mapped to a permission, an unmapped one logs a warning, and a shared test asserts each endpoint is blocked for a user holding every other permission. Starts with the unglamorous part, auditing which fields fat models expose. No date on the page, and one figure fails to render.",
+      "also": [],
+      "provenance": "Learn box · Gusto Engineering (undated)",
+      "read_time": "~7 min",
+      "published": null,
+      "undated": true,
+      "concepts": [
+        "rbac",
+        "granular-permission-layer",
+        "default-deny",
+        "permission-test-helpers",
+        "full-access-migration"
+      ]
+    },
+    {
+      "id": "306285",
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "Your agent dialled out, but to which of your servers?",
+      "url": "https://handbook.gitlab.com/handbook/engineering/architecture/design-documents/gitlab_to_kubernetes_communication/",
+      "summary": "A piece of the mechanism the earlier reads skipped: once the agent inside the customer's network holds an outbound connection, how does a request find it? This short design document from 2020 states the problem plainly (no network path into the cluster, exposing its API is a risk, and customers dislike handing over admin credentials) and then the part that matters at more than one server. Each cluster can run several agents with several pods, and each pod may be connected to any relay instance, so connected agents are registered in Redis; whichever instance receives a request looks the agent up and forwards it to the instance holding the connection. It also says why polling was not enough: live queries are too slow that way. It is an overview, and the routing protocol lives in a separate file, so expect the shape of the design and no numbers. The 2021 launch post is the companion on why the cluster-side agent is kept deliberately small.",
+      "also": [
+        {
+          "title": "GitLab: the Kubernetes agent arrives on GitLab.com (Feb 2021)",
+          "url": "https://about.gitlab.com/blog/2021/02/22/gitlab-kubernetes-agent-on-gitlab-com/"
+        }
+      ],
+      "provenance": "Learn box · GitLab design document (Dec 2020)",
+      "read_time": "~3 min",
+      "published": "2020-12-03",
+      "undated": false,
+      "concepts": [
+        "connector-relays",
+        "tunnel-request-routing",
+        "connection-registry",
+        "reverse-grpc-tunnel"
+      ]
+    },
+    {
+      "id": "f62e4d",
+      "section": "learn",
+      "concept_label": "OAuth refresh tokens",
+      "title": "When the service that refreshes your tokens deadlocks itself",
+      "url": "https://workos.com/blog/service-disruption-on-july-16-2026",
+      "summary": "A failure story from the other side of the wire: what your refresh calls hit when the identity provider is the thing that is down. For about two hours token exchange and session refresh failed or timed out 41% of the time, 74% at peak; SSO login peaked at 85%. The cause is a textbook hold-and-wait. Each new session made two database writes, and the second, an analytics write, was meant to reuse the first connection but an ORM bug had it borrow another while the first was still held. A synchronised wave of session creation left every connection in the pool waiting for a connection. It stayed stuck after the burst because queued requests and client retries kept the pool full, and a long borrow timeout stretched it out; recovery came three minutes after the analytics write was switched off. Read the remediation list for the general lessons: keep non-critical writes out of the auth path, shorten borrow timeouts, bound concurrency. For a client, the point is that a refresh failure is not always your token's fault.",
+      "also": [],
+      "provenance": "Learn box · WorkOS incident report (Jul 2026)",
+      "read_time": "~6 min",
+      "published": "2026-07-16",
+      "undated": false,
+      "concepts": [
+        "oauth-refresh-tokens",
+        "connection-pool-exhaustion",
+        "hold-and-wait-deadlock",
+        "workload-isolation",
+        "retry-amplification"
+      ]
+    },
+    {
+      "id": "9b00ac",
+      "section": "learn",
+      "concept_label": "OAuth 2.0",
+      "title": "The four OAuth mistakes bug hunters check first",
+      "url": "https://medium.com/a-bugz-life/the-wondeful-world-of-oauth-bug-bounty-edition-af3073b354c1",
+      "summary": "After weeks of individual breaches, a compact consolidation from the attacker's side: the short list a bug hunter runs through on any 'Sign in with X' button. Weak redirect_uri validation (open redirects, path traversal, a lax pattern that accepts yourapp.com.evil.com) leaks the authorization code. A missing or static state value lets an attacker link their own identity to a victim's account. Linking accounts by email address without verifying it gives takeover before the victim has even signed up. And doing the code-for-token exchange in client-side code hands out the client secret. You have met all four in the longer write-ups; the value here is seeing them as one checklist to run against your own integrations. Be clear about its limits: the examples are a made-up app, and it names no real reports or payouts.",
+      "also": [],
+      "provenance": "Learn box · A Bug'z Life on Medium (Apr 2020)",
+      "read_time": "~8 min",
+      "published": "2020-04-15",
+      "undated": false,
+      "concepts": [
+        "oauth-2",
+        "redirect-uri-validation",
+        "oauth-state-csrf",
+        "pre-account-takeover",
+        "client-secret-disclosure"
+      ]
+    },
+    {
+      "id": "d6cc7f",
+      "section": "learn",
+      "concept_label": "Backtest",
+      "title": "Where a backtest sits between writing a rule and letting it page",
+      "url": "https://panther.com/blog/think-like-a-detection-engineer-pt-2-rule-writing",
+      "summary": "A new field for the arc: security detection rules, where a backtest is one stage in a pipeline and its question is simply how many times this rule would have fired. The worked example is an S3 exfiltration rule (50 or more successful object reads by one identity inside an hour), and the author admits the 50 is a guess that testing has to confirm. The four stages are the useful part: unit tests with at least one positive and one negative sample; a backtest over some days of historical logs to count the alerts it would have raised, tuning or adding filters if that is too many; a few days to a week running silently on live data; then production, measuring accuracy. The first half argues for alerting on behaviour over single indicators such as IP addresses, which rot quickly and leave the analyst with nothing to do. No results are reported, so read it for the structure. It maps directly onto replaying an alert rule against last month's telemetry before it can wake anyone.",
+      "also": [],
+      "provenance": "Learn box · Panther blog (Jul 2022)",
+      "read_time": "~7 min",
+      "published": "2022-07-25",
+      "undated": false,
+      "concepts": [
+        "backtesting",
+        "detection-engineering",
+        "pyramid-of-pain",
+        "staged-rule-rollout",
+        "shadow-mode"
+      ]
+    },
+    {
+      "id": "e1b04d",
+      "section": "work",
+      "concept_label": "Auditing agent instruction files",
+      "title": "Your agent's standing instructions go stale with every model upgrade",
+      "url": "https://claude.dev/blog/rethinking-claude-code-best-practices/",
+      "summary": "The idea underneath the link: an instruction file written for last year's model can make this year's worse. The example is a line in capitals telling the agent to always use an auth helper, which a newer model then applied in billing and search code where it did not belong; the fix was to say it plainly and give the reason, since the reason also tells the model where the rule does not apply. The audit list is concrete: delete descriptions of the code, think-hard phrasing, step-by-step recipes, fixes for old mistakes, and anything a linter can check. A rule that must never break should not live in prose at all; make it a deny rule, a hook or a CI check. The approval section has the number worth remembering: of 1,053 testers, about 14% caught a planted dangerous command in a permission prompt, while a classifier blocked 89%. Vendor playbook and long at a stated 38 minutes; the steering and approving parts are the first half.",
+      "also": [],
+      "provenance": "#team-agent · Wednesday · claude.dev blog (Dec 2026)",
+      "read_time": "~38 min",
+      "published": "2026-12-16",
+      "undated": false,
+      "concepts": [
+        "agent-instruction-files",
+        "prompt-audit",
+        "deny-rules",
+        "agent-stop-hooks",
+        "permission-classifier"
+      ]
+    },
+    {
+      "id": "589d91",
+      "section": "reading",
+      "concept_label": "Safety cases with teeth",
+      "title": "41 pauses in three months: what enforcing a safety case looks like",
+      "url": "https://openai.com/index/openai-safety-cases-update/",
+      "summary": "Skip the committee structure and read the enforcement. Every research job that runs inference needs an approved case answering three questions (how aligned is the checkpoint, does the perimeter limit what the model can send out, can it be monitored), and a control system refuses jobs without one. The operational rules are the interesting part: an unresolved top-severity alert must pause model output automatically within 30 minutes unless an authorised reviewer clears it, and output also stops if monitoring cannot show it is working, so a broken monitor fails closed. From September to November that produced at least 41 documented pauses, 33 from monitoring or control failures and only 8 from investigations into model behaviour. Also notable: a fleet of about 10,000 agents was paused for six weeks, then restarted at 64 concurrent and raised to 2,048. Self-reported and redacted, so treat the numbers as theirs.",
+      "also": [],
+      "provenance": "OpenAI (Dec 2026)",
+      "read_time": "~8 min",
+      "published": "2026-12-22",
+      "undated": false,
+      "concepts": [
+        "safety-case",
+        "automatic-output-pause",
+        "fail-closed-monitoring",
+        "training-run-containment"
+      ]
+    },
+    {
+      "id": "28f427",
+      "section": "reading",
+      "concept_label": "Splitting prefill from decode",
+      "title": "Serving a 1M-context model: what worked, and seven things that did not",
+      "url": "https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/",
+      "summary": "Dense, but the rare serving post that lists its failed experiments. The setup is agentic coding with million-token contexts where about 97% of each prompt is already cached. Putting prompt processing (prefill) and token generation (decode) on separate hosts, one prefill to two decode, reached 45,481 tokens per second per chip, 15 to 62% better than running both together. The sizing rule is simple: match one prefill host's ceiling to what one decode host can sustain at your target responsiveness. Small fixes carried real weight, such as removing a blocking readback when the decode batch changes, which cut median time to first token by about 38%. Then the negatives: two prefill replicas lost about 20% to a split cache, cache-aware routing made throughput 55% worse, and a 16-stage pipeline managed half the rate. Authors' own benchmarks, unverified. Skim the kernel sections; read the scaling ones.",
+      "also": [],
+      "provenance": "Google Developers (Dec 2026)",
+      "read_time": "~14 min",
+      "published": "2026-12-22",
+      "undated": false,
+      "concepts": [
+        "prefill-decode-disaggregation",
+        "mixture-of-experts",
+        "prompt-caching",
+        "pipeline-parallelism",
+        "time-to-first-token"
+      ]
+    },
+    {
+      "id": "f3895e",
+      "section": "reading",
+      "concept_label": "Topic discovery without embeddings",
+      "title": "Finding topics in a billion searches without clustering a single vector",
+      "url": "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/",
+      "summary": "A method read with a neat privacy argument. In place of embedding queries and clustering them, a language model works in text through three repeated steps: compress each query into keywords, propose a taxonomy from the pooled keywords, assign queries to it with an 'uncovered' bucket, and recurse to build a tree. Privacy comes from adding noise to keyword counts and keeping only keywords above a threshold. Because the taxonomy is built from that already-private set, assigning hundreds of millions of queries to it spends no further privacy budget; that is the post-processing property doing real work. A tighter budget means fewer keywords and a coarser tree, where private k-means falls off a cliff. Production labels come from small distilled classifiers. Be sceptical of the results: it claims '100% semantic coherence' and gives no measurements or parameters, which are left to the papers.",
+      "also": [],
+      "provenance": "Google Research (Dec 2026)",
+      "read_time": "~7 min",
+      "published": "2026-12-22",
+      "undated": false,
+      "concepts": [
+        "llm-topic-discovery",
+        "differential-privacy",
+        "dp-post-processing",
+        "model-distillation"
+      ]
+    },
+    {
+      "id": "52fa28",
+      "section": "reading",
+      "concept_label": "Semantic contracts",
+      "title": "Why the agent may not write its own WHERE clause",
+      "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
+      "summary": "A design-pattern read wrapped in a product post. The motivating bug: a planning sync silently dropped direct-to-site rows, so delivered chillers were counted again as spare stock. Their answer is not a smarter model but versioned contracts: each business concept maps to its authoritative tables, mandatory filters, a pinned snapshot and a source precedence, across 100+ data sources. The agent resolves a concept first, generated SQL is parsed into a syntax tree and checked before it runs, and errors go through a retry-with-repair loop. Two rules to keep: language models extract, deterministic code does the sums; and every answer carries its source table, snapshot date and filter clause. One layer serves both chat users and coding agents. No latency, accuracy or cost figures, and it ends in a pitch, so take the patterns and leave the claims.",
+      "also": [],
+      "provenance": "Google Developers (Dec 2026)",
+      "read_time": "~6 min",
+      "published": "2026-12-22",
+      "undated": false,
+      "concepts": [
+        "semantic-layer",
+        "semantic-contracts",
+        "sql-ast-validation",
+        "retry-with-repair"
+      ]
+    },
+    {
+      "id": "213b09",
+      "section": "foundations",
+      "concept_label": "TLA+ · your gap",
+      "title": "Three bugs from 58,000 states, in a system shaped like yours",
+      "url": "https://groups.google.com/g/tlaplus/c/PA1SKYZUm90",
+      "summary": "A short mailing-list thread, and the closest case yet to your own work: an orchestrator coordinating vision, language, generation and search models. They specified only the orchestration kernel and treated each AI service as a step that may return success or timeout, so the checker explores every combination without modelling the models. Two small specs, about 58,000 and 30,000 states, found three bugs before any code existed: a retry race where a still-running task was reset to idle and retried twice; a boundary bug at the third retry that silently dropped an asset the user would have been billed for; and a path by which internal storage identifiers could reach an external model's context. The replies are mild pushback worth reading: the spec is not public, and someone calls 57k states small, which the author half-accepts. Unverified claims, five minutes, and a good template for what to leave out of a model.",
+      "also": [],
+      "provenance": "Foundations · tlaplus mailing list (Apr-Jul 2026)",
+      "read_time": "~5 min",
+      "published": "2026-04-19",
+      "undated": false,
+      "concepts": [
+        "tla-plus",
+        "model-checking",
+        "nondeterministic-environment-modelling",
+        "retry-race-condition"
+      ]
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [],
+    "most_met_unrated": "formal-verification",
+    "learning_requests": [
+      "rbac",
+      "connector-relays",
+      "oauth-refresh-tokens",
+      "oauth-2",
+      "backtesting"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "fresh",
+      "newest": "2026-11-09",
+      "note": "Read-only fetch of the Home page at 17:03 UTC. Same five bullets: RBAC, connector relays, OAuth refresh tokens, OAuth 2.0, backtest. Page last edited 9 Nov; the connector again served a copy stamped 10 Nov. Do and Think ignored. No request retired."
+    },
+    "slack": {
+      "status": "fresh",
+      "newest": "2026-12-23",
+      "note": "Wednesday run at 17:03 UTC, 24-hour window from 17:03 Tuesday. All 5 core channels read: #ai-chat and #engineering empty; #team-agent had one shared link to a playbook on auditing agent instruction files (lifted as the work item) plus onboarding logistics; #team-nexus was sign-offs and a usage figure (internal, not lifted); #team-reliability was reminders, a bot stand-up, a planning document and end-of-year sign-offs. All nine secondary channels read: eight empty, #data had one automated pipeline notice (internal, not lifted). Most people are out until January."
+    },
+    "gmail": {
+      "status": "quiet",
+      "newest": null,
+      "note": "Searched from:news@alphasignal.ai newer_than:2d at 17:03 UTC: nothing. A wider newer_than:10d search also returned nothing, which does not match earlier runs that read issues in that window, so either the sender address has changed or the search is missing them. No permissions error. Nothing used; worth a look if this persists."
+    },
+    "anthropic_news": {
+      "status": "fresh",
+      "newest": "2026-12-21",
+      "note": "Nothing new since the three 21 Dec posts, two of which were used yesterday. The 18 Dec research-safeguards post was read and cut as mostly policy with thin engineering detail. The 16 Dec hardware-standard post is a partnership announcement; cut."
+    },
+    "anthropic_engineering": {
+      "status": "quiet",
+      "newest": "2026-11-25",
+      "note": "Nothing in the last 7 days; 28 days since the last post, within the roughly monthly cadence."
+    },
+    "openai": {
+      "status": "fresh",
+      "newest": "2026-12-22",
+      "note": "Three posts on 22 Dec. Used: the safety-cases update, for its enforcement mechanics and pause statistics. Cut: a financial-services product update and an office opening. The 21 Dec posts were handled yesterday."
+    },
+    "meta_engineering": {
+      "status": "fresh",
+      "newest": "2026-12-21",
+      "note": "Nothing new since the 21 Dec post-quantum post, used yesterday."
+    },
+    "google_research": {
+      "status": "fresh",
+      "newest": "2026-12-22",
+      "note": "One new post, embedding-free topic discovery (22 Dec); used, with a note that it reports no measurements."
+    },
+    "google_developers": {
+      "status": "fresh",
+      "newest": "2026-12-22",
+      "note": "Two dated posts on 22 Dec, both read and used: disaggregated serving on TPUs (substantive, with negative results) and the supply-chain agent platform (design patterns inside a product post). The 21 Dec decision-models post was cut yesterday. Remaining index items are undated."
+    },
+    "google_cloud": {
+      "status": "fresh",
+      "newest": "2026-12-18",
+      "note": "RSS read; feed built 21 Dec, items carry no dates. Nothing newer than the 18 Dec sandbox benchmark used yesterday. The agent-topology post was fetched: dated 11 Dec, outside the 7-day gate; cut."
+    },
+    "airbnb_engineering": {
+      "status": "fresh",
+      "newest": "2026-12-15",
+      "note": "Nothing since the filter-ranking post used 16 Dec."
+    },
+    "monzo": {
+      "status": "quiet",
+      "newest": "2026-12-07",
+      "note": "Nothing since 7 Dec; within cadence."
+    },
+    "elevenlabs": {
+      "status": "fresh",
+      "newest": "2026-12-15",
+      "note": "Nothing new; the 15 Dec post is a product launch."
+    },
+    "granola": {
+      "status": "quiet",
+      "newest": "2026-12-01",
+      "note": "Nothing in the 7-day window."
+    },
+    "meta_ai": {
+      "status": "stale",
+      "newest": "2026-07-27",
+      "note": "Newest post on the index is 27 Jul. Excluded."
+    },
+    "ramp": {
+      "status": "unreadable",
+      "newest": null,
+      "note": "Index is JS-rendered and returned no posts; skipped as usual."
+    },
+    "gap_search": {
+      "status": "fresh",
+      "newest": null,
+      "note": "One gap (TLA+). Used a 2026 mailing-list thread on specifying an AI orchestrator before building it. The 2025 systems-correctness article failed to load again. Partial indexes (learning) not searched today."
+    },
+    "fetch_notes": {
+      "status": "fresh",
+      "newest": null,
+      "note": "Every main and also link fetched and checked by URL against all prior briefs. Connector relays took three searches: two vendor posts were cut as pitches and a transport-layer article had nothing on firewalls, so today's read is a short design document plus its launch post. For OAuth 2.0, a 100-site study could not be fetched and a newsletter issue was cut because it describes itself as largely AI-generated; the 2020 checklist used is unverified by real reports and the summary says so. The RBAC read has no date on the page and is marked undated. The refresh-token read is an incident report about the provider side, a deliberate change of angle. The work item is a 38-minute vendor playbook."
+    },
+    "rerun": {
+      "status": "n/a",
+      "newest": null,
+      "note": "First run for 23 Dec, fired on schedule at 17:02 UTC."
+    }
+  },
+  "source_ledger_text": "Learn box: same five topics. Slack: all 5 core and 9 secondary channels read; holiday-quiet, one link in #team-agent became the single work item, nothing else lifted. AlphaSignal: no issue found in the last 10 days, nothing used. Blogs: new posts on 22 Dec at OpenAI (one used), Google Research (one used) and Google Developers (two used); nothing new at Anthropic, Meta Engineering, Airbnb, Monzo, ElevenLabs or Granola. No shipping section today. Foundations: TLA+ via a mailing-list case study. Stale: Meta AI. Not readable: Ramp. 11 items; short on purpose."
+}

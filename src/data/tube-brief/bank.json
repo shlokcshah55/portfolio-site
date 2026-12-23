@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-22",
+  "updated_at": "2026-12-23",
   "concepts": {
     "aauth": {
       "name": "AAuth",
@@ -575,16 +575,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 29,
+      "times_seen": 30,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-23",
       "channels": [
         "#team-nexus"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://towardsdatascience.com/a-complete-tutorial-on-off-policy-evaluation-for-recommender-systems-e92085018afe/",
+      "last_article": "https://panther.com/blog/think-like-a-detection-engineer-pt-2-rule-writing",
       "learn_request": true
     },
     "backup-failure-domain": {
@@ -1080,14 +1080,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 41,
+      "times_seen": 42,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-23",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://medium.com/expedia-group-tech/lesson-learned-from-a-nlb-connection-timeout-2c672e59e197",
+      "last_article": "https://handbook.gitlab.com/handbook/engineering/architecture/design-documents/gitlab_to_kubernetes_communication/",
       "learn_request": true
     },
     "consent-phishing": {
@@ -1433,14 +1433,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-02",
-      "last_seen": "2026-11-02",
+      "last_seen": "2026-12-23",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://inventiv.io/default-to-deny-more-secure-apps/"
+      "last_article": "https://engineering.gusto.com/layering-authorization-into-a-web-application/amp/"
     },
     "defense-in-depth": {
       "name": "Defence in depth",
@@ -3376,14 +3376,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 7,
+      "times_seen": 8,
       "first_seen": "2026-10-14",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-23",
       "channels": [],
       "origins": [
-        "alphasignal"
+        "alphasignal",
+        "blogs"
       ],
-      "last_article": "https://flaviocopes.com/qwen4-35b-a3b/"
+      "last_article": "https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/"
     },
     "model-checking": {
       "name": "Model checking",
@@ -3394,14 +3395,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 11,
+      "times_seen": 12,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-23",
       "channels": [],
       "origins": [
         "foundations"
       ],
-      "last_article": "https://www.usenix.org/publications/loginonline/going-beyond-incident-report-tla"
+      "last_article": "https://groups.google.com/g/tlaplus/c/PA1SKYZUm90"
     },
     "model-context-protocol": {
       "name": "Model Context Protocol",
@@ -3439,14 +3440,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-15",
-      "last_seen": "2026-10-15",
+      "last_seen": "2026-12-23",
       "channels": [],
       "origins": [
         "blogs"
       ],
-      "last_article": "https://www.anthropic.com/research/distillation-defenses"
+      "last_article": "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/"
     },
     "model-flops-utilisation": {
       "name": "Model FLOPs utilisation",
@@ -3741,9 +3742,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 34,
+      "times_seen": 35,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-23",
       "channels": [
         "#ai-chat"
       ],
@@ -3751,7 +3752,7 @@
         "learn",
         "slack"
       ],
-      "last_article": "https://microsoft.com/en-us/security/blog/2023/12/12/threat-actors-misuse-oauth-applications-to-automate-financially-driven-attacks/",
+      "last_article": "https://medium.com/a-bugz-life/the-wondeful-world-of-oauth-bug-bounty-edition-af3073b354c1",
       "learn_request": true
     },
     "oauth-2-1": {
@@ -3801,16 +3802,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 34,
+      "times_seen": 35,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-23",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.scalekit.com/blog/oauth-token-refresh-long-running-agents",
+      "last_article": "https://workos.com/blog/service-disruption-on-july-16-2026",
       "learn_request": true
     },
     "oauth-response-modes": {
@@ -4590,9 +4591,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 4,
+      "times_seen": 5,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-23",
       "channels": [
         "#team-agent"
       ],
@@ -4601,7 +4602,7 @@
         "alphasignal",
         "slack"
       ],
-      "last_article": "https://claude.dev/blog/lessons-from-building-claude-code-prompt-caching-is-everything/"
+      "last_article": "https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/"
     },
     "prompt-leaderboards": {
       "name": "Prompt leaderboards",
@@ -4743,16 +4744,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 44,
+      "times_seen": 45,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-23",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://medium.com/airbnb-engineering/himeji-a-scalable-centralized-system-for-authorization-at-airbnb-341664924574",
+      "last_article": "https://engineering.gusto.com/layering-authorization-into-a-web-application/amp/",
       "learn_request": true
     },
     "react-compiler": {
@@ -4907,14 +4908,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 4,
+      "times_seen": 5,
       "first_seen": "2026-10-30",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-23",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://portswigger.net/research/hidden-oauth-attack-vectors"
+      "last_article": "https://medium.com/a-bugz-life/the-wondeful-world-of-oauth-bug-bounty-edition-af3073b354c1"
     },
     "refresh-token-grace-period": {
       "name": "Refresh token grace period",
@@ -5037,18 +5038,19 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-11-06",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-23",
       "channels": [
         "#team-nexus",
         "#engineering"
       ],
       "origins": [
         "slack",
-        "blogs"
+        "blogs",
+        "learn"
       ],
-      "last_article": "https://cloud.google.com/blog/topics/consulting/fix-production-issues-faster-with-real-time-agent-evaluation/"
+      "last_article": "https://workos.com/blog/service-disruption-on-july-16-2026"
     },
     "reverse-tunnels": {
       "name": "Reverse tunnels",
@@ -6244,14 +6246,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-11-09",
+      "last_seen": "2026-12-23",
       "channels": [],
       "origins": [
-        "alphasignal"
+        "alphasignal",
+        "blogs"
       ],
-      "last_article": "https://explainx.ai/blog/latent-sparse-attention-lsa-72-4x-full-attention-22-7x-sparse-10m-tokens-claimed-vs-verified-2026"
+      "last_article": "https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/"
     },
     "timeout-tuning": {
       "name": "Timeout tuning",
@@ -6287,9 +6290,9 @@
       "familiarity": 2,
       "status": "gap",
       "rated_at": "2026-09-28",
-      "times_seen": 45,
+      "times_seen": 46,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-23",
       "channels": [
         "#engineering",
         "#team-reliability"
@@ -6298,7 +6301,7 @@
         "slack",
         "foundations"
       ],
-      "last_article": "https://cacm.acm.org/magazines/2015/4/184701-how-amazon-web-services-uses-formal-methods/fulltext"
+      "last_article": "https://groups.google.com/g/tlaplus/c/PA1SKYZUm90"
     },
     "token-exchange": {
       "name": "Token exchange (RFC 8693)",
@@ -9115,16 +9118,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-12",
-      "last_seen": "2026-12-12",
+      "last_seen": "2026-12-23",
       "channels": [
-        "#engineering"
+        "#engineering",
+        "#team-agent"
       ],
       "origins": [
         "slack"
       ],
-      "last_article": "https://news.ycombinator.com/item?id=49760187"
+      "last_article": "https://claude.dev/blog/rethinking-claude-code-best-practices/"
     },
     "memcached-vs-redis": {
       "name": "Memcached vs Redis",
@@ -12314,16 +12318,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-23",
       "channels": [
         "#ai-chat"
       ],
       "origins": [
-        "slack"
+        "slack",
+        "blogs"
       ],
-      "last_article": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
+      "last_article": "https://openai.com/index/openai-safety-cases-update/"
     },
     "monitor-escalation-gaps": {
       "name": "Monitor escalation gaps",
@@ -12973,14 +12978,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-23",
       "channels": [],
       "origins": [
         "blogs"
       ],
-      "last_article": "https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk/"
+      "last_article": "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/"
     },
     "capability-research-moratorium": {
       "name": "Capability research moratorium",
@@ -13045,6 +13050,542 @@
         "foundations"
       ],
       "last_article": "https://cacm.acm.org/magazines/2015/4/184701-how-amazon-web-services-uses-formal-methods/fulltext"
+    },
+    "granular-permission-layer": {
+      "name": "Granular permission layer",
+      "what": "An intermediate set of fine-grained permissions that user-facing roles map onto, so code checks the fine-grained ones and roles can be split or merged without touching call sites.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://engineering.gusto.com/layering-authorization-into-a-web-application/amp/"
+    },
+    "permission-test-helpers": {
+      "name": "Permission test helpers",
+      "what": "Shared test examples asserting that an endpoint works with the required permission and is blocked for a user who holds every other permission.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://engineering.gusto.com/layering-authorization-into-a-web-application/amp/"
+    },
+    "full-access-migration": {
+      "name": "Full-access migration",
+      "what": "Rolling out a permission system by first giving every existing admin a role that includes all permissions, so nothing changes until roles are narrowed.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://engineering.gusto.com/layering-authorization-into-a-web-application/amp/"
+    },
+    "tunnel-request-routing": {
+      "name": "Tunnel request routing",
+      "what": "Working out which relay instance holds a given agent's outbound connection, usually through a shared registry, and forwarding the request to it.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://handbook.gitlab.com/handbook/engineering/architecture/design-documents/gitlab_to_kubernetes_communication/"
+    },
+    "connection-registry": {
+      "name": "Connection registry",
+      "what": "A shared store recording which server currently holds each long-lived client connection, so any server can route to it.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://handbook.gitlab.com/handbook/engineering/architecture/design-documents/gitlab_to_kubernetes_communication/"
+    },
+    "reverse-grpc-tunnel": {
+      "name": "Reverse gRPC tunnel",
+      "what": "A gRPC stream opened by the side behind the firewall, over which the other side then sends it requests.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://handbook.gitlab.com/handbook/engineering/architecture/design-documents/gitlab_to_kubernetes_communication/"
+    },
+    "connection-pool-exhaustion": {
+      "name": "Connection pool exhaustion",
+      "what": "Every database connection in a pool is held or being waited for, so new requests queue until they time out.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://workos.com/blog/service-disruption-on-july-16-2026"
+    },
+    "hold-and-wait-deadlock": {
+      "name": "Hold-and-wait deadlock",
+      "what": "Each worker holds one resource while waiting for another of the same kind, so under enough concurrency nobody can proceed.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://workos.com/blog/service-disruption-on-july-16-2026"
+    },
+    "workload-isolation": {
+      "name": "Workload isolation",
+      "what": "Stopping low-priority work from consuming the resources critical paths need, through separate pools, queues or limits.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://workos.com/blog/service-disruption-on-july-16-2026"
+    },
+    "oauth-state-csrf": {
+      "name": "OAuth state CSRF",
+      "what": "Without an unguessable state value tied to the session, an attacker can make a victim's browser finish a login flow the attacker started.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://medium.com/a-bugz-life/the-wondeful-world-of-oauth-bug-bounty-edition-af3073b354c1"
+    },
+    "pre-account-takeover": {
+      "name": "Pre-account takeover",
+      "what": "An attacker registers or links an account using a victim's unverified email before the victim does, then keeps access.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://medium.com/a-bugz-life/the-wondeful-world-of-oauth-bug-bounty-edition-af3073b354c1"
+    },
+    "client-secret-disclosure": {
+      "name": "Client secret disclosure",
+      "what": "An OAuth client secret exposed in client-side code, where anyone can read it and impersonate the app.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://medium.com/a-bugz-life/the-wondeful-world-of-oauth-bug-bounty-edition-af3073b354c1"
+    },
+    "detection-engineering": {
+      "name": "Detection engineering",
+      "what": "Writing, testing and tuning the rules that turn security logs into alerts, treated as software with its own test and release process.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://panther.com/blog/think-like-a-detection-engineer-pt-2-rule-writing"
+    },
+    "pyramid-of-pain": {
+      "name": "Pyramid of pain",
+      "what": "A ranking of attacker indicators by how hard they are to change: hashes and IP addresses are trivial to swap, behaviours are costly.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://panther.com/blog/think-like-a-detection-engineer-pt-2-rule-writing"
+    },
+    "staged-rule-rollout": {
+      "name": "Staged rule rollout",
+      "what": "Promoting an alerting rule through unit tests, a historical backtest and a silent live period before it is allowed to page.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://panther.com/blog/think-like-a-detection-engineer-pt-2-rule-writing"
+    },
+    "shadow-mode": {
+      "name": "Shadow mode",
+      "what": "Running a new rule or model on live inputs with its outputs recorded but not acted on.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://panther.com/blog/think-like-a-detection-engineer-pt-2-rule-writing"
+    },
+    "prompt-audit": {
+      "name": "Prompt audit",
+      "what": "Reviewing an agent's standing instructions against the model now in use, to remove lines it no longer needs or applies too widely.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "channels": [
+        "#team-agent"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://claude.dev/blog/rethinking-claude-code-best-practices/"
+    },
+    "deny-rules": {
+      "name": "Deny rules",
+      "what": "Harness-level rules that block matching tool calls outright, before any model or classifier gets a say.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "channels": [
+        "#team-agent"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://claude.dev/blog/rethinking-claude-code-best-practices/"
+    },
+    "agent-stop-hooks": {
+      "name": "Agent stop hooks",
+      "what": "A script the harness runs when an agent tries to finish; a failing check sends its output back and keeps the agent working.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "channels": [
+        "#team-agent"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://claude.dev/blog/rethinking-claude-code-best-practices/"
+    },
+    "permission-classifier": {
+      "name": "Permission classifier",
+      "what": "A model that reviews an agent's proposed actions and blocks risky ones, standing in for a human approval prompt.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "channels": [
+        "#team-agent"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://claude.dev/blog/rethinking-claude-code-best-practices/"
+    },
+    "automatic-output-pause": {
+      "name": "Automatic output pause",
+      "what": "A control that halts a model's output within a fixed time when a top-severity alert is unresolved.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://openai.com/index/openai-safety-cases-update/"
+    },
+    "fail-closed-monitoring": {
+      "name": "Fail-closed monitoring",
+      "what": "Stopping the monitored system whenever the monitor cannot prove it is working, so a broken monitor is treated as an alarm.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://openai.com/index/openai-safety-cases-update/"
+    },
+    "training-run-containment": {
+      "name": "Training-run containment",
+      "what": "Network, package-supply and weight-storage restrictions around a model while it is being trained.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://openai.com/index/openai-safety-cases-update/"
+    },
+    "prefill-decode-disaggregation": {
+      "name": "Prefill/decode disaggregation",
+      "what": "Running prompt processing and token generation on separate machines sized for each job, handing the cache from one to the other.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/"
+    },
+    "pipeline-parallelism": {
+      "name": "Pipeline parallelism",
+      "what": "Splitting a model's layers into stages on different chips so a request passes through them in sequence.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/"
+    },
+    "llm-topic-discovery": {
+      "name": "LLM topic discovery",
+      "what": "Building a topic taxonomy by having a language model summarise, propose and assign categories in text, with no embedding clustering.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/"
+    },
+    "dp-post-processing": {
+      "name": "Post-processing property",
+      "what": "Anything computed only from an already differentially private output costs no extra privacy budget.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/"
+    },
+    "semantic-layer": {
+      "name": "Semantic layer",
+      "what": "A governed mapping from business concepts to the tables, filters and precedence rules that define them, so queries are built from definitions and not raw schemas.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
+    },
+    "semantic-contracts": {
+      "name": "Semantic contracts",
+      "what": "Versioned definitions of a business concept, listing its authoritative tables and the filters every query for it must include.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
+    },
+    "sql-ast-validation": {
+      "name": "SQL AST validation",
+      "what": "Parsing generated SQL into a syntax tree and checking it against allowed tables and required filters before running it.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
+    },
+    "retry-with-repair": {
+      "name": "Retry with repair",
+      "what": "Feeding a failed query's error back to the model to fix and try again, a bounded number of times.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
+    },
+    "nondeterministic-environment-modelling": {
+      "name": "Nondeterministic environment modelling",
+      "what": "Representing an unreliable component as a step that may return any of its possible outcomes, so the checker explores them all.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": "https://groups.google.com/g/tlaplus/c/PA1SKYZUm90"
+    },
+    "retry-race-condition": {
+      "name": "Retry race condition",
+      "what": "A retry starts while the original attempt is still running, so the work happens twice or state is reset under it.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": "https://groups.google.com/g/tlaplus/c/PA1SKYZUm90"
     }
   }
 }
