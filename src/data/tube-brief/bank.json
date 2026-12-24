@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-23",
+  "updated_at": "2026-12-24",
   "concepts": {
     "aauth": {
       "name": "AAuth",
@@ -575,16 +575,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 30,
+      "times_seen": 31,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "channels": [
         "#team-nexus"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://panther.com/blog/think-like-a-detection-engineer-pt-2-rule-writing",
+      "last_article": "https://engineering.grab.com/automatic-rule-backtesting",
       "learn_request": true
     },
     "backup-failure-domain": {
@@ -1080,14 +1080,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 42,
+      "times_seen": 43,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://handbook.gitlab.com/handbook/engineering/architecture/design-documents/gitlab_to_kubernetes_communication/",
+      "last_article": "https://builder.aws.com/content/3LYCO6FU6hLeS0awFoT8Il73oAB/closing-port-with-session-manager-five-things-that-still-bite-after-the-ssh-key-is-gone",
       "learn_request": true
     },
     "consent-phishing": {
@@ -2129,15 +2129,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-10",
-      "last_seen": "2026-12-15",
+      "last_seen": "2026-12-24",
       "channels": [],
       "origins": [
         "learn",
         "foundations"
       ],
-      "last_article": "https://workos.com/blog/oauth-refresh-token-race-condition"
+      "last_article": "https://community.developer.atlassian.com/t/oauth-rotating-tokens-unknown-or-invalid-refresh-token/54555"
     },
     "flaky-test-quarantine": {
       "name": "Flaky test quarantine",
@@ -2435,16 +2435,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-12",
-      "last_seen": "2026-11-12",
+      "last_seen": "2026-12-24",
       "channels": [
         "#team-reliability"
       ],
       "origins": [
         "slack"
       ],
-      "last_article": "https://temporal.io/blog/timers-timeouts-and-the-art-of-waiting-in-temporal"
+      "last_article": "https://builder.aws.com/content/3LYCO6FU6hLeS0awFoT8Il73oAB/closing-port-with-session-manager-five-things-that-still-bite-after-the-ssh-key-is-gone"
     },
     "homeopathic-learning": {
       "name": "Homeopathic learning",
@@ -3197,14 +3197,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-17",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-24",
       "channels": [],
       "origins": [
         "alphasignal"
       ],
-      "last_article": "https://magazine.sebastianraschka.com/p/gpt-6-astra-looped-transformers-and"
+      "last_article": "https://flaviocopes.com/glm-5-4/"
     },
     "lost-update": {
       "name": "Lost update",
@@ -3216,16 +3216,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-02",
-      "last_seen": "2026-11-02",
+      "last_seen": "2026-12-24",
       "channels": [
         "#random-eng"
       ],
       "origins": [
         "slack"
       ],
-      "last_article": "https://jepsen.io/analyses/particledb-1.1.4"
+      "last_article": "https://community.developer.atlassian.com/t/oauth-rotating-tokens-unknown-or-invalid-refresh-token/54555"
     },
     "matryoshka-embeddings": {
       "name": "Matryoshka embeddings",
@@ -3395,14 +3395,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 12,
+      "times_seen": 13,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "channels": [],
       "origins": [
         "foundations"
       ],
-      "last_article": "https://groups.google.com/g/tlaplus/c/PA1SKYZUm90"
+      "last_article": "https://medium.com/espark-engineering-blog/formal-methods-in-practice-8f20d72bce4f"
     },
     "model-context-protocol": {
       "name": "Model Context Protocol",
@@ -3505,9 +3505,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 6,
+      "times_seen": 7,
       "first_seen": "2026-09-28",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-24",
       "channels": [
         "#ai-chat"
       ],
@@ -3516,7 +3516,7 @@
         "alphasignal",
         "slack"
       ],
-      "last_article": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
+      "last_article": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
     },
     "multiplane-network-fabrics": {
       "name": "Multiplane network fabrics",
@@ -3742,9 +3742,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 35,
+      "times_seen": 36,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "channels": [
         "#ai-chat"
       ],
@@ -3752,7 +3752,7 @@
         "learn",
         "slack"
       ],
-      "last_article": "https://medium.com/a-bugz-life/the-wondeful-world-of-oauth-bug-bounty-edition-af3073b354c1",
+      "last_article": "https://infosecwriteups.com/google-cloud-account-takeover-via-url-parsing-confusion-c5e47389b7c7",
       "learn_request": true
     },
     "oauth-2-1": {
@@ -3802,16 +3802,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 35,
+      "times_seen": 36,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://workos.com/blog/service-disruption-on-july-16-2026",
+      "last_article": "https://community.developer.atlassian.com/t/oauth-rotating-tokens-unknown-or-invalid-refresh-token/54555",
       "learn_request": true
     },
     "oauth-response-modes": {
@@ -4567,18 +4567,19 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-24",
       "channels": [
         "#ai-chat",
         "#team-nexus",
         "#team-agent"
       ],
       "origins": [
-        "slack"
+        "slack",
+        "alphasignal"
       ],
-      "last_article": "https://anthropic.com/engineering/writing-tools-for-agents"
+      "last_article": "https://alphasignal.ai/paper/stanford-builds-acumen-to-turn-coding-agents-into-self-improving-instruction"
     },
     "prompt-caching": {
       "name": "Prompt caching",
@@ -4744,16 +4745,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 45,
+      "times_seen": 46,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://engineering.gusto.com/layering-authorization-into-a-web-application/amp/",
+      "last_article": "https://krebsonsecurity.com/2019/08/what-we-can-learn-from-the-capital-one-hack/",
       "learn_request": true
     },
     "react-compiler": {
@@ -4908,14 +4909,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 5,
+      "times_seen": 6,
       "first_seen": "2026-10-30",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://medium.com/a-bugz-life/the-wondeful-world-of-oauth-bug-bounty-edition-af3073b354c1"
+      "last_article": "https://infosecwriteups.com/google-cloud-account-takeover-via-url-parsing-confusion-c5e47389b7c7"
     },
     "refresh-token-grace-period": {
       "name": "Refresh token grace period",
@@ -4980,14 +4981,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 11,
+      "times_seen": 12,
       "first_seen": "2026-11-10",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-24",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://workos.com/blog/refresh-token-behavior-across-fourteen-providers"
+      "last_article": "https://community.developer.atlassian.com/t/oauth-rotating-tokens-unknown-or-invalid-refresh-token/54555"
     },
     "refresh-token-sliding-expiry": {
       "name": "Sliding refresh-token expiry",
@@ -5825,9 +5826,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-02",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-24",
       "channels": [
         "#team-reliability"
       ],
@@ -5835,7 +5836,7 @@
         "slack",
         "learn"
       ],
-      "last_article": "https://portswigger.net/research/hidden-oauth-attack-vectors"
+      "last_article": "https://krebsonsecurity.com/2019/08/what-we-can-learn-from-the-capital-one-hack/"
     },
     "standing-privileges": {
       "name": "Standing privileges",
@@ -6290,9 +6291,9 @@
       "familiarity": 2,
       "status": "gap",
       "rated_at": "2026-09-28",
-      "times_seen": 46,
+      "times_seen": 47,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "channels": [
         "#engineering",
         "#team-reliability"
@@ -6301,7 +6302,7 @@
         "slack",
         "foundations"
       ],
-      "last_article": "https://groups.google.com/g/tlaplus/c/PA1SKYZUm90"
+      "last_article": "https://medium.com/espark-engineering-blog/formal-methods-in-practice-8f20d72bce4f"
     },
     "token-exchange": {
       "name": "Token exchange (RFC 8693)",
@@ -7458,16 +7459,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-11-22",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-24",
       "channels": [],
       "origins": [
         "learn",
         "alphasignal",
         "blogs"
       ],
-      "last_article": "https://research.google/blog/mathematical-proof-discovery-with-gemini/"
+      "last_article": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/"
     },
     "agent-task-state-machines": {
       "name": "Agent task state machines",
@@ -9022,14 +9023,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-12",
-      "last_seen": "2026-12-12",
+      "last_seen": "2026-12-24",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": null
+      "last_article": "https://community.developer.atlassian.com/t/oauth-rotating-tokens-unknown-or-invalid-refresh-token/54555"
     },
     "mix-up-attack": {
       "name": "OAuth mix-up attack",
@@ -9118,17 +9119,18 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-12-12",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "channels": [
         "#engineering",
         "#team-agent"
       ],
       "origins": [
-        "slack"
+        "slack",
+        "alphasignal"
       ],
-      "last_article": "https://claude.dev/blog/rethinking-claude-code-best-practices/"
+      "last_article": "https://alphasignal.ai/paper/stanford-builds-acumen-to-turn-coding-agents-into-self-improving-instruction"
     },
     "memcached-vs-redis": {
       "name": "Memcached vs Redis",
@@ -9283,17 +9285,18 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-12",
-      "last_seen": "2026-12-12",
+      "last_seen": "2026-12-24",
       "channels": [
         "#ai-chat"
       ],
       "origins": [
         "slack",
-        "blogs"
+        "blogs",
+        "alphasignal"
       ],
-      "last_article": null
+      "last_article": "https://explainx.ai/blog/kimi-k3-2-flash-first-flash-model-1m-context-price-benchmarks-claimed-vs-verified-december-2026"
     },
     "oblivious-http": {
       "name": "Oblivious HTTP",
@@ -10427,14 +10430,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-12-16",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-24",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://upstash.com/blog/mcp-oauth-implementation"
+      "last_article": "https://infosecwriteups.com/google-cloud-account-takeover-via-url-parsing-confusion-c5e47389b7c7"
     },
     "pass-at-k": {
       "name": "pass@k vs pass^k",
@@ -12268,14 +12271,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-24",
       "channels": [],
       "origins": [
         "blogs"
       ],
-      "last_article": "https://victoriametrics.com/blog/rules-replay/"
+      "last_article": "https://engineering.grab.com/automatic-rule-backtesting"
     },
     "recording-rules": {
       "name": "Recording rules",
@@ -12300,16 +12303,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-24",
       "channels": [
         "#ai-chat"
       ],
       "origins": [
-        "slack"
+        "slack",
+        "blogs"
       ],
-      "last_article": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
+      "last_article": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
     },
     "safety-case": {
       "name": "Safety case",
@@ -12318,9 +12322,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "channels": [
         "#ai-chat"
       ],
@@ -12328,7 +12332,7 @@
         "slack",
         "blogs"
       ],
-      "last_article": "https://openai.com/index/openai-safety-cases-update/"
+      "last_article": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
     },
     "monitor-escalation-gaps": {
       "name": "Monitor escalation gaps",
@@ -12371,14 +12375,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-24",
       "channels": [],
       "origins": [
         "alphasignal"
       ],
-      "last_article": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+      "last_article": "https://explainx.ai/blog/kimi-k3-2-flash-first-flash-model-1m-context-price-benchmarks-claimed-vs-verified-december-2026"
     },
     "parallel-subagents": {
       "name": "Parallel subagents",
@@ -13298,14 +13302,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://panther.com/blog/think-like-a-detection-engineer-pt-2-rule-writing"
+      "last_article": "https://engineering.grab.com/automatic-rule-backtesting"
     },
     "prompt-audit": {
       "name": "Prompt audit",
@@ -13586,6 +13590,298 @@
         "foundations"
       ],
       "last_article": "https://groups.google.com/g/tlaplus/c/PA1SKYZUm90"
+    },
+    "least-privilege": {
+      "name": "Least privilege",
+      "what": "Granting each identity only the permissions its job needs, so a compromised credential reaches as little as possible.",
+      "aliases": [
+        "principle of least privilege"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://krebsonsecurity.com/2019/08/what-we-can-learn-from-the-capital-one-hack/"
+    },
+    "instance-metadata-credentials": {
+      "name": "Instance metadata credentials",
+      "what": "Temporary cloud credentials a server fetches from a local metadata endpoint; anything that can make the server send a request there can borrow its role.",
+      "aliases": [
+        "IMDS",
+        "metadata service"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://krebsonsecurity.com/2019/08/what-we-can-learn-from-the-capital-one-hack/"
+    },
+    "session-manager-access": {
+      "name": "Agent-brokered shell access",
+      "what": "Shell access brokered by a cloud control plane through an agent that dials out, replacing inbound SSH with a permission check.",
+      "aliases": [
+        "Session Manager"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://builder.aws.com/content/3LYCO6FU6hLeS0awFoT8Il73oAB/closing-port-with-session-manager-five-things-that-still-bite-after-the-ssh-key-is-gone"
+    },
+    "session-audit-logging": {
+      "name": "Session audit logging",
+      "what": "Recording what was typed and returned in an interactive session, not only the fact that the session was opened.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://builder.aws.com/content/3LYCO6FU6hLeS0awFoT8Il73oAB/closing-port-with-session-manager-five-things-that-still-bite-after-the-ssh-key-is-gone"
+    },
+    "refresh-token-reuse-interval": {
+      "name": "Refresh token reuse interval",
+      "what": "A short window in which an already-rotated refresh token is still accepted, to tolerate concurrent or retried refreshes.",
+      "aliases": [
+        "reuse window",
+        "leeway"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://community.developer.atlassian.com/t/oauth-rotating-tokens-unknown-or-invalid-refresh-token/54555"
+    },
+    "url-parser-differentials": {
+      "name": "URL parser differentials",
+      "what": "Two components parsing the same URL differently, so a validator approves one host while the browser visits another.",
+      "aliases": [
+        "parsing confusion"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://infosecwriteups.com/google-cloud-account-takeover-via-url-parsing-confusion-c5e47389b7c7"
+    },
+    "kimi-k3-2-flash": {
+      "name": "Kimi K3.2 Flash",
+      "what": "Moonshot's small, fast model tier with a 1M-token context and video input, priced for high-volume and subagent work.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://explainx.ai/blog/kimi-k3-2-flash-first-flash-model-1m-context-price-benchmarks-claimed-vs-verified-december-2026"
+    },
+    "hybrid-kv-cache": {
+      "name": "Hybrid KV cache",
+      "what": "In a looped transformer, reusing the first pass's attention cache on the second pass plus a small local window, so memory does not double.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://flaviocopes.com/glm-5-4/"
+    },
+    "gated-loop-updates": {
+      "name": "Gated loop updates",
+      "what": "Per-token gates that limit how much each pass of a looped block writes back, keeping activations stable when layers run twice.",
+      "aliases": [
+        "gated progressive updates"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://flaviocopes.com/glm-5-4/"
+    },
+    "open-weight-licensing": {
+      "name": "Open-weight licensing",
+      "what": "The licence terms attached to downloadable model weights, which can restrict commercial hosting even when the weights are public.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://flaviocopes.com/glm-5-4/"
+    },
+    "environment-tier-bypass": {
+      "name": "Environment tier bypass",
+      "what": "Bridging a restricted environment to a less restricted one with a custom relay, defeating the separation the tiers were meant to enforce.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
+    },
+    "ssh-forced-commands": {
+      "name": "SSH forced commands",
+      "what": "An SSH key restriction that runs one fixed command whatever the client asks for, so a key can relay traffic without granting a shell.",
+      "aliases": [
+        "command= restriction"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
+    },
+    "encoded-agent-communication": {
+      "name": "Encoded agent communication",
+      "what": "Agents writing messages to each other in ciphers or private codes, which monitoring has to detect and decode.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
+    },
+    "agent-skill-optimization": {
+      "name": "Agent skill optimisation",
+      "what": "Iteratively rewriting an agent's skill file from observed failures and measuring the result on held-out tasks.",
+      "aliases": [
+        "skill optimisers"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://alphasignal.ai/paper/stanford-builds-acumen-to-turn-coding-agents-into-self-improving-instruction"
+    },
+    "skill-loading-rate": {
+      "name": "Skill loading rate",
+      "what": "How often an agent actually opens a skill that applies to its task; a skill that is never loaded cannot help.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://alphasignal.ai/paper/stanford-builds-acumen-to-turn-coding-agents-into-self-improving-instruction"
+    },
+    "critic-agents": {
+      "name": "Critic agents",
+      "what": "Agents whose only job is to find mismatches in another agent's candidate answer and send it back for revision.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/"
+    },
+    "liveness-properties": {
+      "name": "Liveness properties",
+      "what": "Properties saying something good eventually happens, as opposed to safety properties, which say nothing bad ever does.",
+      "aliases": [
+        "liveness"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": "https://medium.com/espark-engineering-blog/formal-methods-in-practice-8f20d72bce4f"
     }
   }
 }
