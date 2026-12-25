@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-24",
+  "updated_at": "2026-12-25",
   "concepts": {
     "aauth": {
       "name": "AAuth",
@@ -34,14 +34,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 5,
+      "times_seen": 6,
       "first_seen": "2026-10-19",
-      "last_seen": "2026-11-04",
+      "last_seen": "2026-12-25",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.osohq.com/post/falsehoods-about-authorization"
+      "last_article": "https://buttondown.com/mhasansagor/archive/designing-a-permission-system-for-8-companies-12/"
     },
     "accessibility-tree-agents": {
       "name": "Accessibility-tree agents",
@@ -475,14 +475,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-10",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-25",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.salt.security/blog/oh-auth-abusing-oauth-to-take-over-millions-of-accounts"
+      "last_article": "https://clerk.com/blog/open-response-type-vulnerability"
     },
     "autoformalization": {
       "name": "Autoformalization",
@@ -575,16 +575,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 31,
+      "times_seen": 32,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-25",
       "channels": [
         "#team-nexus"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://engineering.grab.com/automatic-rule-backtesting",
+      "last_article": "https://www.uber.com/blog/backtesting-at-scale/",
       "learn_request": true
     },
     "backup-failure-domain": {
@@ -1080,14 +1080,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 43,
+      "times_seen": 44,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-25",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://builder.aws.com/content/3LYCO6FU6hLeS0awFoT8Il73oAB/closing-port-with-session-manager-five-things-that-still-bite-after-the-ssh-key-is-gone",
+      "last_article": "https://octopus.com/blog/why-octopus-doesnt-use-the-servicebus",
       "learn_request": true
     },
     "consent-phishing": {
@@ -1711,9 +1711,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 8,
+      "times_seen": 9,
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-25",
       "channels": [
         "#team-reliability",
         "#engineering",
@@ -1723,7 +1723,7 @@
         "slack",
         "blogs"
       ],
-      "last_article": "https://temporal.io/blog/i-spent-two-months-screen-sharing-to-ship-one-integration-so-i-rebuilt-it-on-temporal"
+      "last_article": "https://www.uber.com/blog/backtesting-at-scale/"
     },
     "durable-timers": {
       "name": "Durable timers",
@@ -2197,14 +2197,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-07",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-25",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.assembled.com/blog/building-customizable-roles-at-assembled"
+      "last_article": "https://buttondown.com/mhasansagor/archive/designing-a-permission-system-for-8-companies-12/"
     },
     "gated-rollout": {
       "name": "Gated rollout",
@@ -3395,14 +3395,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 13,
+      "times_seen": 14,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-25",
       "channels": [],
       "origins": [
         "foundations"
       ],
-      "last_article": "https://medium.com/espark-engineering-blog/formal-methods-in-practice-8f20d72bce4f"
+      "last_article": "https://medium.com/@polyglot_factotum/my-first-tla-spec-3a09267211ce"
     },
     "model-context-protocol": {
       "name": "Model Context Protocol",
@@ -3742,9 +3742,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 36,
+      "times_seen": 37,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-25",
       "channels": [
         "#ai-chat"
       ],
@@ -3752,7 +3752,7 @@
         "learn",
         "slack"
       ],
-      "last_article": "https://infosecwriteups.com/google-cloud-account-takeover-via-url-parsing-confusion-c5e47389b7c7",
+      "last_article": "https://clerk.com/blog/open-response-type-vulnerability",
       "learn_request": true
     },
     "oauth-2-1": {
@@ -3802,16 +3802,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 36,
+      "times_seen": 37,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-25",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://community.developer.atlassian.com/t/oauth-rotating-tokens-unknown-or-invalid-refresh-token/54555",
+      "last_article": "https://www.getmacha.com/blog/we-fixed-oauth-token-refresh-race-schmid-digital",
       "learn_request": true
     },
     "oauth-response-modes": {
@@ -4010,15 +4010,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 10,
+      "times_seen": 11,
       "first_seen": "2026-11-11",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-25",
       "channels": [],
       "origins": [
         "learn",
         "blogs"
       ],
-      "last_article": "https://temporal.io/blog/i-spent-two-months-screen-sharing-to-ship-one-integration-so-i-rebuilt-it-on-temporal"
+      "last_article": "https://octopus.com/blog/why-octopus-doesnt-use-the-servicebus"
     },
     "outcome-level-delegation": {
       "name": "Outcome-level delegation",
@@ -4745,16 +4745,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 46,
+      "times_seen": 47,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-25",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://krebsonsecurity.com/2019/08/what-we-can-learn-from-the-capital-one-hack/",
+      "last_article": "https://buttondown.com/mhasansagor/archive/designing-a-permission-system-for-8-companies-12/",
       "learn_request": true
     },
     "react-compiler": {
@@ -4981,14 +4981,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 12,
+      "times_seen": 13,
       "first_seen": "2026-11-10",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-25",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://community.developer.atlassian.com/t/oauth-rotating-tokens-unknown-or-invalid-refresh-token/54555"
+      "last_article": "https://www.getmacha.com/blog/we-fixed-oauth-token-refresh-race-schmid-digital"
     },
     "refresh-token-sliding-expiry": {
       "name": "Sliding refresh-token expiry",
@@ -5590,14 +5590,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-13",
-      "last_seen": "2026-11-13",
+      "last_seen": "2026-12-25",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.uber.com/us/en/blog/omphalos/"
+      "last_article": "https://www.uber.com/blog/backtesting-at-scale/"
     },
     "slo-burn-rate-alerting": {
       "name": "SLO burn-rate alerting",
@@ -6291,9 +6291,9 @@
       "familiarity": 2,
       "status": "gap",
       "rated_at": "2026-09-28",
-      "times_seen": 47,
+      "times_seen": 48,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-25",
       "channels": [
         "#engineering",
         "#team-reliability"
@@ -6302,7 +6302,7 @@
         "slack",
         "foundations"
       ],
-      "last_article": "https://medium.com/espark-engineering-blog/formal-methods-in-practice-8f20d72bce4f"
+      "last_article": "https://medium.com/@polyglot_factotum/my-first-tla-spec-3a09267211ce"
     },
     "token-exchange": {
       "name": "Token exchange (RFC 8693)",
@@ -6703,14 +6703,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-16",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-25",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.pingidentity.com/en/resources/blog/post/refresh-token-rotation-spa.html"
+      "last_article": "https://clerk.com/blog/open-response-type-vulnerability"
     },
     "zanzibar": {
       "name": "Zanzibar",
@@ -9023,14 +9023,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-12-12",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-25",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://community.developer.atlassian.com/t/oauth-rotating-tokens-unknown-or-invalid-refresh-token/54555"
+      "last_article": "https://www.getmacha.com/blog/we-fixed-oauth-token-refresh-race-schmid-digital"
     },
     "mix-up-attack": {
       "name": "OAuth mix-up attack",
@@ -9119,9 +9119,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-12-12",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-25",
       "channels": [
         "#engineering",
         "#team-agent"
@@ -9130,7 +9130,7 @@
         "slack",
         "alphasignal"
       ],
-      "last_article": "https://alphasignal.ai/paper/stanford-builds-acumen-to-turn-coding-agents-into-self-improving-instruction"
+      "last_article": "https://blog.scottlogic.com/2025/11/26/putting-spec-kit-through-its-paces-radical-idea-or-reinvented-waterfall.html"
     },
     "memcached-vs-redis": {
       "name": "Memcached vs Redis",
@@ -9751,14 +9751,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-25",
       "channels": [],
       "origins": [
         "foundations"
       ],
-      "last_article": "https://cacm.acm.org/opinion/who-builds-a-house-without-drawing-blueprints"
+      "last_article": "https://blog.scottlogic.com/2025/11/26/putting-spec-kit-through-its-paces-radical-idea-or-reinvented-waterfall.html"
     },
     "critique-shadowing": {
       "name": "Critique shadowing",
@@ -11847,14 +11847,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-25",
       "channels": [],
       "origins": [
         "blogs"
       ],
-      "last_article": "https://openai.com/index/how-we-built-intelligent-ui/"
+      "last_article": "https://developers.googleblog.com/using-decision-models-with-a2ui/"
     },
     "streaming-compilation": {
       "name": "Streaming compilation of model output",
@@ -13882,6 +13882,258 @@
         "foundations"
       ],
       "last_article": "https://medium.com/espark-engineering-blog/formal-methods-in-practice-8f20d72bce4f"
+    },
+    "tenant-scoped-roles": {
+      "name": "Tenant-scoped roles",
+      "what": "Assigning a role per tenant rather than per user, so one person can be an editor in one company and a viewer in another.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://buttondown.com/mhasansagor/archive/designing-a-permission-system-for-8-companies-12/"
+    },
+    "audit-logging": {
+      "name": "Audit logging",
+      "what": "Recording who changed or used which permission and when; it has to exist from the start because earlier history cannot be backfilled.",
+      "aliases": [
+        "audit trail"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://buttondown.com/mhasansagor/archive/designing-a-permission-system-for-8-companies-12/"
+    },
+    "listening-vs-polling-agents": {
+      "name": "Listening vs polling agents",
+      "what": "Whether a central server dials each agent or each agent dials out to the server; the choice decides whose firewall has to change.",
+      "aliases": [
+        "listening agents",
+        "polling agents"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://octopus.com/blog/why-octopus-doesnt-use-the-servicebus"
+    },
+    "mutual-tls": {
+      "name": "Mutual TLS",
+      "what": "TLS where both ends present a certificate, so each side authenticates the other.",
+      "aliases": [
+        "mTLS",
+        "client certificates"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://octopus.com/blog/why-octopus-doesnt-use-the-servicebus"
+    },
+    "check-then-act-race": {
+      "name": "Check-then-act race",
+      "what": "A race where a value is read before the lock is taken, so the decision made under the lock rests on stale data.",
+      "aliases": [
+        "read-before-lock",
+        "TOCTOU"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.getmacha.com/blog/we-fixed-oauth-token-refresh-race-schmid-digital"
+    },
+    "connector-auth-state": {
+      "name": "Connector auth state",
+      "what": "Tracking explicitly whether an integration's credentials still work, so a dead token becomes a reconnect prompt instead of silent failure.",
+      "aliases": [
+        "auth_failed status"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.getmacha.com/blog/we-fixed-oauth-token-refresh-race-schmid-digital"
+    },
+    "open-response-type": {
+      "name": "Open response type",
+      "what": "An OAuth weakness where the response type parameter is not pinned per client, so an attacker can make the provider return the code where the application never consumes it.",
+      "aliases": [
+        "response_type manipulation"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://clerk.com/blog/open-response-type-vulnerability"
+    },
+    "url-fragment-leakage": {
+      "name": "URL fragment leakage",
+      "what": "A secret placed after the # in a URL never reaches the server but stays readable to any script running on the page.",
+      "aliases": [
+        "fragment leakage"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://clerk.com/blog/open-response-type-vulnerability"
+    },
+    "expanding-window-backtest": {
+      "name": "Expanding-window backtest",
+      "what": "A backtest in which the training period grows with each round while the test period moves forward in time.",
+      "aliases": [
+        "expanding window"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.uber.com/blog/backtesting-at-scale/"
+    },
+    "mape": {
+      "name": "MAPE",
+      "what": "Mean absolute percentage error, a forecast error measure that cannot be computed when the actual value is zero.",
+      "aliases": [
+        "mean absolute percentage error"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.uber.com/blog/backtesting-at-scale/"
+    },
+    "spec-driven-development": {
+      "name": "Spec-driven development",
+      "what": "Having a coding agent turn a plain-language description into a spec, a plan and a task list, each reviewed, before any code is written.",
+      "aliases": [
+        "SDD",
+        "Spec Kit"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://blog.scottlogic.com/2025/11/26/putting-spec-kit-through-its-paces-radical-idea-or-reinvented-waterfall.html"
+    },
+    "decision-models": {
+      "name": "Decision models",
+      "what": "Small models that answer typed questions by choosing among listed options with a probability, rather than generating free text.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://developers.googleblog.com/using-decision-models-with-a2ui/"
+    },
+    "confidence-threshold-fallback": {
+      "name": "Confidence-threshold fallback",
+      "what": "Using a cheap model's answer only when its probability clears a threshold, and otherwise handing the request to a larger model.",
+      "aliases": [
+        "model cascade"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://developers.googleblog.com/using-decision-models-with-a2ui/"
+    },
+    "single-writer-principle": {
+      "name": "Single-writer principle",
+      "what": "Letting only one component modify a piece of shared state, which removes a whole class of races.",
+      "aliases": [
+        "single writer"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": "https://medium.com/@polyglot_factotum/my-first-tla-spec-3a09267211ce"
     }
   }
 }

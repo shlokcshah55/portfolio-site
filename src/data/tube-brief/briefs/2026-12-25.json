@@ -1,0 +1,306 @@
+{
+  "date": "2026-12-25",
+  "through_line": "Christmas Day: every channel was empty apart from reminder bots and no blog published, so there is no work or shipping section and nothing has been padded. What the reads share is a second attempt. A permission system that was too simple, then too clever, and only usable on the third design. A deployment tool whose founder argued in 2012 that agents should never dial out, and shipped exactly that a year later. A refresh lock that existed and was taken one line too late. And a spec-first workflow for coding agents that produced four lines of markdown for every line of code and was about ten times slower than small prompts. In each case the first answer was a reasonable mechanism at the wrong size or in the wrong place.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "reading",
+      "title": "Worth reading",
+      "sub": "The strongest engineering write-ups from the past week, plus one older read behind a tool in today’s newsletter."
+    },
+    {
+      "key": "foundations",
+      "title": "Foundations",
+      "sub": "Filling a gap the bank says you have."
+    }
+  ],
+  "items": [
+    {
+      "id": "955547",
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "Three permission designs, and why the middle one failed",
+      "url": "https://buttondown.com/mhasansagor/archive/designing-a-permission-system-for-8-companies-12/",
+      "summary": "A short opinion piece from someone who built the same permission system three times. The setting is eight companies, twelve departments and a few hundred users, some of whom needed to be an editor in one company and a viewer in another, which a single role column cannot say. Version one was three fixed roles per tenant and was unusable inside a month. Version two swung to attribute rules written as boolean expressions: correct on paper, and no administrator could write one without an engineer. Version three, the one that held, is a flat map of permissions grouped by role with the tenant applied when the role is assigned. Two habits are worth taking from it: guard in three places but treat only the API check as security, and build the audit log on day one because history from before it existed cannot be recovered. It is light on schema, so the companion fills that in by comparing how three well-known products split global roles from team-level ones; its last third is a product pitch you can skip.",
+      "also": [
+        {
+          "title": "WorkOS: what Slack, Notion and Linear can teach about multi-tenant permissions (Apr 2026)",
+          "url": "https://workos.com/blog/multi-tenant-permissions-slack-notion-linear"
+        }
+      ],
+      "provenance": "Learn box · The Hasan Dispatch (Aug 2022)",
+      "read_time": "~4 min",
+      "published": "2022-08-05",
+      "undated": false,
+      "concepts": [
+        "rbac",
+        "tenant-scoped-roles",
+        "abac",
+        "frontend-permission-gating",
+        "audit-logging"
+      ]
+    },
+    {
+      "id": "143c40",
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "The case against dialling out, from a team that later did",
+      "url": "https://octopus.com/blog/why-octopus-doesnt-use-the-servicebus",
+      "summary": "An opinionated one, and it argues the other side. After weeks of reads that take outbound-only agents as the obvious answer, here is a deployment tool's founder in 2012 explaining why his agents listen on a port and the server dials in. His reasons: target machines are servers that already accept connections; operations people like being able to control what comes in; a listening agent costs one idle socket where polling adds load to production boxes; and the sharpest one, that the only real reason to reverse the direction is to get around firewall rules, which means getting around the people who own them, and software that quietly does that loses their trust. He concedes two cases, workstations and firewalls run by an outside provider. The companion is the sequel thirteen months later: the same product ships a polling mode, and to do it has to replace call-and-wait with queued messages in both directions. Read the pair as the argument you will meet from a customer's security team, and the engineering cost of answering it.",
+      "also": [
+        {
+          "title": "Octopus Deploy: polling Tentacles, the mode they added a year later (Dec 2013)",
+          "url": "https://octopus.com/blog/polling-tentacles"
+        }
+      ],
+      "provenance": "Learn box · Octopus Deploy blog (Nov 2012)",
+      "read_time": "~4 min",
+      "published": "2012-11-09",
+      "undated": false,
+      "concepts": [
+        "connector-relays",
+        "listening-vs-polling-agents",
+        "outbound-only-connectivity",
+        "mutual-tls"
+      ]
+    },
+    {
+      "id": "cfbe92",
+      "section": "learn",
+      "concept_label": "OAuth refresh tokens",
+      "title": "The lock was there. It was taken after the read.",
+      "url": "https://www.getmacha.com/blog/we-fixed-oauth-token-refresh-race-schmid-digital",
+      "summary": "A hands-on failure story from a small team running integrations on other people's tokens. Two webhooks arrived milliseconds apart; both read the same single-use refresh token, and only then did each take the per-account lock. The first refresh rotated the token, the second presented the retired one and left a dead token in the database, and the connector stayed broken until a person signed in again. The fix is one idea: take the lock, read the credentials again, and refresh only if they are still stale, with the same check on the path that reacts to a 401. The second half is the part most write-ups skip, which is what to do when refresh fails anyway: a connected or auth-failed status on each connector, agents switched off and admins emailed, a reconnect that keeps webhook ids and signing secrets. It is honest about limits, since an in-memory lock only protects one process and no lock helps once a grant is revoked. It is a vendor post with sales sidebars and no outage numbers.",
+      "also": [],
+      "provenance": "Learn box · Macha blog (Jul 2026)",
+      "read_time": "~10 min",
+      "published": "2026-07-29",
+      "undated": false,
+      "concepts": [
+        "oauth-refresh-tokens",
+        "check-then-act-race",
+        "per-connection-refresh-lock",
+        "refresh-token-rotation",
+        "connector-auth-state"
+      ]
+    },
+    {
+      "id": "c32ba5",
+      "section": "learn",
+      "concept_label": "OAuth 2.0",
+      "title": "One unpinned parameter keeps a login code in the address bar",
+      "url": "https://clerk.com/blog/open-response-type-vulnerability",
+      "summary": "How it fails, and a failure in the protocol's shape that no single site caused. Providers check the redirect address against a strict list, but the response type parameter is not pinned per application. Change it from code to code plus token and the provider returns the one-time code after the # in the URL, where the application never looks, so the code sits unused in the address bar. Any script-injection bug on that page can then read it, and the attacker redeems it in their own browser with the legitimate redirect address. What makes it nasty is that the session outlives the fix: patch the injection bug and the stolen sessions still work, and HttpOnly cookies did not help. This is one auth vendor's response a week after the research was published, and the reasoning is the useful part: more than 99.7% of their customers were already safe because the callback lives on a subdomain that serves no HTML, and for the rest a failed request now redirects to an address ending in a bare #, which wipes the fragment.",
+      "also": [],
+      "provenance": "Learn box · Clerk blog (Aug 2024)",
+      "read_time": "~5 min",
+      "published": "2024-08-07",
+      "undated": false,
+      "concepts": [
+        "oauth-2",
+        "open-response-type",
+        "url-fragment-leakage",
+        "authorization-code-grant",
+        "xss-token-theft"
+      ]
+    },
+    {
+      "id": "ca40b6",
+      "section": "learn",
+      "concept_label": "Backtest",
+      "title": "Expanding or sliding: how you slice history is the backtest",
+      "url": "https://www.uber.com/blog/backtesting-at-scale/",
+      "summary": "Back to mechanics, in the field the word comes from: forecasting. Uber's finance team describes the service that scores its forecast models, and the clearest part is the picture of the two ways to cut a time series. You never shuffle; you train on a stretch of the past and score on what came next, then either let the training stretch grow each round (expanding) or move a fixed-length one forward (sliding). Monthly windows and twelve-month windows answer different questions because of seasonality. The scale is the other lesson: ten or more models, twenty or more windows and two hundred or more cities multiply into a design target of around ten million backtests, run as durable workflows. One detail to keep: the favourite error measure, mean absolute percentage error, cannot be computed when the actual value is zero, such as a city before launch, so the service supports more than ten. It reports no accuracy gains, only the plumbing.",
+      "also": [],
+      "provenance": "Learn box · Uber Engineering (Feb 2020)",
+      "read_time": "~6 min",
+      "published": "2020-02-13",
+      "undated": false,
+      "concepts": [
+        "backtesting",
+        "expanding-window-backtest",
+        "sliding-window-backtest",
+        "mape",
+        "durable-execution"
+      ]
+    },
+    {
+      "id": "50fb9d",
+      "section": "reading",
+      "concept_label": "Spec-driven development",
+      "title": "2,577 lines of markdown to ship 689 lines of code",
+      "url": "https://blog.scottlogic.com/2025/11/26/putting-spec-kit-through-its-paces-radical-idea-or-reinvented-waterfall.html",
+      "summary": "GitHub's Spec Kit, in today's newsletter as the top repository, makes a coding agent write a constitution, a spec, a plan and a task list, each reviewed, before it writes code. The toolkit is not new, and neither is this read, but it is the one with a stopwatch. A CTO rebuilt a feature of his hobby app both ways. With the toolkit: 33.5 minutes of agent time, 689 lines of code, 2,577 lines of markdown and about three and a half hours of review, two of them on the plan alone, and the app still failed on first launch. His usual small prompts with a test after each: about 8 minutes of agent time for roughly 1,000 lines, 15 minutes of review, no bugs, around ten times faster by his estimate. He allows that he may not be the intended user, and it is one person on one small app. The companion is the calmer survey of three such tools and the question of whether the spec is meant to outlive the change.",
+      "also": [
+        {
+          "title": "Birgitta Böckeler on martinfowler.com: understanding spec-driven development (Oct 2025)",
+          "url": "https://www.martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html"
+        }
+      ],
+      "provenance": "AlphaSignal · Friday · Scott Logic (Nov 2025)",
+      "read_time": "~12 min",
+      "published": "2025-11-26",
+      "undated": false,
+      "concepts": [
+        "spec-driven-development",
+        "specification-before-code",
+        "agent-instruction-files"
+      ]
+    },
+    {
+      "id": "ac68aa",
+      "section": "reading",
+      "concept_label": "Decision models",
+      "title": "Let a small model pick the layout and the big one write the words",
+      "url": "https://developers.googleblog.com/using-decision-models-with-a2ui/",
+      "summary": "When a language model generates a screen it makes five choices at once: whether a screen is needed, which components, what layout, which optional parts, and what goes in each slot. And it reads the whole component catalogue first, about 5,500 input tokens per screen in Google's test. This post pulls the choices out. A small decision model is sent a batch of typed questions, answers them in parallel with a probability each, and can only pick from the options listed, so it cannot invent a component that does not exist. An answer is used only above a threshold, 0.7 for a template match; below it the system falls back to the large model. Reported: 93.8% of the baseline's passing screens with 12 times fewer input tokens, and a median of 113 to 317 ms for a batch of about five questions. Treat the numbers as a sketch, since it is 16 screens, measured by the authors, with no definition of a pass. The pattern travels well beyond interfaces.",
+      "also": [],
+      "provenance": "Google Developers Blog · 21 Dec",
+      "read_time": "~7 min",
+      "published": "2026-12-21",
+      "undated": false,
+      "concepts": [
+        "decision-models",
+        "confidence-threshold-fallback",
+        "generative-ui"
+      ]
+    },
+    {
+      "id": "8bb506",
+      "section": "foundations",
+      "concept_label": "TLA+ · your gap",
+      "title": "A first spec, four minutes long, about a bug you have had",
+      "url": "https://medium.com/@polyglot_factotum/my-first-tla-spec-3a09267211ce",
+      "summary": "The smallest read in this series so far, and that is the point. A three-step pipeline was refactored so the steps shared one store and passed only object ids. Step two then failed now and again with a missing object: it had pruned the object before step one's event about it arrived. The author already knew the cause in words, two writers to one piece of shared state, and wrote his first model to see whether the checker would find it. It did, and reported it as a deadlock, which is a useful thing to learn about how these tools name what they find. The fix was to let only one component write to the store. The page describes the model in prose and the spec itself did not come through in the copy read for this brief, so read it for the shape of the exercise: take a race you have already debugged, model it in an afternoon, and see whether the tool agrees with you.",
+      "also": [],
+      "provenance": "Foundations · Gregory Terzian on Medium (May 2022)",
+      "read_time": "~4 min",
+      "published": "2022-05-19",
+      "undated": false,
+      "concepts": [
+        "tla-plus",
+        "model-checking",
+        "single-writer-principle"
+      ]
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [],
+    "most_met_unrated": "formal-verification",
+    "learning_requests": [
+      "rbac",
+      "connector-relays",
+      "oauth-refresh-tokens",
+      "oauth-2",
+      "backtesting"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "fresh",
+      "newest": "2026-11-09",
+      "note": "Read-only fetch of the Home page at 17:04 UTC. Same five bullets: RBAC, connector relays, OAuth refresh tokens, OAuth 2.0, backtest. Page last edited 9 Nov; the connector again served a copy stamped 10 Nov. Do and Think ignored. No request retired."
+    },
+    "slack": {
+      "status": "quiet",
+      "newest": "2026-12-25",
+      "note": "Christmas Day run at 17:02 UTC, 24-hour window from 17:00 Thursday. All 5 core channels read: #ai-chat and #engineering empty; #team-agent, #team-nexus and #team-reliability held only reminder bots. All 9 secondary channels read and empty. No work section today."
+    },
+    "gmail": {
+      "status": "fresh",
+      "newest": "2026-12-25",
+      "note": "The search in the skill, from:news@alphasignal.ai, still returns nothing; issues come from briefing@alphasignal.ai, and the skill file needs that changing by hand. Read the 25 Dec issue (15:22 UTC). Used one story: the spec-before-code toolkit for coding agents, which is not a new release (it dates from Sept 2025), so it is filed under reading with a Nov 2025 hands-on review rather than as shipping news. Cut: the animation model preview (the 23 Dec post already cut yesterday as a showcase without model detail); messaging between an assistant’s separate projects (product news, and the only write-ups found were a short news item and a thin tutorial); a terminal coding agent (one line, nothing new); two sponsor slots; speech, 3D, maths-dataset and browser-toy signals (off topic or no link followed). The plain-text body carries no links, so originals were found by search."
+    },
+    "anthropic_news": {
+      "status": "fresh",
+      "newest": "2026-12-21",
+      "note": "Nothing new since the three 21 Dec posts, handled earlier in the week."
+    },
+    "anthropic_engineering": {
+      "status": "quiet",
+      "newest": "2026-11-25",
+      "note": "Nothing in the last 7 days; 30 days since the last post, at the edge of the roughly monthly cadence."
+    },
+    "openai": {
+      "status": "fresh",
+      "newest": "2026-12-23",
+      "note": "Nothing newer than the two 23 Dec posts, one used and one cut yesterday. Index copy was from 09:00 UTC today."
+    },
+    "meta_engineering": {
+      "status": "fresh",
+      "newest": "2026-12-21",
+      "note": "Nothing new since the 21 Dec post-quantum post, used on Tuesday."
+    },
+    "google_research": {
+      "status": "fresh",
+      "newest": "2026-12-23",
+      "note": "Nothing new since the 23 Dec post used yesterday."
+    },
+    "google_developers": {
+      "status": "fresh",
+      "newest": "2026-12-22",
+      "note": "No new dated post. Used the 21 Dec post on decision models for generated interfaces, which earlier runs had passed over; it is four days old and its evidence is thin, and the summary says so. Other index items are undated."
+    },
+    "google_cloud": {
+      "status": "fresh",
+      "newest": "2026-12-18",
+      "note": "RSS read; feed still built 21 Dec and is one monthly digest with no per-item dates. Nothing identifiable as new."
+    },
+    "airbnb_engineering": {
+      "status": "quiet",
+      "newest": "2026-12-15",
+      "note": "Nothing since 15 Dec; ten days, just past the roughly weekly cadence but well short of stale. Feed copy was from 24 Dec."
+    },
+    "monzo": {
+      "status": "quiet",
+      "newest": "2026-12-07",
+      "note": "Nothing since 7 Dec; within cadence."
+    },
+    "elevenlabs": {
+      "status": "fresh",
+      "newest": "2026-12-15",
+      "note": "Nothing new; the 15 Dec post is a product launch."
+    },
+    "granola": {
+      "status": "quiet",
+      "newest": "2026-12-01",
+      "note": "Nothing in the 7-day window."
+    },
+    "meta_ai": {
+      "status": "stale",
+      "newest": "2026-07-27",
+      "note": "Newest date on the index is 27 Jul. Excluded."
+    },
+    "ramp": {
+      "status": "unreadable",
+      "newest": null,
+      "note": "Index is JS-rendered and returned no posts; skipped as usual."
+    },
+    "gap_search": {
+      "status": "fresh",
+      "newest": null,
+      "note": "One gap (TLA+). Used a short 2022 first-spec write-up of a pipeline race, chosen as the smallest possible example after weeks of protocol case studies. The page shows May 2022 and its metadata says Jan 2023; the earlier date is used. The spec itself was not in the fetched copy. Partial indexes (learning) not searched today."
+    },
+    "fetch_notes": {
+      "status": "fresh",
+      "newest": null,
+      "note": "Every main and also link fetched today and checked by URL against all 577 links in earlier briefs. Found but already used on earlier days, so not repeated: a chat product’s group-permissions write-up, a compliance vendor’s authorization platform post, a connectivity-patterns essay, a forum thread on a refresh token lost to a 5xx, and a travel-site account takeover. Not used: a 2015 error-tracker roles post (a product announcement), and a 2021 session-mix-up postmortem (strong, but about session cookies rather than refresh tokens). The refresh-token race post shows 29 Jul 2026 in its header and 24 Jun 2026 in its footer; the header date is used. The Uber and Octopus posts are old on purpose and show their years. The WorkOS companion ends in a product pitch."
+    },
+    "rerun": {
+      "status": "n/a",
+      "newest": null,
+      "note": "First run for 25 Dec, fired on schedule at 17:02 UTC."
+    }
+  },
+  "source_ledger_text": "Learn box: same five topics. Slack: all 5 core and 9 secondary channels read; Christmas Day, reminder bots only, so no work section. AlphaSignal: today's issue read (sender is briefing@), one story used, as a reading item because the tool is not new. Blogs: nothing new anywhere; one 21 Dec Google Developers post used. No shipping section. Foundations: TLA+ via a short 2022 first-spec story. Stale: Meta AI. Not readable: Ramp. 8 items; short on purpose."
+}
