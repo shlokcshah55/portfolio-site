@@ -1,0 +1,280 @@
+{
+  "date": "2026-12-27",
+  "through_line": "A quiet Sunday between Christmas and New Year: every channel was empty, no blog has published since the 23rd, and nothing has been padded. Four of today's reads are the same mistake in different places, a check that passed while verifying the wrong thing. A tunnel that completed a handshake every three minutes and carried nothing. A refresh that worked once, so nobody tried it twice. A grant endpoint that asked whether you may grant and not what. A tidied-up model that checked cleanly because the tidy-up had removed the bug. The backtesting read is the same warning from the other side: freeze the inputs at the moment the incident began, or the score is measuring the leak.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "reading",
+      "title": "Worth reading",
+      "sub": "One piece from the past week, by way of today's newsletter."
+    },
+    {
+      "key": "foundations",
+      "title": "Foundations",
+      "sub": "Filling a gap the bank says you have."
+    }
+  ],
+  "items": [
+    {
+      "id": "177aac",
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "The grant endpoint that let you promote yourself",
+      "url": "https://dev.to/d_isaenko_dev/i-wrote-my-own-rbac-instead-of-reaching-for-spatie-and-the-review-caught-a-privilege-escalation-3oj7",
+      "summary": "A hands-on one, and a bug worth being able to spot. A developer pulls the roles and permissions out of a production CRM into a reusable package: five tables, tenant-scoped roles so one person can be an admin in one company and read-only in another, and a check that resolves the permission set once per request. Then the review. Owners could delegate member management through a single grant permission, and the endpoint checked only that the caller held it. It never checked that the caller held the permissions being handed out, so a delegated member could grant themselves anything, including the right to delete roles or the grant permission itself. The fix is one rule: you cannot hand out more than you hold, for single permissions and for whole roles. A second bug only shows when you follow the flow end to end: removing a member left their role rows behind, so a custom role could never reach zero holders and could not be deleted. Laravel-specific in the code, general in the lesson.",
+      "also": [],
+      "provenance": "Learn box · dev.to (3 Jun, year not shown on the page)",
+      "read_time": "~6 min",
+      "published": null,
+      "undated": true,
+      "concepts": [
+        "rbac",
+        "grant-ceiling",
+        "privilege-escalation",
+        "confused-deputy",
+        "tenant-scoped-roles"
+      ]
+    },
+    {
+      "id": "823cba",
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "Forty hours connected, zero bytes carried",
+      "url": "https://hackernoon.com/forty-hours-connected-zero-bytes-a-postmortem-of-our-own-tunnel",
+      "summary": "A failure story, and the long read of the day. A VPN company's own tunnel, between a router and their servers, completed a handshake every three minutes for about forty hours and moved no user data in either direction. The cause was eight minutes of one-way packet loss. Total loss would have been harmless, because nothing arrives to react to. One-way loss let the server's retries through while the client's replies vanished, and the client read those retries as evidence the key had been lost, reset four times, and landed in a failed state that the design called final. Every log line was INFO, the handshake time looked fresh, and nobody was alerted; they noticed when SSH to their own machines stopped. The fix turns the terminal state into a pause of 30 to 120 seconds with jitter. The lessons carry straight over to any agent that dials out: a recent handshake is not a live tunnel, watch byte counters in both directions, and ask the end that is waiting for data. The post-quantum key exchange detail in the middle can be skimmed.",
+      "also": [],
+      "provenance": "Learn box · HackerNoon (Dec 2026)",
+      "read_time": "~28 min",
+      "published": "2026-12-16",
+      "undated": false,
+      "concepts": [
+        "connector-relays",
+        "asymmetric-packet-loss",
+        "terminal-failure-states",
+        "grey-failure",
+        "end-to-end-reachability-probes",
+        "reconnect-backoff-jitter"
+      ]
+    },
+    {
+      "id": "539b69",
+      "section": "learn",
+      "concept_label": "OAuth refresh tokens",
+      "title": "The first refresh worked. The second logged everyone out.",
+      "url": "https://dzone.com/articles/oauth-gone-wrong",
+      "summary": "A small bug story that makes rotation concrete. A Node backend passed every check in development and began logging users out in production with an invalid grant error. In staging, where access tokens lived 24 hours, the first refresh for a user always succeeded and the second always failed. The provider rotates refresh tokens, so each refresh returns a new one and kills the old. The refresh function received the new token and threw it away, writing the old one back to the database. The next refresh sent a token that had already been used, the provider treated that as theft, and it revoked the newer token as well. The fix is to store whatever comes back, and to test several refresh cycles in staging by shortening token lifetimes so the second refresh happens while someone is looking. The back half is a checklist of the other ways this goes wrong, most of which earlier reads covered: clock skew, audience mismatch, parallel refreshes, and logout that does not revoke.",
+      "also": [],
+      "provenance": "Learn box · DZone (Feb 2026)",
+      "read_time": "~10 min",
+      "published": "2026-02-26",
+      "undated": false,
+      "concepts": [
+        "oauth-refresh-tokens",
+        "refresh-token-rotation",
+        "refresh-token-reuse-detection",
+        "invalid-grant"
+      ]
+    },
+    {
+      "id": "564759",
+      "section": "learn",
+      "concept_label": "OAuth 2.0",
+      "title": "282 comments on whether OAuth is hard or just badly explained",
+      "url": "https://news.ycombinator.com/item?id=35713518",
+      "summary": "An argument rather than an article. You read the essay this thread is about earlier in the month; this is practitioners disagreeing with it and with each other. The sharpest criticism is that the spec is a skeleton: client registration, endpoints, choice of flow and even how a resource server validates a token are left to each provider, so every integration is a new dialect. One camp says the libraries are the real problem, opaque and hard to debug, and that writing a small client by hand was easier. The defenders say the RFCs are readable, discovery removes most of the configuration, and the breadth is deliberate because the framework serves many scenarios. Two side threads are worth finding: why refresh tokens exist at all, answered as revocation without making every access-token check expensive, and the complaint that the industry uses a delegated-authorization framework mainly to log people in. Skim it; the top third carries most of the value.",
+      "also": [],
+      "provenance": "Learn box · Hacker News (Apr 2023)",
+      "read_time": "~15 min skim",
+      "published": "2023-04-26",
+      "undated": false,
+      "concepts": [
+        "oauth-2",
+        "oauth-provider-quirks",
+        "token-introspection",
+        "authentication-vs-authorization"
+      ]
+    },
+    {
+      "id": "3a6c2e",
+      "section": "learn",
+      "concept_label": "Backtesting",
+      "title": "Backtesting an AI investigator on your own closed incidents",
+      "url": "https://incident.io/blog/ai-root-cause-analysis-accuracy-testing-guide",
+      "summary": "The close-to-home one: how backtesting is described for incident investigation, on the incident.io blog. Know what it is before you start. It is a buyer's guide written by marketing, it sells the product throughout, and its speed figures come from a changelog with no sample size. The method inside it is still the clearest public statement of the idea. Take five to ten closed incidents with a known cause, freeze each at the moment it began, run the tool, and grade the headline hypothesis on four steps from nowhere near to bullseye, alongside precision and recall over its suggestions. The pitfalls are the useful part: the fix or the postmortem leaking into the inputs, one good result standing in for a sample, and grading the wording instead of the diagnosis. It never says who does the grading or how often graders disagree. The companion, also from a vendor, is shorter and more careful about leakage: filter by when a responder could have retrieved an artefact, not by when the event happened.",
+      "also": [
+        {
+          "title": "OneUptime: evaluating an on-call assistant on historical investigations (Nov 2026)",
+          "url": "https://oneuptime.com/blog/post/2026-11-15-how-to-evaluate-an-ai-on-call-assistant-on-historical-investigations/view"
+        }
+      ],
+      "provenance": "Learn box · incident.io blog (Feb 2026, updated Dec 2026)",
+      "read_time": "~18 min",
+      "published": "2026-02-20",
+      "undated": false,
+      "concepts": [
+        "backtesting",
+        "temporal-leakage",
+        "precision-and-recall",
+        "golden-datasets",
+        "agent-evaluation"
+      ]
+    },
+    {
+      "id": "a9af9a",
+      "section": "reading",
+      "concept_label": "Local models",
+      "title": "Laptop models trail the frontier by 11 months, or 28",
+      "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+      "summary": "The analysis behind today's newsletter deep dive, and better than the deep dive because it shows where the claim breaks. Open-weight models under 40 billion parameters, small enough for a 48 GB laptop, have matched frontier models an average of 11.2 months later since January 2024. Split it by task and the average hides two different numbers: five to seven months behind on agentic coding and STEM benchmarks, about 28 months behind on recalling facts without tools. The best small model scores 12.9% on the recall test, level with the frontier of February 2024. Across 29 models, parameter count explains about 73% of that score and release date about 2%, so newer does not mean it knows more; only bigger does. There is a one-hour coding task run on a laptop with three models, 38 to 157 tokens a second. Two cautions from the authors: the small-model trend is flatter than the frontier's, so the gap is widening, and the mid-2027 projection is an extrapolation with a six-month interval.",
+      "also": [],
+      "provenance": "AlphaSignal · Sunday · Epoch AI (22 Dec)",
+      "read_time": "~5 min",
+      "published": "2026-12-22",
+      "undated": false,
+      "concepts": [
+        "frontier-lag",
+        "parametric-knowledge",
+        "local-inference",
+        "looped-transformers",
+        "knowledge-distillation"
+      ]
+    },
+    {
+      "id": "04d251",
+      "section": "foundations",
+      "concept_label": "TLA+",
+      "title": "A hack-week spec, and the expert whose tidy-up hid the bug",
+      "url": "https://groups.google.com/g/tlaplus/c/zxyeGP4qvD0",
+      "summary": "A short mailing-list thread from 2016 that shows the work around a spec rather than the spec. An engineer spends a hack week modelling the protocol that keeps a cache consistent with its database. Most of the week goes on understanding the protocol from its authors, documents and code; writing the model was quick. The checker flags a problem that was already known: a writer committing very slowly while the cache restarts. Then the replies. The language's author argues that a known bug found by a tiny model is still the demonstration. A researcher rewrites the spec to check faster, merging steps and declaring keys, values and processes interchangeable, and gets a full run in 45 minutes on a laptop with two of everything. A third reader points out that the rewrite removed the bug: one changed condition closed the gap the original had exposed, and the researcher agrees he had leaned on an invariant that fails when a server is down. A cleaned-up model can stop describing your system.",
+      "also": [],
+      "provenance": "Gap: TLA+ · tlaplus mailing list (Aug 2016)",
+      "read_time": "~6 min",
+      "published": "2016-08-04",
+      "undated": false,
+      "concepts": [
+        "tla-plus",
+        "model-checking",
+        "symmetry-reduction"
+      ]
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [],
+    "most_met_unrated": "formal-verification",
+    "learning_requests": [
+      "rbac",
+      "connector-relays",
+      "oauth-refresh-tokens",
+      "oauth-2",
+      "backtesting"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "fresh",
+      "newest": "2026-11-09",
+      "note": "Read-only fetch of the Home page at 17:39 UTC. Same five topics: RBAC, connector relays, OAuth refresh tokens, OAuth 2.0, backtest. Page last edited 9 Nov; the connector again served a copy stamped 10 Nov. Do and Think ignored. No request retired."
+    },
+    "slack": {
+      "status": "quiet",
+      "newest": "2026-12-25",
+      "note": "Sunday run at 17:40 UTC. There is no brief for Saturday 26 Dec, so the window was widened to 48 hours, from 17:00 Friday. All 5 core channels read: four empty, #team-reliability held one reminder bot. All 9 secondary channels read and empty. No work section today."
+    },
+    "gmail": {
+      "status": "fresh",
+      "newest": "2026-12-27",
+      "note": "Sender is still briefing@alphasignal.ai, not the news@ address in the skill file, which needs changing by hand. Read today's Sunday deep dive (16:26 UTC) on small local models. Used the Epoch AI analysis it rests on (22 Dec) rather than the newsletter text. Not used: the fine-tuning benchmark it cites, published 18 Dec and so outside the 7-day window; the deep dive's own web copy, which search did not surface; a newsletter launch notice. The plain-text body carries no links, so originals were found by search. No issue arrived on Saturday 26 Dec."
+    },
+    "anthropic_news": {
+      "status": "fresh",
+      "newest": "2026-12-21",
+      "note": "Nothing new since the three 21 Dec posts, handled earlier in the week."
+    },
+    "anthropic_engineering": {
+      "status": "quiet",
+      "newest": "2026-11-25",
+      "note": "Nothing in the last 7 days; 32 days since the last post, just past the roughly monthly cadence. Index copy was from 26 Dec."
+    },
+    "openai": {
+      "status": "fresh",
+      "newest": "2026-12-23",
+      "note": "Nothing newer than the 23 Dec posts, one used and one cut on Thursday. The 22 Dec posts not already used are a product update and an office opening."
+    },
+    "meta_engineering": {
+      "status": "fresh",
+      "newest": "2026-12-21",
+      "note": "Nothing new since the 21 Dec post-quantum post, used on Tuesday."
+    },
+    "google_research": {
+      "status": "fresh",
+      "newest": "2026-12-23",
+      "note": "Nothing new since the 23 Dec post used on Thursday."
+    },
+    "google_developers": {
+      "status": "fresh",
+      "newest": "2026-12-22",
+      "note": "No new dated post; the three dated posts were all used this week. Opened one undated post on self-improving agent patterns: it is dated 18 Dec on its own page, so outside the window, and not used."
+    },
+    "google_cloud": {
+      "status": "fresh",
+      "newest": "2026-12-18",
+      "note": "RSS read; feed still built 21 Dec and is one monthly digest with no per-item dates. Nothing identifiable as new."
+    },
+    "airbnb_engineering": {
+      "status": "quiet",
+      "newest": "2026-12-15",
+      "note": "Nothing since 15 Dec; twelve days against a roughly weekly cadence. Quiet, not yet stale."
+    },
+    "monzo": {
+      "status": "quiet",
+      "newest": "2026-12-07",
+      "note": "Nothing since 7 Dec; within cadence."
+    },
+    "elevenlabs": {
+      "status": "fresh",
+      "newest": "2026-12-15",
+      "note": "Nothing new; the 15 Dec post is a product launch."
+    },
+    "granola": {
+      "status": "quiet",
+      "newest": "2026-12-01",
+      "note": "Nothing in the 7-day window."
+    },
+    "meta_ai": {
+      "status": "stale",
+      "newest": "2026-07-27",
+      "note": "Newest date on the index is 27 Jul. Excluded."
+    },
+    "ramp": {
+      "status": "unreadable",
+      "newest": null,
+      "note": "Index is JS-rendered and returned no posts; skipped as usual."
+    },
+    "gap_search": {
+      "status": "fresh",
+      "newest": null,
+      "note": "One gap (TLA+). Used a 2016 mailing-list thread about a hack-week cache spec, chosen because the replies show a rewrite removing the bug the original had found. Looked at and not used: a 2023 essay on abstraction (no concrete bug). Partial indexes (learning) not searched today."
+    },
+    "fetch_notes": {
+      "status": "fresh",
+      "newest": null,
+      "note": "Every main and also link fetched today and checked by URL against all 588 links in earlier briefs. Found but already used, so not repeated: several permission-system build stories, a relay postmortem, a token-request-at-scale post and a merge-queue spec write-up. Not used: a product company's permission-model link that now lands on a careers page; a 2017 news story on a mass logout, which redirected to a paywall host; a 2026 investigation-agent post with no numbers or leakage controls. The RBAC read shows 3 Jun with no year, so it is marked undated. The tunnel postmortem is about 6,500 words, and its copy was stored on 21 Dec. The incident.io guide is marketing-authored and the summary says so; the copy read was from 26 Dec. The Hacker News thread was read to roughly its first 40%."
+    },
+    "rerun": {
+      "status": "n/a",
+      "newest": null,
+      "note": "First run for 27 Dec, scheduled 17:00 UTC and fired at 17:38. No brief exists for 26 Dec."
+    }
+  },
+  "source_ledger_text": "Learn box: same five topics. Slack: all 5 core and 9 secondary channels read over 48 hours (no brief on Saturday); one reminder bot, so no work section. AlphaSignal: today's Sunday deep dive read (sender is briefing@); used the Epoch AI analysis behind it. Blogs: nothing new anywhere since 23 Dec, so no shipping section. Foundations: TLA+ via a 2016 mailing-list thread. Stale: Meta AI. Not readable: Ramp. 7 items; short on purpose."
+}

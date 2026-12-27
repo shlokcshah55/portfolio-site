@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-25",
+  "updated_at": "2026-12-27",
   "concepts": {
     "aauth": {
       "name": "AAuth",
@@ -136,15 +136,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 10,
+      "times_seen": 11,
       "first_seen": "2026-10-18",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-27",
       "channels": [],
       "origins": [
         "blogs",
         "learn"
       ],
-      "last_article": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/"
+      "last_article": "https://incident.io/blog/ai-root-cause-analysis-accuracy-testing-guide"
     },
     "agent-hooks": {
       "name": "Agent hooks",
@@ -438,14 +438,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-14",
-      "last_seen": "2026-11-14",
+      "last_seen": "2026-12-27",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://depthfirst.com/research/how-an-authorization-flaw-reveals-a-common-security-blind-spot-cve-2025-59305-case-study"
+      "last_article": "https://news.ycombinator.com/item?id=35713518"
     },
     "authorization-caching": {
       "name": "Authorization caching",
@@ -575,16 +575,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 32,
+      "times_seen": 33,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-27",
       "channels": [
         "#team-nexus"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.uber.com/blog/backtesting-at-scale/",
+      "last_article": "https://incident.io/blog/ai-root-cause-analysis-accuracy-testing-guide",
       "learn_request": true
     },
     "backup-failure-domain": {
@@ -1056,9 +1056,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-11-18",
+      "last_seen": "2026-12-27",
       "channels": [
         "#team-nexus",
         "#team-agent"
@@ -1066,7 +1066,7 @@
       "origins": [
         "slack"
       ],
-      "last_article": "https://www.okta.com/en-gb/blog/ai/agent-security-delegation-chain/"
+      "last_article": "https://dev.to/d_isaenko_dev/i-wrote-my-own-rbac-instead-of-reaching-for-spatie-and-the-review-caught-a-privilege-escalation-3oj7"
     },
     "connector-relays": {
       "name": "Connector relays",
@@ -1080,14 +1080,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 44,
+      "times_seen": 45,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-27",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://octopus.com/blog/why-octopus-doesnt-use-the-servicebus",
+      "last_article": "https://hackernoon.com/forty-hours-connected-zero-bytes-a-postmortem-of-our-own-tunnel",
       "learn_request": true
     },
     "consent-phishing": {
@@ -1851,14 +1851,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-09",
-      "last_seen": "2026-11-09",
+      "last_seen": "2026-12-27",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://btw.media/en/cloudflare-tunnel-provider-recovery-connector-restart"
+      "last_article": "https://hackernoon.com/forty-hours-connected-zero-bytes-a-postmortem-of-our-own-tunnel"
     },
     "energy-based-models": {
       "name": "Energy-based models",
@@ -2338,14 +2338,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-04",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-27",
       "channels": [],
       "origins": [
         "foundations"
       ],
-      "last_article": "https://www.usenix.org/publications/loginonline/going-beyond-incident-report-tla"
+      "last_article": "https://hackernoon.com/forty-hours-connected-zero-bytes-a-postmortem-of-our-own-tunnel"
     },
     "group-based-permissions": {
       "name": "Group-based permissions",
@@ -2810,14 +2810,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 4,
+      "times_seen": 5,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-27",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://workos.com/blog/refresh-token-behavior-across-fourteen-providers"
+      "last_article": "https://dzone.com/articles/oauth-gone-wrong"
     },
     "jepsen-testing": {
       "name": "Jepsen testing",
@@ -2919,14 +2919,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-17",
-      "last_seen": "2026-11-17",
+      "last_seen": "2026-12-27",
       "channels": [],
       "origins": [
         "alphasignal"
       ],
-      "last_article": "https://arxiv.org/abs/2611.18511"
+      "last_article": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
     },
     "konnectivity": {
       "name": "Konnectivity",
@@ -3197,14 +3197,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-11-17",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-27",
       "channels": [],
       "origins": [
         "alphasignal"
       ],
-      "last_article": "https://flaviocopes.com/glm-5-4/"
+      "last_article": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
     },
     "lost-update": {
       "name": "Lost update",
@@ -3395,14 +3395,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 14,
+      "times_seen": 15,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-27",
       "channels": [],
       "origins": [
         "foundations"
       ],
-      "last_article": "https://medium.com/@polyglot_factotum/my-first-tla-spec-3a09267211ce"
+      "last_article": "https://groups.google.com/g/tlaplus/c/zxyeGP4qvD0"
     },
     "model-context-protocol": {
       "name": "Model Context Protocol",
@@ -3742,9 +3742,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 37,
+      "times_seen": 38,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-27",
       "channels": [
         "#ai-chat"
       ],
@@ -3752,7 +3752,7 @@
         "learn",
         "slack"
       ],
-      "last_article": "https://clerk.com/blog/open-response-type-vulnerability",
+      "last_article": "https://news.ycombinator.com/item?id=35713518",
       "learn_request": true
     },
     "oauth-2-1": {
@@ -3802,16 +3802,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 37,
+      "times_seen": 38,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-27",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.getmacha.com/blog/we-fixed-oauth-token-refresh-race-schmid-digital",
+      "last_article": "https://dzone.com/articles/oauth-gone-wrong",
       "learn_request": true
     },
     "oauth-response-modes": {
@@ -4528,14 +4528,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-10-25",
-      "last_seen": "2026-11-11",
+      "last_seen": "2026-12-27",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.semperis.com/blog/exploiting-group-ownership-in-entra-id/"
+      "last_article": "https://dev.to/d_isaenko_dev/i-wrote-my-own-rbac-instead-of-reaching-for-spatie-and-the-review-caught-a-privilege-escalation-3oj7"
     },
     "probabilistic-forecasting": {
       "name": "Probabilistic forecasting",
@@ -4745,16 +4745,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 47,
+      "times_seen": 48,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-27",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://buttondown.com/mhasansagor/archive/designing-a-permission-system-for-8-companies-12/",
+      "last_article": "https://dev.to/d_isaenko_dev/i-wrote-my-own-rbac-instead-of-reaching-for-spatie-and-the-review-caught-a-privilege-escalation-3oj7",
       "learn_request": true
     },
     "react-compiler": {
@@ -4851,14 +4851,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-12",
-      "last_seen": "2026-11-12",
+      "last_seen": "2026-12-27",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://evilmartians.com/chronicles/connection-avalanche-safety-tips-and-prepping-for-realtime-applications"
+      "last_article": "https://hackernoon.com/forty-hours-connected-zero-bytes-a-postmortem-of-our-own-tunnel"
     },
     "record-and-replay-testing": {
       "name": "Record-and-replay testing",
@@ -4963,14 +4963,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 5,
+      "times_seen": 6,
       "first_seen": "2026-10-30",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-27",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://dev.to/alvaromrveiga/implement-refresh-token-automatic-reuse-detection-without-cluttering-your-database-lb"
+      "last_article": "https://dzone.com/articles/oauth-gone-wrong"
     },
     "refresh-token-rotation": {
       "name": "Refresh token rotation",
@@ -4981,14 +4981,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 13,
+      "times_seen": 14,
       "first_seen": "2026-11-10",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-27",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.getmacha.com/blog/we-fixed-oauth-token-refresh-race-schmid-digital"
+      "last_article": "https://dzone.com/articles/oauth-gone-wrong"
     },
     "refresh-token-sliding-expiry": {
       "name": "Sliding refresh-token expiry",
@@ -6291,9 +6291,9 @@
       "familiarity": 2,
       "status": "gap",
       "rated_at": "2026-09-28",
-      "times_seen": 48,
+      "times_seen": 49,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-27",
       "channels": [
         "#engineering",
         "#team-reliability"
@@ -6302,7 +6302,7 @@
         "slack",
         "foundations"
       ],
-      "last_article": "https://medium.com/@polyglot_factotum/my-first-tla-spec-3a09267211ce"
+      "last_article": "https://groups.google.com/g/tlaplus/c/zxyeGP4qvD0"
     },
     "token-exchange": {
       "name": "Token exchange (RFC 8693)",
@@ -6331,14 +6331,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-12",
-      "last_seen": "2026-11-12",
+      "last_seen": "2026-12-27",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://curity.io/blog/how-should-you-serve-your-access-tokens-jwts-phantom-or-split/"
+      "last_article": "https://news.ycombinator.com/item?id=35713518"
     },
     "token-replay": {
       "name": "Token replay",
@@ -6833,14 +6833,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-18",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-27",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://workos.com/blog/refresh-token-behavior-across-fourteen-providers"
+      "last_article": "https://news.ycombinator.com/item?id=35713518"
     },
     "golden-datasets": {
       "name": "Golden datasets",
@@ -6849,14 +6849,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-11-18",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-27",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://airbnb.tech/ai-ml/how-airbnb-evaluates-coding-models/"
+      "last_article": "https://incident.io/blog/ai-root-cause-analysis-accuracy-testing-guide"
     },
     "model-upgrade-regression-testing": {
       "name": "Model upgrade regression testing",
@@ -8039,15 +8039,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-12-09",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-27",
       "channels": [],
       "origins": [
         "learn",
         "blogs"
       ],
-      "last_article": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/"
+      "last_article": "https://incident.io/blog/ai-root-cause-analysis-accuracy-testing-guide"
     },
     "point-in-time-correctness": {
       "name": "Point-in-time correctness",
@@ -10013,14 +10013,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-27",
       "channels": [],
       "origins": [
         "alphasignal"
       ],
-      "last_article": "https://flaviocopes.com/qwen4-35b-a3b/"
+      "last_article": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
     },
     "idor": {
       "name": "IDOR",
@@ -13890,14 +13890,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-27",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://buttondown.com/mhasansagor/archive/designing-a-permission-system-for-8-companies-12/"
+      "last_article": "https://dev.to/d_isaenko_dev/i-wrote-my-own-rbac-instead-of-reaching-for-spatie-and-the-review-caught-a-privilege-escalation-3oj7"
     },
     "audit-logging": {
       "name": "Audit logging",
@@ -14134,6 +14134,137 @@
         "foundations"
       ],
       "last_article": "https://medium.com/@polyglot_factotum/my-first-tla-spec-3a09267211ce"
+    },
+    "grant-ceiling": {
+      "name": "Grant ceiling",
+      "what": "A rule that someone delegating access can only hand out permissions they hold themselves.",
+      "aliases": [
+        "delegation ceiling",
+        "no privilege amplification"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://dev.to/d_isaenko_dev/i-wrote-my-own-rbac-instead-of-reaching-for-spatie-and-the-review-caught-a-privilege-escalation-3oj7"
+    },
+    "asymmetric-packet-loss": {
+      "name": "Asymmetric packet loss",
+      "what": "Packets dropped in one direction only, so each end sees a different and misleading picture of the link.",
+      "aliases": [
+        "one-way packet loss"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://hackernoon.com/forty-hours-connected-zero-bytes-a-postmortem-of-our-own-tunnel"
+    },
+    "terminal-failure-states": {
+      "name": "Terminal failure states",
+      "what": "A state in a state machine with no way out, which leaves an unattended process stuck until someone restarts it.",
+      "aliases": [
+        "terminal state",
+        "dead state"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://hackernoon.com/forty-hours-connected-zero-bytes-a-postmortem-of-our-own-tunnel"
+    },
+    "precision-and-recall": {
+      "name": "Precision and recall",
+      "what": "Precision is the share of what a system flagged that was right; recall is the share of what was there that it found.",
+      "aliases": [
+        "precision",
+        "recall"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://incident.io/blog/ai-root-cause-analysis-accuracy-testing-guide"
+    },
+    "frontier-lag": {
+      "name": "Frontier lag",
+      "what": "How many months later a smaller or open model reaches the capability a frontier model had.",
+      "aliases": [
+        "capability lag",
+        "open-model lag"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
+    },
+    "parametric-knowledge": {
+      "name": "Parametric knowledge",
+      "what": "Facts a model holds in its weights rather than looking up, which grows with parameter count more than with training recency.",
+      "aliases": [
+        "knowledge in weights",
+        "offline factual recall"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
+    },
+    "symmetry-reduction": {
+      "name": "Symmetry reduction",
+      "what": "Telling a model checker that some values are interchangeable so it explores one representative of each equivalent state.",
+      "aliases": [
+        "symmetry sets"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": "https://groups.google.com/g/tlaplus/c/zxyeGP4qvD0"
     }
   }
 }
