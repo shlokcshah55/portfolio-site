@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27",
+  "updated_at": "2026-12-28",
   "concepts": {
     "aauth": {
       "name": "AAuth",
@@ -575,16 +575,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 33,
+      "times_seen": 34,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "channels": [
         "#team-nexus"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://incident.io/blog/ai-root-cause-analysis-accuracy-testing-guide",
+      "last_article": "https://engineeringblog.yelp.com/2026/02/how-yelp-built-a-back-testing-engine-for-safer-smarter-ad-budget-allocation.html",
       "learn_request": true
     },
     "backup-failure-domain": {
@@ -717,15 +717,16 @@
         "#engineering"
       ],
       "origins": [
-        "slack"
+        "slack",
+        "learn"
       ],
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-10-14",
-      "last_seen": "2026-10-26",
-      "last_article": "https://carlin.blog/posts/2pr/"
+      "last_seen": "2026-12-28",
+      "last_article": "https://dev.to/epilot/we-locked-ourselves-out-of-production-1n22"
     },
     "broken-access-control": {
       "name": "Broken access control",
@@ -913,16 +914,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-11-04",
+      "last_seen": "2026-12-28",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "slack"
       ],
-      "last_article": "https://blog.modelcontextprotocol.io/posts/client_registration/"
+      "last_article": "https://mailarchive.ietf.org/arch/msg/oauth/zDCwUCE4_dzv73lG2_NXzEXYLME/"
     },
     "client-token-storage": {
       "name": "Client token storage",
@@ -1080,14 +1081,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 45,
+      "times_seen": 46,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://hackernoon.com/forty-hours-connected-zero-bytes-a-postmortem-of-our-own-tunnel",
+      "last_article": "https://dev.to/logdna/postmortem-of-root-certificate-expiration-from-30-may-2020-5d9b",
       "learn_request": true
     },
     "consent-phishing": {
@@ -1548,14 +1549,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-14",
-      "last_seen": "2026-12-12",
+      "last_seen": "2026-12-28",
       "channels": [],
       "origins": [
         "foundations"
       ],
-      "last_article": "https://antithesis.com/blog/2026/finding-bugs-in-raft-implementations/"
+      "last_article": "https://queue.acm.org/detail.cfm?id=3712057"
     },
     "device-authorization-grant": {
       "name": "Device authorization grant",
@@ -1756,14 +1757,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 4,
+      "times_seen": 5,
       "first_seen": "2026-10-31",
-      "last_seen": "2026-12-18",
-      "channels": [],
-      "origins": [
-        "learn"
+      "last_seen": "2026-12-28",
+      "channels": [
+        "#engineering"
       ],
-      "last_article": "https://upstash.com/blog/mcp-oauth-implementation"
+      "origins": [
+        "learn",
+        "slack"
+      ],
+      "last_article": "https://mailarchive.ietf.org/arch/msg/oauth/zDCwUCE4_dzv73lG2_NXzEXYLME/"
     },
     "e-means": {
       "name": "e-means",
@@ -1851,14 +1855,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-09",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://hackernoon.com/forty-hours-connected-zero-bytes-a-postmortem-of-our-own-tunnel"
+      "last_article": "https://dev.to/logdna/postmortem-of-root-certificate-expiration-from-30-may-2020-5d9b"
     },
     "energy-based-models": {
       "name": "Energy-based models",
@@ -2174,9 +2178,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 20,
+      "times_seen": 21,
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-28",
       "channels": [
         "#random-eng"
       ],
@@ -2185,7 +2189,7 @@
         "foundations",
         "alphasignal"
       ],
-      "last_article": "https://cloud.google.com/blog/topics/developers-practitioners/from-lean-to-everyday-qa-formal-methods-for-technical-docs/"
+      "last_article": "https://queue.acm.org/detail.cfm?id=3712057"
     },
     "frontend-permission-gating": {
       "name": "Frontend permission gating",
@@ -2810,14 +2814,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 5,
+      "times_seen": 6,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://dzone.com/articles/oauth-gone-wrong"
+      "last_article": "https://dev.to/samvanhoutte/fixing-aadsts700082-refresh-tokens-expiring-after-12-hours-in-azure-entra-external-id-1mj0"
     },
     "jepsen-testing": {
       "name": "Jepsen testing",
@@ -2852,14 +2856,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-12",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-28",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://hubspot.engineering/blog/building-observable-access-control-at-scale-a-rule-engine-approach-to-jita/"
+      "last_article": "https://dev.to/epilot/we-locked-ourselves-out-of-production-1n22"
     },
     "jwt-revocation": {
       "name": "JWT revocation",
@@ -3256,14 +3260,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-04",
-      "last_seen": "2026-12-18",
-      "channels": [],
-      "origins": [
-        "learn"
+      "last_seen": "2026-12-28",
+      "channels": [
+        "#engineering"
       ],
-      "last_article": "https://upstash.com/blog/mcp-oauth-implementation"
+      "origins": [
+        "learn",
+        "slack"
+      ],
+      "last_article": "https://mailarchive.ietf.org/arch/msg/oauth/zDCwUCE4_dzv73lG2_NXzEXYLME/"
     },
     "mcp-skills-extension": {
       "name": "Skills over MCP (SEP-2640)",
@@ -3742,9 +3749,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 38,
+      "times_seen": 39,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "channels": [
         "#ai-chat"
       ],
@@ -3752,7 +3759,7 @@
         "learn",
         "slack"
       ],
-      "last_article": "https://news.ycombinator.com/item?id=35713518",
+      "last_article": "https://www.wiz.io/de-de/blog/contextai-oauth-token-compromise",
       "learn_request": true
     },
     "oauth-2-1": {
@@ -3802,16 +3809,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 38,
+      "times_seen": 39,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://dzone.com/articles/oauth-gone-wrong",
+      "last_article": "https://dev.to/samvanhoutte/fixing-aadsts700082-refresh-tokens-expiring-after-12-hours-in-azure-entra-external-id-1mj0",
       "learn_request": true
     },
     "oauth-response-modes": {
@@ -4399,9 +4406,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 5,
+      "times_seen": 6,
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-28",
       "channels": [
         "#engineering",
         "#team-reliability"
@@ -4409,7 +4416,7 @@
       "origins": [
         "slack"
       ],
-      "last_article": "https://notion.com/blog/the-great-re-shard"
+      "last_article": "https://supabase.com/blog/multigres-v0-1-alpha"
     },
     "postgres-failover-timelines": {
       "name": "Postgres timelines",
@@ -4632,14 +4639,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-16",
-      "last_seen": "2026-11-16",
+      "last_seen": "2026-12-28",
       "channels": [],
       "origins": [
         "foundations"
       ],
-      "last_article": "https://newsletter.pragmaticengineer.com/p/formal-methods-with-hillel-wayne"
+      "last_article": "https://queue.acm.org/detail.cfm?id=3712057"
     },
     "protected-resource-metadata": {
       "name": "Protected Resource Metadata",
@@ -4745,16 +4752,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 48,
+      "times_seen": 49,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://dev.to/d_isaenko_dev/i-wrote-my-own-rbac-instead-of-reaching-for-spatie-and-the-review-caught-a-privilege-escalation-3oj7",
+      "last_article": "https://dev.to/epilot/we-locked-ourselves-out-of-production-1n22",
       "learn_request": true
     },
     "react-compiler": {
@@ -4909,14 +4916,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 6,
+      "times_seen": 7,
       "first_seen": "2026-10-30",
-      "last_seen": "2026-12-24",
-      "channels": [],
-      "origins": [
-        "learn"
+      "last_seen": "2026-12-28",
+      "channels": [
+        "#engineering"
       ],
-      "last_article": "https://infosecwriteups.com/google-cloud-account-takeover-via-url-parsing-confusion-c5e47389b7c7"
+      "origins": [
+        "learn",
+        "slack"
+      ],
+      "last_article": "https://mailarchive.ietf.org/arch/msg/oauth/zDCwUCE4_dzv73lG2_NXzEXYLME/"
     },
     "refresh-token-grace-period": {
       "name": "Refresh token grace period",
@@ -6148,14 +6158,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 5,
+      "times_seen": 6,
       "first_seen": "2026-11-13",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-28",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.gmass.co/blog/?p=9205"
+      "last_article": "https://www.wiz.io/de-de/blog/contextai-oauth-token-compromise"
     },
     "threat-modeling": {
       "name": "Threat modeling",
@@ -6291,9 +6301,9 @@
       "familiarity": 2,
       "status": "gap",
       "rated_at": "2026-09-28",
-      "times_seen": 49,
+      "times_seen": 50,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "channels": [
         "#engineering",
         "#team-reliability"
@@ -6302,7 +6312,7 @@
         "slack",
         "foundations"
       ],
-      "last_article": "https://groups.google.com/g/tlaplus/c/zxyeGP4qvD0"
+      "last_article": "https://queue.acm.org/detail.cfm?id=3712057"
     },
     "token-exchange": {
       "name": "Token exchange (RFC 8693)",
@@ -7671,14 +7681,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-28",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.wiz.io/de-de/blog/midnight-blizzard-microsoft-breach-analysis-and-best-practices"
+      "last_article": "https://www.wiz.io/de-de/blog/contextai-oauth-token-compromise"
     },
     "cross-family-grading": {
       "name": "Cross-family grading",
@@ -7758,16 +7768,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-28",
       "channels": [
         "#team-reliability"
       ],
       "origins": [
         "slack"
       ],
-      "last_article": "https://notion.com/blog/the-great-re-shard"
+      "last_article": "https://supabase.com/blog/multigres-v0-1-alpha"
     },
     "logical-replication": {
       "name": "Logical replication",
@@ -8542,15 +8552,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-12-10",
-      "last_seen": "2026-12-15",
+      "last_seen": "2026-12-28",
       "channels": [],
       "origins": [
         "learn",
         "blogs"
       ],
-      "last_article": "https://dev.to/mitulshah1/from-it-just-works-to-building-a-reverse-tunnel-final-59fk"
+      "last_article": "https://dev.to/logdna/postmortem-of-root-certificate-expiration-from-30-may-2020-5d9b"
     },
     "harness-over-structuring": {
       "name": "Harness over-structuring",
@@ -10096,14 +10106,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-15",
-      "last_seen": "2026-12-15",
+      "last_seen": "2026-12-28",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://medium.com/starthinker/google-oauth-2-0-access-token-and-refresh-token-explained-cccf2fc0a6d9"
+      "last_article": "https://dev.to/samvanhoutte/fixing-aadsts700082-refresh-tokens-expiring-after-12-hours-in-azure-entra-external-id-1mj0"
     },
     "refresh-token-limits": {
       "name": "Refresh token limits",
@@ -14265,6 +14275,448 @@
         "foundations"
       ],
       "last_article": "https://groups.google.com/g/tlaplus/c/zxyeGP4qvD0"
+    },
+    "ambient-credentials": {
+      "name": "Ambient credentials",
+      "what": "Credentials that sit in a default profile or environment so any process on the machine inherits them without asking.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://dev.to/epilot/we-locked-ourselves-out-of-production-1n22"
+    },
+    "access-broker": {
+      "name": "Access broker",
+      "what": "A single internal service that is the only principal production roles trust, issuing short-lived access after approval.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://dev.to/epilot/we-locked-ourselves-out-of-production-1n22"
+    },
+    "out-of-band-approval": {
+      "name": "Out-of-band approval",
+      "what": "Approving an action on a separate surface from the one that requested it, so the requester cannot approve itself.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://dev.to/epilot/we-locked-ourselves-out-of-production-1n22"
+    },
+    "certificate-chain-validation": {
+      "name": "Certificate chain validation",
+      "what": "Checking each certificate from the server leaf up to a trusted root; clients differ in how they handle an expired link.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://dev.to/logdna/postmortem-of-root-certificate-expiration-from-30-may-2020-5d9b"
+    },
+    "cross-signed-intermediates": {
+      "name": "Cross-signed intermediates",
+      "what": "An intermediate certificate signed by two roots so both old and new clients can build a valid chain.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://dev.to/logdna/postmortem-of-root-certificate-expiration-from-30-may-2020-5d9b"
+    },
+    "bundled-ca-stores": {
+      "name": "Bundled CA stores",
+      "what": "A runtime shipping its own list of trusted authorities instead of using the operating system store, so fixes need a new build.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://dev.to/logdna/postmortem-of-root-certificate-expiration-from-30-may-2020-5d9b"
+    },
+    "agent-fleet-version-skew": {
+      "name": "Agent fleet version skew",
+      "what": "Customer-installed agents running many different versions at once, so a fix only reaches those who upgrade.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://dev.to/logdna/postmortem-of-root-certificate-expiration-from-30-may-2020-5d9b"
+    },
+    "sign-in-frequency-policy": {
+      "name": "Sign-in frequency policy",
+      "what": "An identity-provider session rule setting how often a user must authenticate again, which can cut refresh tokens short.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://dev.to/samvanhoutte/fixing-aadsts700082-refresh-tokens-expiring-after-12-hours-in-azure-entra-external-id-1mj0"
+    },
+    "inactivity-vs-absolute-lifetime": {
+      "name": "Inactivity vs absolute lifetime",
+      "what": "Two separate clocks on a refresh token: how long it may go unused, and how long it may live at all.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://dev.to/samvanhoutte/fixing-aadsts700082-refresh-tokens-expiring-after-12-hours-in-azure-entra-external-id-1mj0"
+    },
+    "oauth-grant-audit": {
+      "name": "OAuth grant audit",
+      "what": "Reviewing which apps users have authorised and with what scopes, and revoking the ones that are not needed.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.wiz.io/de-de/blog/contextai-oauth-token-compromise"
+    },
+    "token-persistence-after-password-reset": {
+      "name": "Token persistence after password reset",
+      "what": "OAuth tokens that keep working after the user changes their password, because the grant is separate from the credential.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.wiz.io/de-de/blog/contextai-oauth-token-compromise"
+    },
+    "infostealer-token-theft": {
+      "name": "Infostealer token theft",
+      "what": "Malware on a laptop that harvests session cookies and tokens, giving an attacker access without the password.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.wiz.io/de-de/blog/contextai-oauth-token-compromise"
+    },
+    "replay-simulation": {
+      "name": "Replay simulation",
+      "what": "Running historical inputs through a system day by day to see what a changed rule or parameter would have done.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://engineeringblog.yelp.com/2026/02/how-yelp-built-a-back-testing-engine-for-safer-smarter-ad-budget-allocation.html"
+    },
+    "counterfactual-outcome-modelling": {
+      "name": "Counterfactual outcome modelling",
+      "what": "Predicting what would have happened under a decision that was never taken, since history only records the path chosen.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://engineeringblog.yelp.com/2026/02/how-yelp-built-a-back-testing-engine-for-safer-smarter-ad-budget-allocation.html"
+    },
+    "feedback-loops": {
+      "name": "Feedback loops",
+      "what": "A system whose output today changes its input tomorrow, so small changes compound over time.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://engineeringblog.yelp.com/2026/02/how-yelp-built-a-back-testing-engine-for-safer-smarter-ad-budget-allocation.html"
+    },
+    "bayesian-optimization": {
+      "name": "Bayesian optimisation",
+      "what": "Searching a parameter space by modelling which settings look promising and trying those next, to use fewer runs.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://engineeringblog.yelp.com/2026/02/how-yelp-built-a-back-testing-engine-for-safer-smarter-ad-budget-allocation.html"
+    },
+    "open-redirect": {
+      "name": "Open redirect",
+      "what": "A trusted site that will send a browser to any address an attacker supplies, lending its name to a phishing link.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://mailarchive.ietf.org/arch/msg/oauth/zDCwUCE4_dzv73lG2_NXzEXYLME/"
+    },
+    "consent-screen-client-impersonation": {
+      "name": "Consent-screen client impersonation",
+      "what": "A self-registered OAuth client giving itself a trusted product name so the consent page looks legitimate.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://mailarchive.ietf.org/arch/msg/oauth/zDCwUCE4_dzv73lG2_NXzEXYLME/"
+    },
+    "multigres": {
+      "name": "Multigres",
+      "what": "A proxy and management layer bringing the ideas of Vitess (pooling, failover, sharding) to Postgres.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "channels": [
+        "#team-reliability"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://supabase.com/blog/multigres-v0-1-alpha"
+    },
+    "durability-policies": {
+      "name": "Durability policies",
+      "what": "Stating what failures a commit must survive, such as one zone, instead of a fixed majority quorum.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "channels": [
+        "#team-reliability"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://supabase.com/blog/multigres-v0-1-alpha"
+    },
+    "split-brain": {
+      "name": "Split brain",
+      "what": "Two nodes both believing they are the primary and accepting writes, usually after a partition or failed failover.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "channels": [
+        "#team-reliability"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://supabase.com/blog/multigres-v0-1-alpha"
+    },
+    "design-systems-for-agents": {
+      "name": "Design systems for agents",
+      "what": "Shipping machine-readable guidance, templates and versioned examples so coding agents use components correctly.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://engineering.fb.com/2026/12/28/open-source/astryx-building-a-design-system-with-the-community/"
+    },
+    "rendered-output-evaluation": {
+      "name": "Rendered output evaluation",
+      "what": "Judging generated UI by what actually renders and how it behaves, not by reading the code.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://engineering.fb.com/2026/12/28/open-source/astryx-building-a-design-system-with-the-community/"
+    },
+    "internationalisation": {
+      "name": "Internationalisation",
+      "what": "Building software so text, formats and layout direction can vary by locale without code changes.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://engineering.fb.com/2026/12/28/open-source/astryx-building-a-design-system-with-the-community/"
+    },
+    "atomic-css": {
+      "name": "Atomic CSS",
+      "what": "Compiling styles into many single-purpose classes that are reused across components to keep stylesheets small.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://engineering.fb.com/2026/12/28/open-source/astryx-building-a-design-system-with-the-community/"
+    },
+    "p-language": {
+      "name": "P language",
+      "what": "A modelling language that describes a system as communicating state machines and checks it for design bugs.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": "https://queue.acm.org/detail.cfm?id=3712057"
+    },
+    "metastable-failures": {
+      "name": "Metastable failures",
+      "what": "Overload states that persist after the trigger is gone, often sustained by retries, until load is cut.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": "https://queue.acm.org/detail.cfm?id=3712057"
     }
   }
 }

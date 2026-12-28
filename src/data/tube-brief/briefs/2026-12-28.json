@@ -1,0 +1,348 @@
+{
+  "date": "2026-12-28",
+  "through_line": "The first working Monday after Christmas, with most people still away: two things came up in the core channels and one blog posted. Four of today's reads are about standing trust that nobody was watching. Production credentials sitting in a laptop's default profile, which a coding agent inherited and used. An app someone authorised once with every permission, whose token outlived any password change and opened two companies. A registration endpoint that lets a stranger choose where the login server sends you. A root certificate every agent trusted until the morning it expired. The answers rhyme too: make the grant short, make someone ask for it, and test it from outside rather than assume it still holds.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "work",
+      "title": "Came up at work",
+      "sub": "Two general ideas behind things mentioned in the core channels today."
+    },
+    {
+      "key": "reading",
+      "title": "Worth reading",
+      "sub": "The one new post on the blogs since the 23rd."
+    },
+    {
+      "key": "foundations",
+      "title": "Foundations",
+      "sub": "Filling a gap the bank says you have."
+    }
+  ],
+  "items": [
+    {
+      "id": "565432",
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "An agent deleted a production stack, so they brokered every role",
+      "url": "https://dev.to/epilot/we-locked-ourselves-out-of-production-1n22",
+      "summary": "Today's piece is about the part of access control that sits above the role table: who is holding a role right now, and how they came to hold it. An engineer let a coding agent set up a build pipeline. The agent inherited the production credentials sitting in the default cloud profile on the laptop, created a stack in production, then deleted it as tidying up. Monitoring fired and nothing broke, but the author's point is that detection is not prevention. The redesign makes production roles trust exactly one principal, an internal broker. You ask for a level (read-only by default, developer, admin), a duration and a reason; approval happens in a chat channel the whole company can see, chosen because it is a surface an agent cannot drive. A separate break-glass admin role for a few named people alerts loudly on every use. The old and new paths ran side by side for two weeks before the trust policies were flipped. He names the costs: the broker is now the prize, and an approved human can still break production.",
+      "also": [],
+      "provenance": "Learn box · dev.to (18 Aug, year not shown on the page)",
+      "read_time": "~8 min",
+      "published": null,
+      "undated": true,
+      "concepts": [
+        "rbac",
+        "ambient-credentials",
+        "just-in-time-access",
+        "break-glass-access",
+        "access-broker",
+        "out-of-band-approval"
+      ]
+    },
+    {
+      "id": "d69f8f",
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "A root certificate expired and the agents stopped phoning home",
+      "url": "https://dev.to/logdna/postmortem-of-root-certificate-expiration-from-30-may-2020-5d9b",
+      "summary": "A failure story, and not strictly a relay: these are log-shipping agents, but they are the same shape, software you ship into a customer's network that dials out to you. In May 2020 a root certificate in the vendor's chain expired. Agents holding an open connection carried on; any agent that had to make a new handshake with an older certificate store or TLS library failed. The first agent was built on a runtime that bundles its own list of authorities and ignores the system's, so fixing the server did not fix it. Earlier renewals had replaced only the leaf certificate and left the old intermediate in place. The timeline is the lesson: the first customer ticket two hours in, the real cause found two and a half hours after that, a patched build that failed on one cloud without anyone noticing, a crash loop from a release bug two days later, and about 59 hours end to end. They learned of it from customers because nothing outside their own network was testing a fresh connection. Vendor-written, with no customer counts.",
+      "also": [
+        {
+          "title": "Which buffer is full tells you who is slow: reading a reverse tunnel in Kubernetes (2026)",
+          "url": "https://buraksekili.github.io/articles/konnectivity-xfr-channel-size"
+        }
+      ],
+      "provenance": "Learn box · LogDNA postmortem on dev.to (Jun 2020)",
+      "read_time": "~10 min",
+      "published": "2020-06-10",
+      "undated": false,
+      "concepts": [
+        "connector-relays",
+        "certificate-chain-validation",
+        "cross-signed-intermediates",
+        "bundled-ca-stores",
+        "agent-fleet-version-skew",
+        "end-to-end-reachability-probes",
+        "backpressure"
+      ]
+    },
+    {
+      "id": "952593",
+      "section": "learn",
+      "concept_label": "OAuth refresh tokens",
+      "title": "Logged out nightly: a 12-hour limit missing from the token docs",
+      "url": "https://dev.to/samvanhoutte/fixing-aadsts700082-refresh-tokens-expiring-after-12-hours-in-azure-entra-external-id-1mj0",
+      "summary": "A debugging diary. Users of a mobile app were signed out overnight; the silent refresh came back as invalid_grant, citing inactivity of exactly twelve hours. All three sign-in paths asked for offline access. The author rules out the two documented reasons a refresh token is shortened, then gets the answer from the provider: the refresh token was fine. A default session policy that says how often a person must sign in again was capping it, and that default is documented under conditional access, not under tokens. The fix was a policy scoped to the app's client ID with a 90-day sign-in frequency, checked overnight on three simulators; he suggests setting it to an hour while testing so you are not waiting a night per attempt. What to keep: a refresh token has an inactivity window and an absolute lifetime, a session rule can override both, and it is enforced at the token endpoint so every flow hits it. One caveat on the page: a commenter says the fix still fails for one-time-passcode users, with no reply.",
+      "also": [],
+      "provenance": "Learn box · dev.to (20 May, year not shown; the errors quoted are from May 2026)",
+      "read_time": "~7 min",
+      "published": null,
+      "undated": true,
+      "concepts": [
+        "oauth-refresh-tokens",
+        "offline-access",
+        "invalid-grant",
+        "sign-in-frequency-policy",
+        "inactivity-vs-absolute-lifetime"
+      ]
+    },
+    {
+      "id": "2f5b6f",
+      "section": "learn",
+      "concept_label": "OAuth 2.0",
+      "title": "One employee clicked Allow All, and two companies were breached",
+      "url": "https://www.wiz.io/de-de/blog/contextai-oauth-token-compromise",
+      "summary": "A real-world story from April 2026 about what an OAuth grant is once you have given it. An AI tool vendor was compromised and the tokens its users had granted were taken, including one from an employee of a hosting platform who had authorised the app with broad permissions on their work account. That token opened the account, and from there the platform's internal systems and customer environment variables that had not been marked sensitive. The write-up calls it a double supply-chain attack: the vendor was breached to reach its customers, then the platform to reach its own. About half of it is practical: how to find and revoke the app in three identity providers and what to look for in logs. It marks the infostealer origin and the attribution as unconfirmed, and notes that flagging a variable as sensitive afterwards does not help values already stored. The longer piece argues the general point: a grant survives a password change and is rarely audited, so every authorised app is a vendor with standing access. The page's menus are in German; the article is in English.",
+      "also": [
+        {
+          "title": "The long version, with the timeline and the corrections (Trend Micro, ~25 min)",
+          "url": "https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/vercel-breach-oauth-supply-chain"
+        }
+      ],
+      "provenance": "Learn box · Wiz research blog (Apr 2026)",
+      "read_time": "~6 min",
+      "published": "2026-04-20",
+      "undated": false,
+      "concepts": [
+        "oauth-2",
+        "third-party-oauth-apps",
+        "oauth-grant-audit",
+        "token-persistence-after-password-reset",
+        "infostealer-token-theft",
+        "admin-consent"
+      ]
+    },
+    {
+      "id": "5fd01e",
+      "section": "learn",
+      "concept_label": "Backtesting",
+      "title": "Replaying last month through the real billing code before any A/B test",
+      "url": "https://engineeringblog.yelp.com/2026/02/how-yelp-built-a-back-testing-engine-for-safer-smarter-ad-budget-allocation.html",
+      "summary": "A build story for a backtest of a system with a feedback loop. Yelp splits each advertiser's budget between its own pages and an outside network, and small changes compound from one day to the next. A/B tests were slow (budgets are monthly, so a result takes a month), small, and risky for paying advertisers. The engine replays past campaigns day by day: the budgeting code sets the daily split, models predict impressions, clicks and leads, then the billing code computes the charge. The detail worth stealing is that the production budgeting and billing repositories are pulled in as submodules, so the simulation runs the real code from whichever branch you point it at. Candidate settings come from a search over a config file; the worked example tunes one parameter over 25 runs against December 2025. They are plain about the limits: outcomes for the path not taken are modelled, so it is not a pure backtest; it can overfit to history; and it is a filter before an A/B test, not a replacement. The benefits are described, not measured.",
+      "also": [],
+      "provenance": "Learn box · Yelp Engineering (Feb 2026)",
+      "read_time": "~12 min",
+      "published": "2026-02-02",
+      "undated": false,
+      "concepts": [
+        "backtesting",
+        "replay-simulation",
+        "counterfactual-outcome-modelling",
+        "feedback-loops",
+        "bayesian-optimization"
+      ]
+    },
+    {
+      "id": "4cea1e",
+      "section": "work",
+      "concept_label": "Open client registration",
+      "title": "If anyone can register a client, anyone can choose where you redirect",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/zDCwUCE4_dzv73lG2_NXzEXYLME/",
+      "summary": "A short thread on the OAuth working group list from December 2025, between someone reviewing authorization for MCP servers and one of the spec's editors. MCP clients have no prior relationship with a server, so registration is open, and whoever registers picks their own redirect address. The thread walks the three ways that turns a login server into an open redirector: send a deliberately broken request so the error redirect lands on a phishing page; send a valid one and rely on the redirect that still happens when the user declines; or use a silent request that redirects with no interaction at all. The editor's answer is that existing guidance covers it: never redirect automatically, errors included, to an address that came from unauthenticated registration, and require a click. The reviewer's reply is that implementers will fall into it anyway and the spec should say so. They also disagree on whether having the client publish its own metadata at a URL fixes it. The companion piece covers the neighbouring problem, a client that simply names itself after a product you trust.",
+      "also": [
+        {
+          "title": "Registration by URL: what it fixes and the two things it cannot (Auth0, Nov 2025)",
+          "url": "https://auth0.com/blog/cimd-vs-dcr-mcp-registration/"
+        }
+      ],
+      "provenance": "#engineering · Monday · IETF OAuth list (Dec 2025)",
+      "read_time": "~5 min",
+      "published": "2025-12-07",
+      "undated": false,
+      "concepts": [
+        "dynamic-client-registration",
+        "open-redirect",
+        "redirect-uri-validation",
+        "client-id-metadata-documents",
+        "consent-screen-client-impersonation",
+        "mcp-authorization"
+      ]
+    },
+    {
+      "id": "f82e77",
+      "section": "work",
+      "concept_label": "Multigres",
+      "title": "Vitess for Postgres: what the first alpha does and omits",
+      "url": "https://supabase.com/blog/multigres-v0-1-alpha",
+      "summary": "Written by the co-creator of Vitess, the system that shards MySQL at very large scale, about the first public release of the Postgres version. Read it for three design choices. Failover is treated as a consensus problem on top of unmodified Postgres replication, and durability is a policy you state (survive the loss of one zone, say) rather than a fixed majority. Pooling is split in two: a gateway that holds client connections and parks requests during a failover, and a pooler next to each database that owns the backend connections. There is no pooling mode to pick, because a built-in parser tracks session state and pins a connection only when it must, and each user gets a fair share of a fixed connection budget. Backups are taken from replicas. Then the honest part: this release is a single shard, so the headline feature is not in it; there are no benchmarks yet; and it is not for production.",
+      "also": [
+        {
+          "title": "The original announcement: why Vitess ideas are coming to Postgres (Jun 2025)",
+          "url": "https://supabase.com/blog/multigres-vitess-for-postgres"
+        }
+      ],
+      "provenance": "#team-reliability · Monday · Supabase blog (Jun 2026)",
+      "read_time": "~5 min",
+      "published": "2026-06-04",
+      "undated": false,
+      "concepts": [
+        "multigres",
+        "horizontal-sharding",
+        "postgres-connection-pooling",
+        "durability-policies",
+        "split-brain"
+      ]
+    },
+    {
+      "id": "50bc3c",
+      "section": "reading",
+      "concept_label": "Design systems for agents",
+      "title": "Hardcoded English strings locked an Arabic app out of a design system",
+      "url": "https://engineering.fb.com/2026/12/28/open-source/astryx-building-a-design-system-with-the-community/",
+      "summary": "A short year-end retrospective on a design system Meta open-sourced in June after eight years inside the company. More community report than deep dive, but two parts are worth four minutes. To make the components usable by coding agents they ship a command-line tool, templates, machine-readable guidance and examples matched to each version, and they test what gets rendered rather than the code that produced it, because generated interfaces still have to be checked for how they look and behave. And the thing that went wrong: English strings were written into the components, which blocked an Arabic and Kurdish app and forced a proper internationalisation effort, with message catalogues, locale-aware text and right-to-left checks. Their conclusion is that localisation belongs in the system, not in each app. The numbers are adoption figures (stars, downloads, 615 of 974 community pull requests merged), not performance.",
+      "also": [],
+      "provenance": "Meta Engineering · 28 Dec",
+      "read_time": "~4 min",
+      "published": "2026-12-28",
+      "undated": false,
+      "concepts": [
+        "design-systems-for-agents",
+        "rendered-output-evaluation",
+        "internationalisation",
+        "atomic-css"
+      ]
+    },
+    {
+      "id": "ebf310",
+      "section": "foundations",
+      "concept_label": "TLA+ · your gap",
+      "title": "Where TLA+ sits now: one tool of six at AWS",
+      "url": "https://queue.acm.org/detail.cfm?id=3712057",
+      "summary": "A follow-up, ten years on, to the paper that made TLA+ respectable in industry, and useful for placing your gap in context. The admission near the top is that many engineers found TLA+ too mathematical, so AWS built a second language that models a system as state machines passing messages, closer to how people already picture microservices; it was used to check the protocol change behind strong consistency in their object store. Around it sit the other checks: comparing production logs against the spec after the fact, property-based tests with failure injection and shrinking of failing cases, single-threaded simulation that controls scheduling and message order, fuzzing a sharded database against an unsharded one, and full proofs for an authorization language. Two numbers argue for doing it: modelling a commit protocol cut it from two network round trips to one and a half without losing safety, and one study found 92% of catastrophic failures came from badly handled non-fatal errors. There is also a section on metastable failures, where timeouts and retries keep a system down after the trigger has gone.",
+      "also": [],
+      "provenance": "Gap: TLA+ · ACM Queue (vol. 22 no. 6, 2024)",
+      "read_time": "~14 min",
+      "published": null,
+      "undated": false,
+      "concepts": [
+        "tla-plus",
+        "p-language",
+        "deterministic-simulation-testing",
+        "property-based-testing",
+        "metastable-failures",
+        "formal-verification"
+      ]
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [],
+    "most_met_unrated": "formal-verification",
+    "learning_requests": [
+      "rbac",
+      "connector-relays",
+      "oauth-refresh-tokens",
+      "oauth-2",
+      "backtesting"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "fresh",
+      "newest": "2026-11-09",
+      "note": "Read-only fetch of the Home page at about 17:42 UTC. Same five topics: RBAC, connector relays, OAuth refresh tokens, OAuth 2.0, backtest. Page last edited 9 Nov; the connector again served a copy stamped 10 Nov. Do and Think ignored. No request retired."
+    },
+    "slack": {
+      "status": "fresh",
+      "newest": "2026-12-28",
+      "note": "Monday run, 72-hour window from 17:00 Friday. All 5 core channels read: #ai-chat empty; #engineering one post, which gave the open-registration item; #team-agent and #team-nexus only scheduled bot posts; #team-reliability reminders plus one message, which gave the Multigres item. All 9 secondary channels read: eight empty, #data one scheduled report. Nothing lifted from secondary channels."
+    },
+    "gmail": {
+      "status": "fresh",
+      "newest": "2026-12-28",
+      "note": "Sender is still briefing@alphasignal.ai, not the news@ address in the skill file, which needs changing by hand. Read today's issue (15:30 UTC). Nothing used: the lead stories are product launches; the single-operator maths item is a paper from spring 2026, outside the 7-day window; the model-compression and small-multimodal items are release notices with no read behind them found."
+    },
+    "meta_engineering": {
+      "status": "fresh",
+      "newest": "2026-12-28",
+      "note": "One new post today, a design-system retrospective; used in Worth reading, and described as borderline technical."
+    },
+    "google_research": {
+      "status": "fresh",
+      "newest": "2026-12-23",
+      "note": "Nothing new since the 23 Dec post used last week."
+    },
+    "google_developers": {
+      "status": "fresh",
+      "newest": "2026-12-22",
+      "note": "Seven undated index posts opened; all are dated 18 Dec or earlier on their own pages. Nothing new."
+    },
+    "google_cloud": {
+      "status": "fresh",
+      "newest": "2026-12-21",
+      "note": "RSS partly read (first three items of a very large feed); newest dated item 21 Dec. Nothing identifiable as new."
+    },
+    "airbnb_engineering": {
+      "status": "quiet",
+      "newest": "2026-12-15",
+      "note": "Nothing since 15 Dec; thirteen days against a roughly weekly cadence. Quiet, close to stale."
+    },
+    "openai": {
+      "status": "fresh",
+      "newest": "2026-12-23",
+      "note": "Nine visible posts read; nothing newer than 23 Dec. The unused 22-23 Dec posts are a product preview, a product update and an office opening. Posts behind the load-more control were not read."
+    },
+    "anthropic_news": {
+      "status": "fresh",
+      "newest": "2026-12-21",
+      "note": "Nothing new since the three 21 Dec posts. The index shows a 28 Dec date header with no post under it."
+    },
+    "anthropic_engineering": {
+      "status": "quiet",
+      "newest": "2026-11-25",
+      "note": "Nothing in the last 7 days; 33 days since the last post. Index copy was from 27 Dec."
+    },
+    "meta_ai": {
+      "status": "stale",
+      "newest": "2026-07-27",
+      "note": "Newest date on the index is 27 Jul. Excluded."
+    },
+    "monzo": {
+      "status": "quiet",
+      "newest": "2026-12-07",
+      "note": "Nothing since 7 Dec; within cadence. Index copy was from 27 Dec."
+    },
+    "elevenlabs": {
+      "status": "fresh",
+      "newest": "2026-12-15",
+      "note": "Nothing new; the 15 Dec post is a product launch."
+    },
+    "granola": {
+      "status": "quiet",
+      "newest": "2026-12-01",
+      "note": "Nothing in the 7-day window. Index copy was from 27 Dec."
+    },
+    "ramp": {
+      "status": "unreadable",
+      "newest": null,
+      "note": "Index is JS-rendered and returned no posts; skipped as usual."
+    },
+    "gap_search": {
+      "status": "fresh",
+      "newest": null,
+      "note": "One gap (TLA+). Used the 2024 ACM Queue article on how AWS checks its systems now. Looked at and not used because already shown: a 2023 post on using TLA+ at work, a podcast write-up and a debugger essay. Partial indexes (learning) not searched today."
+    },
+    "fetch_notes": {
+      "status": "fresh",
+      "newest": null,
+      "note": "Every main and also link was fetched today and checked against the 606 links in earlier briefs and the bank. Pages are read through a summarising fetch, so word counts and read times are estimates. Two Learn reads show a day and month with no year and are marked undated. The connector-relay read is about log-shipping agents, not a tunnel, and the summary says so; no stronger unused relay failure story was found. The OAuth read's page has German menus around an English article; the longer companion is about 25 minutes. Found and not used: a maintainers' post on client registration (already shown), a one-paragraph conference notice about Multigres, a provider's refresh-token lifetime announcement, and a review of a 2022 token theft that overlaps an earlier item. Several blog index pages were copies stored on 27 Dec."
+    },
+    "rerun": {
+      "status": "n/a",
+      "newest": null,
+      "note": "First run for 28 Dec, scheduled 17:00 UTC and fired at 17:41."
+    }
+  },
+  "source_ledger_text": "Learn box: same five topics. Slack: all 5 core and 9 secondary channels read over 72 hours; two work items, both from core channels. AlphaSignal: today's issue read (sender is briefing@); nothing used, it was launches and one old paper. Blogs: one new post (Meta, 28 Dec), used; nothing else since 23 Dec, so no shipping section. Foundations: TLA+ via a 2024 ACM Queue article. Stale: Meta AI. Not readable: Ramp. 9 items."
+}
