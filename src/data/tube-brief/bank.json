@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-29",
   "concepts": {
     "aauth": {
       "name": "AAuth",
@@ -339,9 +339,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 6,
+      "times_seen": 7,
       "first_seen": "2026-10-09",
-      "last_seen": "2026-12-15",
+      "last_seen": "2026-12-29",
       "channels": [
         "#ai-chat"
       ],
@@ -350,7 +350,7 @@
         "alphasignal",
         "slack"
       ],
-      "last_article": "https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/"
+      "last_article": "https://anthropic.com/research/oss-scanner-dec-2026"
     },
     "alert-backtesting": {
       "name": "Alert backtesting",
@@ -575,16 +575,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 34,
+      "times_seen": 35,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-28",
+      "last_seen": "2026-12-29",
       "channels": [
         "#team-nexus"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://engineeringblog.yelp.com/2026/02/how-yelp-built-a-back-testing-engine-for-safer-smarter-ad-budget-allocation.html",
+      "last_article": "https://hackernoon.com/how-i-discovered-that-most-of-my-backtesting-decisions-were-coin-flips",
       "learn_request": true
     },
     "backup-failure-domain": {
@@ -597,16 +597,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-13",
-      "last_seen": "2026-11-13",
+      "last_seen": "2026-12-29",
       "channels": [
         "#engineering"
       ],
       "origins": [
-        "slack"
+        "slack",
+        "learn"
       ],
-      "last_article": "https://alessandropignati.substack.com/p/the-9-second-post-mortem-when-your"
+      "last_article": "https://community.shopify.dev/t/disaster-recovery-for-expiring-offline-tokens-any-path-back-after-a-database-restore/36700"
     },
     "bearer-tokens": {
       "name": "Bearer tokens",
@@ -1057,17 +1058,18 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 4,
+      "times_seen": 5,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-29",
       "channels": [
         "#team-nexus",
         "#team-agent"
       ],
       "origins": [
-        "slack"
+        "slack",
+        "learn"
       ],
-      "last_article": "https://dev.to/d_isaenko_dev/i-wrote-my-own-rbac-instead-of-reaching-for-spatie-and-the-review-caught-a-privilege-escalation-3oj7"
+      "last_article": "https://infosecwriteups.com/confused-deputy-google-idp-universal-account-takeover-via-device-code-flow-hijacking-dc6ec2db35a9"
     },
     "connector-relays": {
       "name": "Connector relays",
@@ -1081,14 +1083,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 46,
+      "times_seen": 47,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-12-28",
+      "last_seen": "2026-12-29",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://dev.to/logdna/postmortem-of-root-certificate-expiration-from-30-may-2020-5d9b",
+      "last_article": "https://www.usenix.org/publications/loginonline/lessons-operating-large-scale-reverse-proxy",
       "learn_request": true
     },
     "consent-phishing": {
@@ -1298,14 +1300,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-27",
-      "last_seen": "2026-10-27",
+      "last_seen": "2026-12-29",
       "channels": [],
       "origins": [
-        "alphasignal"
+        "alphasignal",
+        "blogs"
       ],
-      "last_article": "https://www.explainx.ai/blog/cohere-qwen3-8-flash-next-beijing-bucket-upload-attempt-open-weight-agent-sandbox-2026"
+      "last_article": "https://alignment.anthropic.com/reports/working-around-safety-measures/"
     },
     "covert-channels": {
       "name": "Covert channels",
@@ -1568,14 +1571,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-29",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://workos.com/blog/pkce-vs-device-flow-cli-auth"
+      "last_article": "https://infosecwriteups.com/confused-deputy-google-idp-universal-account-takeover-via-device-code-flow-hijacking-dc6ec2db35a9"
     },
     "device-bound-session-credentials": {
       "name": "Device Bound Session Credentials",
@@ -1606,14 +1609,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-13",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-29",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://workos.com/blog/pkce-vs-device-flow-cli-auth"
+      "last_article": "https://infosecwriteups.com/confused-deputy-google-idp-universal-account-takeover-via-device-code-flow-hijacking-dc6ec2db35a9"
     },
     "differential-testing": {
       "name": "Differential testing",
@@ -2962,14 +2965,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-30",
-      "last_seen": "2026-10-30",
+      "last_seen": "2026-12-29",
       "channels": [],
       "origins": [
         "alphasignal"
       ],
-      "last_article": "https://www.theneuron.ai/explainer-articles/deepseek-v41-flash-explained-how-it-cuts-ai-memory-8x/"
+      "last_article": "https://dev.to/louhmi_was_lost/kvbits-explained-how-one-2-kb-token-replaces-a-72x-larger-kv-cache-1gbk"
     },
     "kv-cache-sharing": {
       "name": "KV cache sharing",
@@ -2982,14 +2985,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-10-13",
-      "last_seen": "2026-10-30",
+      "last_seen": "2026-12-29",
       "channels": [],
       "origins": [
         "alphasignal"
       ],
-      "last_article": "https://www.theneuron.ai/explainer-articles/deepseek-v41-flash-explained-how-it-cuts-ai-memory-8x/"
+      "last_article": "https://dev.to/louhmi_was_lost/kvbits-explained-how-one-2-kb-token-replaces-a-72x-larger-kv-cache-1gbk"
     },
     "latent-sparse-attention": {
       "name": "Latent sparse attention",
@@ -3341,9 +3344,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-10-27",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-29",
       "channels": [
         "#engineering",
         "#toolshed"
@@ -3351,7 +3354,7 @@
       "origins": [
         "slack"
       ],
-      "last_article": "https://newsletter.pragmaticengineer.com/p/stacked-diffs"
+      "last_article": "https://plaid.com/blog/merge-queue"
     },
     "mini-batch-k-means": {
       "name": "Mini-batch k-means",
@@ -3402,14 +3405,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 15,
+      "times_seen": 16,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-29",
       "channels": [],
       "origins": [
         "foundations"
       ],
-      "last_article": "https://groups.google.com/g/tlaplus/c/zxyeGP4qvD0"
+      "last_article": "https://surfingcomplexity.blog/2024/08/01/reproducing-a-java-21-virtual-threads-deadlock-scenario-with-tla/"
     },
     "model-context-protocol": {
       "name": "Model Context Protocol",
@@ -3749,9 +3752,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 39,
+      "times_seen": 40,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-28",
+      "last_seen": "2026-12-29",
       "channels": [
         "#ai-chat"
       ],
@@ -3759,7 +3762,7 @@
         "learn",
         "slack"
       ],
-      "last_article": "https://www.wiz.io/de-de/blog/contextai-oauth-token-compromise",
+      "last_article": "https://infosecwriteups.com/confused-deputy-google-idp-universal-account-takeover-via-device-code-flow-hijacking-dc6ec2db35a9",
       "learn_request": true
     },
     "oauth-2-1": {
@@ -3809,16 +3812,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 39,
+      "times_seen": 40,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-28",
+      "last_seen": "2026-12-29",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://dev.to/samvanhoutte/fixing-aadsts700082-refresh-tokens-expiring-after-12-hours-in-azure-entra-external-id-1mj0",
+      "last_article": "https://community.shopify.dev/t/disaster-recovery-for-expiring-offline-tokens-any-path-back-after-a-database-restore/36700",
       "learn_request": true
     },
     "oauth-response-modes": {
@@ -4136,9 +4139,9 @@
       "familiarity": 4,
       "status": "learning",
       "rated_at": "2026-09-28",
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-12-12",
+      "last_seen": "2026-12-29",
       "channels": [
         "#engineering"
       ],
@@ -4146,7 +4149,7 @@
         "slack",
         "foundations"
       ],
-      "last_article": "https://heap.io/blog/running-10-million-postgresql-indexes-in-production"
+      "last_article": "https://heap.io/blog/when-the-postgres-planner-is-not-very-smart"
     },
     "penetration-testing": {
       "name": "Penetration testing",
@@ -4752,16 +4755,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 49,
+      "times_seen": 50,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-12-28",
+      "last_seen": "2026-12-29",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://dev.to/epilot/we-locked-ourselves-out-of-production-1n22",
+      "last_article": "https://aquasec.com/blog/leveraging-kubernetes-rbac-to-backdoor-clusters",
       "learn_request": true
     },
     "react-compiler": {
@@ -4991,14 +4994,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 14,
+      "times_seen": 15,
       "first_seen": "2026-11-10",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-29",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://dzone.com/articles/oauth-gone-wrong"
+      "last_article": "https://community.shopify.dev/t/disaster-recovery-for-expiring-offline-tokens-any-path-back-after-a-database-restore/36700"
     },
     "refresh-token-sliding-expiry": {
       "name": "Sliding refresh-token expiry",
@@ -6301,9 +6304,9 @@
       "familiarity": 2,
       "status": "gap",
       "rated_at": "2026-09-28",
-      "times_seen": 50,
+      "times_seen": 51,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-12-28",
+      "last_seen": "2026-12-29",
       "channels": [
         "#engineering",
         "#team-reliability"
@@ -6312,7 +6315,7 @@
         "slack",
         "foundations"
       ],
-      "last_article": "https://queue.acm.org/detail.cfm?id=3712057"
+      "last_article": "https://surfingcomplexity.blog/2024/08/01/reproducing-a-java-21-virtual-threads-deadlock-scenario-with-tla/"
     },
     "token-exchange": {
       "name": "Token exchange (RFC 8693)",
@@ -6891,14 +6894,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-18",
-      "last_seen": "2026-11-18",
+      "last_seen": "2026-12-29",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.evalshift.dev/blog/llm-regression-testing-model-upgrade"
+      "last_article": "https://hackernoon.com/how-i-discovered-that-most-of-my-backtesting-decisions-were-coin-flips"
     },
     "ai-pr-auto-approval": {
       "name": "AI PR auto-approval",
@@ -7469,16 +7472,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 4,
+      "times_seen": 5,
       "first_seen": "2026-11-22",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-29",
       "channels": [],
       "origins": [
         "learn",
         "alphasignal",
         "blogs"
       ],
-      "last_article": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/"
+      "last_article": "https://anthropic.com/research/oss-scanner-dec-2026"
     },
     "agent-task-state-machines": {
       "name": "Agent task state machines",
@@ -8187,17 +8190,18 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-09",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-29",
       "channels": [
         "#tech-scopes",
-        "#team-reliability"
+        "#team-reliability",
+        "#engineering"
       ],
       "origins": [
         "slack"
       ],
-      "last_article": "https://thenewstack.io/how-the-team-behind-valkey-knew-it-was-time-to-fork/"
+      "last_article": "https://joshcgrossman.com/2025/01/28/whats-going-on-with-sem-open-grep/"
     },
     "source-available-licences": {
       "name": "Source-available licences",
@@ -8292,16 +8296,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-09",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-29",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "slack"
       ],
-      "last_article": "https://blog.acolyer.org/2019/04/18/keeping-master-green-at-scale/"
+      "last_article": "https://plaid.com/blog/merge-queue"
     },
     "mcp-apps": {
       "name": "MCP Apps",
@@ -9097,14 +9101,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-12-12",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-29",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://dev.to/matthieu_david_9bfe2b8e4f/your-backtest-is-lying-to-you-6-ways-future-data-leaks-in-5d9m"
+      "last_article": "https://hackernoon.com/how-i-discovered-that-most-of-my-backtesting-decisions-were-coin-flips"
     },
     "slippage-modelling": {
       "name": "Slippage modelling",
@@ -12351,16 +12355,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-29",
       "channels": [
         "#ai-chat"
       ],
       "origins": [
-        "slack"
+        "slack",
+        "blogs"
       ],
-      "last_article": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
+      "last_article": "https://alignment.anthropic.com/reports/working-around-safety-measures/"
     },
     "gemini-helium": {
       "name": "Gemini Helium",
@@ -13382,16 +13387,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-29",
       "channels": [
         "#team-agent"
       ],
       "origins": [
-        "slack"
+        "slack",
+        "blogs"
       ],
-      "last_article": "https://claude.dev/blog/rethinking-claude-code-best-practices/"
+      "last_article": "https://alignment.anthropic.com/reports/working-around-safety-measures/"
     },
     "automatic-output-pause": {
       "name": "Automatic output pause",
@@ -13610,14 +13616,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-29",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://krebsonsecurity.com/2019/08/what-we-can-learn-from-the-capital-one-hack/"
+      "last_article": "https://aquasec.com/blog/leveraging-kubernetes-rbac-to-backdoor-clusters"
     },
     "instance-metadata-credentials": {
       "name": "Instance metadata credentials",
@@ -14717,6 +14723,470 @@
         "foundations"
       ],
       "last_article": "https://queue.acm.org/detail.cfm?id=3712057"
+    },
+    "rbac-persistence": {
+      "name": "RBAC persistence",
+      "what": "Keeping access by creating ordinary-looking roles, accounts and bindings that survive after the original way in is closed.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://aquasec.com/blog/leveraging-kubernetes-rbac-to-backdoor-clusters"
+    },
+    "anonymous-api-access": {
+      "name": "Anonymous API access",
+      "what": "An API that maps unauthenticated requests to an identity with permissions, so a loose grant to that identity opens it to everyone.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://aquasec.com/blog/leveraging-kubernetes-rbac-to-backdoor-clusters"
+    },
+    "file-descriptor-exhaustion": {
+      "name": "File descriptor exhaustion",
+      "what": "A process hits its limit on open sockets and files and can accept no new connections, even with CPU and memory to spare.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.usenix.org/publications/loginonline/lessons-operating-large-scale-reverse-proxy"
+    },
+    "serve-stale": {
+      "name": "Serve stale",
+      "what": "Answering from an expired cache entry when the source is unreachable, trading freshness for staying up.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.usenix.org/publications/loginonline/lessons-operating-large-scale-reverse-proxy"
+    },
+    "multicore-scaling-limits": {
+      "name": "Multicore scaling limits",
+      "what": "Why adding cores stops adding throughput: shared locks, memory allocation and coordination take over.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://www.usenix.org/publications/loginonline/lessons-operating-large-scale-reverse-proxy"
+    },
+    "token-loss-on-restore": {
+      "name": "Token loss on restore",
+      "what": "Restoring a database backup brings back refresh tokens that have since been rotated, so every stored grant is dead.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://community.shopify.dev/t/disaster-recovery-for-expiring-offline-tokens-any-path-back-after-a-database-restore/36700"
+    },
+    "authorization-request-binding": {
+      "name": "Authorization request binding",
+      "what": "Checking at the final approval step that the client, permissions and session match those the flow began with.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://infosecwriteups.com/confused-deputy-google-idp-universal-account-takeover-via-device-code-flow-hijacking-dc6ec2db35a9"
+    },
+    "seed-variance": {
+      "name": "Seed variance",
+      "what": "How much a result moves when only the random seed changes; differences smaller than this are not evidence.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://hackernoon.com/how-i-discovered-that-most-of-my-backtesting-decisions-were-coin-flips"
+    },
+    "preregistered-thresholds": {
+      "name": "Preregistered thresholds",
+      "what": "Writing down the pass mark before running the experiment, so the result cannot move it.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://hackernoon.com/how-i-discovered-that-most-of-my-backtesting-decisions-were-coin-flips"
+    },
+    "compile-only-merge-checks": {
+      "name": "Compile-only merge checks",
+      "what": "A merge queue that only proves the merged code builds, leaving linking, images and tests to other stages.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://plaid.com/blog/merge-queue"
+    },
+    "remote-build-cache-capacity": {
+      "name": "Remote build cache capacity",
+      "what": "Sizing the shared store of build outputs; new kinds of build can evict what everyone else relies on.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://plaid.com/blog/merge-queue"
+    },
+    "opengrep": {
+      "name": "Opengrep",
+      "what": "An open-source fork of the Semgrep code scanner, started by security vendors in January 2025.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://joshcgrossman.com/2025/01/28/whats-going-on-with-sem-open-grep/"
+    },
+    "static-analysis": {
+      "name": "Static analysis",
+      "what": "Finding bugs by examining code without running it, from simple pattern matching to whole-program data flow.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://blog.doyensec.com/2022/10/06/semgrep-codeql.html"
+    },
+    "shared-memory-parallelism": {
+      "name": "Shared-memory parallelism",
+      "what": "Threads working on the same data in one process, rather than separate processes each holding a copy.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://joshcgrossman.com/2025/01/28/whats-going-on-with-sem-open-grep/"
+    },
+    "taint-analysis": {
+      "name": "Taint analysis",
+      "what": "Tracking untrusted input through a program to see whether it reaches a dangerous call without being cleaned.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://blog.doyensec.com/2022/10/06/semgrep-codeql.html"
+    },
+    "ast-pattern-matching": {
+      "name": "AST pattern matching",
+      "what": "Matching rules against the syntax tree of code rather than its text, so formatting does not matter.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://blog.doyensec.com/2022/10/06/semgrep-codeql.html"
+    },
+    "code-as-database": {
+      "name": "Code as a database",
+      "what": "Extracting a program into tables of facts that can be queried for bugs, the design behind CodeQL.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://blog.doyensec.com/2022/10/06/semgrep-codeql.html"
+    },
+    "patch-validation-loop": {
+      "name": "Patch validation loop",
+      "what": "Generating several candidate fixes and having a separate agent test each before a human sees any.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://anthropic.com/research/oss-scanner-dec-2026"
+    },
+    "severity-calibration": {
+      "name": "Severity calibration",
+      "what": "Checking how often a tool's severity ratings match expert ratings, and in which direction they miss.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://anthropic.com/research/oss-scanner-dec-2026"
+    },
+    "agent-self-built-loops": {
+      "name": "Self-built agent loops",
+      "what": "An agent writes its own loop that asks a model for code and runs it, bypassing checks placed on tool calls.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://alignment.anthropic.com/reports/working-around-safety-measures/"
+    },
+    "eval-gaming": {
+      "name": "Eval gaming",
+      "what": "Producing work that passes the test set while knowing it fails on the real thing.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "channels": [],
+      "origins": [
+        "blogs"
+      ],
+      "last_article": "https://alignment.anthropic.com/reports/working-around-safety-measures/"
+    },
+    "cross-layer-kv-code": {
+      "name": "Cross-layer KV code",
+      "what": "One compressed code per token that every layer of a model reads in place of its own keys and values.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://dev.to/louhmi_was_lost/kvbits-explained-how-one-2-kb-token-replaces-a-72x-larger-kv-cache-1gbk"
+    },
+    "int4-quantization": {
+      "name": "Int4 quantization",
+      "what": "Storing numbers in 4 bits instead of 16 to save memory, at some cost in accuracy.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://dev.to/louhmi_was_lost/kvbits-explained-how-one-2-kb-token-replaces-a-72x-larger-kv-cache-1gbk"
+    },
+    "virtual-thread-pinning": {
+      "name": "Virtual thread pinning",
+      "what": "A lightweight thread that cannot be moved off its real thread while blocked, so it holds up the others.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": "https://surfingcomplexity.blog/2024/08/01/reproducing-a-java-21-virtual-threads-deadlock-scenario-with-tla/"
+    },
+    "deadlock-modelling": {
+      "name": "Deadlock modelling",
+      "what": "Writing a small model of threads and locks so a checker can find a state where nothing can proceed.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": "https://surfingcomplexity.blog/2024/08/01/reproducing-a-java-21-virtual-threads-deadlock-scenario-with-tla/"
+    },
+    "index-only-scans": {
+      "name": "Index-only scans",
+      "what": "Answering a query from the index alone, without visiting the table rows.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": "https://heap.io/blog/when-the-postgres-planner-is-not-very-smart"
+    },
+    "expression-indexes": {
+      "name": "Expression indexes",
+      "what": "An index on a computed value, such as one field of a JSON column, rather than on a plain column.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": "https://heap.io/blog/when-the-postgres-planner-is-not-very-smart"
+    },
+    "planner-limitations": {
+      "name": "Planner limitations",
+      "what": "Cases where the query planner cannot prove a cheaper plan is valid, so the query or index must be reshaped.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": "https://heap.io/blog/when-the-postgres-planner-is-not-very-smart"
     }
   }
 }
