@@ -1,0 +1,368 @@
+{
+  "date": "2026-12-30",
+  "through_line": "A quiet day between the holidays, so most of this is Learn topics. Several of the reads are about something being thrown away without anyone noticing. Git never writes down that a file moved. A squash merge deletes the history you just went to the trouble of keeping. A login callback drops the new refresh token. A log keeps the model's answer and loses what it was shown. In each case the thing that failed later was fine, and the information it needed had already gone.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "work",
+      "title": "Came up at work",
+      "sub": "General ideas behind three things mentioned in #engineering and #team-agent today."
+    },
+    {
+      "key": "reading",
+      "title": "Worth reading",
+      "sub": "One from today's AlphaSignal, one from Anthropic's research page."
+    },
+    {
+      "key": "foundations",
+      "title": "Foundations",
+      "sub": "One for your gap, short and practical."
+    }
+  ],
+  "items": [
+    {
+      "id": "91340b",
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "How a one-off grant spreads to fifteen engineers",
+      "url": "https://budurovici.com/notes/rbac-patterns-production-cloud-environments",
+      "summary": "The hands-on, opinionated stop: how one platform lead lays out access to production cloud accounts. It opens with how roles rot. Broad access given for one mid-incident table check lingers for half a year and spreads to fifteen engineers, and a former contractor still has production write access months later. Then his rules: people get read-only by default, pipelines get narrow roles locked to one branch, and emergency access is a separate one-hour role that only opens if the session is named after an incident. One detail to keep: taking someone out of a group does not end the session they already have open. He treats needing emergency access more than once a month as a sign that everyday permissions are wrong.",
+      "also": [],
+      "provenance": "Learn box · Alexandru Budurovici (Aug 2026)",
+      "read_time": "~8 min",
+      "published": "2026-08-03",
+      "undated": false,
+      "concepts": [
+        "rbac",
+        "access-drift",
+        "break-glass-access",
+        "workload-identity-federation"
+      ]
+    },
+    {
+      "id": "aa0f88",
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "Building a tunnel: what plain WebSockets do not give you",
+      "url": "https://www.codemancers.com/blog/reverse-proxying-over-websockets",
+      "summary": "Today is the build-it-yourself angle. A small team wrote its own ngrok-style tunnel and lists what it had to solve. A public port per tunnel did not fit the host, so everything shares one outbound connection. A WebSocket carries messages, not HTTP, so each request is packed up with its own ID and matched to its reply from a table of waiting requests. A 30-second timeout clears out the ones that never come back, and if the far side is offline the relay answers 502 at once instead of queueing. The second link is the same idea in two tiny Go programs. It handles one client, one request at a time, with no login and no reconnect, which makes it a good list of what a real relay has to add.",
+      "also": [
+        {
+          "title": "The same trick in two small Go programs (2025, ~6 min)",
+          "url": "https://petrovs.info/post/2025-03-08-reverse-websocket-connections-in-go-to-reach-services-behind-nat/"
+        }
+      ],
+      "provenance": "Learn box · Codemancers (Jan 2026)",
+      "read_time": "~11 min",
+      "published": "2026-01-05",
+      "undated": false,
+      "concepts": [
+        "connector-relays",
+        "websocket-tunnels",
+        "request-correlation-ids",
+        "stream-multiplexing"
+      ]
+    },
+    {
+      "id": "045238",
+      "section": "learn",
+      "concept_label": "OAuth refresh tokens",
+      "title": "Four ways to lose the new refresh token you were just given",
+      "url": "https://www.codewithkarani.com/blog/next-auth-refresh-token-rotation-drops-new-token",
+      "summary": "A failure catalogue for rotation, from the side of the app holding the token. Refreshing works once, then the next attempt fails and the user is logged out. The four causes: returning a fresh object that leaves the token out, overwriting a good token with nothing because the provider did not send a new one, comparing seconds with milliseconds so every request refreshes, and parallel requests racing with the same token. The race cannot be fixed while the token lives in a cookie, because each response writes its own copy. It has to move to shared storage behind a short lock. The test is worth stealing: expire the token, fire several requests at once, and count the refresh calls. The right answer is one. Written about Auth.js, and the author promotes his own product.",
+      "also": [],
+      "provenance": "Learn box · Code with Karani (Jun 2026)",
+      "read_time": "~9 min",
+      "published": "2026-06-09",
+      "undated": false,
+      "concepts": [
+        "oauth-refresh-tokens",
+        "refresh-token-rotation",
+        "single-flight-refresh",
+        "cookie-stored-token-race"
+      ]
+    },
+    {
+      "id": "51a0d6",
+      "section": "learn",
+      "concept_label": "OAuth 2.0",
+      "title": "The state check was there, and it still did not help",
+      "url": "https://labs.snyk.io/resources/OAuth-mistake-takeover-part-two/",
+      "summary": "The sequel to the piece you had on 20 December about a missing state check. Here the check exists and fails anyway. In one Python login library the state value was signed but held nothing random and nothing tied to the browser, so an attacker could start a login, take the valid value and have a victim finish it. In another, any state the server had ever issued was accepted from anyone. A command-line login flow in an AI gateway had a state you could guess. Four projects got fixes, each with a CVE number. The rule to leave with: state must be present, unpredictable and bound to the session that started the flow.",
+      "also": [],
+      "provenance": "Learn box · Snyk Labs (Mar 2026)",
+      "read_time": "~14 min",
+      "published": "2026-03-26",
+      "undated": false,
+      "concepts": [
+        "oauth-2",
+        "oauth-state-parameter",
+        "login-csrf",
+        "session-binding"
+      ]
+    },
+    {
+      "id": "9c93d3",
+      "section": "learn",
+      "concept_label": "Backtesting",
+      "title": "You cannot replay what you never logged",
+      "url": "https://tianpan.co/blog/2026/04/27/counterfactual-logging-replay-future-models",
+      "summary": "How a backtest fails before it starts, for anyone testing a new model against old traffic. Most logs keep what the model said but not what it saw. If a 50 KB tool result was cut to a 2 KB summary in the log, the replay is testing the new model against a different world. The post lists what a replayable record needs: the exact rendered prompt, raw tool results, search results by content hash, sampling settings including defaults, and pinned versions. The author puts the cost at about ten times the storage, and argues against sampling 1% because you lose the big, interesting requests. The end is members-only, but the main argument is readable. The second link is a short counterweight on why starting with backtests can be a distraction.",
+      "also": [
+        {
+          "title": "Why backtesting too early does more harm than good (2018, ~3 min)",
+          "url": "https://www.lokad.com/blog/2018/8/07/applicability-of-backtesting/"
+        }
+      ],
+      "provenance": "Learn box · Tian Pan (Apr 2026)",
+      "read_time": "~13 min",
+      "published": "2026-04-27",
+      "undated": false,
+      "concepts": [
+        "backtesting",
+        "counterfactual-logging",
+        "replay-testing",
+        "trace-retention"
+      ]
+    },
+    {
+      "id": "f6b5a8",
+      "section": "work",
+      "concept_label": "Merging Git repositories",
+      "title": "Moving a repo into another without losing its history",
+      "url": "https://www.netlify.com/blog/migrating-git-from-multirepo-to-monorepo-without-losing-history/",
+      "summary": "Copying the files across throws away the history, and a plain merge dumps everything at the top level. This walks through the middle route: rewrite the old repo in a throwaway clone so that every past commit looks as if its files had always lived in the subfolder, then merge the two unrelated histories. Two traps make it worth reading before you need it. If your repo squashes pull requests by default, the squash deletes the history you just preserved. And rewriting changes every commit hash, so old links to commits stop matching. It also fixes up issue numbers in old commit messages so they still point at the right repo.",
+      "also": [],
+      "provenance": "#engineering · Wednesday · read from Jul 2024",
+      "read_time": "~5 min",
+      "published": "2024-07-01",
+      "undated": false,
+      "concepts": [
+        "git-history-rewriting",
+        "unrelated-history-merge",
+        "git-monorepo-scaling"
+      ]
+    },
+    {
+      "id": "1d49d2",
+      "section": "work",
+      "concept_label": "Git rename detection",
+      "title": "Git never records a rename, it guesses, and guessing was slow",
+      "url": "https://medium.com/palantir/optimizing-gits-merge-machinery-1-127ceb0ef2a1",
+      "summary": "Why a folder move makes rebasing open branches awkward. Git stores no record that a file moved. Each time you merge, it compares every file that vanished with every file that appeared and picks the closest matches, so the work grows with one count times the other. The author rebased 35 patches over a branch that had renamed about 26,000 files, and it took 5,504 seconds. One fix brought that to 1,800: stop looking for a better match once you have found an identical one. First in a series by the engineer who rewrote Git's merge code, so later versions are faster still. The reasoning about where the time goes is the reason to read it.",
+      "also": [],
+      "provenance": "#engineering · Wednesday · read from Mar 2021",
+      "read_time": "~17 min",
+      "published": "2021-03-08",
+      "undated": false,
+      "concepts": [
+        "git-rename-detection",
+        "quadratic-candidate-matching"
+      ]
+    },
+    {
+      "id": "35e168",
+      "section": "work",
+      "concept_label": "Service accounts",
+      "title": "One person's token, quietly running everybody's automation",
+      "url": "https://community.atlassian.com/forums/App-Central-articles/Episode-7-The-API-token-that-quietly-became-everyone-s-problem/ba-p/3196432",
+      "summary": "A short story with a familiar shape. Someone makes a token for a quick script, the script becomes important, other scripts copy the token, and now a pile of workflows depends on one employee's account. The fix it argues for is one identity per integration that belongs to no person, with its own narrow scopes, an owner and an expiry date, keeping user-approved OAuth for work that really is on someone's behalf. The comments add a useful idea: keep a register of integrations and treat each like infrastructure. The page shows no date, and the author's username suggests a vendor, though there is no pitch in the post.",
+      "also": [],
+      "provenance": "#team-agent · Wednesday · community article, undated",
+      "read_time": "~3 min",
+      "published": null,
+      "undated": true,
+      "concepts": [
+        "service-accounts",
+        "token-inventory",
+        "least-privilege-integration-users"
+      ]
+    },
+    {
+      "id": "7baaa5",
+      "section": "reading",
+      "concept_label": "Coding-agent benchmarks",
+      "title": "Correct 61% of the time, correct and well written 35%",
+      "url": "https://alphasignal.ai/paper/snorkel-ai-s-senior-swe-bench-exposes-ai-agents-failing-ambiguous-real-world",
+      "summary": "A short summary of a coding benchmark built from vague requests, the kind a product manager writes, instead of precise tickets. That creates a grading problem, since fixed tests would fail a good answer that picked different names. So an agent writes fresh tests for each solution from a human-written recipe, and a second judge scores the code against the repo's own habits. The best setup passed on behaviour 60.7% of the time, and 34.6% once code quality counted. Turning up the model's effort added about 11.6 points of correctness and almost nothing to quality. The paper is from 21 December and is linked below; it reports that the quality judge matched the engineers' consensus about as often as they matched each other. 100 tasks, and the makers sell evaluation work.",
+      "also": [
+        {
+          "title": "The paper, for the grading details (21 Dec 2026, long)",
+          "url": "https://arxiv.org/html/2612.35119v1"
+        }
+      ],
+      "provenance": "AlphaSignal · Wednesday issue · summary dated 29 Dec",
+      "read_time": "~3 min",
+      "published": "2026-12-29",
+      "undated": false,
+      "concepts": [
+        "agent-evaluation",
+        "per-solution-verifiers",
+        "code-taste-judging",
+        "llm-as-judge"
+      ]
+    },
+    {
+      "id": "125e49",
+      "section": "reading",
+      "concept_label": "Formal proofs written by AI",
+      "title": "The proof checked out, but was it the right theorem?",
+      "url": "https://dev.to/yehechuhai/77-million-lines-of-lean-and-the-hard-part-wasnt-the-proofs-it-was-the-definitions-j5j",
+      "summary": "A proof checker confirms each step follows. It cannot tell you that the statement means what you intended. That is the problem behind a 77-million-line maths library written with Claude and published on 23 December. Spot checks of six other AI-made libraries found suspected serious errors in about 1% of 13,605 items, though no human has confirmed them. The useful part is the process: one agent writes tests from the source before seeing any definitions, a second writes the definitions and locks them before proving, a third plants deliberate mistakes to see whether they get caught, and a fourth audits. Swap theorem for ticket and it applies to code. This is an outside commentary; the original, a guest post on Anthropic's site, is the second link.",
+      "also": [
+        {
+          "title": "The original post by the mathematician (23 Dec 2026, ~22 min)",
+          "url": "https://www.anthropic.com/research/tools-for-a-golden-library"
+        }
+      ],
+      "provenance": "Anthropic research index · commentary from 25 Dec",
+      "read_time": "~5 min",
+      "published": "2026-12-25",
+      "undated": false,
+      "concepts": [
+        "autoformalization",
+        "statement-faithfulness",
+        "machine-checked-proofs",
+        "critic-agents"
+      ]
+    },
+    {
+      "id": "7e6452",
+      "section": "foundations",
+      "concept_label": "TLA+ · your gap",
+      "title": "Eleven habits for a first model, and why passing should worry you",
+      "url": "https://muratbuffalo.blogspot.com/2025/12/tla-modeling-tips.html",
+      "summary": "After several stories about other people's specs, this one is about writing yours. It is eleven short tips from someone who models databases for a living. Start with a tiny core and only add a part if leaving it out hides the behaviour you care about. Read through once just to catch a process using knowledge no real machine could have. Split big steps up, because a step that does too much at once hides the race. Also state that something good eventually happens, since a model that does nothing breaks no rules. The best one is to distrust a pass: if the checker explored very few states, break the model on purpose and see whether it notices.",
+      "also": [],
+      "provenance": "Gap: TLA+ (rated 2) · Murat Demirbas (Dec 2025)",
+      "read_time": "~4 min",
+      "published": "2025-12-15",
+      "undated": false,
+      "concepts": [
+        "tla-plus",
+        "model-checking",
+        "illegal-knowledge",
+        "liveness-properties"
+      ]
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [],
+    "most_met_unrated": "formal-verification",
+    "learning_requests": [
+      "rbac",
+      "connector-relays",
+      "oauth-refresh-tokens",
+      "oauth-2",
+      "backtesting"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "fresh",
+      "newest": "2026-11-09",
+      "note": "Read-only fetch of the Home page. Same five topics: RBAC, connector relays, OAuth refresh tokens, OAuth 2.0, backtest. The connector served a copy stamped 10 Nov; page last edited 9 Nov. Do and Think ignored. No request retired."
+    },
+    "slack": {
+      "status": "fresh",
+      "newest": "2026-12-30",
+      "note": "All 5 core channels read from 17:00 Tuesday: #ai-chat empty; #engineering gave two items and #team-agent one; #team-nexus and #team-reliability had nothing general to lift. All 9 secondary channels read: six empty, three with nothing used."
+    },
+    "gmail": {
+      "status": "fresh",
+      "newest": "2026-12-30",
+      "note": "AlphaSignal 30 Dec issue (13:08 UTC) read. The sender is briefing@alphasignal.ai; the address in the skill file (news@) returns nothing and needs changing by hand. One item used. A piece on models forming impressions of other agents was left out: its post is from 22 Dec and its paper from 16 Dec, both outside the 7-day window. The rest were product launches or already covered."
+    },
+    "meta_engineering": {
+      "status": "fresh",
+      "newest": "2026-12-28",
+      "note": "Nothing newer than the 28 Dec post already used. Stored index copy from 29 Dec 18:33 UTC."
+    },
+    "google_research": {
+      "status": "fresh",
+      "newest": "2026-12-23",
+      "note": "Nothing since the 23 Dec post already used."
+    },
+    "google_developers": {
+      "status": "fresh",
+      "newest": "2026-12-22",
+      "note": "Read through the search page, which shows dates. Newest are 21-22 Dec, all already used. Stored copy from 29 Dec 00:16 UTC."
+    },
+    "google_cloud": {
+      "status": "unreadable",
+      "newest": null,
+      "note": "The RSS feed could not be fetched, and the only index copy served was from 27 Oct with no dates. Not checked for new posts."
+    },
+    "airbnb_engineering": {
+      "status": "quiet",
+      "newest": "2026-12-15",
+      "note": "Nothing since 15 Dec. Read through the blog index, as the feed was refused."
+    },
+    "openai": {
+      "status": "partial",
+      "newest": "2026-12-23",
+      "note": "The main news index was not read. The engineering index (stored copy from 26 Dec) has nothing after 18 Dec. The research-acceleration report got an update on 23 Dec, but it was already shown in November."
+    },
+    "anthropic_news": {
+      "status": "fresh",
+      "newest": "2026-12-23",
+      "note": "News index has nothing since 21 Dec. The research index has a 23 Dec post, used. A 22 Dec physics post was outside the window."
+    },
+    "anthropic_engineering": {
+      "status": "quiet",
+      "newest": "2026-11-25",
+      "note": "Nothing in the last 7 days."
+    },
+    "meta_ai": {
+      "status": "stale",
+      "newest": "2026-07-27",
+      "note": "Not read; the fetch was refused. Newest date is carried over from earlier runs. Excluded."
+    },
+    "monzo": {
+      "status": "quiet",
+      "newest": "2026-12-07",
+      "note": "Nothing since 7 Dec; within cadence."
+    },
+    "elevenlabs": {
+      "status": "fresh",
+      "newest": "2026-12-15",
+      "note": "Nothing new."
+    },
+    "granola": {
+      "status": "quiet",
+      "newest": "2026-12-18",
+      "note": "Newest five are dictation how-to pages from 18 Dec, outside the window and not relevant."
+    },
+    "ramp": {
+      "status": "unreadable",
+      "newest": null,
+      "note": "The fetch was refused today; the index is JS-rendered and normally returns no posts."
+    },
+    "gap_search": {
+      "status": "fresh",
+      "newest": null,
+      "note": "TLA+ is the only gap; new read found. Partial indexes (rated 4) had a read yesterday, so it was not searched today."
+    },
+    "fetch_notes": {
+      "status": "fresh",
+      "newest": null,
+      "note": "Links were opened through a summarising fetch and checked against earlier briefs, so read times are estimates. Two exceptions: the Git rename article was read through a reader copy because medium.com was refused, and the Anthropic original in the maths item could not be opened, so its details come from two summaries and the research index. The Atlassian article shows no date."
+    },
+    "rerun": {
+      "status": "n/a",
+      "newest": null,
+      "note": "First run for 30 Dec, fired at 17:04 UTC."
+    }
+  },
+  "source_ledger_text": "Learn box: same five topics. Slack: all 5 core and 9 secondary channels read; three work items, from #engineering and #team-agent. AlphaSignal: 30 Dec issue read (sender is briefing@), one item used. Blogs: one new post, on Anthropic's research page; no shipping section. Foundations: TLA+. Not checked: Google Cloud (only an October copy was served), OpenAI's main news index, and Meta AI (stale since July). Not readable: Ramp. 11 items."
+}
