@@ -1,0 +1,363 @@
+{
+  "date": "2026-12-31",
+  "through_line": "Several of today's reads are about a green light that meant less than it seemed. Retries kept a build passing while a memory leak reached production. Thirteen checks passed on a pipeline that was dropping half its data. A model checker approved a protocol that had been broken on purpose. In each case the fix was to ask a better question, not to run more checks. It is a quiet New Year's Eve otherwise, with nothing new on the blogs that could be read.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "work",
+      "title": "Came up at work",
+      "sub": "General ideas behind four things mentioned in #engineering, #team-nexus and #engineering-nits."
+    },
+    {
+      "key": "reading",
+      "title": "Worth reading",
+      "sub": "One from today's AlphaSignal."
+    },
+    {
+      "key": "foundations",
+      "title": "Foundations",
+      "sub": "One for your gap, and a follow-on from yesterday's."
+    }
+  ],
+  "items": [
+    {
+      "id": "2d79af",
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "Good roles, and nobody ever hands one back",
+      "url": "https://lethain.com/user-data-access-strategy/",
+      "summary": "The strategy angle: what to do once the roles themselves are fine. Will Larson writes it as an internal strategy document for who may see customer data. The diagnosis is that roles pile up as people change teams, and that the typed-in reasons for access are honest but too thin to audit. Two fixes to remember. A role unused for 90 days is removed automatically, with people on call exempt. And access follows the work: a support agent can see a customer's data while that ticket is assigned to them, and loses it when it is not. The measure of success is the share of access that comes with an automatic reason the customer would understand.",
+      "also": [],
+      "provenance": "Learn box · Will Larson (Feb 2025)",
+      "read_time": "~7 min",
+      "published": "2025-02-07",
+      "undated": false,
+      "concepts": [
+        "rbac",
+        "unused-role-expiry",
+        "just-in-time-access",
+        "resource-level-access"
+      ]
+    },
+    {
+      "id": "f3a3f0",
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "The tunnel dials out fine, until it meets a corporate network",
+      "url": "https://dev.to/pstayet/your-ai-agent-cant-connect-through-a-corporate-firewall-heres-the-debugging-checklist-5ejj",
+      "summary": "Hands-on this time: why an outbound-only connector still fails inside a big company, and how to tell which cause you have. It goes through blocked UDP, DNS that answers differently inside, proxies that open up TLS, networks where only port 443 leaves, and proxies that want a login, with a short command to test each. The most useful habit is to check the relay from the machine the agent runs on, not from your laptop. The author sells a networking product and it shows near the end, but the tests are generic. The second link is a real unsolved case: a tunnel expects a 101 reply to switch to WebSockets and gets a plain 200, on a network that inspects TLS.",
+      "also": [
+        {
+          "title": "A real one: 101 expected, got 200 (Aug 2026, ~2 min)",
+          "url": "https://community.fly.io/t/wireguard-tunnel-fails-behind-corporate-tls-inspection-101-expected-got-200-network-team-confirms-the-url-itself-isnt-blocked/28576"
+        }
+      ],
+      "provenance": "Learn box · Philip Stayetski (Jul 2026)",
+      "read_time": "~6 min",
+      "published": "2026-07-29",
+      "undated": false,
+      "concepts": [
+        "connector-relays",
+        "tls-inspection",
+        "websocket-tunnels",
+        "symmetric-nat"
+      ]
+    },
+    {
+      "id": "ad20fa",
+      "section": "learn",
+      "concept_label": "OAuth refresh tokens",
+      "title": "The fix for the lost refresh token: the old one still works",
+      "url": "https://community.shopify.dev/t/update-more-resilient-refresh-token-recovery-for-expiring-offline-tokens/37282",
+      "summary": "How the story from 8 and 29 December was resolved. Those threads were about a refresh that succeeds on the server while the app never receives or saves the answer, which left it locked out. Shopify's change lets the app retry with the older token and get a working pair, for up to 30 days after that token was first used and never past its normal 90-day life. The old token is retired only once the app uses the new one, so using it acts as the receipt. You are still told to refresh one at a time and save both tokens together. In the replies, a developer finds that the safety net does not cover the first move from permanent tokens.",
+      "also": [],
+      "provenance": "Learn box · Shopify developer forum (Aug 2026)",
+      "read_time": "~3 min",
+      "published": "2026-08-28",
+      "undated": false,
+      "concepts": [
+        "oauth-refresh-tokens",
+        "refresh-token-grace-period",
+        "refresh-token-rotation",
+        "token-persistence-atomicity"
+      ]
+    },
+    {
+      "id": "067b0d",
+      "section": "learn",
+      "concept_label": "OAuth 2.0",
+      "title": "Why OAuth looks like this, from someone who was there",
+      "url": "https://leaflet.pub/p/did:plc:3vdrgzr2zybocs45yfhcr6ur/3mfd2oxx5v22b",
+      "summary": "A step back from the attacks to the reason it exists. The author wrote an early sketch of OAuth while working at Twitter in 2006. If people signed in with OpenID they would have no password, so desktop Twitter apps would have had no way to log in. Flickr, AWS and delicious had each invented their own answer, and some sites just handed your password to other apps. He boils OAuth down to two jobs: with your consent, send a reusable secret to a known third party, then say how that party uses it to act for you. The rest, he says, is needed but mostly noise. He also suggests understanding sign-in first, as a cousin of the magic link.",
+      "also": [],
+      "provenance": "Learn box · Blaine, on Leaflet (Feb 2026)",
+      "read_time": "~4 min",
+      "published": "2026-02-20",
+      "undated": false,
+      "concepts": [
+        "oauth-2",
+        "delegated-authorization",
+        "openid-connect",
+        "password-sharing-anti-pattern"
+      ]
+    },
+    {
+      "id": "44f1ac",
+      "section": "learn",
+      "concept_label": "Backtesting",
+      "title": "Was the model wrong, or was the plan you fed it?",
+      "url": "https://multithreaded.production.stitchfix.com/blog/2017/02/28/whats-wrong-with-my-time-series/",
+      "summary": "How to read a backtest once you have one. Shuffled train and test splits do not work on time series, because neighbouring days resemble each other. So you take the model as it stood six months ago, forecast, and compare with what happened. The useful idea is splitting the miss in two. Some of the error is the model's. The rest comes from assumptions you gave it, such as stock arriving on time. Measured separately, you can say how far off you will be if nothing surprising happens, and how far if an assumption fails. It also warns that a young business may not have enough history for even one good test. Old, and light on real numbers, but the split is worth having.",
+      "also": [],
+      "provenance": "Learn box · Stitch Fix (Feb 2017)",
+      "read_time": "~7 min",
+      "published": "2017-02-28",
+      "undated": false,
+      "concepts": [
+        "backtesting",
+        "model-vs-assumption-error",
+        "walk-forward-analysis",
+        "time-series-cross-validation"
+      ]
+    },
+    {
+      "id": "4f7195",
+      "section": "work",
+      "concept_label": "Flaky tests and retries",
+      "title": "Three retries hid a memory leak for four months",
+      "url": "https://hackernoon.com/how-retries-3-in-our-ci-config-hid-a-memory-leak-for-four-months",
+      "summary": "The case against treating a flaky test as noise. One spec failed its first attempt in 38% of runs and passed on retry 99.4% of the time, so CI stayed green. Underneath, a font cache was never emptied, and the worker ran out of memory and restarted. The same thing was happening in production about every 45 minutes during Monday billing. The sum to remember: a bug that fails one time in five gets through four attempts all but 0.16% of the time. Their fix was no retries on main, and blocking merges when the first-attempt pass rate falls below 97%. The second link has the other half: one team's flakes came partly from CI machines overloaded by their own test runs.",
+      "also": [
+        {
+          "title": "Running every suite every 20 minutes to flush out flakes (2018, ~10 min)",
+          "url": "https://medium.com/@teddyking/the-night-is-dark-and-full-of-flakes-29c529404c3c"
+        }
+      ],
+      "provenance": "#engineering-nits · Thursday · read from Nov 2026",
+      "read_time": "~8 min",
+      "published": "2026-11-17",
+      "undated": false,
+      "concepts": [
+        "flaky-test-classification",
+        "retry-masked-failures",
+        "first-attempt-pass-rate",
+        "ci-resource-contention"
+      ]
+    },
+    {
+      "id": "f0ec1d",
+      "section": "work",
+      "concept_label": "Resumable jobs",
+      "title": "A job that stops itself every 15 minutes, on purpose",
+      "url": "https://dev.37signals.com/making-export-jobs-more-reliable/",
+      "summary": "What to do with a background job that sometimes has more work than time. Large exports kept dying mid-run, often because a deploy killed them, and more memory only helped a little. So 37signals gave each job a deadline. After every file it checks the clock, and past 15 minutes it stops and puts itself back in the queue. When it resumes, it looks at which files already exist and skips them, so no separate progress record is needed. One export was interrupted more than 80 times and still finished. A three-day export spent two or three minutes in total on resuming, and weekly failures went from about a dozen to zero.",
+      "also": [],
+      "provenance": "#engineering · Thursday · read from Nov 2022",
+      "read_time": "~7 min",
+      "published": "2022-11-15",
+      "undated": false,
+      "concepts": [
+        "resumable-jobs",
+        "progress-checkpointing",
+        "graceful-shutdown"
+      ]
+    },
+    {
+      "id": "2c538f",
+      "section": "work",
+      "concept_label": "Tests that never ran",
+      "title": "Thirteen checks passed, and half the data was missing",
+      "url": "https://dev.to/ub3dqy/how-i-shipped-a-broken-capture-pipeline-and-didnt-notice-for-3-days-4b1h",
+      "summary": "A green result only covers what was run. This person's pipeline passed 13 of 13 checks and eight commits' worth of CI while quietly dropping about half its input. A filter skipped any session under four turns, and his normal session is two. The checks proved each script started without crashing. The one test that pushed real data through the whole chain existed, but only ran in a slower mode that was not part of the gate. The log had been saying SKIP all along. His lessons: put at least one end-to-end test in the gate, use input that looks like yours, and count the skips. A one-person project, and some of its figures disagree with each other.",
+      "also": [],
+      "provenance": "#engineering · Thursday · read from Apr 2026",
+      "read_time": "~7 min",
+      "published": "2026-04-12",
+      "undated": false,
+      "concepts": [
+        "silent-test-skips",
+        "production-smoke-tests",
+        "test-configuration-coverage"
+      ]
+    },
+    {
+      "id": "95cda3",
+      "section": "work",
+      "concept_label": "Change point detection",
+      "title": "Asking \"did it move 10%?\" was the wrong question",
+      "url": "https://www.mongodb.com/blog/post/using-change-point-detection-find-performance-regressions",
+      "summary": "How to get a daily report to show only changes that are real. MongoDB compared each performance run with a baseline and flagged anything over 10%. That missed small regressions, cried wolf on noisy tests, and sometimes caught a real change on the wrong day. Raising the limit for noisy tests helped a little. What worked was changing the question to where in this history the behaviour shifted, and using a statistical method that finds those points despite the noise. An intern built the first version. It now handles over 100,000 results per commit, and some of the speed-ups it found turned out to be bugs. Good on the reasoning, lighter on the maths.",
+      "also": [],
+      "provenance": "#team-nexus · Thursday · read from Jan 2023",
+      "read_time": "~8 min",
+      "published": "2023-01-30",
+      "undated": false,
+      "concepts": [
+        "change-point-detection",
+        "static-threshold-alerting",
+        "measurement-noise"
+      ]
+    },
+    {
+      "id": "b420d1",
+      "section": "reading",
+      "concept_label": "Retrieval inside the model",
+      "title": "Looking documents up mid-sentence instead of pasting them in",
+      "url": "https://hypepaper.app/papers/179becff-7dc0-45cd-b2a8-6bdfbd53a3ca",
+      "summary": "Normal retrieval pastes documents into the prompt, and the model has to read them all before its first word. This paper adds one extra layer to a 4-billion-parameter model that looks things up in a pre-built store as each word is written. On multi-step questions it scored 70.5% against 63.4% for the best ordinary setup, with the first word arriving about three times sooner. It also found planted facts in 32 million tokens. The summary is fair about the catches: it lost on one well-known benchmark, writes more slowly because it looks things up at every step, and was partly trained on the document collections it was tested with. This is a third-party summary, with the paper as the second link.",
+      "also": [
+        {
+          "title": "The paper, for the method and training (28 Dec 2026, long)",
+          "url": "https://arxiv.org/html/2612.44477"
+        }
+      ],
+      "provenance": "AlphaSignal · Thursday issue · paper dated 28 Dec",
+      "read_time": "~7 min",
+      "published": "2026-12-28",
+      "undated": false,
+      "concepts": [
+        "retrieval-layers",
+        "sparse-attention",
+        "time-to-first-token"
+      ]
+    },
+    {
+      "id": "3e2730",
+      "section": "foundations",
+      "concept_label": "TLA+ · your gap",
+      "title": "He broke the protocol on purpose, and every check still passed",
+      "url": "https://brooker.co.za/blog/2013/01/20/two-phase.html",
+      "summary": "Yesterday's tip was to distrust a pass. This is what that looks like. Marc Brooker models two-phase commit with restaurant managers who must all repaint, or none. With three managers the checker walks 296 distinct states and is happy. Then he makes the coordinator ignore a refusal, which is plainly wrong, and it is still happy, because his rules only said that everyone finishes in some valid state. One more rule catches it: nobody commits if anyone refused. His point is that writing rules that pass is easy, and choosing the ones that matter is the hard part, just like unit tests. Written in PlusCal, which reads close to ordinary code. From 2013 and still a good first model to copy.",
+      "also": [],
+      "provenance": "Gap: TLA+ (rated 2) · Marc Brooker (Jan 2013)",
+      "read_time": "~9 min",
+      "published": "2013-01-20",
+      "undated": false,
+      "concepts": [
+        "tla-plus",
+        "two-phase-commit",
+        "invariant-selection",
+        "mutation-testing"
+      ]
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [],
+    "most_met_unrated": "formal-verification",
+    "learning_requests": [
+      "rbac",
+      "connector-relays",
+      "oauth-refresh-tokens",
+      "oauth-2",
+      "backtesting"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "fresh",
+      "newest": "2026-11-09",
+      "note": "Read-only fetch of the Home page. Same five topics: RBAC, connector relays, OAuth refresh tokens, OAuth 2.0, backtest. The connector served a copy stamped 10 Nov; page last edited 9 Nov. Do and Think ignored. No request retired."
+    },
+    "slack": {
+      "status": "fresh",
+      "newest": "2026-12-31",
+      "note": "All 5 core channels read from 17:00 Wednesday: #ai-chat empty; #engineering gave two items and #team-nexus one; #team-agent only touched service accounts, covered yesterday; #team-reliability had nothing general to lift. All 9 secondary channels read: seven empty, #random-eng not used, #engineering-nits gave one item. Threads were not opened."
+    },
+    "gmail": {
+      "status": "fresh",
+      "newest": "2026-12-31",
+      "note": "AlphaSignal 31 Dec issue (13:04 UTC) read. The sender is briefing@alphasignal.ai; the address in the skill file (news@) returns nothing and needs changing by hand. One item used. The video-to-3D paper was left out because its arXiv number is from November, and the voice-model launch because only vendor claims were available."
+    },
+    "meta_engineering": {
+      "status": "fresh",
+      "newest": "2026-12-28",
+      "note": "Nothing newer than the 28 Dec post already used. Stored index copy from 30 Dec 19:22 UTC."
+    },
+    "google_research": {
+      "status": "fresh",
+      "newest": "2026-12-23",
+      "note": "Nothing since the 23 Dec post already used. Stored index copy from 31 Dec."
+    },
+    "google_developers": {
+      "status": "fresh",
+      "newest": "2026-12-22",
+      "note": "Newest dated posts are 21-22 Dec, all already used. Undated featured posts were not opened. Stored copy from 31 Dec 00:05 UTC."
+    },
+    "google_cloud": {
+      "status": "stale",
+      "newest": "2026-12-04",
+      "note": "The RSS feed could not be fetched. The what's-new page was served, but its newest section is 4 Dec. Not checked for later posts."
+    },
+    "airbnb_engineering": {
+      "status": "quiet",
+      "newest": "2026-12-15",
+      "note": "Nothing since 15 Dec. Stored index copy from 31 Dec."
+    },
+    "openai": {
+      "status": "partial",
+      "newest": "2026-12-22",
+      "note": "Only the company announcements page was read (stored copy from 30 Dec); its newest dated post is 22 Dec. The main news index could not be fetched."
+    },
+    "anthropic_news": {
+      "status": "fresh",
+      "newest": "2026-12-23",
+      "note": "News index has nothing since 21 Dec. The research index has nothing since the 23 Dec post already used."
+    },
+    "anthropic_engineering": {
+      "status": "unreadable",
+      "newest": "2026-11-25",
+      "note": "The fetch was refused today. Newest date is carried over from yesterday."
+    },
+    "meta_ai": {
+      "status": "stale",
+      "newest": "2026-07-27",
+      "note": "The fetch was refused. Newest date is carried over from earlier runs. Excluded."
+    },
+    "monzo": {
+      "status": "unreadable",
+      "newest": "2026-12-07",
+      "note": "The fetch was refused today. Newest date is carried over from yesterday."
+    },
+    "elevenlabs": {
+      "status": "unreadable",
+      "newest": "2026-12-15",
+      "note": "The fetch was refused today. Newest date is carried over from yesterday."
+    },
+    "granola": {
+      "status": "unreadable",
+      "newest": "2026-12-18",
+      "note": "The fetch was refused today. Newest date is carried over from yesterday."
+    },
+    "ramp": {
+      "status": "unreadable",
+      "newest": null,
+      "note": "The fetch was refused today; the index is JS-rendered and normally returns no posts."
+    },
+    "gap_search": {
+      "status": "fresh",
+      "newest": null,
+      "note": "TLA+ is the only gap; new read found. Partial indexes (rated 4) had a read on 29 Dec, so it was not searched today."
+    },
+    "fetch_notes": {
+      "status": "fresh",
+      "newest": null,
+      "note": "Links were opened through a summarising fetch and checked against earlier briefs, so read times are estimates. The two dev.to pieces show a day and month only; the year 2026 comes from when each author joined. The TLA+ post's date comes from its URL. Only part of the retrieval paper was read."
+    },
+    "rerun": {
+      "status": "n/a",
+      "newest": null,
+      "note": "First run for 31 Dec, fired at 17:04 UTC."
+    }
+  },
+  "source_ledger_text": "Learn box: same five topics. Slack: all 5 core and 9 secondary channels read; four work items, from #engineering, #team-nexus and #engineering-nits. AlphaSignal: 31 Dec issue read (sender is briefing@), one item used. Blogs: nothing new on Meta, Google Research, Google Developers, Airbnb or Anthropic's news and research pages; no shipping section. Foundations: TLA+. Partly checked: OpenAI (announcements page only) and Google Cloud (page stops at 4 Dec). Not readable today: Anthropic engineering, Monzo, ElevenLabs, Granola, Ramp and Meta AI. 11 items."
+}

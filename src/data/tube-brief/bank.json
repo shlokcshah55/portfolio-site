@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-30",
+  "updated_at": "2026-12-31",
   "concepts": {
     "aauth": {
       "name": "AAuth",
@@ -576,16 +576,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 36,
+      "times_seen": 37,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-30",
+      "last_seen": "2026-12-31",
       "channels": [
         "#team-nexus"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://tianpan.co/blog/2026/04/27/counterfactual-logging-replay-future-models",
+      "last_article": "https://multithreaded.production.stitchfix.com/blog/2017/02/28/whats-wrong-with-my-time-series/",
       "learn_request": true
     },
     "backup-failure-domain": {
@@ -1084,14 +1084,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 48,
+      "times_seen": 49,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-12-30",
+      "last_seen": "2026-12-31",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.codemancers.com/blog/reverse-proxying-over-websockets",
+      "last_article": "https://dev.to/pstayet/your-ai-agent-cant-connect-through-a-corporate-firewall-heres-the-debugging-checklist-5ejj",
       "learn_request": true
     },
     "consent-phishing": {
@@ -1478,16 +1478,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-10-24",
-      "last_seen": "2026-10-27",
+      "last_seen": "2026-12-31",
       "channels": [
         "#team-nexus"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://blog.christianposta.com/explaining-on-behalf-of-for-ai-agents/"
+      "last_article": "https://leaflet.pub/p/did:plc:3vdrgzr2zybocs45yfhcr6ur/3mfd2oxx5v22b"
     },
     "deny-overrides": {
       "name": "Deny-overrides",
@@ -2325,17 +2325,18 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-10-28",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-31",
       "channels": [
         "#team-reliability",
-        "#team-nexus"
+        "#team-nexus",
+        "#engineering"
       ],
       "origins": [
         "slack"
       ],
-      "last_article": "https://sre.google/sre-book/load-balancing-datacenter/"
+      "last_article": "https://dev.37signals.com/making-export-jobs-more-reliable/"
     },
     "grey-failure": {
       "name": "Grey failure",
@@ -2861,14 +2862,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-11-12",
-      "last_seen": "2026-12-28",
+      "last_seen": "2026-12-31",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://dev.to/epilot/we-locked-ourselves-out-of-production-1n22"
+      "last_article": "https://lethain.com/user-data-access-strategy/"
     },
     "jwt-revocation": {
       "name": "JWT revocation",
@@ -3580,14 +3581,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-10-31",
-      "last_seen": "2026-12-12",
+      "last_seen": "2026-12-31",
       "channels": [],
       "origins": [
-        "blogs"
+        "blogs",
+        "foundations"
       ],
-      "last_article": "https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding/"
+      "last_article": "https://brooker.co.za/blog/2013/01/20/two-phase.html"
     },
     "nat-traversal": {
       "name": "NAT traversal",
@@ -3754,9 +3756,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 41,
+      "times_seen": 42,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-30",
+      "last_seen": "2026-12-31",
       "channels": [
         "#ai-chat"
       ],
@@ -3764,7 +3766,7 @@
         "learn",
         "slack"
       ],
-      "last_article": "https://labs.snyk.io/resources/OAuth-mistake-takeover-part-two/",
+      "last_article": "https://leaflet.pub/p/did:plc:3vdrgzr2zybocs45yfhcr6ur/3mfd2oxx5v22b",
       "learn_request": true
     },
     "oauth-2-1": {
@@ -3814,16 +3816,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 41,
+      "times_seen": 42,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-30",
+      "last_seen": "2026-12-31",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.codewithkarani.com/blog/next-auth-refresh-token-rotation-drops-new-token",
+      "last_article": "https://community.shopify.dev/t/update-more-resilient-refresh-token-recovery-for-expiring-offline-tokens/37282",
       "learn_request": true
     },
     "oauth-response-modes": {
@@ -4003,14 +4005,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-07",
-      "last_seen": "2026-11-09",
+      "last_seen": "2026-12-31",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.descope.com/blog/post/noauth"
+      "last_article": "https://leaflet.pub/p/did:plc:3vdrgzr2zybocs45yfhcr6ur/3mfd2oxx5v22b"
     },
     "outbound-only-connectivity": {
       "name": "Outbound-only connectivity",
@@ -4757,16 +4759,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 51,
+      "times_seen": 52,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-12-30",
+      "last_seen": "2026-12-31",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://budurovici.com/notes/rbac-patterns-production-cloud-environments",
+      "last_article": "https://lethain.com/user-data-access-strategy/",
       "learn_request": true
     },
     "react-compiler": {
@@ -4943,14 +4945,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 5,
+      "times_seen": 6,
       "first_seen": "2026-11-11",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-31",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://workos.com/blog/refresh-token-behavior-across-fourteen-providers"
+      "last_article": "https://community.shopify.dev/t/update-more-resilient-refresh-token-recovery-for-expiring-offline-tokens/37282"
     },
     "refresh-token-lifetimes": {
       "name": "Refresh token lifetimes",
@@ -4996,14 +4998,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 16,
+      "times_seen": 17,
       "first_seen": "2026-11-10",
-      "last_seen": "2026-12-30",
+      "last_seen": "2026-12-31",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.codewithkarani.com/blog/next-auth-refresh-token-rotation-drops-new-token"
+      "last_article": "https://community.shopify.dev/t/update-more-resilient-refresh-token-recovery-for-expiring-offline-tokens/37282"
     },
     "refresh-token-sliding-expiry": {
       "name": "Sliding refresh-token expiry",
@@ -5766,14 +5768,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-09",
-      "last_seen": "2026-11-09",
+      "last_seen": "2026-12-31",
       "channels": [],
       "origins": [
         "alphasignal"
       ],
-      "last_article": "https://explainx.ai/blog/latent-sparse-attention-lsa-72-4x-full-attention-22-7x-sparse-10m-tokens-claimed-vs-verified-2026"
+      "last_article": "https://hypepaper.app/papers/179becff-7dc0-45cd-b2a8-6bdfbd53a3ca"
     },
     "speculative-decoding": {
       "name": "Speculative decoding",
@@ -6036,14 +6038,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-11-16",
-      "last_seen": "2026-11-16",
+      "last_seen": "2026-12-31",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://tailscale.com/blog/nat-traversal-improvements-pt-1"
+      "last_article": "https://dev.to/pstayet/your-ai-agent-cant-connect-through-a-corporate-firewall-heres-the-debugging-checklist-5ejj"
     },
     "synthetic-training-data": {
       "name": "Synthetic training data",
@@ -6262,15 +6264,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-31",
       "channels": [],
       "origins": [
         "alphasignal",
         "blogs"
       ],
-      "last_article": "https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/"
+      "last_article": "https://hypepaper.app/papers/179becff-7dc0-45cd-b2a8-6bdfbd53a3ca"
     },
     "timeout-tuning": {
       "name": "Timeout tuning",
@@ -6306,9 +6308,9 @@
       "familiarity": 2,
       "status": "gap",
       "rated_at": "2026-09-28",
-      "times_seen": 52,
+      "times_seen": 53,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-12-30",
+      "last_seen": "2026-12-31",
       "channels": [
         "#engineering",
         "#team-reliability"
@@ -6317,7 +6319,7 @@
         "slack",
         "foundations"
       ],
-      "last_article": "https://muratbuffalo.blogspot.com/2025/12/tla-modeling-tips.html"
+      "last_article": "https://brooker.co.za/blog/2013/01/20/two-phase.html"
     },
     "token-exchange": {
       "name": "Token exchange (RFC 8693)",
@@ -7440,14 +7442,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-11-22",
-      "last_seen": "2026-12-30",
+      "last_seen": "2026-12-31",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.codemancers.com/blog/reverse-proxying-over-websockets"
+      "last_article": "https://dev.to/pstayet/your-ai-agent-cant-connect-through-a-corporate-firewall-heres-the-debugging-checklist-5ejj"
     },
     "token-inventory": {
       "name": "Token inventory",
@@ -8646,16 +8648,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-10",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-31",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "slack"
       ],
-      "last_article": "https://launchdarkly.com/blog/transitioning-production-tests-into-a-synthetic-monitoring-solution/"
+      "last_article": "https://dev.to/ub3dqy/how-i-shipped-a-broken-capture-pipeline-and-didnt-notice-for-3-days-4b1h"
     },
     "alert-tolerance-windows": {
       "name": "Alert tolerance windows",
@@ -9607,14 +9609,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-31",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://dev.to/matthieu_david_9bfe2b8e4f/your-backtest-is-lying-to-you-6-ways-future-data-leaks-in-5d9m"
+      "last_article": "https://multithreaded.production.stitchfix.com/blog/2017/02/28/whats-wrong-with-my-time-series/"
     },
     "parameter-sensitivity-testing": {
       "name": "Parameter sensitivity testing",
@@ -11447,16 +11449,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-31",
       "channels": [
-        "#engineering"
+        "#engineering",
+        "#engineering-nits"
       ],
       "origins": [
         "slack"
       ],
-      "last_article": "https://blog.github.com/engineering/engineering-principles/reducing-flaky-builds-by-18x/"
+      "last_article": "https://hackernoon.com/how-retries-3-in-our-ci-config-hid-a-memory-leak-for-four-months"
     },
     "test-impact-scoring": {
       "name": "Test impact scoring",
@@ -15463,6 +15466,395 @@
         "foundations"
       ],
       "last_article": "https://muratbuffalo.blogspot.com/2025/12/tla-modeling-tips.html"
+    },
+    "unused-role-expiry": {
+      "name": "Unused role expiry",
+      "what": "Automatically removing a role from someone who has not used it for a set period, so access does not pile up as people change teams.",
+      "aliases": [
+        "role expiry",
+        "dormant role removal"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://lethain.com/user-data-access-strategy/"
+    },
+    "resource-level-access": {
+      "name": "Resource-level access",
+      "what": "Controlling which individual records someone can reach, not just which tables or features.",
+      "aliases": [
+        "row-level access",
+        "object-level permissions"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://lethain.com/user-data-access-strategy/"
+    },
+    "tls-inspection": {
+      "name": "TLS inspection",
+      "what": "A corporate proxy that decrypts, checks and re-encrypts traffic leaving the network, which can break clients that pin certificates or upgrade connections.",
+      "aliases": [
+        "SSL inspection",
+        "TLS interception"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://dev.to/pstayet/your-ai-agent-cant-connect-through-a-corporate-firewall-heres-the-debugging-checklist-5ejj"
+    },
+    "token-persistence-atomicity": {
+      "name": "Atomic token persistence",
+      "what": "Saving a new access token and refresh token together in one write, so a crash cannot leave a mismatched pair.",
+      "aliases": [
+        "atomic token save"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://community.shopify.dev/t/update-more-resilient-refresh-token-recovery-for-expiring-offline-tokens/37282"
+    },
+    "password-sharing-anti-pattern": {
+      "name": "Password-sharing anti-pattern",
+      "what": "Giving a third-party app your actual password so it can act for you, the practice OAuth was created to replace.",
+      "aliases": [
+        "password anti-pattern"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://leaflet.pub/p/did:plc:3vdrgzr2zybocs45yfhcr6ur/3mfd2oxx5v22b"
+    },
+    "model-vs-assumption-error": {
+      "name": "Model error vs assumption error",
+      "what": "Splitting a forecast miss into the part caused by the model and the part caused by the inputs people assumed.",
+      "aliases": [
+        "assumption error",
+        "forecast error decomposition"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://multithreaded.production.stitchfix.com/blog/2017/02/28/whats-wrong-with-my-time-series/"
+    },
+    "time-series-cross-validation": {
+      "name": "Time-series cross-validation",
+      "what": "Testing a forecast only on data later than its training data, because random splits break the link between neighbouring points.",
+      "aliases": [
+        "temporal cross-validation"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://multithreaded.production.stitchfix.com/blog/2017/02/28/whats-wrong-with-my-time-series/"
+    },
+    "retry-masked-failures": {
+      "name": "Retry-masked failures",
+      "what": "Real bugs hidden by automatic retries, because an intermittent failure usually passes on a later attempt.",
+      "aliases": [
+        "retries hiding bugs"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "channels": [
+        "#engineering-nits"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://hackernoon.com/how-retries-3-in-our-ci-config-hid-a-memory-leak-for-four-months"
+    },
+    "first-attempt-pass-rate": {
+      "name": "First-attempt pass rate",
+      "what": "The share of tests that pass without a retry, a health measure that retries cannot flatter.",
+      "aliases": [
+        "first-try pass rate"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "channels": [
+        "#engineering-nits"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://hackernoon.com/how-retries-3-in-our-ci-config-hid-a-memory-leak-for-four-months"
+    },
+    "ci-resource-contention": {
+      "name": "CI resource contention",
+      "what": "Tests timing out because the build machine is short of CPU or memory, not because the code is wrong.",
+      "aliases": [
+        "CI starvation",
+        "resource-affected flaky tests"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "channels": [
+        "#engineering-nits"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://hackernoon.com/how-retries-3-in-our-ci-config-hid-a-memory-leak-for-four-months"
+    },
+    "resumable-jobs": {
+      "name": "Resumable jobs",
+      "what": "Background jobs built to stop part-way and carry on later from where they left off.",
+      "aliases": [
+        "interruptible jobs",
+        "job iteration"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://dev.37signals.com/making-export-jobs-more-reliable/"
+    },
+    "progress-checkpointing": {
+      "name": "Progress checkpointing",
+      "what": "Recording which pieces of a long task are done so that a restart skips them.",
+      "aliases": [
+        "waypoints",
+        "resume cursor"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://dev.37signals.com/making-export-jobs-more-reliable/"
+    },
+    "silent-test-skips": {
+      "name": "Silent test skips",
+      "what": "Tests that do not run under some condition while the overall result still shows green.",
+      "aliases": [
+        "skipped tests"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://dev.to/ub3dqy/how-i-shipped-a-broken-capture-pipeline-and-didnt-notice-for-3-days-4b1h"
+    },
+    "test-configuration-coverage": {
+      "name": "Test configuration coverage",
+      "what": "Whether tests exercise the combinations of settings and features real users have, not just the default one.",
+      "aliases": [
+        "configuration matrix testing"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://dev.to/ub3dqy/how-i-shipped-a-broken-capture-pipeline-and-didnt-notice-for-3-days-4b1h"
+    },
+    "change-point-detection": {
+      "name": "Change point detection",
+      "what": "A statistical method that finds where in a series the underlying behaviour shifted, rather than comparing each value with a fixed limit.",
+      "aliases": [
+        "changepoint analysis",
+        "E-divisive"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "channels": [
+        "#team-nexus"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://www.mongodb.com/blog/post/using-change-point-detection-find-performance-regressions"
+    },
+    "static-threshold-alerting": {
+      "name": "Static threshold alerting",
+      "what": "Flagging a value when it crosses a fixed limit, which tends to miss small shifts and fire on noisy series.",
+      "aliases": [
+        "fixed thresholds"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "channels": [
+        "#team-nexus"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://www.mongodb.com/blog/post/using-change-point-detection-find-performance-regressions"
+    },
+    "measurement-noise": {
+      "name": "Measurement noise",
+      "what": "Run-to-run variation in a result when nothing real has changed.",
+      "aliases": [
+        "run-to-run variance"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "channels": [
+        "#team-nexus"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://www.mongodb.com/blog/post/using-change-point-detection-find-performance-regressions"
+    },
+    "retrieval-layers": {
+      "name": "Retrieval layers",
+      "what": "Extra attention layers that look up pre-encoded documents while a model generates, instead of placing the text in its prompt.",
+      "aliases": [
+        "ReLay-LM",
+        "latent-space retrieval"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://hypepaper.app/papers/179becff-7dc0-45cd-b2a8-6bdfbd53a3ca"
+    },
+    "two-phase-commit": {
+      "name": "Two-phase commit",
+      "what": "A protocol where a coordinator first asks every participant whether it can commit, then tells them all to commit or abort.",
+      "aliases": [
+        "2PC"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": "https://brooker.co.za/blog/2013/01/20/two-phase.html"
+    },
+    "invariant-selection": {
+      "name": "Choosing invariants",
+      "what": "Picking the rules a model must obey so that a pass means something, since weak rules let broken designs through.",
+      "aliases": [
+        "invariant design"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": "https://brooker.co.za/blog/2013/01/20/two-phase.html"
     }
   }
 }
