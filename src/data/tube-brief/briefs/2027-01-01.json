@@ -1,0 +1,360 @@
+{
+  "date": "2027-01-01",
+  "through_line": "Two of today's reads share a problem: the test never met the situation that breaks. Permission tests passed because every test customer was brand new. A new model matched the old one because nobody saw how the conversation would have gone next. Otherwise it is a quiet New Year's Day. Slack was nearly empty and the blogs that could be read had nothing new, so the news is two model releases.",
+  "sections": [
+    {
+      "key": "learn",
+      "title": "You asked to learn",
+      "sub": "From the Learn box on your Notion home. These go first until you take them off the list."
+    },
+    {
+      "key": "work",
+      "title": "Came up at work",
+      "sub": "General ideas behind three things mentioned in #engineering and #engineering-nits."
+    },
+    {
+      "key": "shipping",
+      "title": "Shipping now",
+      "sub": "Two model releases from today's AlphaSignal."
+    },
+    {
+      "key": "foundations",
+      "title": "Foundations",
+      "sub": "One for your gap."
+    }
+  ],
+  "items": [
+    {
+      "id": "184324",
+      "section": "learn",
+      "concept_label": "RBAC",
+      "title": "The permission everyone checks and nobody was given",
+      "url": "https://faizahmed.in/rbac-permission-catalogue-silent-403/",
+      "summary": "How roles drift out of step with the code. You ship a route that needs a new permission, and the setup script grants it to new customers only. Existing customers get a 403 forever. Tests pass, because every test starts with a fresh customer. Even after you fix the data, people stay locked out until they log in again, since their permissions are baked into the token. Two ideas to take away: declare each permission once so the compiler complains if the grant side forgets it, and keep one old test customer that gets upgraded with each release. It is a design walkthrough, not a real incident, and the code is TypeScript.",
+      "also": [],
+      "provenance": "Learn box · Faiz Ahmed Farooqui (Dec 2026)",
+      "read_time": "~8 min",
+      "published": "2026-12-01",
+      "undated": false,
+      "concepts": [
+        "rbac",
+        "permission-drift",
+        "default-deny",
+        "long-lived-fixture-tenant"
+      ]
+    },
+    {
+      "id": "27f7aa",
+      "section": "learn",
+      "concept_label": "Connector relays",
+      "title": "Two off-the-shelf tunnels existed. They built their own anyway",
+      "url": "https://blog.flipt.io/so-we-built-reverst",
+      "summary": "How one works inside, from a team that wrote one. Flipt needed its cloud to reach copies of its software running on customers' own servers. The customer's copy dials out over QUIC, proves who it is and names the group it belongs to. The relay keeps those connections in a pool, matches each incoming request by hostname, and sends it back down one of them in turn. The case for QUIC is that one lost packet does not hold up every other request on the connection, as it does over TCP. The author admits they skipped their homework before building. There are no performance figures, and scaling is left for a later post.",
+      "also": [],
+      "provenance": "Learn box · George MacRorie, Flipt (May 2024)",
+      "read_time": "~13 min",
+      "published": "2024-05-17",
+      "undated": false,
+      "concepts": [
+        "connector-relays",
+        "reverse-tunnels",
+        "head-of-line-blocking",
+        "tunnel-request-routing"
+      ]
+    },
+    {
+      "id": "ebb1b5",
+      "section": "learn",
+      "concept_label": "OAuth refresh tokens",
+      "title": "A retry and a theft look exactly the same",
+      "url": "https://medium.com/@offiongfrancis14/the-refresh-token-problem-nobody-mentions-until-it-logs-real-users-out-026c5a643119",
+      "summary": "The reasoning underneath the last few weeks of stories. The server swaps the token but the reply gets lost, so the app tries again with the old one. A thief replaying a stolen token sends the same request, and the protocol gives you no way to tell them apart. So any fix is a judgement call. This one links tokens into families, accepts the previous token for a short window, and shuts down the whole family if an old one turns up later than that. Too short a window logs out real people, too long helps the thief. The author does not say what length to pick. You have met the grace window before; read this one for why it has to exist.",
+      "also": [],
+      "provenance": "Learn box · 0xKali (Sep 2026)",
+      "read_time": "~10 min",
+      "published": "2026-09-03",
+      "undated": false,
+      "concepts": [
+        "oauth-refresh-tokens",
+        "refresh-token-rotation",
+        "refresh-token-grace-period",
+        "token-families"
+      ]
+    },
+    {
+      "id": "c63cf3",
+      "section": "learn",
+      "concept_label": "OAuth 2.0",
+      "title": "Saying yes to some of it, not all of it",
+      "url": "https://blog.cloudflare.com/task-based-oauth-consent/",
+      "summary": "The consent screen is where OAuth asks the person, and it is usually all or nothing. Cloudflare explains why that became hard to defend once AI agents started asking for broad access, and what it changed: an app can mark some permissions as optional, and you can untick those. The part to remember as a developer is the consequence. You can no longer assume you got what you asked for, so check what was granted after the code exchange. It is a product announcement, but a short and clear one. The second link argues that the permission names are unreadable anyway, and that who clicked yes matters as much as what they agreed to. Its author runs a company that sells this kind of review.",
+      "also": [
+        {
+          "title": "The fine print nobody can read: Microsoft lists 951 permissions (Aug 2026, ~5 min)",
+          "url": "https://www.nudgesecurity.com/post/oauth-scopes-fine-print-nobody-can-read"
+        }
+      ],
+      "provenance": "Learn box · Cloudflare (Aug 2026)",
+      "read_time": "~6 min",
+      "published": "2026-08-20",
+      "undated": false,
+      "concepts": [
+        "oauth-2",
+        "oauth-scopes",
+        "partial-consent"
+      ]
+    },
+    {
+      "id": "d9c4a2",
+      "section": "learn",
+      "concept_label": "Backtesting",
+      "title": "Why replaying one message at a time proves very little",
+      "url": "https://tianpan.co/blog/2026-06-02-the-shadow-deploy-that-proved-nothing-when-parallel-calls-miss-the-conversation",
+      "summary": "Where backtests stop working: conversations. You run a new model beside the old one on real traffic, and its answers score about the same. But each slightly different answer would have changed what the person said next, and the recording only holds what they said to the old model. So you have tested single replies, not the conversation. The advice is to use this kind of run to catch crashes and malformed output, then judge quality by showing the new version to a few real people, or by playing out several turns with a simulated user. Measure whether the task got done. The argument is strong, but the example and its numbers are made up to illustrate it.",
+      "also": [],
+      "provenance": "Learn box · Tian Pan (Jun 2026)",
+      "read_time": "~9 min",
+      "published": "2026-06-02",
+      "undated": false,
+      "concepts": [
+        "backtesting",
+        "shadow-mode",
+        "multi-turn-evaluation",
+        "simulated-users"
+      ]
+    },
+    {
+      "id": "8cbeb7",
+      "section": "work",
+      "concept_label": "Large code migrations",
+      "title": "The five-year migration that took two weeks",
+      "url": "https://blog.pragmaticengineer.com/the-pulse-we-need-to-talk-about-migrations-with-ai/",
+      "summary": "What happens when everyone's code has to move to a new convention and an agent does the moving. Gergely Orosz compares real cases. Asana dropped an old testing library in two calendar weeks for about $12K, against a plan of five years and $6M, and he explains why that $6M was probably too high. Airbnb moved about 3,500 test files in six weeks: 75% took four hours, and the last 3% needed engineers for a week. The second link is a team doing it by hand-tuning prompts. Giving the model only the source code was unreliable, and adding worked examples got it above 90%. It still could not see when a layout looked wrong.",
+      "also": [
+        {
+          "title": "Zalando: five prompt experiments, under $40 a repo (Feb 2025, ~14 min)",
+          "url": "https://engineering.zalando.com/posts/2025/02/llm-migration-ui-component-libraries.html"
+        }
+      ],
+      "provenance": "#engineering · Friday · read from Aug 2026",
+      "read_time": "~9 min",
+      "published": "2026-08-27",
+      "undated": false,
+      "concepts": [
+        "llm-code-migration",
+        "codemods",
+        "migration-long-tail"
+      ]
+    },
+    {
+      "id": "618183",
+      "section": "work",
+      "concept_label": "Memory leaks in tests",
+      "title": "Hunting the test that eats 13 MB every time",
+      "url": "https://making.close.com/posts/finding-the-cause-of-a-memory-leak-in-jest/",
+      "summary": "How to find out why a test worker dies when no test failed. Runs here crashed out of memory, only in CI and only sometimes, and giving them more memory did not help. That pointed to a leak. The method is easy to copy: run the tests one after another with heap logging on, then take three heap snapshots and compare them. Memory was growing about 13 MB per test. The cause was one line. A spy on localStorage was reset after each test, which clears its records, but never restored, which would have removed it. From 2020 and about Jest, but the method carries over to other runners.",
+      "also": [],
+      "provenance": "#engineering-nits · Thursday · read from Jun 2020",
+      "read_time": "~4 min",
+      "published": "2020-06-24",
+      "undated": false,
+      "concepts": [
+        "test-memory-leaks",
+        "heap-snapshot-diffing",
+        "mock-reset-vs-restore"
+      ]
+    },
+    {
+      "id": "f1d7cb",
+      "section": "work",
+      "concept_label": "Step-up authentication",
+      "title": "Asking again, without making you log in again",
+      "url": "https://dev.to/authress/step-up-authorization-5fbf",
+      "summary": "Step-up means asking for extra proof just before something sensitive. The usual way is to send the person through login again, and this author thinks that is wrong: you already know who they are, so what needs raising is their access, not their identity. In his version the service guarding the resource refuses with a specific error, the app runs the two-factor check, the result is recorded against the current token, and the original request is tried again. That puts the rule on the server, not in the screen. He is firm about it, and he sells an authorization product that works this way, so read it as one side of an argument.",
+      "also": [],
+      "provenance": "#engineering-nits · Friday · read from Apr 2022",
+      "read_time": "~6 min",
+      "published": "2022-04-08",
+      "undated": false,
+      "concepts": [
+        "step-up-authentication",
+        "authentication-vs-authorization",
+        "retry-after-challenge"
+      ]
+    },
+    {
+      "id": "a487c9",
+      "section": "shipping",
+      "concept_label": "Mixture of experts",
+      "title": "2.66 trillion parameters, and only 2% of them working",
+      "url": "https://explainx.ai/blog/river-1-base-river-ai-2-66t-open-weight-moe-1m-context-babuschkin-license-december-2026",
+      "summary": "River AI put out a very large open model on New Year's Eve. Each layer has 1,536 small expert networks and every token uses 16 of them, plus two that are always on. So 52.8 billion parameters do the work out of 2.66 trillion, a wider gap than most open models have. This write-up is useful because it separates what the files show from what the company says. The four-person team, 60 days and GPU count are company claims. You also need about 1.7 TB of GPU memory to run it. The second link is River's own account. It has benchmark tables, all self-reported, and is open about weak spots such as poor recall of facts.",
+      "also": [
+        {
+          "title": "River's own write-up: routing, dead neurons, training (31 Dec 2026, long)",
+          "url": "https://river.ai/river-1-base"
+        }
+      ],
+      "provenance": "AlphaSignal · Friday issue · released 31 Dec",
+      "read_time": "~9 min",
+      "published": "2026-12-31",
+      "undated": false,
+      "concepts": [
+        "mixture-of-experts",
+        "expert-sparsity-ratio",
+        "hybrid-attention"
+      ]
+    },
+    {
+      "id": "a4bdd1",
+      "section": "shipping",
+      "concept_label": "Reasoning effort",
+      "title": "Max effort cost twice as much and scored the same",
+      "url": "https://officechai.com/ai/grok-5-places-4th-in-artificial-analysis-intelligence-index-is-on-the-pareto-cost-frontier/",
+      "summary": "The new Grok 5 is the news, but the lesson is about the effort setting. In independent tests it scored 60 on high effort and 60 on max, at $2.98 a task against $6.97. Low effort landed in the high 40s for about $0.50. The article also lists rival models by cost per finished task, which is a better comparison than price per token: models within a few points of each other differ several times over in cost. Two cautions. One index is an average, so a hard task of yours might still gain from max. And there is no open API yet, only access on request. It is a short news piece, not deep analysis.",
+      "also": [],
+      "provenance": "AlphaSignal · Friday issue · published 31 Dec",
+      "read_time": "~4 min",
+      "published": "2026-12-31",
+      "undated": false,
+      "concepts": [
+        "reasoning-effort-levels",
+        "cost-per-task-benchmarks",
+        "independent-model-evaluation"
+      ]
+    },
+    {
+      "id": "9d47ff",
+      "section": "foundations",
+      "concept_label": "TLA+ · your gap",
+      "title": "Three messages, two routes, and the order nobody promised",
+      "url": "https://medium.com/@polyglot_factotum/modelling-a-message-passing-bug-with-tla-baaf090a688d",
+      "summary": "A bug small enough to hold in your head. A sends one message to B and another straight to C. B then sends its own message on to C. The code assumes A's message reaches C first, and nothing guarantees that. The TLA+ model is three queues and five steps, and the checker gets stuck after four states, with the messages in the wrong order. The fix is not a lock or a wait. Send both messages through the same queue, and the order comes for free. It is a good next step after yesterday's two-phase commit, because the whole spec fits on a phone screen or two and the bug turns up in real systems all the time.",
+      "also": [],
+      "provenance": "Gap: TLA+ (rated 2) · Gregory Terzian (Jun 2022)",
+      "read_time": "~4 min",
+      "published": "2022-06-15",
+      "undated": false,
+      "concepts": [
+        "tla-plus",
+        "cross-channel-message-ordering",
+        "counterexample-traces"
+      ]
+    }
+  ],
+  "bank_summary": {
+    "open_gaps": [
+      "tla-plus"
+    ],
+    "learning": [
+      "partial-indexes"
+    ],
+    "recently_closed": [],
+    "most_met_unrated": "formal-verification",
+    "learning_requests": [
+      "rbac",
+      "connector-relays",
+      "oauth-refresh-tokens",
+      "oauth-2",
+      "backtesting"
+    ]
+  },
+  "source_ledger": {
+    "notion_learn_box": {
+      "status": "fresh",
+      "newest": "2026-11-09",
+      "note": "Read-only fetch of the Home page. Same five topics: RBAC, connector relays, OAuth refresh tokens, OAuth 2.0, backtest. The connector served a copy stamped 10 Nov; page last edited 9 Nov. Do and Think ignored. No request retired."
+    },
+    "slack": {
+      "status": "fresh",
+      "newest": "2027-01-01",
+      "note": "All 5 core channels read from 17:00 Thursday, a bank holiday: #ai-chat empty; #engineering gave one item; the three team channels held only automated reminders. All 9 secondary channels read: eight empty, #engineering-nits gave two items. Threads were not opened."
+    },
+    "gmail": {
+      "status": "fresh",
+      "newest": "2027-01-01",
+      "note": "AlphaSignal 1 Jan issue (15:20 UTC) read, two items used. The sender is briefing@alphasignal.ai; the address in the skill file (news@) needs changing by hand. Tool launches and the sponsored cost piece were left out."
+    },
+    "meta_engineering": {
+      "status": "fresh",
+      "newest": "2026-12-28",
+      "note": "Nothing newer than the 28 Dec post already used. Stored index copy from 31 Dec 14:11 UTC."
+    },
+    "google_research": {
+      "status": "fresh",
+      "newest": "2026-12-23",
+      "note": "Nothing since the 23 Dec post already used. Stored index copy from 1 Jan."
+    },
+    "google_developers": {
+      "status": "quiet",
+      "newest": "2026-12-22",
+      "note": "Nothing in the last 7 days. Read through the AI section of the blog search page; other sections were not checked."
+    },
+    "google_cloud": {
+      "status": "partial",
+      "newest": "2026-12-19",
+      "note": "The RSS feed could not be fetched, so there is no full index. Two posts found by search were opened (15 and 19 Dec); both are past the 7-day limit. Newer posts may exist."
+    },
+    "airbnb_engineering": {
+      "status": "quiet",
+      "newest": "2026-12-15",
+      "note": "Nothing since 15 Dec. Stored index copy from 1 Jan."
+    },
+    "openai": {
+      "status": "quiet",
+      "newest": "2026-12-23",
+      "note": "News index read today (stored copy from 1 Jan). Nothing dated after 23 Dec."
+    },
+    "anthropic_news": {
+      "status": "partial",
+      "newest": "2026-12-23",
+      "note": "Nothing in the dated news list since 21 Dec, or in research since 23 Dec. The news page header also showed an untitled announcement dated 1 Jan that could not be identified, so it is not included."
+    },
+    "anthropic_engineering": {
+      "status": "unreadable",
+      "newest": "2026-11-25",
+      "note": "The fetch was refused. Newest date is carried over from earlier runs."
+    },
+    "meta_ai": {
+      "status": "stale",
+      "newest": "2026-07-27",
+      "note": "The fetch was refused. Newest date is carried over from earlier runs. Excluded."
+    },
+    "monzo": {
+      "status": "quiet",
+      "newest": "2026-12-07",
+      "note": "Technology index read today. Nothing since 7 Dec."
+    },
+    "elevenlabs": {
+      "status": "quiet",
+      "newest": "2026-12-15",
+      "note": "Blog index read today. Newest dated post is 15 Dec. Search also showed year-in-review pages, which were not opened."
+    },
+    "granola": {
+      "status": "quiet",
+      "newest": "2026-12-18",
+      "note": "Blog archive read (stored copy from 30 Dec). Newest posts are dictation how-tos from 18 Dec."
+    },
+    "ramp": {
+      "status": "unreadable",
+      "newest": null,
+      "note": "The fetch was refused; the index is JS-rendered and normally returns no posts."
+    },
+    "gap_search": {
+      "status": "fresh",
+      "newest": null,
+      "note": "TLA+ is the only gap; new read found. Partial indexes (rated 4) had a read on 29 Dec, so it was not searched today."
+    },
+    "fetch_notes": {
+      "status": "fresh",
+      "newest": null,
+      "note": "Links were opened through a summarising fetch and checked against earlier briefs, so some read times are estimates. Two of the learn reads and one work read come from people or companies selling something related; the summaries say so where it matters."
+    },
+    "rerun": {
+      "status": "n/a",
+      "newest": null,
+      "note": "First run for 1 Jan, fired at 17:04 UTC."
+    }
+  },
+  "source_ledger_text": "Learn box: same five topics. Slack: all 5 core and 9 secondary channels read, almost all empty for the bank holiday; three work items, from #engineering and #engineering-nits. AlphaSignal: 1 Jan issue read, two items used. Blogs: nothing new on Meta, Google Research, Google Developers, Airbnb, OpenAI, Monzo, ElevenLabs or Granola. Partly checked: Google Cloud (no index) and Anthropic (one untitled 1 Jan announcement could not be identified). Not readable today: Anthropic engineering, Ramp and Meta AI. Foundations: TLA+. 11 items."
+}

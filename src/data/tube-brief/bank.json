@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "concepts": {
     "aauth": {
       "name": "AAuth",
@@ -439,14 +439,17 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-14",
-      "last_seen": "2026-12-27",
-      "channels": [],
-      "origins": [
-        "learn"
+      "last_seen": "2027-01-01",
+      "channels": [
+        "#engineering-nits"
       ],
-      "last_article": "https://news.ycombinator.com/item?id=35713518"
+      "origins": [
+        "learn",
+        "slack"
+      ],
+      "last_article": "https://dev.to/authress/step-up-authorization-5fbf"
     },
     "authorization-caching": {
       "name": "Authorization caching",
@@ -576,16 +579,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 37,
+      "times_seen": 38,
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "channels": [
         "#team-nexus"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://multithreaded.production.stitchfix.com/blog/2017/02/28/whats-wrong-with-my-time-series/",
+      "last_article": "https://tianpan.co/blog/2026-06-02-the-shadow-deploy-that-proved-nothing-when-parallel-calls-miss-the-conversation",
       "learn_request": true
     },
     "backup-failure-domain": {
@@ -1084,14 +1087,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 49,
+      "times_seen": 50,
       "first_seen": "2026-10-22",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://dev.to/pstayet/your-ai-agent-cant-connect-through-a-corporate-firewall-heres-the-debugging-checklist-5ejj",
+      "last_article": "https://blog.flipt.io/so-we-built-reverst",
       "learn_request": true
     },
     "consent-phishing": {
@@ -1438,14 +1441,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-02",
-      "last_seen": "2026-12-23",
+      "last_seen": "2027-01-01",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://engineering.gusto.com/layering-authorization-into-a-web-application/amp/"
+      "last_article": "https://faizahmed.in/rbac-permission-catalogue-silent-403/"
     },
     "defense-in-depth": {
       "name": "Defence in depth",
@@ -2405,15 +2408,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-10-31",
-      "last_seen": "2026-12-15",
+      "last_seen": "2027-01-01",
       "channels": [],
       "origins": [
         "learn",
         "blogs"
       ],
-      "last_article": "https://cloud.google.com/blog/products/data-analytics/how-dataflow-streaming-engine-rebuilt-shuffle-and-state-commits/"
+      "last_article": "https://blog.flipt.io/so-we-built-reverst"
     },
     "headless-browser-detection": {
       "name": "Headless browser detection",
@@ -2726,14 +2729,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-18",
-      "last_seen": "2026-10-18",
+      "last_seen": "2027-01-01",
       "channels": [],
       "origins": [
-        "blogs"
+        "blogs",
+        "alphasignal"
       ],
-      "last_article": "https://www.anthropic.com/news/an-update-on-independent-evaluators"
+      "last_article": "https://officechai.com/ai/grok-5-places-4th-in-artificial-analysis-intelligence-index-is-on-the-pareto-cost-frontier/"
     },
     "inoculation-prompting": {
       "name": "Inoculation prompting",
@@ -3389,15 +3393,15 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 8,
+      "times_seen": 9,
       "first_seen": "2026-10-14",
-      "last_seen": "2026-12-23",
+      "last_seen": "2027-01-01",
       "channels": [],
       "origins": [
         "alphasignal",
         "blogs"
       ],
-      "last_article": "https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/"
+      "last_article": "https://explainx.ai/blog/river-1-base-river-ai-2-66t-open-weight-moe-1m-context-babuschkin-license-december-2026"
     },
     "model-checking": {
       "name": "Model checking",
@@ -3756,9 +3760,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 42,
+      "times_seen": 43,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "channels": [
         "#ai-chat"
       ],
@@ -3766,7 +3770,7 @@
         "learn",
         "slack"
       ],
-      "last_article": "https://leaflet.pub/p/did:plc:3vdrgzr2zybocs45yfhcr6ur/3mfd2oxx5v22b",
+      "last_article": "https://blog.cloudflare.com/task-based-oauth-consent/",
       "learn_request": true
     },
     "oauth-2-1": {
@@ -3816,16 +3820,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 42,
+      "times_seen": 43,
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "channels": [
         "#engineering"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://community.shopify.dev/t/update-more-resilient-refresh-token-recovery-for-expiring-offline-tokens/37282",
+      "last_article": "https://medium.com/@offiongfrancis14/the-refresh-token-problem-nobody-mentions-until-it-logs-real-users-out-026c5a643119",
       "learn_request": true
     },
     "oauth-response-modes": {
@@ -3854,14 +3858,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-11-17",
-      "last_seen": "2026-12-19",
+      "last_seen": "2027-01-01",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://www.gmass.co/blog/?p=9205"
+      "last_article": "https://blog.cloudflare.com/task-based-oauth-consent/"
     },
     "oauth-state-parameter": {
       "name": "OAuth state parameter",
@@ -4759,16 +4763,16 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 52,
+      "times_seen": 53,
       "first_seen": "2026-10-16",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "channels": [
         "#team-agent"
       ],
       "origins": [
         "learn"
       ],
-      "last_article": "https://lethain.com/user-data-access-strategy/",
+      "last_article": "https://faizahmed.in/rbac-permission-catalogue-silent-403/",
       "learn_request": true
     },
     "react-compiler": {
@@ -4945,14 +4949,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 6,
+      "times_seen": 7,
       "first_seen": "2026-11-11",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://community.shopify.dev/t/update-more-resilient-refresh-token-recovery-for-expiring-offline-tokens/37282"
+      "last_article": "https://medium.com/@offiongfrancis14/the-refresh-token-problem-nobody-mentions-until-it-logs-real-users-out-026c5a643119"
     },
     "refresh-token-lifetimes": {
       "name": "Refresh token lifetimes",
@@ -4998,14 +5002,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 17,
+      "times_seen": 18,
       "first_seen": "2026-11-10",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://community.shopify.dev/t/update-more-resilient-refresh-token-recovery-for-expiring-offline-tokens/37282"
+      "last_article": "https://medium.com/@offiongfrancis14/the-refresh-token-problem-nobody-mentions-until-it-logs-real-users-out-026c5a643119"
     },
     "refresh-token-sliding-expiry": {
       "name": "Sliding refresh-token expiry",
@@ -5081,14 +5085,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 9,
+      "times_seen": 10,
       "first_seen": "2026-11-02",
-      "last_seen": "2026-12-19",
+      "last_seen": "2027-01-01",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://eli.thegreenplace.net/2022/ssh-port-forwarding-with-go/"
+      "last_article": "https://blog.flipt.io/so-we-built-reverst"
     },
     "review-precision-calibration": {
       "name": "Precision calibration for AI suggestions",
@@ -5901,17 +5905,18 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-10-13",
-      "last_seen": "2026-12-15",
+      "last_seen": "2027-01-01",
       "channels": [
         "#team-nexus",
-        "#engineering"
+        "#engineering",
+        "#engineering-nits"
       ],
       "origins": [
         "slack"
       ],
-      "last_article": "https://sec.okta.com/sessioncookietheft"
+      "last_article": "https://dev.to/authress/step-up-authorization-5fbf"
     },
     "storage-compute-separation": {
       "name": "Storage–compute separation",
@@ -6308,9 +6313,9 @@
       "familiarity": 2,
       "status": "gap",
       "rated_at": "2026-09-28",
-      "times_seen": 53,
+      "times_seen": 54,
       "first_seen": "2026-09-25",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "channels": [
         "#engineering",
         "#team-reliability"
@@ -6319,7 +6324,7 @@
         "slack",
         "foundations"
       ],
-      "last_article": "https://brooker.co.za/blog/2013/01/20/two-phase.html"
+      "last_article": "https://medium.com/@polyglot_factotum/modelling-a-message-passing-bug-with-tla-baaf090a688d"
     },
     "token-exchange": {
       "name": "Token exchange (RFC 8693)",
@@ -9309,9 +9314,9 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-12-12",
-      "last_seen": "2026-12-24",
+      "last_seen": "2027-01-01",
       "channels": [
         "#ai-chat"
       ],
@@ -9320,7 +9325,7 @@
         "blogs",
         "alphasignal"
       ],
-      "last_article": "https://explainx.ai/blog/kimi-k3-2-flash-first-flash-model-1m-context-price-benchmarks-claimed-vs-verified-december-2026"
+      "last_article": "https://officechai.com/ai/grok-5-places-4th-in-artificial-analysis-intelligence-index-is-on-the-pareto-cost-frontier/"
     },
     "oblivious-http": {
       "name": "Oblivious HTTP",
@@ -11704,14 +11709,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2027-01-01",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://dev.to/alvaromrveiga/implement-refresh-token-automatic-reuse-detection-without-cluttering-your-database-lb"
+      "last_article": "https://medium.com/@offiongfrancis14/the-refresh-token-problem-nobody-mentions-until-it-logs-real-users-out-026c5a643119"
     },
     "oauth-app-verification": {
       "name": "OAuth app verification",
@@ -12779,17 +12784,18 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2027-01-01",
       "channels": [
         "#ai-chat"
       ],
       "origins": [
         "blogs",
-        "slack"
+        "slack",
+        "alphasignal"
       ],
-      "last_article": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+      "last_article": "https://officechai.com/ai/grok-5-places-4th-in-artificial-analysis-intelligence-index-is-on-the-pareto-cost-frontier/"
     },
     "always-on-reasoning": {
       "name": "Always on reasoning",
@@ -13073,14 +13079,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2027-01-01",
       "channels": [],
       "origins": [
         "foundations"
       ],
-      "last_article": "https://cacm.acm.org/magazines/2015/4/184701-how-amazon-web-services-uses-formal-methods/fulltext"
+      "last_article": "https://medium.com/@polyglot_factotum/modelling-a-message-passing-bug-with-tla-baaf090a688d"
     },
     "granular-permission-layer": {
       "name": "Granular permission layer",
@@ -13137,14 +13143,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
+      "last_seen": "2027-01-01",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://handbook.gitlab.com/handbook/engineering/architecture/design-documents/gitlab_to_kubernetes_communication/"
+      "last_article": "https://blog.flipt.io/so-we-built-reverst"
     },
     "connection-registry": {
       "name": "Connection registry",
@@ -13329,14 +13335,14 @@
       "familiarity": null,
       "status": "unrated",
       "rated_at": null,
-      "times_seen": 2,
+      "times_seen": 3,
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-24",
+      "last_seen": "2027-01-01",
       "channels": [],
       "origins": [
         "learn"
       ],
-      "last_article": "https://engineering.grab.com/automatic-rule-backtesting"
+      "last_article": "https://tianpan.co/blog/2026-06-02-the-shadow-deploy-that-proved-nothing-when-parallel-calls-miss-the-conversation"
     },
     "prompt-audit": {
       "name": "Prompt audit",
@@ -15855,6 +15861,292 @@
         "foundations"
       ],
       "last_article": "https://brooker.co.za/blog/2013/01/20/two-phase.html"
+    },
+    "permission-drift": {
+      "name": "Permission drift",
+      "what": "When the permissions the code checks and the permissions people were actually granted fall out of step, usually after a release.",
+      "aliases": [
+        "silent 403"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://faizahmed.in/rbac-permission-catalogue-silent-403/"
+    },
+    "long-lived-fixture-tenant": {
+      "name": "Long-lived fixture tenant",
+      "what": "A test customer created by an old release and upgraded by each new one, so tests catch what fresh data hides.",
+      "aliases": [
+        "upgraded test tenant"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://faizahmed.in/rbac-permission-catalogue-silent-403/"
+    },
+    "partial-consent": {
+      "name": "Partial consent",
+      "what": "Letting a person approve only some of the permissions an app requests, so the app must check what it was actually granted.",
+      "aliases": [
+        "optional scopes",
+        "granular consent"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://blog.cloudflare.com/task-based-oauth-consent/"
+    },
+    "multi-turn-evaluation": {
+      "name": "Multi-turn evaluation",
+      "what": "Judging an assistant on a whole conversation and its outcome, because each reply changes what the person says next.",
+      "aliases": [
+        "conversation-level evaluation"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://tianpan.co/blog/2026-06-02-the-shadow-deploy-that-proved-nothing-when-parallel-calls-miss-the-conversation"
+    },
+    "simulated-users": {
+      "name": "Simulated users",
+      "what": "Using a model to play the user so several turns can be tested without real people.",
+      "aliases": [
+        "user simulator"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "channels": [],
+      "origins": [
+        "learn"
+      ],
+      "last_article": "https://tianpan.co/blog/2026-06-02-the-shadow-deploy-that-proved-nothing-when-parallel-calls-miss-the-conversation"
+    },
+    "llm-code-migration": {
+      "name": "LLM code migration",
+      "what": "Using a language model to move a large codebase to a new library or convention, file by file, with checks after each change.",
+      "aliases": [
+        "AI-assisted migration"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://blog.pragmaticengineer.com/the-pulse-we-need-to-talk-about-migrations-with-ai/"
+    },
+    "codemods": {
+      "name": "Codemods",
+      "what": "Scripts that rewrite source code by its structure, used to apply one change across many files.",
+      "aliases": [
+        "jscodeshift",
+        "AST transform"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://blog.pragmaticengineer.com/the-pulse-we-need-to-talk-about-migrations-with-ai/"
+    },
+    "migration-long-tail": {
+      "name": "Migration long tail",
+      "what": "The last few percent of files in a migration, which resist automation and take a large share of the effort.",
+      "aliases": [],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "channels": [
+        "#engineering"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://blog.pragmaticengineer.com/the-pulse-we-need-to-talk-about-migrations-with-ai/"
+    },
+    "test-memory-leaks": {
+      "name": "Memory leaks in test suites",
+      "what": "State left behind by one test file that builds up across a run until the worker runs out of memory and dies.",
+      "aliases": [
+        "test worker out of memory"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "channels": [
+        "#engineering-nits"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://making.close.com/posts/finding-the-cause-of-a-memory-leak-in-jest/"
+    },
+    "heap-snapshot-diffing": {
+      "name": "Comparing heap snapshots",
+      "what": "Taking several pictures of memory over time and comparing them to see which objects keep growing.",
+      "aliases": [
+        "three-snapshot technique"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "channels": [
+        "#engineering-nits"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://making.close.com/posts/finding-the-cause-of-a-memory-leak-in-jest/"
+    },
+    "mock-reset-vs-restore": {
+      "name": "Mock reset versus restore",
+      "what": "Resetting a mock clears its recorded calls; restoring it puts the original function back.",
+      "aliases": [
+        "mockReset",
+        "mockRestore"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "channels": [
+        "#engineering-nits"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://making.close.com/posts/finding-the-cause-of-a-memory-leak-in-jest/"
+    },
+    "retry-after-challenge": {
+      "name": "Retry after challenge",
+      "what": "A server refuses with a specific error, the app gets the extra proof, then sends the same request again.",
+      "aliases": [
+        "step-up challenge"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "channels": [
+        "#engineering-nits"
+      ],
+      "origins": [
+        "slack"
+      ],
+      "last_article": "https://dev.to/authress/step-up-authorization-5fbf"
+    },
+    "expert-sparsity-ratio": {
+      "name": "Expert sparsity ratio",
+      "what": "Total parameters divided by those active per token in a mixture-of-experts model; higher means more stored knowledge per unit of compute.",
+      "aliases": [
+        "activation ratio"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://explainx.ai/blog/river-1-base-river-ai-2-66t-open-weight-moe-1m-context-babuschkin-license-december-2026"
+    },
+    "hybrid-attention": {
+      "name": "Hybrid attention",
+      "what": "Mixing cheap attention over nearby tokens in most layers with a few layers that look at everything.",
+      "aliases": [
+        "sliding-window and global attention"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "channels": [],
+      "origins": [
+        "alphasignal"
+      ],
+      "last_article": "https://explainx.ai/blog/river-1-base-river-ai-2-66t-open-weight-moe-1m-context-babuschkin-license-december-2026"
+    },
+    "cross-channel-message-ordering": {
+      "name": "Ordering across channels",
+      "what": "Each queue keeps its own order, but nothing orders messages that travel by different routes to the same place.",
+      "aliases": [
+        "message ordering",
+        "causal ordering"
+      ],
+      "familiarity": null,
+      "status": "unrated",
+      "rated_at": null,
+      "times_seen": 1,
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "channels": [],
+      "origins": [
+        "foundations"
+      ],
+      "last_article": "https://medium.com/@polyglot_factotum/modelling-a-message-passing-bug-with-tla-baaf090a688d"
     }
   }
 }
